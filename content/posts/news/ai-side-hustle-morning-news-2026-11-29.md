@@ -1,8 +1,8 @@
 ---
-title: "AI 副业早报 2026-11-29：微软 GPU Model Optimization 实习岗把 CUDA/Triton/量化/投机解码列成清单、远程技术招聘 26 类岗位横跨 AI 工作流到 SEO、都说前端完了但西安 3 年 vue 13-23k 一周收不到几份简历、Web3 交易所 CBO 岗要求非中国护照并自带 AUM 资源"
+title: "AI 副业早报 2026-11-29：具身模型算法研究员岗把语言视觉动作触觉统一建模并要求预测行动结果、远程技术招聘 26 类岗位横跨 AI 工作流到 SEO、都说前端完了但西安 3 年 vue 13-23k 一周收不到几份简历、Web3 交易所 CBO 岗要求非中国护照并自带 AUM 资源"
 date: 2026-11-29T06:37:57+08:00
 slug: ai-side-hustle-morning-news-2026-11-29
-description: "2026年11月29日 AI 副业早报：微软 GPU Model Optimization 实习生岗（北京/苏州/上海）明说'我们做的不是 Demo，也不是简单调 API，而是真正让大模型能够高效跑在生产环境'，技能清单包含 LLM/Multimodal Model Serving、GPU Kernel Optimization、CUDA/Triton、Quantization、Speculative Decoding、KV Cache & Batching、Distributed Training & Inference、AI Agent for Model Optimization，一句话总结是'研究如何让大模型更快、更便宜、更稳定地运行'；一条远程技术招聘汇总了 26 类岗位，从 AI 工作流工程师 25-38K、AI 全栈 30-40K 到 DevOps 20-42K、安全攻防 40-150K、SEO 15-25K，其中游戏 Mod 适配工程师 10-15K；一条'都说前端完了，但是招个人也太难了'的帖子暴露了招聘端的真实体感——西安 3 年以上 vue 技术栈、自研项目、非 996、13k-23k 的岗位一周能看的也没几份简历；一条 Web3 交易所招聘给出 CBO/CMO 岗的硬门槛——必须持非中国护照、5 年以上金融/Web3 且 3 年以上 CEX 或资管商务管理经验、能适应 40%-60% 全球高频出差、自带机构与 AUM 增长业绩。"
+description: "2026年11月29日 AI 副业早报：具身模型算法研究员（世界模型，北京）岗聚焦全模态世界模型（Omnimodal World Model）的架构设计与算法迭代，探索语言、视觉、动作、触觉的多模态统一建模与跨模态对齐，构建能理解物理世界、预测行动结果并做任务规划的机器人基础模型；一条'我们做的不是 Demo，也不是简单调 API，而是真正让大模型能够高效跑在生产环境'，技能清单包含 LLM/Multimodal Model Serving、GPU Kernel Optimization、CUDA/Triton、Quantization、Speculative Decoding、KV Cache & Batching、Distributed Training & Inference、AI Agent for Model Optimization，一句话总结是'研究如何让大模型更快、更便宜、更稳定地运行'；一条远程技术招聘汇总了 26 类岗位，从 AI 工作流工程师 25-38K、AI 全栈 30-40K 到 DevOps 20-42K、安全攻防 40-150K、SEO 15-25K，其中游戏 Mod 适配工程师 10-15K；一条'都说前端完了，但是招个人也太难了'的帖子暴露了招聘端的真实体感——西安 3 年以上 vue 技术栈、自研项目、非 996、13k-23k 的岗位一周能看的也没几份简历；一条 Web3 交易所招聘给出 CBO/CMO 岗的硬门槛——必须持非中国护照、5 年以上金融/Web3 且 3 年以上 CEX 或资管商务管理经验、能适应 40%-60% 全球高频出差、自带机构与 AUM 增长业绩。"
 draft: false
 categories: ["行业快讯"]
 tags: ["AI副业", "招聘", "CUDA", "远程办公", "Web3"]
@@ -15,11 +15,11 @@ hiddenFromHomePage: true
 
 ---
 
-## 🖥️ 微软 GPU Model Optimization 实习岗：把"不是 Demo、不是调 API"写进第一句
+## 🤖 具身模型算法研究员（世界模型，北京）：把"物理世界理解"写成架构目标
 
 来源: V2EX
-原文: [原文](https://www.v2ex.com/t/1258287)
-摘要: "如果你对 LLM、GPU、CUDA、AI Infra 感兴趣，欢迎来聊～**我们做的不是 Demo，也不是简单调 API，而是真正让大模型能够高效跑在生产环境**。"技能清单非常具体：**LLM / Multimodal Model Serving、GPU Kernel Optimization、CUDA / Triton、Quantization、Speculative Decoding、KV Cache & Batching、Distributed Training & Inference、AI Agent for Model Optimization**。**"一句话来说，就是研究如何让大模型更快、更便宜、更稳定地运行"**。日常工作是**优化 LLM 和多模态模型推理性能、做 GPU Profiling 分析性能瓶颈、编写 CUDA/Triton Kernel、优化模型延迟吞吐和 GPU 利用率、开发自动化 Benchmark**。**这份清单本身就是当前 AI Infra 领域的"能力地图"**——尤其值得留意 **Speculative Decoding（投机解码）和 KV Cache & Batching** 这两项：前者是用小模型替大模型做草稿来省算力，后者是缓存复用；**它们都不是"训练技巧"，而是"成本工程"**。**"更快、更便宜、更稳定"这三个词排序很讲究**：快是体验，便宜是毛利，稳定是 SLA——**而这恰恰对应昨天那份 Agent 岗 JD 里"评测、稳定性、成本"三项**。**两个岗位从不同方向指向同一个结论：AI 工程的中高级市场，定价权在"把模型跑便宜"这件事上**。
+原文: [原文](https://www.v2ex.com/t/1260582)
+摘要: 职位描述聚焦**下一代具身智能模型与技术范式**，负责**全模态世界模型（Omnimodal World Model）的架构设计、训练方法与算法迭代**，**探索语言、视觉、动作、触觉等多模态信息的统一建模与跨模态对齐**，**构建能够理解物理世界、预测行动结果并进行任务规划的机器人基础模型**。**这个 JD 最值得读的是它对"多模态"的处理方式**：不是把图像、文本、声音各自做成一个 encoder 再拼起来，而是**"统一建模与跨模态对齐"**——**触觉被明确写进模型输入，这在大多数具身智能岗位描述里还看不到**。**"预测行动结果"这四个字划出了世界模型与普通多模态模型的界**：前者要回答"如果我这样做，会发生什么"，这是**可用于规划的内部模型**，而不是"看图说话"的感知模型。**对做 AI 副业的人来说，这条提示了一个正在成形的岗位族**——它既不属于传统的 CV 岗（大模型），也不属于纯机器人控制岗（控制），而是**做两者之间那层"世界表征"的人**；而这一层目前人才最稀、定价也最高。
 
 ## 📋 远程技术招聘汇总：26 类岗位横跨 AI 工作流到 SEO
 
