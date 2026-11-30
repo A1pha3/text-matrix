@@ -45,6 +45,16 @@ hiddenFromHomePage: true
 原文: [原文](https://cointelegraph.com/news/anthropic-plans-announcement-post-quantum-encryption-security-reuters)
 摘要: 路透社援引三位知情人士称，Anthropic 即将发布一项"与后量子加密安全性有关"的发现，且此事与近日流传的 RSA-2048 被破解无关；消息人士强调其重要性取决于该缺陷是"仅停留于理论"还是可实际利用。密码学家 Nadim Kobeissi 表示已取得论文副本，认为结论"非常重要"但不涉及 RSA，也不认为会影响"按当前方式部署"的比特币与以太坊。对持币人而言，这条的实际落点是签名算法与地址体系的多年期迁移，而不是一次公告就构成的安全事件。
 
+### 币安应急基金清空最后 7,500 枚 BTC，5 亿美元 USDC 低于自设 8 亿美元下限
+来源: CoinDesk
+原文: [原文](https://www.coindesk.com/markets/2026/11/30/binance-s-emergency-fund-is-out-of-bitcoin-nine-months-after-buying-15000-btc)
+摘要: 币安把应急基金里**最后 7,500 枚 BTC 移出用户保护基金**，理由是**未具名的监管要求**，并放回 **5 亿美元 USDC**——**低于其自设的 8 亿美元下限**；而这笔 15,000 枚 BTC 是几个月前才买入的。**"几个月前买入、现在清空"这个时间跨度最值得追问**：一笔在上涨周期里建立的储备，不到一年被换成不足下限的稳定币，**理由却是"未具名"**——**既没指向具体法规，也没说明哪个辖区**。**"自设下限被自己打破"比任何外部处罚都更能说明问题**。
+
+### AI 购物代理触达黑五一半商家，却只处理不到 1% 的订单
+来源: CoinDesk
+原文: [原文](https://www.coindesk.com/business/2026/11/30/ai-shopping-agents-reached-half-of-black-friday-merchants-but-handled-under-1-of-orders)
+摘要: Forter 观察到 AI 购物代理在"黑色星期五"**已触达一半商家，但只处理了不到 1% 的订单**；**代理订单同比增长 115 倍**，而代理在 Q3 完成 **6,830 万笔链上支付、总额仅 370 万美元**（**均价约 5.4 美元**）。**三个数字放在一起的图景是反直觉的**：触达面与增速都是爆发式，成交规模却说明**代理目前只承载"最小额、最易自动化"的那类交易**。**"增长 115 倍"与"占比不到 1%"并存，说明的不是"AI 购物要来了"，而是"它正在长出的是一条极窄的管道"**。
+
 ## 💼 机构动态
 
 ### Strategy 增持 1,195 枚 BTC，同日被 MSCI 剔除出指数
@@ -80,6 +90,11 @@ hiddenFromHomePage: true
 摘要: 法国参议院在周六通过两项内容相同的修正案（I-829 rectifié 与 I-2545），把加密平台拒绝向税务机关提供所需信息的罚款从每次 1 万欧元提高到每次 5 万欧元，周日以 194 票赞成、119 票反对、32 票弃权通过预算第一部分。该条款覆盖金融机构、数字平台与加密资产服务提供者（CASPs），在政府与参议院财政委员会均持反对意见的情况下仍获通过：公共账目部长 David Amiel 主张 1 万欧元更成比例，预算报告员 Christine Lavarde 则认为第 30 条已有改进。需要注意这仍不是法律，参议院定于 12 月 9 日对整份预算表决。
 
 ## ⚠️ 风险提示
+
+### Localhost Research 提出 NAEST：把抗量子迁移从签名层挪到地址层
+来源: CoinDesk
+原文: [原文](https://www.coindesk.com/markets/2026/11/30/do-not-publish-quantum-resistant-signatures-for-bitcoin-wallets-proposed-by-localhost)
+摘要: Localhost Research 提出 **NAEST 方案**：**用花费密钥离线监控资金，并通过可复用的隐匿地址接收支付**。**"离线监控 + 可复用隐匿地址"是这个设计真正精巧的地方**——**它把抗量子从签名算法层挪到了地址管理层**：传统方案要换签名算法（牵动共识与全网地址），而 NAEST 让**旧密钥只做监控、收款改用抗量子隐匿地址**，**避开全网地址格式的强制迁移**。**这条与上面 Anthropic 那条正好成对**：**后量子数学在加速，而社区的应对路径选了"渐进迁移"而非"硬替换"**。
 
 ### WLFI 崩盘把 Dolomite 的借贷敞口推到台前：欠款 3,120 万美元，1.05 亿美元 USD1 池流动性近枯竭
 来源: Cointelegraph
