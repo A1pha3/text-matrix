@@ -45,13 +45,13 @@ hiddenFromHomePage: true
 ### 摩根大通：动量交易者已开始空头回补，ETF 资金流出现回稳迹象
 
 来源: The Block
-原文: [原文](https://www.theblock.co/news/markets/2026-12-03-jpmorgan-bitcoin-short-covering-after-extreme-bearish-positioning-449739)
+原文: [原文](https://www.coindesk.com/markets/2026/12/03/bitcoin-falls-under-usd58-000-as-50-basis-point-)
 摘要: 以 Nikolaos Panigirtzoglou 为首的摩根大通分析师在周三报告中称，CTA 等动量交易者在比特币与黄金上累积了极端空头（z-score 约负 1.5 至 2 个标准差），期货持仓指标已见到回补迹象，判断市场已进入空头回补阶段。报告给出两组资金面数字：美国现货比特币 ETF 11 月净流出 62 亿美元、为 2024 年 1 月上线以来最差月份，但周三录得约 1.9 亿美元净流入；上周报告曾指出 Strategy 相对其持币的估值跌至约 0.88 倍的历史低位。该行认为空头回补叠加 ETF 流出趋稳有助于短期修复，但 IBIT 的看跌与看涨未平仓比仍高于 GLD，比特币持仓中的负面情绪明显重于黄金。
 
 ### 「不必恐慌」：CZ、Saylor 与业内多人反驳后量子恐慌
 
 来源: The Block
-原文: [原文](https://www.theblock.co/news/ecosystems/2026-12-03-cz-saylor-crypto-leaders-push-back-post-quantum-fears-bitcoin-449700)
+原文: [原文](https://www.coindesk.com/tech/2026/12/03/bitcoin-s-quantum-fears-are-getting-ahead-of-the-ev)
 摘要: 在 NSA 敦促国家安全系统加速转向后量子密码学、Cloudflare CEO Matthew Prince 又发出一句没有具体指向的警告之后，业内出现集体反驳：Strategy 董事长 Michael Saylor 指出「没有公开演示过的、针对比特币密码学的实际 AI 或量子攻击」，并称正与联盟合作协助生态在合适时机协调迁移；赵长鹏的措辞是「不需要恐慌，需要行动，而且需要大量行动」，并称 BNB Chain 目标在四到八周内完成向后量子安全过渡。文章也收录了更谨慎的声音：Dragonfly 管理合伙人 Haseeb Qureshi 认为 NSA 指引的急迫性与覆盖面暗示基础假设可能被动摇；CoinShares 研究主管 James Butterfill 提醒部分地址的公开密钥已在链上可见，迁移需要大量协调。
 
 ### 多链同日公布后量子时间表：Solana 定 2027 年 3 月，Injective 走 NIST 格密码，Zcash 交哈希签名方案
