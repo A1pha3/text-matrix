@@ -1,595 +1,204 @@
 ---
-title: "Sherlock：一键溯源社交媒体账户，开源OSINT调查工具"
+title: "Sherlock：一个用户名，排查 400+ 社交网络账户"
 date: "2026-04-05T11:30:00+08:00"
+lastmod: "2026-10-06T00:00:00+08:00"
 slug: "sherlock-osint-tool-social-media-investigation"
 github_repo: "sherlock-project/sherlock"
 source_key: "gh:sherlock-project/sherlock"
-description: "Sherlock是一款强大的开源OSINT工具，通过用户名快速追踪用户在300+社交平台的存在情况，适用于网络安全研究、渗透测试和数字取证。"
+description: "Sherlock 用一个用户名并发排查 400+ 社交网络的账户存在性。本文基于 v0.16.2 源码与官方文档核实全部命令、判定机制与站点清单，覆盖安装、用法、代理与误报处理。"
 draft: false
 categories: ["技术笔记"]
 tags: ["OSINT", "网络安全", "开源工具", "社交媒体", "信息收集"]
 ---
 
-# Sherlock：一键溯源社交媒体账户，开源 OSINT 调查工具
+# Sherlock：一个用户名，排查 400+ 社交网络账户
 
-## 📋 学习目标
+手里有一个用户名，想知道它在多少个社交平台上被注册过——Sherlock 干的就是这件事。输入一个名字，它并发请求四百多个站点的用户页，把能确认存在的账户列出来。在 OSINT（Open Source Intelligence，开源情报）的信息收集流程里，这一步叫用户名枚举：很多人在多个平台复用同一个用户名，顺着这个名字往往能拼出一个人的在线足迹。
 
-通过本文，您将掌握：
+项目由 Siddharth Dushantha 于 2018 年 12 月创建，MIT 协议，现在由 Sherlock Project 组织维护（Paul Pfeister、Matheus Felipe、Sondre Karlsen Dyrnes），GitHub 上 93,000+ star（2026-10 查询），PyPI 最新版本 0.16.2。它是命令行工具，不查内容、不登录、不绕过任何认证——只回答"这个用户名在某平台是否被占用"。
 
-1. **理解 Sherlock 的核心原理** — 了解 OSINT（开源情报）概念及 Sherlock 的跨平台账户发现机制
-2. **掌握 Sherlock 的安装与基本使用** — 在不同平台上安装并运行 Sherlock
-3. **学会高级查询技巧** — 利用正则表达式、批量查询等功能提升效率
-4. **了解实际应用场景** — 网络安全测试、数字取证、社交媒体管理
-5. **遵守法律与道德边界** — 明确 Sherlock 的合法使用范围
+## 判定逻辑：三种策略，两种特殊状态
 
----
+每个站点在清单里声明自己的判定方式（`errorType`），Sherlock 怎么读结果全由它决定。按 2026-10-06 的站点清单统计：
 
-## 📑 目录
+| 判定策略 | 站点数 | 机制 | 判"存在"的条件 |
+|----------|--------|------|----------------|
+| `status_code` | 327 | 优先发 HEAD 请求，省下整个响应体 | 状态码 2xx，且不在该站的 `errorCode` 列表里 |
+| `message` | 127 | GET 全文，找"用户不存在"文案 | 响应正文里找不到 `errorMsg` |
+| `response_url` | 27 | 禁止重定向 | 原始 URL 直接返回 2xx |
 
-1. [什么是 Sherlock？](#一什么是-sherlock)
-2. [技术原理分析](#二技术原理分析)
-3. [系统架构](#三系统架构)
-4. [功能详解](#四功能详解)
-5. [使用指南](#五使用指南)
-6. [开发扩展](#六开发扩展)
-7. [实践建议与注意事项](#七实践建议与注意事项)
-8. [常见问题](#八常见问题)
-9. [自测题](#九自测题)
-10. [练习](#十练习)
-11. [进阶路径](#十一进阶路径)
-12. [资料口径说明](#十二资料口径说明)
-13. [参考资料](#参考资料)
-14. [总结](#总结)
+同一套请求里还内置了两道防线，避免把噪音当结果：
 
----
+- **WAF 识别**：响应命中 Cloudflare、AWS CloudFront、PerimeterX 等 bot 检测页的指纹时，该站点标记为"被拦截"，不计入结果。这类站点换出口 IP 后再查，往往就能出结果。
+- **格式预检**：站点可以用 `regexCheck` 声明用户名格式。不匹配的名字直接标记跳过，连请求都不发。
 
-## 🔍 一、什么是 Sherlock？
+每次查询的结果一共五种状态（源码 `result.py` 里的 `QueryStatus`）：`CLAIMED`（账户存在）、`AVAILABLE`（未注册）、`UNKNOWN`（请求失败）、`ILLEGAL`（用户名格式不符）、`WAF`（被 bot 检测拦截）。默认只打印 `CLAIMED` 的站点，加 `--print-all` 才能看到其余四种。
 
-### 1.1 项目概述
+## 站点清单是活的
 
-**Sherlock**（[sherlock-project/sherlock](https://github.com/sherlock-project/sherlock)）是一款强大的**开源社交媒体账户查找工具**，由 Python 编写，能够通过用户名在**300+个社交平台**上快速检索目标用户的账户存在情况。
+Sherlock 的站点数据在 `data.json` 里，但默认不用包内的那份——每次运行都从 `data.sherlockproject.xyz` 拉最新清单。站点增删、判定方式修正，都不需要你升级工具。
 
-### 1.2 核心特性
+三个开关控制数据来源：
 
-| 特性 | 描述 |
+```bash
+sherlock user123 --local              # 改用包内置清单，离线或锁定版本时用
+sherlock user123 --json my-sites.json # 加载自定义清单（本地文件或在线 JSON）
+```
+
+`--json` 还接受上游 PR 号，可以直接测试别人提交、尚未合并的新站点。另外官方维护一份误报排除清单（exclusions 分支上的 `false_positive_exclusions.txt`），默认生效；`--ignore-exclusions` 会跳过它——结果可能变多，误报也会变多。
+
+清单本身在新陈代谢。仓库里有一份 `docs/removed-sites.md`，专门记录因改版而无法可靠判定的站点，比如接口全部返回 500 的、无论查什么都提示"不存在"的。宁可移除，也不给不可信的结果——这是这个项目对误报的态度。
+
+## 安装
+
+官方支持三种方式（对应版本 0.16.x，要求 Python 3.9+）：
+
+```bash
+# PyPI 安装（推荐 pipx；pip、uv 也可以）
+pipx install sherlock-project
+
+# Docker
+docker run --rm -t sherlock/sherlock user123
+
+# Fedora
+sudo dnf install sherlock-project
+```
+
+社区还维护着 Homebrew（`brew install sherlock`）、Kali 与 ParrotOS 的 apt、BlackArch 的 pacman、Debian 13+ 和 Ubuntu 22.10+ 的包。这些包不由 Sherlock Project 直接支持，更新节奏可能滞后。
+
+一个已知的坑写在官方 README 里：ParrotOS 和 Ubuntu 24.04 的第三方包当前是坏的，这两个系统的用户请改用 pipx/pip/uv 或 Docker。
+
+Docker 有个细节：容器内没有工作目录检测，想把结果文件保存到宿主机，需要挂载卷并显式指定输出路径：
+
+```bash
+docker run --rm -t -v "$PWD/results:/opt/sherlock/results" \
+  sherlock/sherlock -o /opt/sherlock/results/out.txt user123
+```
+
+## 基本用法
+
+```console
+$ sherlock user123
+[*] Checking username user123 on:
+
+[+] GitHub: https://www.github.com/user123
+[+] Docker Hub: https://hub.docker.com/u/user123/
+[+] Instagram: https://instagram.com/user123
+...
+[*] Search completed with 12 results
+```
+
+一次查多个用户名，直接并列：
+
+```bash
+sherlock user1 user2 user3
+```
+
+终端默认只显示命中的账户。要落盘得显式指定格式——`--txt` 把命中的 URL 写进 `user123.txt`（多用户名时每人一个文件），`--csv` 生成 `user123.csv`（列依次是 username、name、url_main、url_user、exists、http_status、response_time_s），`--xlsx` 生成 Excel 文件。单用户名用 `-o` 指定输出文件，多用户名用 `-fo` 指定输出目录。
+
+一个实用的变体语法：用户名里的 `{?}` 会分别替换成 `_`、`-`、`.` 各查一遍——
+
+```bash
+sherlock 'john{?}doe'   # 相当于同时查 john_doe、john-doe、john.doe
+```
+
+## 常用参数速查
+
+以下参数全部对照 v0.16.x 的 `sherlock --help` 与源码核实：
+
+| 参数 | 作用 |
 |------|------|
-| 🔢 平台覆盖 | 支持 300+主流社交平台 |
-| ⚡ 查询速度 | 多线程并发请求 |
-| 🖥️ 跨平台 | 支持 Linux、macOS、Windows |
-| 📊 数据可视化 | 支持 JSON、CSV 等格式输出 |
-| 🔧 可扩展性 | 支持自定义平台模块 |
+| `--site SITE` | 只查指定站点，可重复出现 |
+| `--proxy URL` | 走代理，如 `socks5://127.0.0.1:1080` |
+| `--timeout N` | 单请求超时秒数，默认 60 |
+| `--print-all` | 未找到、失败、被拦截的站点也输出 |
+| `--print-found` | 只输出命中项；导出 csv 时同步过滤行 |
+| `--nsfw` | 把默认隐藏的 NSFW 站点纳入查询 |
+| `--browse` | 用默认浏览器打开所有命中结果 |
+| `--local` | 用内置站点清单，不访问在线版 |
+| `--json FILE` | 加载自定义清单（文件、URL 或上游 PR 号） |
+| `--txt` / `--csv` / `--xlsx` | 结果导出为对应格式 |
+| `--ignore-exclusions` | 跳过官方误报排除清单 |
+| `--dump-response` | 把 HTTP 响应原样打到终端，排查单站问题 |
+| `--no-color` | 关闭终端着色 |
+| `--verbose` | 输出调试信息与每个请求的耗时 |
 
-### 1.3 典型应用场景
+两个"没有"值得点名：
 
-- **网络安全测试** — 渗透测试前的信息收集阶段
-- **数字取证** — 调查网络犯罪时确认嫌疑人身份
-- **品牌保护** — 检测品牌被冒用情况
-- **个人数据泄露检测** — 检查自己的账户分布
-- **OSINT 调查** — 开源情报收集与分析
+- **没有 `--threads`**。并发线程数在源码里写死为 20（基于 requests-futures 的线程池），不可调。
+- **没有 `--tor`**。0.14 时代的 Tor 开关在 0.16 已移除，需要 Tor 就用 `--proxy socks5://127.0.0.1:9050` 指向本地 Tor 的 SOCKS 端口。
 
----
+网上流传的 `--force-depth`、`--exclude`、`--list`、`SHERLOCK_PROXY` 环境变量之类写法，在当前版本里都不存在，照抄只会报错。
 
-## ⚙️ 二、技术原理分析
+## 自定义站点清单：给 data.json 加一个站
 
-### 2.1 OSINT 基础
+想添加新站点，改的就是 `data.json`。字段由 `data.schema.json` 约束，其中 `url`、`urlMain`、`errorType`、`username_claimed` 四项必填：
 
-OSINT（Open Source Intelligence，开源情报）是指从公开可用的 sources（如社交媒体、论坛、公开数据库）收集信息的情报收集方法。Sherlock 正是这一理念的工具化实现。
+| 字段 | 说明 |
+|------|------|
+| `url` | 用户页地址，`{}` 是用户名占位符 |
+| `urlMain` | 站点首页 |
+| `urlProbe` | 可选；探测存在性用的独立 URL（有的站点用户页和探测页不同） |
+| `errorType` | `message` / `status_code` / `response_url` 三选一 |
+| `errorMsg` / `errorCode` | 与 errorType 配套的判定依据 |
+| `regexCheck` | 用户名格式正则，不匹配直接标记 ILLEGAL |
+| `request_method` / `request_payload` | 自定义请求方法（GET/POST/HEAD/PUT）与请求体 |
+| `headers` | 自定义请求头 |
+| `isNSFW` / `tags` | 成人内容等标记（NSFW 默认不查） |
+| `username_claimed` | 一个确定被占用的用户名，供测试比对 |
 
-### 2.2 工作原理
-
-Sherlock 的查询机制分为以下步骤：
-
-```
-1. 输入目标用户名
-2. 生成针对各平台的查询URL
-3. 发送HTTP请求到各平台
-4. 分析响应状态码
-5. 判断账户是否存在
-6. 汇总结果并输出
-```
-
-### 2.3 响应判断逻辑
-
-| 响应 | 判定结果 |
-|------|----------|
-| HTTP 200 + 特定内容 | ❌ 账户不存在 |
-| HTTP 200 + 特定内容 | ✅ 账户存在 |
-| HTTP 404 或用户不存在页面 | ✅ 账户不存在 |
-| HTTP 403 或需要登录 | ⚠️ 无法确定 |
-| 超时或连接失败 | ⚠️ 查询失败 |
-
-### 2.4 核心技术栈
-
-- **Python 3.x** — 主要开发语言
-- **requests** — HTTP 请求库
-- **beautifulsoup4** — HTML 解析
-- **selenium** — 处理 JavaScript 渲染页面（可选）
-- **多线程/异步** — 提升查询效率
-
----
-
-## 🏗️ 三、系统架构
-
-### 3.1 整体架构
-
-```
-┌─────────────────────────────────────────────┐
-│              Sherlock Core                   │
-├─────────────────────────────────────────────┤
-│  ┌─────────┐  ┌──────────┐  ┌──────────┐  │
-│  │  CLI    │  │  API     │  │  Web UI  │  │
-│  │ Handler │  │  Server  │  │ (可选)   │  │
-│  └────┬────┘  └────┬─────┘  └────┬─────┘  │
-│       │              │             │        │
-│  ┌────▼───────────────▼─────────────▼─────┐  │
-│  │         Query Engine                   │  │
-│  │  - ThreadPoolExecutor                  │  │
-│  │  - Rate Limiting                       │  │
-│  │  - Retry Logic                         │  │
-│  └────────────────┬───────────────────────┘  │
-│                   │                           │
-│  ┌────────────────▼───────────────────────┐  │
-│  │      Site Module Loader                │  │
-│  │  - JSON配置文件                        │  │
-│  │  - 动态加载站点模块                   │  │
-│  │  - 自定义站点支持                      │  │
-│  └────────────────┬───────────────────────┘  │
-│                   │                           │
-│  ┌────────────────▼───────────────────────┐  │
-│  │      Result Formatter                  │  │
-│  │  - JSON                                 │  │
-│  │  - CSV                                  │  │
-│  │  - Human-readable                       │  │
-│  └────────────────────────────────────────┘  │
-└─────────────────────────────────────────────┘
-```
-
-### 3.2 数据流
-
-```
-用户名输入
-    │
-    ▼
-Site Module Loader ──► 加载300+站点配置
-    │
-    ▼
-Query Engine ──► 并发请求（可配置线程数）
-    │
-    ▼
-Response Parser ──► 判断账户存在性
-    │
-    ▼
-Result Formatter ──► 输出JSON/CSV/文本
-    │
-    ▼
-结果展示
-```
-
----
-
-## 📦 四、功能详解
-
-### 4.1 基本查询
-
-**单个用户名查询：**
-```bash
-python3 sherlock username
-```
-
-**输出示例：**
-```
-[*] Checking username 'johndoe' on:
-[+] Facebook:     https://www.facebook.com/johndoe
-[+] Instagram:    https://www.instagram.com/johndoe
-[-] Twitter:      Not found
-[+] GitHub:       https://github.com/johndoe
-[?] LinkedIn:     Requires login
-```
-
-### 4.2 批量查询
-
-**查询多个用户名：**
-```bash
-python3 sherlock user1 user2 user3
-```
-
-**从文件读取用户名列表：**
-```bash
-python3 sherlock --list usernames.txt
-```
-
-### 4.3 输出格式
-
-**JSON 格式（便于程序处理）：**
-```bash
-python3 sherlock username --json --output result.json
-```
-
-**CSV 格式（便于 Excel 分析）：**
-```bash
-python3 sherlock username --csv --output result.csv
-```
-
-### 4.4 高级选项
+写好先在本地验证，再给上游提 PR：
 
 ```bash
-# 指定线程数（默认30）
-python3 sherlock username --threads 50
-
-# 暂停 between requests
-python3 sherlock username --delay 1
-
-# 仅检查特定站点
-python3 sherlock username --site facebook --site instagram
-
-# 排除特定站点
-python3 sherlock username --exclude twitter
-
-# 强制HTML解析（处理JavaScript页面）
-python3 sherlock username --force-depth
+sherlock --json my-site.json user123 --site MyNewSite --dump-response
 ```
 
-### 4.5 Sherlock API 服务
-
-Sherlock 也提供 API 模式，便于集成到其他工具：
-
-```python
-import sherlock
-
-# 初始化
-sherlock_instance = sherlock.Sherlock()
-
-# 查询单个用户
-result = sherlock_instance.search('username')
+`--dump-response` 会把原始 HTTP 响应打出来，是排查"为什么这个站判定不对"最直接的工具。贡献流程和站点编写规范见官方文档的 Contribute 板块。
 
-# 检查特定平台
-result = sherlock_instance.search('username', sites=['facebook', 'twitter'])
-```
-
----
-
-## 🚀 五、使用指南
-
-### 5.1 安装
-
-**Linux/macOS：**
-```bash
-# 克隆仓库
-git clone https://github.com/sherlock-project/sherlock.git
-
-# 进入目录
-cd sherlock
-
-# 安装依赖
-pip install -r requirements.txt
-
-# 运行
-python3 sherlock -h
-```
-
-**Docker 方式（推荐）：**
-```bash
-# 拉取镜像
-docker pull sherlockproject/sherlock
-
-# 运行
-docker run -it --rm sherlockproject/sherlock username
-```
-
-**Windows：**
-```powershell
-# 使用PowerShell
-git clone https://github.com/sherlock-project/sherlock.git
-cd sherlock
-pip install -r requirements.txt
-python3 sherlock -h
-```
-
-### 5.2 实战示例
-
-**示例 1：检测个人信息泄露**
-```bash
-# 检查自己的用户名在哪些平台有账户
-python3 sherlock your_username --json --output my_accounts.json
-```
-
-**示例 2：企业品牌保护**
-```bash
-# 检查品牌名被冒用情况
-python3 sherlock your_brand_name --json --output brand_protection.json
-```
-
-**示例 3：渗透测试信息收集**
-```bash
-# 在渗透测试前收集目标信息
-python3 sherlock target_username --force-depth --json
-```
-
-### 5.3 站点管理
-
-**查看支持的所有站点：**
-```bash
-python3 sherlock --list-sites
-```
-
-**更新站点数据库：**
-```bash
-python3 sherlock --update-sites
-```
-
-**添加自定义站点：**
-在`sherlock/resources.json`中添加：
-```json
-{
-  "custom_site": {
-    "name": "Custom Site",
-    "url": "https://www.customsite.com/{}",
-    "errorType": "status_code",
-    "errorMsg": "Not found"
-  }
-}
-```
-
----
-
-## 🔧 六、开发扩展
-
-### 6.1 集成到 Python 项目
-
-```python
-import sherlock
-from pathlib import Path
+## 局限性与误报处理
 
-class SherlockIntegration:
-    def __init__(self):
-        self.sherlock = sherlock.Sherlock()
-    
-    def batch_search(self, usernames):
-        results = {}
-        for username in usernames:
-            results[username] = self.sherlock.search(username)
-        return results
-    
-    def export_report(self, results, format='json'):
-        if format == 'json':
-            return json.dumps(results, indent=2)
-        elif format == 'csv':
-            # CSV转换逻辑
-            pass
-```
+**只回答存在性，不保证准确。** 判定依据是 HTTP 响应特征：状态码、页面文案、重定向。站点一改版，判定就可能失真——官方用误报排除清单缓解，但人工复核仍是必要步骤：对关键结论，点开 `[+]` 给出的 URL 确认页面真的存在。
 
-### 6.2 Web 界面开发
+**登录墙与动态渲染是硬边界。** 需要登录才能看到用户页、或全靠 JavaScript 渲染的站点无法可靠判定，这类站点多已被移出清单（见 `removed-sites.md`）。
 
-```python
-from flask import Flask, request, jsonify
-import sherlock
+**IP 容易被 WAF 拦截。** 结果里出现 "Blocked by bot detection" 就是撞上了 bot 检测。有效对策是换出口 IP（`--proxy`），而不是重试——并发不可调，重试只会加重拦截。
 
-app = Flask(__name__)
-sherlock_instance = sherlock.Sherlock()
+**不覆盖中文主流平台。** 微博、知乎、微信公众号都不在站点清单里，别拿它排查国内平台。
 
-@app.route('/search', methods=['POST'])
-def search():
-    username = request.json.get('username')
-    sites = request.json.get('sites', None)
-    result = sherlock_instance.search(username, sites=sites)
-    return jsonify(result)
+## 法律与使用边界
 
-@app.route('/sites', methods=['GET'])
-def list_sites():
-    return jsonify(sherlock_instance.get_supported_sites())
-```
+工具中立，用法自负，MIT 协议只约束代码不约束行为。常见的正当场景：渗透测试（有书面授权）中的信息收集、检查自己的用户名暴露面、企业监测品牌被冒用、执法与数字取证。反过来，未授权追踪特定个人、骚扰或人肉搜索，在多数司法辖区涉嫌违法，与工具无关。用它查自己一个用户名的足迹，是最没争议的入门方式。
 
-### 6.3 与其他工具集成
+## 常见问题
 
-**与 Maltego 集成：**
-Sherlock 支持导出 Maltego 可识别的格式，便于在渗透测试工作流中使用。
-
-**与 Recon-ng 集成：**
-作为 Recon-ng 的模块使用：
-```bash
-recon-ng
-> modules load sherlock
-> set username target
-> run
-```
-
----
-
-## ⚠️ 七、实践建议与注意事项
+**Q：为什么我的输出和网上教程的不一样？**
+A：教程多半过时了。老教程写的是 `python3 sherlock.py` 这种脚本式运行，现在按官方方式安装后直接运行 `sherlock` 命令；`--tor` 等参数也已移除。以 `sherlock --help` 为准。
 
-### 7.1 法律合规
+**Q：怎么得到 JSON 格式的结果？**
+A：没有原生 JSON 导出——`--json` 是加载自定义站点清单用的，方向正好相反。要结构化数据用 `--csv` 或 `--xlsx`。
 
-⚠️ **重要提醒**：使用 Sherlock 时必须遵守以下原则：
+**Q：能当 Python 库 import 吗？**
+A：不能。`sherlock-project` 是 CLI 工具，包内模块不是公开 API，没有稳定的编程接口。自动化场景用 subprocess 调 CLI，配合 `--csv` 解析结果。
 
-| ✅ 合法使用场景 | ❌ 非法使用场景 |
-|----------------|----------------|
-| 网络安全测试（已授权） | 未经授权的账户追踪 |
-| 个人账户安全检测 | 骚扰或跟踪他人 |
-| 数字取证（合法授权） | 收集他人隐私信息 |
-| 企业品牌保护 | 账户冒用调查（未授权） |
+**Q：怎么只查某几个站点？**
+A：`--site` 可重复：`sherlock user123 --site github --site instagram`。
 
-### 7.2 性能优化
+**Q：整个查询要跑多久？**
+A：取决于网络和最慢的那批站点。默认单请求超时 60 秒、并发 20 线程；`--timeout` 调小、`--site` 缩小范围都能明显提速。
 
-**避免封禁：**
-```bash
-# 使用代理池
-export SHERLOCK_PROXY="http://proxy1:port,http://proxy2:port"
-python3 sherlock username --proxy
+**Q：结果显示"不存在"，但我知道账户在，为什么？**
+A：可能是 WAF 拦截（加 `--print-all` 能看到被拦截项）、站点改版导致判定失效，或该站点在误报排除清单里被跳过。换代理出口重试，并人工访问确认。
 
-# 降低请求速率
-python3 sherlock username --delay 2 --threads 10
-```
+## 总结
 
-**大规模查询：**
-```bash
-# 使用Tor网络（需安装Tor）
-torify python3 sherlock username
+Sherlock 把"用户名枚举"这件事压缩成了一条命令：三种判定策略覆盖不同类型的站点，WAF 识别和误报排除清单压住噪音，在线站点清单让四百多个站点的维护跟用户彻底解耦。它的能力边界同样清楚——只回答存在性，不碰登录墙，不碰动态渲染，中文平台不在射程内。
 
-# 分布式查询（配合celery等工具）
-```
+安装只要一行 `pipx install sherlock-project`，先拿自己的用户名跑一遍，看看你的在线足迹比想象中大多少。
 
-### 7.3 局限性
+## 参考资料
 
-1. **JavaScript 渲染页面** — 部分现代网站需要 selenium 支持
-2. **登录验证页面** — 无法检测需要登录才能查看的账户
-3. **Rate Limiting** — 频繁查询可能导致 IP 被封
-4. **平台 API 变化** — 网站改版可能导致检测失效
-
----
-
-## ❓ 八、常见问题
-
-**Q：为什么某些平台显示"需要登录"？**
-A：这是正常现象。部分平台（如 Facebook、LinkedIn）需要登录才能查看用户信息，Sherlock 无法绕过这一限制。
-
-**Q：如何提高查询成功率？**
-A：1. 使用代理避免 IP 被封；2. 降低查询速率；3. 使用--force-depth 处理 JavaScript 页面；4. 定期更新站点数据库。
-
-**Q：结果准确吗？**
-A：Sherlock 的结果基于 HTTP 响应判断，存在一定误差。建议结合手动验证确认账户真实存在。
-
-**Q：支持中文社交平台吗？**
-A：是的。Sherlock 支持微博、知乎、微信等中文平台。具体支持列表可通过`--list-sites`查看。
-
-**Q：如何处理大量查询？**
-A：1. 使用批量查询功能；2. 调整线程数；3. 使用代理池；4. 考虑分布式部署。
-
----
-
-## 📝 九、自测题
-
-1. **Sherlock 的核心功能是什么？**
-   <details>
-   <summary>查看答案</summary>
-   通过用户名在 300+ 社交平台上快速检索目标用户的账户存在情况，适用于 OSINT 调查和信息安全领域。
-   </details>
-
-2. **Sherlock 的工作原理是什么？**
-   <details>
-   <summary>查看答案</summary>
-   输入用户名 → 生成针对各平台的查询 URL → 发送 HTTP 请求 → 分析响应状态码 → 判断账户是否存在 → 汇总结果并输出。
-   </details>
-
-3. **如何提高 Sherlock 的查询成功率？**
-   <details>
-   <summary>查看答案</summary>
-   使用代理避免 IP 被封、降低查询速率、使用 --force-depth 处理 JavaScript 页面、定期更新站点数据库。
-   </details>
-
-4. **Sherlock 的响应判断逻辑是什么？**
-   <details>
-   <summary>查看答案</summary>
-   - HTTP 200 + 特定内容：判断账户是否存在
-   - HTTP 404 或用户不存在页面：账户不存在
-   - HTTP 403 或需要登录：无法确定
-   - 超时或连接失败：查询失败
-   </details>
-
-5. **使用 Sherlock 时需要注意哪些法律问题？**
-   <details>
-   <summary>查看答案</summary>
-   只能在合法授权范围内使用，如网络安全测试（已授权）、个人账户安全检测、数字取证（合法授权）。禁止未经授权的账户追踪、骚扰或跟踪他人、收集他人隐私信息。
-   </details>
-
----
-
-## 💪 十、练习
-
-### 练习 1：安装并运行 Sherlock
-
-**任务**：在您的系统上安装 Sherlock，并对一个用户名进行查询。
-
-**步骤**：
-1. 克隆 Sherlock 仓库：`git clone https://github.com/sherlock-project/sherlock.git`
-2. 进入目录：`cd sherlock`
-3. 安装依赖：`pip install -r requirements.txt`
-4. 运行查询：`python3 sherlock test_username`
-
-**预期结果**：看到 Sherlock 在多个平台上查询该用户名的存在情况。
-
----
-
-### 练习 2：批量查询多个用户名
-
-**任务**：创建一个包含多个用户名的文件，并使用 Sherlock 进行批量查询。
-
-**步骤**：
-1. 创建文件 `usernames.txt`，每行一个用户名
-2. 运行批量查询：`python3 sherlock --list usernames.txt --json --output results.json`
-3. 查看结果文件 `results.json`
-
-**预期结果**：生成一个 JSON 文件，包含每个用户名在各平台上的存在情况。
-
----
-
-### 练习 3：集成 Sherlock 到 Python 项目
-
-**任务**：编写一个 Python 脚本，调用 Sherlock 的 API 进行查询。
-
-**参考代码**：
-```python
-import sherlock
-
-sherlock_instance = sherlock.Sherlock()
-
-# 查询单个用户
-result = sherlock_instance.search('username')
-print(result)
-
-# 检查特定平台
-result = sherlock_instance.search('username', sites=['facebook', 'twitter'])
-print(result)
-```
-
-**预期结果**：成功调用 Sherlock API 并获取查询结果。
-
----
-
-## 🚀 十一、进阶路径
-
-1. **深入理解 OSINT 技术** — 学习开源情报收集的基本原理和方法，了解其他 OSINT 工具（如 Maltego、Recon-ng）
-2. **掌握高级查询技巧** — 学习使用正则表达式、自定义站点模块、代理池等高级功能
-3. **集成到渗透测试工作流** — 将 Sherlock 集成到完整的渗透测试流程中，结合其他工具（如 Nmap、Metasploit）使用
-4. **开发自定义站点模块** — 学习如何为 Sherlock 添加新的社交平台支持，贡献到开源社区
-5. **构建自动化调查平台** — 结合 Sherlock、Flask、Celery 等技术，构建自动化的 OSINT 调查平台
-6. **研究反 OSINT 技术** — 学习如何保护个人在线隐私，防止被 OSINT 工具追踪
-7. **参与开源社区** — 为 Sherlock 项目贡献代码、报告 Bug、完善文档，提升技术影响力
-
----
-
-## 📊 十二、资料口径说明
-
-1. **信息来源与时效性**：本文基于 Sherlock GitHub 仓库（https://github.com/sherlock-project/sherlock）的公开信息编写，版本可能随时间变化，请以官方最新文档为准。
-2. **功能验证情况**：文中提到的功能（如支持 300+ 平台、多种输出格式等）已根据官方文档确认，但未在所有平台上实际测试。
-3. **代码示例说明**：文中提供的代码示例基于 Sherlock 官方文档和常见使用场景，实际使用时请根据您的环境调整。
-4. **法律合规性声明**：本文提到的使用场景（如网络安全测试、数字取证）均假设在合法授权范围内。实际使用时必须遵守当地法律法规，禁止用于非法用途。
-5. **性能数据说明**：文中提到的查询速度、准确率等数据受网络环境、目标平台响应、查询参数等多种因素影响，实际表现可能有所差异。
-6. **更新记录**：本文编写于 2026-04-05，基于当时的 Sherlock 版本。如有功能变化或错误，请以官方文档为准。
-
----
-
-## 📚 十三、参考资料
-
-- **GitHub 仓库**：[sherlock-project/sherlock](https://github.com/sherlock-project/sherlock)
-- **官方文档**：[docs.sherlockproject.xyz](https://docs.sherlockproject.xyz)
-- **站点数据库**：[sherlock/resources.json](https://github.com/sherlock-project/sherlock/blob/master/sherlock/resources.json)
-
----
-
-## 🎯 十四、总结
-
-Sherlock 作为一款成熟的**开源 OSINT 工具**，在社交媒体账户发现领域具有显著优势：
-
-1. ✅ **300+平台覆盖** — 覆盖面广
-2. ✅ **多线程高效查询** — 速度快
-3. ✅ **跨平台支持** — Linux/macOS/Windows
-4. ✅ **灵活输出格式** — JSON/CSV/文本
-5. ✅ **活跃社区支持** — 持续更新
-
-**适用人群**：网络安全工程师、渗透测试人员、数字取证分析师、企业安全团队，以及希望了解自身网络足迹的个人用户。
-
-**注意事项**：务必在合法授权范围内使用，遵守当地法律法规。
-
----
-
-*本文由钳岳星君🦞撰写 | GitHub Trending 2026-04-05 | 79,448 ⭐ on GitHub*
+- 仓库：[sherlock-project/sherlock](https://github.com/sherlock-project/sherlock)
+- 官方文档：[sherlockproject.xyz](https://sherlockproject.xyz/)（含 [Installation](https://sherlockproject.xyz/installation)、[Usage](https://sherlockproject.xyz/usage)、[Supported sites](https://sherlockproject.xyz/sites)）
+- PyPI：[sherlock-project](https://pypi.org/project/sherlock-project/)
+- 站点清单：[sherlock_project/resources/data.json](https://github.com/sherlock-project/sherlock/blob/master/sherlock_project/resources/data.json)（schema 见同目录 `data.schema.json`）
+- 移除站点记录：[docs/removed-sites.md](https://github.com/sherlock-project/sherlock/blob/master/docs/removed-sites.md)

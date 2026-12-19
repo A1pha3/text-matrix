@@ -1,11 +1,11 @@
 ---
 title: "Frigate NVR：先用运动检测决定在哪里跑 AI，再谈本地摄像头识别"
 date: "2026-05-25T09:12:29+08:00"
-lastmod: "2026-09-21T00:00:00+08:00"
+lastmod: "2026-10-09T00:00:00+08:00"
 slug: "frigate-nvr-local-ai-camera-detection-guide"
 github_repo: "blakeblackshear/frigate"
 source_key: "gh:blakeblackshear/frigate"
-description: "对照 blakeblackshear/frigate 的 dev 分支（提交 285dd5a）与 v0.18.0 发布说明拆解 Frigate：运动检测如何决定推理次数、12 个检测器插件背后的真实运行时、record 保留策略的当前字段、frigate/events 的载荷结构，以及 0.18 把配置搬进界面之后哪些旧写法已经失效。"
+description: "对照 blakeblackshear/frigate 的 dev 分支（提交 f084e6a）与 v0.18.0 发布说明拆解 Frigate：运动检测如何决定推理次数、13 个检测器插件背后的真实运行时、record 保留策略的当前字段、frigate/events 的载荷结构，以及 0.18 把配置搬进界面之后哪些旧写法已经失效。"
 draft: false
 categories: ["技术笔记"]
 tags: ["Home Assistant", "NVR", "目标检测", "边缘计算"]
@@ -13,7 +13,7 @@ tags: ["Home Assistant", "NVR", "目标检测", "边缘计算"]
 
 > **目标读者**：已经在跑或准备跑 Home Assistant、想把摄像头从「录像机」变成「传感器」的人，以及在 Coral、Hailo、Intel 核显、NVIDIA 独显之间做选型的工程师。
 > **核心问题**：Frigate 为什么能在家用小主机上带起多路摄像头，以及这套设计的代价落在哪几处。
-> **事实边界**：本文核对的是 `blakeblackshear/frigate` 默认分支 `dev` 的提交 `285dd5a`（2026-09-19）、GitHub Release `v0.18.0`（2026-09-12 发布）的说明，以及 2026-09-21 通过 GitHub 应用程序接口（API）读到的仓库数据。机制描述尽量指到仓库内的具体文件与字段；官方未给出的延迟、准确率数字本文一律不给。
+> **事实边界**：本文核对的是 `blakeblackshear/frigate` 默认分支 `dev` 的提交 `f084e6a`（2026-10-08）、GitHub Release `v0.18.0`（2026-09-12 发布）的说明，以及 2026-10-09 通过 GitHub 应用程序接口（API）读到的仓库数据。机制描述尽量指到仓库内的具体文件与字段；官方未给出的延迟、准确率数字本文一律不给。
 
 ## 一句话判断
 
@@ -23,22 +23,22 @@ Frigate 的关键设计不是「能识别物体」，而是**尽量不识别**�
 
 如果你的需求是「远程看一眼门口」，装它属于过度工程。如果是「家里来人要有记录、要能按区域和对象类型触发自动化、并且影像不出内网」，它是我见过把这条链路做得最完整的开源方案之一。
 
-## 项目坐标（2026-09-21 核对）
+## 项目坐标（2026-10-09 核对）
 
 | 字段 | 值 |
 |------|------|
-| 仓库 | [blakeblackshear/frigate](https://github.com/blakeblackshear/frigate)，默认分支 `dev`，建仓 2019-01-26，最近推送 2026-09-20 |
-| Stars / Forks | 36,017 / 3,612（GitHub API 当日读数） |
-| 开放议题与合并请求 | 105（该字段是两者之和，需按 `type:issue` / `type:pr` 分开取） |
+| 仓库 | [blakeblackshear/frigate](https://github.com/blakeblackshear/frigate)，默认分支 `dev`，建仓 2019-01-26，最近推送 2026-10-08 |
+| Stars / Forks | 36,431 / 3,670（GitHub API 当日读数） |
+| 开放议题与合并请求 | 113（该字段是两者之和，需按 `type:issue` / `type:pr` 分开取） |
 | 最新发布 | `v0.18.0`（2026-09-12），上一个功能版本 `v0.17.0`（2026-02-27），中间两次维护版 `0.17.1`、`0.17.2` |
 | 镜像 | `ghcr.io/blakeblackshear/frigate:stable`，另有 `-standard-arm64`、`-tensorrt`、`-tensorrt-jp6`、`-rk`、`-rocm`、`-synaptics` 六个变体 |
-| License | MIT（`LICENSE` 首行为 `The MIT License`，版权行已写成 `Copyright (c) 2026 Frigate, Inc.`） |
-| 语言构成 | TypeScript 4,732,628 字节（49.7%）、Python 4,664,314（49.0%）、Shell 43,945、CSS 29,483、Dockerfile 21,711 |
+| License | MIT（`LICENSE` 首行为 `The MIT License`，版权行为 `Copyright (c) 2026 Frigate, Inc. (Frigate™)`） |
+| 语言构成 | Python 4,911,889 字节（49.5%）、TypeScript 4,887,389（49.2%）、Shell 48,918、CSS 29,990、Dockerfile 21,711，另有 JavaScript、Makefile 等零头 |
 | 官方文档 | [docs.frigate.video](https://docs.frigate.video)，站点 `i18n.locales` 只有 `en` |
 | 中文文档 | 导航栏「简体中文（社区翻译）」指向 [docs.frigate-cn.video](https://docs.frigate-cn.video)，是社区站点而非官方构建 |
 | 界面语言 | `web/public/locales/` 下共 58 个语言目录，含 `zh-CN` 与 `zh-Hant`，Web 界面的简中是官方自带 |
 
-语言条那一行值得多说一句：界面代码就住在同一个仓库的 `web/` 下，`web/package.json` 的包名仍是 `web-new`，技术栈是 React 19 加 TypeScript，体量与 `frigate/` 的 Python 几乎对半。再说「这是个 Python 项目」只描述了一半。
+语言条那一行多说两句：界面代码就住在同一个仓库的 `web/` 下，`web/package.json` 的包名仍是 `web-new`，技术栈是 React 19 加 TypeScript，体量与 `frigate/` 的 Python 几乎对半。再说「这是个 Python 项目」只描述了一半。
 
 ## 系统地图：三条彼此独立的链路
 
@@ -104,9 +104,9 @@ class CameraRoleEnum(str, Enum):
 
 这里有一个决策级的推论：**如果你只在纯 CPU 上跑 Frigate，误报的代价不只是通知烦人，而是整机卡顿**，因为每个误报运动框都要过一遍模型。反过来，配了加速卡之后，运动层迟钝一点的代价变小，可以先放宽再收紧。
 
-## 检测器：12 个插件，运行时不止一个
+## 检测器：13 个插件，运行时不止一个
 
-`frigate/detectors/plugins/` 下当前有 12 个插件，`DETECTOR_KEY` 分别是：
+`frigate/detectors/plugins/` 下当前有 13 个插件，`DETECTOR_KEY` 分别是：
 
 | 键 | 面向的硬件 | 实际运行时 |
 |------|------|------|
@@ -121,13 +121,14 @@ class CameraRoleEnum(str, Enum):
 | `memryx` | MemryX MX3 | 社区维护 |
 | `axengine` | AXERA | 社区维护，0.18 新增 |
 | `synaptics` | Synaptics NPU | 社区维护 |
+| `deepx` | DEEPX NPU | DX-RT 运行时，不在镜像内，首次启动联网下载；0.18.0 之后才进 dev 分支 |
 | `zmq` | 把推理交给外部进程 | REQ/REP 套接字，默认端点 `ipc:///tmp/cache/zmq_detector`，`/tmp/cache` 同时是录像段的写入缓存目录 |
 
 关于这一层，有三件事和常见描述不一样。
 
-第一，**Frigate 文档首页仍写着 "Uses OpenCV and Tensorflow"**，那是从早期版本沿用至今的一句话。核对源码可知，OpenCV 确实还在，运动检测与图像处理都在用；但目标检测的推理运行时没有一个走 TensorFlow。`frigate/detectors/plugins/` 里是 TFLite/LiteRT、ONNX Runtime、OpenVINO、TensorRT、RKNN、HailoRT。依赖清单 `docker/main/requirements-wheels.txt` 仍然装着 `tensorflow` 与 `tensorflow-cpu`，但它写在一行注释 `# Classification Model Training` 之下，服务的是自定义分类模型的训练路径，不是每帧都在跑的识别推理。
+第一，**Frigate 文档首页仍写着 "Uses OpenCV and Tensorflow"**，那是从早期版本沿用至今的一句话。核对源码可知，OpenCV 确实还在，运动检测与图像处理都在用；但目标检测的推理运行时没有一个走 TensorFlow。`frigate/detectors/plugins/` 里是 TFLite/LiteRT、ONNX Runtime、OpenVINO、TensorRT、RKNN、HailoRT、DX-RT。依赖清单 `docker/main/requirements-wheels.txt` 仍然装着 `tensorflow` 与 `tensorflow-cpu`，但它写在一行注释 `# Classification Model Training` 之下，服务的是自定义分类模型的训练路径，不是每帧都在跑的识别推理。
 
-第二，**华为昇腾 NPU 不在支持列表内**。12 个插件里没有 Ascend 相关实现，`docs/docs/configuration/object_detectors.md` 的硬件清单也没有它。国内用户如果拿着昇腾卡来找接入点，现在没有——能走的是把推理放到外部服务、或者选列表内的卡。
+第二，**华为昇腾 NPU 不在支持列表内**。13 个插件里没有 Ascend 相关实现，`docs/docs/configuration/object_detectors.md` 的硬件清单也没有它。国内用户如果拿着昇腾卡来找接入点，现在没有——能走的是把推理放到外部服务、或者选列表内的卡。
 
 第三，**「CPU 也能跑」这句话要看谁说的**。官方对 CPU 检测器的标题就叫 "CPU Detector (not recommended for actual use)"，并且补了一句：多数情况下 OpenVINO 的 CPU 模式效果更好。Intel 迷你主机走 OpenVINO CPU 模式，与树莓派走 CPU TFLite，是两件差别很大的事。
 
@@ -200,7 +201,7 @@ record:
 
 顶层 `record.retain` 与 `record.events` 这两个字段在 `RecordConfig` 里都不存在。网上大量教程仍贴这一段，这是读旧文章时最需要提防的一处。
 
-落盘形态也有几个值得记住的约束：段文件写在 `/media/frigate/recordings`，目录层级是 `YYYY-MM-DD/HH/<摄像头名>/MM.SS.mp4`，时间为 UTC；**这些段直接从摄像头流复制而来，不重编码**，所以 H.265 流只有 Chrome 108+、Edge、Safari 能看，其他浏览器要求 H.264。段先写入 `/tmp/cache`，通过校验且符合保留策略后才搬到正式目录——官方建议把这个路径挂成 `tmpfs`，这也是为什么「换块慢速 U 盘当存储」常常比「CPU 不够」更早成为瓶颈。
+落盘形态有几个约束需要记住：段文件写在 `/media/frigate/recordings`，目录层级是 `YYYY-MM-DD/HH/<摄像头名>/MM.SS.mp4`，时间为 UTC；**这些段直接从摄像头流复制而来，不重编码**，所以 H.265 流只有 Chrome 108+、Edge、Safari 能看，其他浏览器要求 H.264。段先写入 `/tmp/cache`，通过校验且符合保留策略后才搬到正式目录——官方建议把这个路径挂成 `tmpfs`，这也是为什么「换块慢速 U 盘当存储」常常比「CPU 不够」更早成为瓶颈。
 
 保留窗口之外还想留住某段视频，官方给的答案是导出（export）而不是调大保留天数：导出走独立路径，不受保留策略清理。
 
@@ -331,13 +332,13 @@ Frigate 在 `/api/metrics` 暴露 Prometheus 指标（受 telemetry 配置控制
 
 ## 0.18 改了哪些边界
 
-如果你是从旧教程接手一套现网 Frigate，v0.18（2026-09-12）的这几处值得逐条比对。它带自动配置迁移，但迁移失败时要手改。
+如果你是从旧教程接手一套现网 Frigate，v0.18（2026-09-12）的这几处要逐条比对。它带自动配置迁移，但迁移失败时要手改。
 
 - 带标注的 JPEG 快照不再落盘，只存 `WebP` 干净图，`snapshots.quality` 默认从 70 变 60，`clean_copy` 选项删除；要带框的图改走 `/api/events/<id>/snapshot.jpg`。
 - 区域与掩码的配置格式变了，新增 `enabled` 与 `friendly_name`。
 - FFmpeg 升到 8（`-rk` 镜像除外），FFmpeg 5 已弃用、0.19 移除；配合 go2rtc 硬件转码有一处已知问题，需要改 `go2rtc` 配置。
 - Intel 显卡统计改为直接读内核 DRM 每客户端计数器，不再需要 `intel_gpu_top`、`CAP_PERFMON` 或 privileged，但要求宿主内核 6.5 以上，且数值口径与旧版不同。
-- `sync_recordings`、`timelapse_args`、`ui.date_format`、`ui.time_format` 删除；`DELETE /api/export` 换成 `POST /api/exports`。
+- `sync_recordings`、`timelapse_args`、`ui.date_format` 删除；`DELETE /api/export` 换成 `POST /api/exports`。发布说明宣称 `ui.time_format` 一并移除，但该字段仍在 `frigate/config/ui.py` 里，此处以源码为准。
 - DeGirum 检测器移除（该公司 2026-08-01 停止运营），DeepStack 检测器已标记弃用、0.19 移除。
 - 在 GPU 上跑 JinaV2 语义搜索模型的要重跑嵌入索引。
 
@@ -422,17 +423,17 @@ Frigate 在 `/api/metrics` 暴露 Prometheus 指标（受 telemetry 配置控制
 
 - 想看三条链路怎么落地：`frigate/video/`（取流与解码）→ `frigate/motion/improved_motion.py`（差分与轮廓）→ `frigate/object_detection/` 与 `frigate/detectors/`（推理）。
 - 想确认某个配置字段还在不在：直接读 `frigate/config/camera/` 下对应的 pydantic 模型，`Field(default=...)` 比任何教程都可信。当前 `camera/` 里有 22 个模块，`record.py`、`detect.py`、`objects.py`、`onvif.py` 是决策最常碰到的四个。
-- 想知道某个检测器到底怎么跑：`frigate/detectors/plugins/` 里那 12 个文件，每个都短，`DETECTOR_KEY` 与 `input_tensor` 两件事一眼看完；跨硬件的公共路径在 `detection_runners.py`（ONNX Runtime、OpenVINO、RKNN、CUDA graph 四种 runner）。
+- 想知道某个检测器到底怎么跑：`frigate/detectors/plugins/` 里那 13 个文件，每个都短，`DETECTOR_KEY` 与 `input_tensor` 两件事一眼看完；跨硬件的公共路径在 `frigate/detectors/detection_runners.py`（ONNX Runtime、OpenVINO、RKNN、CUDA graph 四种 runner）。
 - 想找热重载的入口：`frigate/jobs/` 与 `frigate/service_manager/`，以及 0.18 新加的通用进程看门狗。
 - 想看事件分类怎么定：`frigate/review/`（核查项与 alert/detection 判定）、`frigate/events/`（追踪目标生命周期）。
 - 界面一侧：`web/src/views/` 按页面分目录，`web/public/locales/zh-CN/` 可以直接对照中文文案读键名。
 
-ONVIF 值得单独说，因为它在 Frigate 里有两个完全不同的落点，二手教程常把它们当成一件事。运行时侧看 `frigate/config/camera/onvif.py`，那里只有 `PtzAutotrackConfig`，用途是**云台自动跟踪**：绝对或相对移动、缩放模式与缩放系数，启动时标定电机会把测得的 `movement_weights` 写回配置。装机侧看 0.18 新加的摄像头向导（`web/src/components/settings/wizard/`），`OnvifProbeResults.tsx` 会用 ONVIF 探一批 RTSP 候选地址、逐个试连通再让你挑。所以「ONVIF 能帮你找到流地址」是真的，「配一次就自动发现全部摄像头、之后不用再管」不是。0.18 还顺手重构了运行时那侧，加了 profile 选择与免重启的动态更新。
+ONVIF 要单独说，因为它在 Frigate 里有两个完全不同的落点，二手教程常把它们当成一件事。运行时侧看 `frigate/config/camera/onvif.py`，那里只有 `PtzAutotrackConfig`，用途是**云台自动跟踪**：绝对或相对移动、缩放模式与缩放系数，启动时标定电机会把测得的 `movement_weights` 写回配置。装机侧看 0.18 新加的摄像头向导（`web/src/components/settings/wizard/`），`OnvifProbeResults.tsx` 会用 ONVIF 探一批 RTSP 候选地址、逐个试连通再让你挑。所以「ONVIF 能帮你找到流地址」是真的，「配一次就自动发现全部摄像头、之后不用再管」不是。0.18 还顺手重构了运行时那侧，加了 profile 选择与免重启的动态更新。
 
 ## 参考
 
-- 仓库与机制：[blakeblackshear/frigate](https://github.com/blakeblackshear/frigate) `dev@285dd5a`（2026-09-19），`frigate/detectors/plugins/`、`frigate/config/camera/`、`frigate/motion/improved_motion.py`、`labelmap.txt`、`LICENSE`
+- 仓库与机制：[blakeblackshear/frigate](https://github.com/blakeblackshear/frigate) `dev@f084e6a`（2026-10-08），`frigate/detectors/plugins/`、`frigate/config/camera/`、`frigate/motion/improved_motion.py`、`labelmap.txt`、`LICENSE`
 - 官方文档：[Video pipeline](https://docs.frigate.video/frigate/video_pipeline/)、[Installation](https://docs.frigate.video/frigate/installation/)、[Hardware](https://docs.frigate.video/frigate/hardware/)、[Object Detectors](https://docs.frigate.video/configuration/object_detectors/)、[Recording](https://docs.frigate.video/configuration/record/)、[Masks](https://docs.frigate.video/configuration/masks/)、[Motion Detection](https://docs.frigate.video/configuration/motion_detection/)、[Live View](https://docs.frigate.video/configuration/live/)、[Review](https://docs.frigate.video/configuration/review/)、[MQTT](https://docs.frigate.video/integrations/mqtt/)、[Home Assistant](https://docs.frigate.video/integrations/home-assistant/)
 - 版本信息：GitHub Release [`v0.18.0`](https://github.com/blakeblackshear/frigate/releases/tag/v0.18.0)（2026-09-12）的 Breaking Changes 与 New Features 全文
 - 集成：[blakeblackshear/frigate-hass-integration](https://github.com/blakeblackshear/frigate-hass-integration)、[dermotduffy/frigate-hass-card](https://github.com/dermotduffy/frigate-hass-card)
-- 统计口径：GitHub API 于 2026-09-21 读取（stars 36,017、forks 3,612、issue 与 PR 合计 105、created 2019-01-26、pushed 2026-09-20、语言字节数）
+- 统计口径：GitHub API 于 2026-10-09 读取（stars 36,431、forks 3,670、issue 与 PR 合计 113、created 2019-01-26、pushed 2026-10-08、语言字节数）

@@ -6,17 +6,17 @@ source_key: "gh:microsoft/agent-lightning"
 aliases:
   - /posts/tech/agent-lightning-microsoft-ai-agent-training-guide/
 date: "2026-04-01T01:20:00+08:00"
-lastmod: "2026-09-21T12:00:00+08:00"
+lastmod: "2026-10-06T12:14:00+08:00"
 categories: ["技术笔记"]
 tags: ["微软", "AI智能体", "强化学习", "RL", "PyTorch", "Python"]
-description: "微软开源的 agentic RL 训练框架，v1.0 完全重构后仅约 3500 行代码：用 OpenAI 兼容代理把任意 agent harness 接入 verl 强化学习训练，Qwen3.5-9B 编码智能体 SWE-bench Verified 41.8%→56.4%。本文以 v1.0.1 为口径解读架构、配置与实战。"
+description: "微软开源的 agentic RL 训练框架，v1.0 完全重构后仅约 3500 行代码：用 OpenAI 兼容代理把任意 agent harness 接入 verl 强化学习训练，Qwen3.5-9B 编码智能体 SWE-bench Verified 41.8%→56.4%，v1.0.2 的 MoE 示例再把 Qwen3.5-35B-A3B 从 47.8% 做到 61.6%。本文以 v1.0.2 为口径解读架构、配置与实战。"
 ---
 
 # Agent Lightning：微软 AI 智能体强化学习训练框架完全指南
 
 训练一个能干活的智能体，难点往往不在模型，而在模型外面那圈「马具」：工具调用、上下文管理、多轮控制流、环境交互。这些逻辑写在了生产代码里，传统强化学习训练却要求把交互循环交给训练引擎接管，等于把已验证的 harness 推倒重写。
 
-[Agent Lightning](https://github.com/microsoft/agent-lightning)（微软研究院项目，2025 年 6 月公开）给出了相反的思路：把训练引擎藏到一个 OpenAI 兼容的模型端点后面，智能体照常运行，训练系统在旁边记录每一次模型调用，用这些数据更新策略。2026 年 8 月发布的 v1.0 对项目做了完全重构，本文以 v1.0.1（2026-08-24）为口径。
+[Agent Lightning](https://github.com/microsoft/agent-lightning)（微软研究院项目，2025 年 6 月公开）给出了相反的思路：把训练引擎藏到一个 OpenAI 兼容的模型端点后面，智能体照常运行，训练系统在旁边记录每一次模型调用，用这些数据更新策略。2026 年 8 月发布的 v1.0 对项目做了完全重构，本文以 v1.0.2（2026-09-29）为口径。
 
 ## 为什么需要它：harnessed agentic RL
 
@@ -30,18 +30,18 @@ v1.0 技术报告（[arXiv:2608.17528](https://arxiv.org/abs/2608.17528)）给�
 
 ## 项目概况
 
-| 指标 | 数值（2026-09-21 读数） |
+| 指标 | 数值（2026-10-06 读数） |
 |------|------|
-| **Stars** | 18,409 |
-| **Forks** | 1,624 |
-| **Watchers** | 86 |
-| **提交数** | 约 660 |
-| **Open Issues / PRs** | 100 / 59 |
-| **Releases** | 9（latest: v1.0.1，2026-08-24） |
+| **Stars** | 18,568 |
+| **Forks** | 1,656 |
+| **Watchers** | 84 |
+| **提交数** | 约 670 |
+| **Open Issues / PRs** | 101 / 83 |
+| **Releases** | 10（latest: v1.0.2，2026-09-29） |
 | **许可证** | MIT |
-| **语言** | Python ≈98.5%，Shell ≈1.5% |
+| **语言** | Python ≈98.6%，Shell ≈1.4% |
 | **Python 要求** | ≥ 3.12 |
-| **PyPI** | `agentlightning` 1.0.1 |
+| **PyPI** | `agentlightning` 1.0.2 |
 
 版本时间线里有一个关键节点：
 
@@ -51,7 +51,8 @@ v1.0 技术报告（[arXiv:2608.17528](https://arxiv.org/abs/2608.17528)）给�
 | v0.2.x | 2025-10 ~ 11 | 稳定性与生态迭代 |
 | v0.3.0 | 2025-12-24 | v0.x 线最后一个版本，以预览特性引入 TLA（轨迹级聚合，配合 VERL） |
 | **v1.0.0** | 2026-08-17 | **完全重构**，架构与 API 不向下兼容 |
-| v1.0.1 | 2026-08-24 | 当前最新，首发官方 Agent Skill |
+| v1.0.1 | 2026-08-24 | 首发官方 Agent Skill |
+| v1.0.2 | 2026-09-29 | 当前最新，新增 MoE 编码智能体示例与多模态训练路径 |
 
 v1.0 的重构是破坏性的。官方 README 明确写着：
 
@@ -216,6 +217,8 @@ bash scripts/setup_verl.sh 0.8.0 cu130
 
 README 最醒目的数字来自编码智能体示例：只用约 **6000 条训练样本**，Qwen3.5-9B 端到端工作流把 **SWE-bench Verified 从 41.8% 提到 56.4%**（+14.6 个百分点）。训练数据从 SWE-smith 数据集（59,136 个任务、128 个 Python 仓库）过滤而来：去掉空题、缺分支、测试超 200 个的任务，用 Qwen3.5-9B 跑四轮难度探针，保留有难有易的混合集，最终约 6000 训练 + 400 验证。整条管线——数据清洗、防 reward hacking、训练脚本——全部开源。
 
+v1.0.2 把这条线推到了 MoE 模型：同一套 SWE-smith 数据，纯 RL 把 Qwen3.5-35B-A3B 在 SWE-bench Verified 上从 47.8% 做到 61.6%，只用了 1,792 个训练样本——每步 16 个，第 112 步到达峰值，继续训到 2,816 个样本回落到 60.6%。actor 从 FSDP 换成 Megatron，训练算法为 CISPO，另配 R3 路由重放——MoE 的 token 在 rollout 和训练两个阶段可能选中不同专家，R3 记下 vLLM 在 rollout 时的专家选择，经事件管线传给 Megatron，更新时原样重放，保证两边看到的是同一个模型。
+
 防 reward hacking 的两道防线值得细读，它们针对的是编码智能体真实会走的捷径：
 
 - **仓库隔离**：任务分支先 checkout，`.git` 挪到测试环境可见范围之外，Git 操作、装包、下载文件、改测试框架的命令全部拦截——否则智能体可以从 Git 历史里翻出参考补丁；
@@ -231,7 +234,8 @@ README 最醒目的数字来自编码智能体示例：只用约 **6000 条训�
 | Search-R1 | 多轮检索-推理智能体 | — |
 | LLM-in-Sandbox | 带计算机与代码执行工具的通用智能体 | — |
 | [Coding Agent](https://microsoft.github.io/agent-lightning/stable/75-example-coding-agent/) | SWE-smith 上按仓库测试判卷的编码智能体 | 4×B200，K8s 模式 |
-| Multimodal QA | 多模态问答 | — |
+| [Coding Agent: MoE](https://microsoft.github.io/agent-lightning/stable/76-example-coding-agent-moe/) | 同一套 SWE-smith 管线训练 Qwen3.5-35B-A3B | 4×B200，K8s 模式 |
+| [Multimodal QA](https://microsoft.github.io/agent-lightning/stable/80-example-multimodal-qa/) | 合成图像问答，打通多模态训练数据路径 | 1×B200 185GB，本地模式 |
 
 硬件门槛要如实说：框架本身轻，但策略推理和 GRPO 更新离不开 verl/vLLM 的 GPU 栈。官方快速开始只要求一台带单张 A100 的机器，覆盖从安装到真实 rollout 训练的最短路径；Minikube 演示 K8s 模式则要求至少 64 GB 内存。
 
@@ -291,8 +295,8 @@ Agent Lightning 押注的是一个正在成形的共识：智能体的 harness �
 
 ## 参考来源与口径说明
 
-- 本文数据（stars、forks、issues/PR、提交数、release 列表）为 GitHub API 2026-09-21 读数，语言占比按 GitHub languages API 字节数计算；
-- 架构、配置、代码行为以 v1.0.1（2026-08-24）的仓库 README、`docs/` 全套官方文档（安装、快速开始、Basics、Trainer/Gateway/Controller 配置、异步训练、Calc-X 与 Coding Agent 示例）及 `examples/calc_x/calc_agent.py` 源码为准；代码片段均为仓库原文摘录；
+- 本文数据（stars、forks、issues/PR、提交数、release 列表）为 GitHub API 2026-10-06 读数，语言占比按 GitHub languages API 字节数计算；
+- 架构、配置、代码行为以 v1.0.2（2026-09-29）的仓库 README、v1.0.2 发布说明、`docs/` 全套官方文档（安装、快速开始、Basics、Trainer/Gateway/Controller 配置、异步训练、Calc-X 与 Coding Agent 系列示例）及 `examples/calc_x/calc_agent.py` 源码为准；代码片段均为仓库原文摘录；
 - 两篇论文摘要经 arXiv API 核实：原始论文 arXiv:2508.03680（2025-08-05），v1.0 技术报告 arXiv:2608.17528（2026-08）；
 - 社区项目 Youtu-Agent、DeepWerewolf、SkillOpt 的仓库信息经 GitHub API 核实；Youtu-Agent 128 GPU 训练、SWE-bench Verified 41.8%→56.4% 引自官方 README 与 v1.0.0 发布说明原文；
 - v0.x 相关描述（LightningStore、emit 接口、APO/SFT、TypeScript dashboard）以 v0.x 分支 README 及发布历史为据，属遗留接口，不适用于 v1.0。

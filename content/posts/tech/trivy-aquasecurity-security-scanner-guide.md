@@ -4,7 +4,7 @@ date: "2026-06-04T15:00:00+08:00"
 slug: trivy-aquasecurity-security-scanner-guide
 github_repo: "aquasecurity/trivy"
 source_key: "gh:aquasecurity/trivy"
-description: "Trivy 是 Aqua Security 维护的 37K+ Stars 综合安全扫描器，覆盖容器镜像、文件系统、Git 仓库、K8s 集群、VM 镜像，集成 CVE 漏洞、SBOM、IaC 错误配置、密钥与 License 扫描。"
+description: "Trivy 是 Aqua Security 维护的 38K+ Stars 综合安全扫描器，覆盖容器镜像、文件系统、Git 仓库、K8s 集群、VM 镜像，集成 CVE 漏洞、SBOM、IaC 错误配置、密钥与 License 扫描。"
 categories: ["技术笔记"]
 tags: ["DevSecOps", "Kubernetes"]
 ---
@@ -13,7 +13,7 @@ tags: ["DevSecOps", "Kubernetes"]
 
 ## 读完能做什么
 
-学习目标很具体：装好 Trivy，扫第一个容器镜像；按目标选对子命令，文件系统、Git 仓库、Kubernetes 集群各走各的路；导出 CycloneDX 或 SPDX 格式的 SBOM（软件物料清单）；把 Trivy 接进 CI 流水线和 K8s 集群。前置要求是熟悉命令行，了解容器和依赖管理的基本概念。
+装好 Trivy，扫第一个容器镜像；按目标选对子命令，文件系统、Git 仓库、Kubernetes 集群各走各的路；导出 CycloneDX 或 SPDX 格式的 SBOM（软件物料清单）；把 Trivy 接进 CI 流水线和 K8s 集群。前置要求是熟悉命令行，了解容器和依赖管理的基本概念。
 
 ## 目录
 
@@ -50,22 +50,22 @@ tags: ["DevSecOps", "Kubernetes"]
 | 主页 | [trivy.dev](https://trivy.dev) |
 | 文档 | [trivy.dev/docs/latest/](https://trivy.dev/docs/latest/) |
 | 许可证 | Apache-2.0 |
-| 最新版本 | v0.74.0（2026 年 8 月发布） |
-| 社区规模 | 37K+ Stars / 600+ Forks（2026 年 8 月核实） |
+| 最新版本 | v0.75.0（2026 年 10 月发布） |
+| 社区规模 | 38K+ Stars / 700+ Forks（2026 年 10 月核实） |
 
 ### Trivy 能扫什么（Targets × Scanners）
 
 | Target \ Scanner | CVE 漏洞 | SBOM | IaC 错误配置 | 密钥 | License |
 |------------------|----------|------|--------------|------|---------|
 | 容器镜像 | ✅ | ✅ | ✅¹ | ✅ | ✅² |
-| 文件系统 | ✅ | ✅ | ✅ | ✅ | ✅² |
-| Git 仓库 | ✅ | ✅ | ✅ | ✅ | ✅² |
+| 文件系统 | ✅ | ✅ | ✅¹ | ✅ | ✅² |
+| Git 仓库 | ✅ | ✅ | ✅¹ | ✅ | ✅² |
 | Kubernetes | ✅ | ✅ | ✅ | ✅ | – |
 | VM 镜像 | ✅ | ✅ | ✅¹ | ✅ | ✅² |
 
-¹ 扫描目标内嵌的 IaC 文件（如镜像里的 Kubernetes YAML、Terraform 文件），需要显式启用 `--scanners misconfig`；官方文档提示对 VM 镜像这一能力在多数场景用处有限。
+¹ IaC 扫描在镜像、文件系统、Git 仓库、VM 四类目标上默认关闭，需要显式启用 `--scanners misconfig`；扫的是目标里的 IaC 文件（如 Kubernetes YAML、Terraform），官方文档提示这一能力对 VM 镜像多数场景用处有限。Kubernetes 是例外，IaC 检查默认开启。
 
-² License 扫描默认关闭，需要显式启用 `--scanners license`。镜像、文件系统、VM 三类目标默认只开启漏洞和密钥两种扫描。
+² License 扫描默认关闭，需要显式启用 `--scanners license`。镜像、文件系统、Git 仓库、VM 四类目标默认只开漏洞和密钥两种扫描；`trivy k8s` 默认开漏洞、IaC 错误配置、密钥、RBAC 四种。
 
 SBOM 通过 `--format cyclonedx` 或 `--format spdx-json` 导出，不是独立的 scanner 开关。同一份 CLI 语法既能跑 `trivy image`（镜像扫描），也能跑 `trivy k8s`，心智模型一致，这是 Trivy 区别于其它扫描器的关键。
 
@@ -106,6 +106,18 @@ trivy k8s --report summary cluster
 漏洞报告默认是表格，列为 **LIBRARY（库名）/ VULNERABILITY ID（漏洞编号）/ SEVERITY（严重度）/ INSTALLED VERSION（已装版本）/ FIXED VERSION（修复版本）/ TITLE（标题）**。默认按严重度排序，重点问题一眼能挑出来。
 
 ## 核心能力
+
+### 一次镜像扫描的完整路径
+
+拿 `trivy image python:3.4-alpine` 来说，Trivy 在几十秒里做的事大致是：
+
+1. 拉取镜像 manifest，逐层解出文件系统，从 `/etc/os-release` 认出这是 Alpine；
+2. 收集 apk 装的包清单，拿「包名 + 版本」去 Alpine secdb 里对 advisory——OS 包只信发行版自己的公告；
+3. 顺手识别镜像里的语言依赖（pip、npm 装的包），这部分改用 GitHub Advisory Database 匹配；
+4. 按同一套流程过一遍内置密钥规则；如果启用了 `--scanners misconfig`，镜像里的 IaC 文件会被转成统一结构，交给 Rego 规则检查；
+5. 汇总结果，严重度优先取厂商评级，按默认表格输出。
+
+后面的 CI 门禁、K8s Operator、离线部署，都是在这条路径上换触发方式或换数据源，机制本身不变。
 
 ### 1. 漏洞扫描（CVE）
 
@@ -219,10 +231,10 @@ Operator 会生成 12 类报告 CRD，包括 `VulnerabilityReport`、`ConfigAudi
 
 ### 场景 C：IDE（集成开发环境）里看漏洞
 
-VS Code 装 [Trivy Extension](https://github.com/aquasecurity/trivy-vscode-extension)：
+VS Code 装 [Trivy Extension](https://github.com/aquasecurity/trivy-vscode-extension)，插件在编辑器里直接调 Trivy，检测漏洞、IaC 错误配置和泄露的密钥：
 
-- 打开 Dockerfile 或 K8s manifest 实时高亮问题
-- 一键跳转到 CVE 详情
+- 结果进 Problems 面板，CodeLens 在代码行内标注发现的问题
+- 从面板条目直接跳到出问题的文件和行
 - 不用等到 CI 才发现配置错误
 
 ### 场景 D：本地开发
@@ -303,8 +315,10 @@ trivy image --compliance docker-cis-1.6.0 myimage:tag
 | Snyk | ✅ | ✅ | ✅ | ✅ | ❌ | 商业 |
 | Grype | ✅ | ❌ | ❌ | ❌ | ❌ | Anchore 生态 |
 | Syft | ❌ | ✅ | ❌ | ❌ | ❌ | Anchore 生态 |
-| Kubescape | ❌ | ❌ | ✅ | ❌ | ✅ | ARMO 生态 |
-| Checkov | ❌ | ❌ | ✅ | ❌ | ❌ | Bridgecrew 生态 |
+| Kubescape | ✅ | ❌ | ✅ | ❌ | ✅ | ARMO 生态 |
+| Checkov | ❌ | ❌ | ✅ | ✅ | ❌ | Bridgecrew 生态 |
+
+这张表按各工具的主要定位粗分：Kubescape 的镜像漏洞扫描用 Grype 引擎，Checkov 也能扫密钥，Snyk 有面向集群的监控组件（商业付费）。各产品能力随版本演进，选型前以官方文档为准。
 
 Trivy 的优势是一个二进制替代多个工具——CI 不需要拼 Grype + Syft + Checkov + gitleaks。代价是每一项都不一定是最强的那一个。
 

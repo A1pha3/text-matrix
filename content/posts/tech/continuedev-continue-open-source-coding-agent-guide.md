@@ -1,9 +1,9 @@
 ---
 title: "Continue 终局观察：README 写着 read-only，仓库却从未挂上 Archived 标志"
 date: "2026-06-17T21:05:57+08:00"
-lastmod: "2026-10-04"
+lastmod: "2026-10-09"
 slug: "continuedev-continue-open-source-coding-agent-guide"
-description: "continuedev/continue 以一句 README 斜体宣告终结：Final 2.0.0 三端收尾、移除遥测、剥离认证。但仓库既未归档，main 分支在声明之后又维护了五周。本文核对声明与仓库实况的差距，并拆解它留下的两层安全模型与 CLI 架构。"
+description: "continuedev/continue 以一句 README 斜体宣告终结：Final 2.0.0 三端收尾、移除遥测、剥离认证。但仓库既未归档，main 分支在声明之后又维护了六周余。本文核对声明与仓库实况的差距，并拆解它留下的两层安全模型与 CLI 架构。"
 draft: false
 categories: ["技术笔记"]
 tags: ["Coding Agent", "TypeScript", "VS Code", "CLI"]
@@ -17,9 +17,9 @@ tags: ["Coding Agent", "TypeScript", "VS Code", "CLI"]
 
 同一个 README 里，团队宣布做了 "a final 2.0.0 release"，移除匿名遥测、剥离认证、集中修 Bug，然后感谢社区：**"We hope this codebase continues to serve as a foundation for others."** 一段开源 AI 编程助手的早期历史，就这样用 63 行 README 收了尾。
 
-有意思的是声明与仓库实况的差距。GitHub API 显示 `continuedev/continue` 的 `archived` 字段是 `false`——仓库从未挂上 Archived 标志；main 分支在声明发布之后又接了五周提交，最后一次停在 2026-07-21，内容是撤掉登录入口和迁移文档站域名。这是一种"软退出"：功能开发停止，README 承担了归档公告的职能，而仓库本身保持可写、可 fork、可克隆。
+有意思的是声明与仓库实况的差距。GitHub API 显示 `continuedev/continue` 的 `archived` 字段是 `false`——仓库从未挂上 Archived 标志；main 分支在声明发布之后又接了六周余提交，最后一次停在 2026-07-21，内容是撤掉登录入口和迁移文档站域名。这是一种"软退出"：功能开发停止，README 承担了归档公告的职能，而仓库本身保持可写、可 fork、可克隆。
 
-本文基于 2026-10-04 的仓库状态（36,102 Stars、5,445 Forks、Apache-2.0）与源码核对，回答三个问题：这次终版发布到底交付了什么、仓库里还剩哪些值得读的工程资产、以及现在拿它应该怎么用。
+本文基于 2026-10-09 的仓库状态（36,157 Stars、5,456 Forks、Apache-2.0）与源码核对，回答三个问题：这次终版发布到底交付了什么、仓库里还剩哪些值得读的工程资产、以及现在拿它应该怎么用。
 
 ## 一、三端形态：一个 Core，三种壳
 
@@ -29,13 +29,13 @@ Continue 自述为 "pioneering open-source coding agent"。从 2023 年 5 月建
 |------|--------|----------|----------|------|
 | **CLI**（`cn`） | `@continuedev/cli`（npm） | 1.5.47（2026-06-18） | npm + 官方 install 脚本 | README 建议的默认入口 |
 | **VS Code 扩展** | `Continue.continue` | 2.1.0（2026-06-19） | Marketplace + Open VSX | 随 Final 2.0.0 一并收尾 |
-| **JetBrains 插件** | 仓库内 `extensions/intellij` | v1.0.67-jetbrains（2026-03-27） | JetBrains Marketplace（120.9 万次下载） | 官方建议改用 CLI |
+| **JetBrains 插件** | 仓库内 `extensions/intellij` | v1.0.67-jetbrains（2026-03-27） | JetBrains Marketplace（121.0 万次下载） | 官方建议改用 CLI |
 
 两个容易读错的细节：
 
 **"Final 2.0.0" 是对终版发布的统称，不是三端共同的版本号。** README 原话是 "did a final 2.0.0 release of the VS Code extension, CLI, and JetBrains plugin"，落到具体版本上，只有 VS Code 扩展拿到了 2.x 号（GitHub Releases 里 `v2.0.0-vscode` 与 `v2.1.0-vscode` 同在 2026-06-19 发布），CLI 停在 npm 的 1.5.47，JetBrains 停在 3 月底的 v1.0.67。如果你在 fork 里找"2.0.0 的 CLI"，找不到。
 
-**JetBrains 插件一直在 JetBrains Marketplace 正常分发。** README 的 JetBrains 一节只给了 GitHub Releases 徽章，容易被读成"不走 Marketplace、本地安装为主"——实际插件 ID 22707 在 Marketplace 在架，截至 2026-10-04 累计约 120.9 万次下载；仓库的 `jetbrains-release.yaml` 工作流至今保留着完整的 Marketplace 发布流程（`PUBLISH_TOKEN` 加 Apple 签名证书全套，支持 EAP 和 Stable 双通道）。徽章只是 README 的展示选择。
+**JetBrains 插件一直在 JetBrains Marketplace 正常分发。** README 的 JetBrains 一节只给了 GitHub Releases 徽章，容易被读成"不走 Marketplace、本地安装为主"——实际插件 ID 22707 在 Marketplace 在架，截至 2026-10-09 累计约 121.0 万次下载；仓库的 `jetbrains-release.yaml` 工作流至今保留着完整的 Marketplace 发布流程（`PUBLISH_TOKEN` 加 Apple 签名证书全套，支持 EAP 和 Stable 双通道）。徽章只是 README 的展示选择。
 
 ## 二、终版发布与"软退出"时间线
 
@@ -43,19 +43,19 @@ Continue 自述为 "pioneering open-source coding agent"。从 2023 年 5 月建
 
 | 时间 | 动作 |
 |------|------|
-| 2026-06-15 | "Final release cleanup"：移除 CLI 横幅与 Generate Rule，默认配置改为显式模型定义 |
+| 2026-06-15 | "Final release cleanup"：移除 CLI 横幅与 Generate Rule，改为显式 onboarding |
 | 2026-06-15 | 同日修复：删除死掉的登录强制逻辑与 Login Required UI、隔离 GlobalContext 修复测试抖动 |
 | 2026-06-18 | `fix(cli)`：默认配置改用显式模型定义，替代 Hub slug |
 | 2026-06-18/19 | `fix(gui)` 两笔：移除 GitHub issue 反馈入口、修 onboarding 卡片滚动 |
 | 2026-06-19 | `v2.0.0-vscode` 与 `v2.1.0-vscode` 同日发布；npm 发布 CLI 1.5.47 |
 | 2026-07-21 | 三笔 docs 提交：文档站迁至 docs.continue.dev 根路径（`basePath ""` + CNAME）、移除 Sign in 链接（提交信息原话 "login flow retired"） |
-| 此后 | main 分支静默；仓库 `archived` 保持 `false` |
+| 此后 | main 分支静默，只剩 Snyk 机器人在其他分支自动开安全修复；仓库 `archived` 保持 `false` |
 
 三条值得记下的观察：
 
 **移除遥测和剥离认证是真实动作。** 提交历史里能看到对应的痕迹——登录强制逻辑在 6-15 被当作"dead login requirement"删掉，7-21 连文档站的 Sign in 链接都撤了。README 说的 "removing anonymous telemetry, pulling out authentication" 不是修辞。（CLI 里仍保留 `cn login` 命令和 WorkOS 认证模块，用于对接 Continue Hub 的场景，详见下文。）
 
-**"Final" 之后仍有五周维护。** 声明是 6 月上旬写进 README 的（era 快照与当前 README 逐字一致），但 6 月中下旬还有一批 GUI/CLI 修复，7 月还有文档站迁移。这不是"声明造假"，而是收尾工程的自然延续——但读者要知道"read-only"描述的是维护姿态，不是仓库的物理状态。
+**"Final" 之后仍有六周余维护。** 声明是 6 月上旬写进 README 的——git 历史里 README 的最后一次改动停在 2026-06-06/07，6 月 21 日的 Wayback 快照与当前 README 逐字一致——但 6 月中下旬还有一批 GUI/CLI 修复，7 月还有文档站迁移。这不是"声明造假"，而是收尾工程的自然延续——但读者要知道"read-only"描述的是维护姿态，不是仓库的物理状态：7 月之后 main 再无提交，仓库的 push 记录却仍在更新，来源是 Snyk 机器人自动开的安全修复分支。
 
 **fork 时没有单一锚点。** 三端版本号各异，"基于 2.0.0 tag 切分支"的说法不成立。更稳的做法是直接基于当前 main 末端的 commit（2026-07-21 的 `5522c6f4`）切分支——它就是事实上的终线。
 
@@ -134,7 +134,7 @@ cn remote               # 远程实例
 
 两个容易被忽略的环境变量：`FORCE_NO_TTY` 强制无 TTY 模式（测试与自动化用）；`CONTINUE_CLI_DISABLE_COMMIT_SIGNATURE` 关闭 CLI 给生成 commit 信息追加的 Continue 签名。默认模型在 `src/services/ConfigService.ts` 里定义为一个 Hub slug：`anthropic/claude-sonnet-4-6`。
 
-`spec/` 目录下还有 12 篇设计文档（permissions、modes、shell-mode、tty-less-support、otlp-metrics、config-loading 等），是理解 CLI 设计取舍的最短路径——比读源码快得多，而且大多短小。
+`spec/` 目录下还有 13 篇设计文档（permissions、modes、shell-mode、tty-less-support、otlp-metrics、config-loading 等），是理解 CLI 设计取舍的最短路径——比读源码快得多，而且大多短小。
 
 ## 五、两层安全模型：permissions 管工具，terminal-security 管命令
 
@@ -160,6 +160,8 @@ Continue 的 Agent 安全控制分两层，各自的粒度和机制完全不同�
 
 一个容易低估的设计：**变量展开会被双重评估**。`shell-quote` 分词遇到空 token 时（往往是 `$VAR` 展开的结果），实现会按"有变量"和"无变量"两种解释各评一遍，再取更严格的一个——防止 `rm $HOME/...` 这类命令借着变量绕过静态检查。
 
+命令替换是第三道关卡：`$(...)` 里的子命令会被提取出来按同样的规则递归评估一遍，且替换本身一律升权到 `allowedWithPermission`；管道目标落在 `sh`、`bash`、`python`、`node` 这类解释器上时同样升权，堵住 `curl … | bash` 式的绕过。混淆模式检测也在同一层。
+
 两层的衔接点在 `src/tools/runTerminalCommand.ts`：permissions 系统决定 `Bash` 工具是否可调用，工具执行前再把具体命令交给 `evaluateTerminalCommandSecurity` 评估。工具级放行了，命令级仍可能拦下。
 
 ## 六、任务流案例：一次 `cn -p` 调用穿过哪些层
@@ -181,7 +183,7 @@ cn -p "把 README 里的安装命令改成 uv" --allow Read --ask Bash
         │
 3. 会话循环（src/ 内，SDK 客户端对接模型）
    按 config.models 的 provider 定义路由请求
-   core/llm/llms/ 下 62 个 provider 实现覆盖
+   core/llm/llms/ 下 60 余个 provider 实现覆盖
    OpenAI / Anthropic / Ollama / Gemini / vLLM 等主流形态
         │
 4. 模型返回工具调用（CLI 层 src/tools/ 执行）
@@ -225,7 +227,7 @@ cn -p "把 README 里的安装命令改成 uv" --allow Read --ask Bash
 
 **想 fork 或参考着搭自己的 Agent：** 按 `BUILD_DEPENDENCIES.md` 备齐密钥；基于 main 末端 commit（2026-07-21 的 `5522c6f4`）切分支；先跑通 `build:local-deps` 再动代码。要接自己公司的认证，改造点在 `extensions/cli/src/auth/`（WorkOS）与 `packages/continue-sdk`，`core/` 里没有认证模块需要绕开。第五节的两层安全模型建议原样保留——terminal-security 的变量展开防御在自研时非常容易漏。
 
-**想研究 Agent 安全设计：** 直接读四个文件——`extensions/cli/spec/permissions.md`、`src/permissions/defaultPolicies.ts`、`packages/terminal-security/src/evaluateTerminalCommandSecurity.ts`、`spec/modes.md`。加起来不到一千行，覆盖了大部分设计决策。
+**想研究 Agent 安全设计：** 直接读四个文件——`extensions/cli/spec/permissions.md`、`src/permissions/defaultPolicies.ts`、`packages/terminal-security/src/evaluateTerminalCommandSecurity.ts`、`spec/modes.md`。合计约 1500 行，大头是 1200 余行的 `evaluateTerminalCommandSecurity.ts`，其余三个各不到 120 行，覆盖了大部分设计决策。
 
 ## 九、FAQ 与常见排查
 
@@ -255,4 +257,4 @@ cn -p "把 README 里的安装命令改成 uv" --allow Read --ask Bash
 
 ---
 
-> 核对基准：仓库结构、权限策略、安全机制引自 2026-10-04 的 main 分支（commit `5522c6f4`）；Stars/Forks/下载量为 2026-10-04 GitHub API 与 JetBrains Marketplace 读数；era 读数（34,210 Stars）取自 Wayback Machine 2026-06-17 快照。该项目已停止维护，使用前请以仓库当前状态为准。
+> 核对基准：仓库结构、权限策略、安全机制引自 2026-10-09 的 main 分支（commit `5522c6f4`，自 2026-07-21 起 main 无新提交）；Stars/Forks/下载量为 2026-10-09 GitHub API 与 JetBrains Marketplace 读数；era 读数（34,210 Stars）取自 Wayback Machine 2026-06-21 快照。该项目已停止维护，使用前请以仓库当前状态为准。

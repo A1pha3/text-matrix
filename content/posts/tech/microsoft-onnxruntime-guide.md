@@ -5,7 +5,7 @@ draft: false
 slug: "microsoft-onnxruntime-guide"
 github_repo: "microsoft/onnxruntime"
 source_key: "gh:microsoft/onnxruntime"
-description: "ONNX Runtime 是微软开源的跨平台机器学习推理与训练加速器。它把 PyTorch、TensorFlow 等框架训练好的模型统一成 ONNX 格式，再通过图优化和十余个硬件执行后端，让同一份模型在云服务器、Windows、macOS、移动端和浏览器里都能跑。本文拆解它的 EP 机制、部署路径和适用边界。"
+description: "ONNX Runtime 是微软开源的跨平台机器学习推理与训练加速器。它把 PyTorch、TensorFlow 等框架训练好的模型统一成 ONNX 格式，再通过图优化和十余个硬件执行后端，让同一份模型在云服务器、Windows、macOS、移动端和浏览器里都能跑。本文拆解它的 EP 机制、量化路径和适用边界。"
 categories: ["技术笔记"]
 tags: ["机器学习", "ONNX", "微软", "推理加速", "PyTorch"]
 ---
@@ -18,19 +18,21 @@ tags: ["机器学习", "ONNX", "微软", "推理加速", "PyTorch"]
 
 ## 一句话判断
 
-ONNX Runtime（简称 ORT）解决的不是"模型跑不快"这一个点，而是"模型训练完该怎么发布"这整条链路：训练框架（PyTorch、TensorFlow）只负责产出模型，不负责部署；生产环境里 CPU、GPU、手机 NPU、浏览器各有各的加速路径，逐个去适配是重复劳动。ORT 用 ONNX 做统一中间格式，再靠一套 Execution Provider（执行后端）机制，把"同一个模型"调度到不同硬件上。推理是它的主战场，训练加速是附加能力。最新稳定版 v1.29.0（2026-08 发布），MIT 协议。
+ONNX Runtime（简称 ORT）解决的不是"模型跑不快"这一个点，而是"模型训练完该怎么发布"这整条链路：训练框架（PyTorch、TensorFlow）只负责产出模型，不负责部署；生产环境里 CPU、GPU、手机 NPU、浏览器各有各的加速路径，逐个去适配是重复劳动。ORT 用 ONNX 做统一中间格式，再靠一套 Execution Provider（执行后端）机制，把"同一个模型"调度到不同硬件上。推理是它的主战场，训练加速是附加能力。最新稳定版 v1.30.0（2026-09 发布），MIT 协议。
 
 ## 项目概览
 
 | 维度 | 事实 |
 |------|------|
 | 仓库 | `microsoft/onnxruntime` |
-| 语言 | C++ / C / C# / Python / Rust / JavaScript |
+| 语言 | C++ 为主，附 C / Python / C# / JavaScript 等多语言绑定 |
 | 协议 | MIT |
 | 官网 | [onnxruntime.ai](https://onnxruntime.ai/) |
-| 最新版本 | v1.29.0（2026-08） |
-| GitHub Stars | 约 21k（2026-08，以仓库为准） |
+| 最新版本 | v1.30.0（2026-09） |
+| GitHub Stars | 约 22k（2026-10，以仓库为准） |
 | 定位 | 跨平台推理 + 训练加速，ONNX 格式的运行时 |
+
+版本节奏很快，但方向看得出来：v1.30 的 release notes 里，CUDA 侧加了 INT4 分页 KV cache 和投机解码，WebGPU 的 PagedAttention 继续改进，还新增了 Go 语言绑定——生成式 AI 推理已经取代传统视觉模型，成为这个项目当前的投入重心。
 
 ## 它为什么存在
 
@@ -62,13 +64,13 @@ ONNX 模型 → 图优化（常量折叠 / 算子融合 / 内存规划）
 | 平台 | 主要执行后端 |
 |------|-------------|
 | Windows | CPU、CUDA、DirectML、TensorRT、OpenVINO、QNN |
-| Linux | CPU、CUDA、TensorRT、ROCm、OpenVINO、QNN |
+| Linux | CPU、CUDA、TensorRT、MIGraphX、OpenVINO、oneDNN、QNN |
 | macOS | CPU、Core ML |
 | Android | CPU、NNAPI、QNN、XNNPACK |
 | iOS | CPU、Core ML、XNNPACK |
 | 浏览器（Web） | WebAssembly、WebGPU、WebNN |
 
-两个容易踩的坑：**DirectML 只在 Windows 上**（依赖 DirectX 12），macOS 的 GPU 加速走的是 Core ML，能调 Apple 神经引擎；**Qualcomm 的旧 SNPE 已被 QNN 取代**，Android 上现在按 QNN 来用。另外 WebGPU / WebNN 是 ORT 近两年的活跃方向，浏览器里跑 transformer 已经从"演示"走向"可用"。
+几个容易踩的坑：**DirectML 只在 Windows 上**（依赖 DirectX 12），macOS 的 GPU 加速走的是 Core ML，能调 Apple 神经引擎；**AMD 卡在 Linux 上走 MIGraphX**——旧的 ROCm EP 已在 1.23 版本移除，网上还能搜到大量 ROCm EP 的旧教程，看版本日期再抄；**Android 一栏保留 NNAPI** 是因为它的 EP 仍在官方支持列表里，但 Android 15 起 Google 已在平台层面弃用 NNAPI，新项目优先评估 QNN 或 XNNPACK；**Qualcomm 的旧 SNPE 已被 QNN 取代**。另外 WebGPU / WebNN 是 ORT 近两年的活跃方向，浏览器里跑 transformer 已经从"演示"走向"可用"。
 
 ## 核心机制
 
@@ -87,24 +89,34 @@ ORT 加载模型后先做图级优化，再交给 EP。几个主要手段：
 
 EP 是"把算子执行交出去"的插件接口。主流后端：
 
-- **CUDA EP**：NVIDIA GPU。注意 CUDA 12 支持已在 1.27.0 移除，当前 GPU 包面向 CUDA 13。官方正把 CUDA 运行时从 ORT 核心包里拆出来，做成独立的 CUDA Plugin EP（插件执行后端）分发，第三方不用重编 ORT 就能接入。
+- **CUDA EP**：NVIDIA GPU。1.27.0 起 PyPI 和 NuGet 的默认 GPU 包改用 CUDA 13.0 构建，CUDA 12.x 另有专门的包（要求 12.8 以上），两条线并行维护。官方还在把 CUDA 运行时从核心包里拆出来，作为独立的 CUDA Plugin EP 分发——插件包已开始单独发版，第三方不用重编 ORT 就能接入；QNN 也走了同样的插件化路线，代码放在独立的 onnxruntime-qnn 仓库。
 - **TensorRT EP**：NVIDIA 的高性能推理引擎，比通用 CUDA kernel 更激进，但首次构建有额外开销，适合固定形状的线上服务。
 - **DirectML EP**：Windows 专属，走 DirectX 12，好处是不挑显卡品牌，AMD / Intel 核显也能用。
 - **Core ML EP**：Apple 生态，能利用 Neural Engine。
-- **ROCm EP**：AMD GPU，Linux 为主。
-- **OpenVINO EP**：Intel CPU / GPU / NPU。
-- **WebGPU / WebNN EP**：浏览器与 JS 环境的加速路径。v1.29 起官方宣布 `onnxruntime-web` 弃用 WebGL 和 JSEP，原生 WebGPU EP 是后续推荐方向。
+- **MIGraphX EP**：AMD GPU，Linux 为主，是 ROCm EP 移除后的官方替代。
+- **OpenVINO EP**：Intel CPU / GPU / NPU；另有 oneDNN EP 同样面向 Intel 硬件，适合已绑定 oneDNN 生态的场景。
+- **WebGPU / WebNN EP**：浏览器与 JS 环境的加速路径。v1.29 宣布 `onnxruntime-web` 弃用 WebGL 和 JSEP（JS 侧的 WebGPU 执行路径），JSEP 进入维护模式，只修 bug 和安全问题，移除时间线待定；`onnxruntime-web/webgpu` 构建已直接基于原生 WebGPU EP，新项目按这个入口用。
 
 ### 3. 会话选项
 
 同一模型，会话配置不同，性能可以差出数量级。常用调整点：线程数（`intra_op_num_threads` 管单算子内并行，`inter_op_num_threads` 管算子间并行）、执行模式（顺序 / 并行）、是否开启 profiling。
+
+### 4. 量化与模型格式
+
+图优化是"不改模型"的提速，量化是"改模型表示"的提速，两条路经常一起走：
+
+- **训练后量化**：`onnxruntime.quantization` 直接把 float32 模型转成 int8，分静态、动态两种方式，是 CPU 推理最常用的提速手段。静态量化会在图里插入 QDQ（QuantizeLinear / DequantizeLinear）节点，硬件 EP 识别后能直接执行 int8 计算。
+- **int4 权重量化**：`MatMulNBits` 一类算子面向大模型 GPU 推理，1.30 的 CUDA 构建已默认启用 FP4/INT4 量化 kernel。
+- **Float16 / 混合精度**：官方转换工具把模型转成半精度，GPU 上收益明显。
+
+量化之外还有一个容易被忽略的动作：把图优化后的模型固化为 ORT 格式（`.ort` 文件），启动加载更快，适合移动端和边缘设备。这些步骤不必手工串——微软的 [Olive](https://microsoft.github.io/Olive/) 把量化、图优化、精度转换编排成一条流水线，产出针对目标硬件调好的模型。
 
 ## 一次完整部署路径
 
 把"训练好的 PyTorch 模型部署到 GPU 服务器"串起来看，一共四步：
 
 1. **导出**：`torch.onnx.export` 把模型转成 `model.onnx`，同时声明输入输出名和动态维度。
-2. **安装**：服务器上 `pip install onnxruntime-gpu`（CUDA 13）。
+2. **安装**：服务器上 `pip install onnxruntime-gpu`（默认 CUDA 13 构建）。
 3. **建会话**：`InferenceSession("model.onnx", providers=["CUDAExecutionProvider", "CPUExecutionProvider"])`，第一顺位 CUDA，起不来自动落 CPU。
 4. **推理**：准备输入张量，`sess.run` 拿结果。
 
@@ -118,11 +130,11 @@ EP 是"把算子执行交出去"的插件接口。主流后端：
 # CPU 版
 pip install onnxruntime
 
-# GPU 版（CUDA）
+# GPU 版（默认 CUDA 13 构建；CUDA 12 环境需安装对应的 12.x 包）
 pip install onnxruntime-gpu
 ```
 
-从 1.27.0 起 GPU 包面向 CUDA 13（CUDA 12 支持已移除）。TensorRT、OpenVINO、QNN 等后端的安装形态随版本调整，装之前以官方文档的 [pip 安装页](https://onnxruntime.ai/docs/install/) 为准。
+从 1.27.0 起 PyPI 上的默认 GPU 包面向 CUDA 13.0，CUDA 12.x（12.8+）另有专门的包并行发布。TensorRT、OpenVINO、QNN 等后端的安装形态随版本调整，装之前以官方文档的 [pip 安装页](https://onnxruntime.ai/docs/install/) 为准。
 
 ### 基本推理
 
@@ -205,7 +217,7 @@ from onnxruntime.training.ortmodule import ORTModule
 
 model = ORTModule(torch_model)
 
-optimizer = torch.optim.SGD(model.parameters())
+optimizer = torch.optim.SGD(model.parameters(), lr=0.01)
 for data, target in dataloader:
     optimizer.zero_grad()
     output = model(data)
@@ -218,10 +230,10 @@ for data, target in dataloader:
 
 ## 关于性能：别只看加速比
 
-网上流传的"ResNet-50 快 2-3 倍""BERT 快 1.5-2 倍"这类数字，来源不一、硬件环境不透明，直接抄进文档没有意义。判断 ORT 值不值得用，看三点：
+网上流传的"ResNet-50 快 2-3 倍""BERT 快 1.5-2 倍"这类数字，来源不一、硬件环境不透明，直接抄进文档没有意义。官方文档也没有维护一份集中的 benchmark 表——[性能文档](https://onnxruntime.ai/docs/performance/)给的是方法论：profiling 工具、线程调优、量化、图优化，以及 Olive 端到端流水线。判断 ORT 值不值得用，看三点：
 
-1. **测的是什么**：官方维护 [benchmark 页面](https://onnxruntime.ai/docs/performance/benchmarks.html)，覆盖分类、检测、NLP 等常见模型在 CPU / GPU 上的延迟与吞吐。数字反映的是"图优化 + 特定 EP"组合的结果。
-2. **数字变化反映哪部分系统**：CPU 上提速大多来自图优化和 MLAS 算子库；GPU 上提速主要来自 CUDA / TensorRT EP 的算子实现。
+1. **测的是什么**：延迟还是吞吐，哪个 batch 长度、哪块硬件、哪个 EP 的组合。脱离这些条件的加速比没有意义。
+2. **数字变化反映哪部分系统**：CPU 上提速大多来自图优化和 MLAS 算子库；GPU 上提速主要来自 CUDA / TensorRT EP 的算子实现；浏览器里则看 WebGPU EP 的覆盖度。
 3. **不能推出什么**：这些数字换硬件、换 batch、换模型就不成立了。你自己的模型、自己的机器，必须跑一遍再下结论。
 
 正确的姿势是拿你的模型在 ORT 和框架原生推理之间各跑一次，用 profiling 定位瓶颈，而不是相信某个基准表。
@@ -265,16 +277,16 @@ profile 文件里能看出每个算子的耗时，据此决定是换 EP、开优
 
 **Q: ORT 支持自定义算子吗？**
 
-支持。通过 `register_custom_ops_library` 加载自定义算子库（C/C++ 编写），Python 端也有 `CustomOp` 通道。自定义算子的构建门槛不低，常规模型用不到。
+支持。C/C++ 写的自定义算子库通过 `register_custom_ops_library` 加载；Python 侧的通道是 [onnxruntime-extensions](https://github.com/microsoft/onnxruntime-extensions)，它还顺带覆盖了预处理、后处理的常用算子。自定义算子的构建门槛不低，常规模型用不到。
 
 ## 延伸阅读
 
 - [ONNX Runtime 官方文档](https://onnxruntime.ai/docs/)
 - [ONNX Runtime GitHub](https://github.com/microsoft/onnxruntime)
 - [Execution Providers 说明](https://onnxruntime.ai/docs/execution-providers/)
-- [官方性能基准](https://onnxruntime.ai/docs/performance/benchmarks.html)
+- [官方性能调优文档](https://onnxruntime.ai/docs/performance/)
 - [ONNX Runtime Inference Examples](https://github.com/microsoft/onnxruntime-inference-examples)
 
 ---
 
-*本文基于 GitHub 仓库 [microsoft/onnxruntime](https://github.com/microsoft/onnxruntime) 的官方文档与 README 整理，版本信息以 2026-08 为基准。*
+*本文基于 GitHub 仓库 [microsoft/onnxruntime](https://github.com/microsoft/onnxruntime) 的官方文档与 README 整理，版本与数据以 2026-10 查询为基准。*

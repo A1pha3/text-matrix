@@ -4,649 +4,356 @@ date: "2026-04-06T18:40:00+08:00"
 slug: "openscreen-free-screen-recording-guide"
 github_repo: "siddharthvaddem/openscreen"
 source_key: "gh:siddharthvaddem/openscreen"
-description: "全面介绍 OpenScreen 开源屏幕录制工具，涵盖功能详解、技术架构、安装配置、跨平台注意事项等内容。"
+lastmod: "2026-10-05T00:00:00+08:00"
+description: "对照归档前的最终版本 v1.5.0 拆解 OpenScreen：它拿什么对标每月 29 美元的 Screen Studio，三平台各自怎么装、原生捕获管线差在哪、快捷键和导出参数的真实默认值，以及停更之后该用哪个后继分支。"
 draft: false
 categories: ["技术笔记"]
-tags: ["Electron", "开源工具"]
+tags: ["Electron", "屏幕录制", "开源工具"]
 ---
 
 # OpenScreen：免费开源的屏幕录制与演示制作工具
 
-## 学习目标
+先说清楚一件事：**OpenScreen 已经归档，作者停止维护了。** 最终版本是 2026 年 6 月 6 日的 v1.5.0，仓库在当月中旬被标记为 archived。它留下的位置由两个后继项目接着：README 指向的社区分支 [getopenscreen/openscreen](https://github.com/getopenscreen/openscreen)（由核心贡献者接手，仍在活跃更新），以及作者本人在 v1.5.0 发布说明里推荐的 [webadderallorg/Recordly](https://github.com/webadderallorg/Recordly)。
 
-通过本文，你将全面掌握以下核心能力：
+这不妨碍它值得一篇拆解。归档前的 OpenScreen 冲到近 4 万 star、12 万次下载，证明"录个漂亮的产品演示"这个需求远比 Screen Studio 每月 29 美元的定价大。它的功能、架构和踩过的坑都还在原仓库里，装来用也没问题——只是选型时你需要知道：**现在新装机，第一选择应该先看两个后继项目，除非你需要本文描述的这套确切行为。**
 
-- 深入理解 OpenScreen 的项目定位与设计理念
-- 掌握 OpenScreen 的完整安装与配置流程
-- 学会使用核心录制功能：窗口录制、全屏录制、系统音频
-- 掌握自动/手动缩放效果的配置与自定义
-- 熟练运用注释、裁剪、速度调节等后期编辑功能
-- 理解 PixiJS 和 Electron 在项目中的技术应用
-- 掌握跨平台部署的注意事项
+## 读这篇能做什么
 
----
+- 判断 OpenScreen、getopenscreen/openscreen 分支、Recordly 三者现在该用哪个；
+- 在 macOS、Windows、Linux 上按各自推荐的方式装好，并知道装完要授哪些权限；
+- 用真实的默认快捷键录一条带自动缩放的演示，按画质档和画幅导出；
+- 遇到 Gatekeeper 拦截、Linux 沙盒报错、系统音频录不进、升级后权限失效这四类问题时，知道分别改哪里。
 
-## 1. 项目概述
+## 目录
 
-### 1.1 是什么
-
-**OpenScreen** 是由 [siddharthvaddem](https://github.com/siddharthvaddem) 开发的一个开源屏幕录制与演示制作工具，旨在为用户提供 Screen Studio 的免费替代方案。它专注于录制产品演示和操作指南这两个核心场景，让用户无需支付 $29/月即可创建精美的屏幕录制内容。
-
-### 1.2 核心定位
-
-| 维度 | OpenScreen | Screen Studio |
-|------|------------|--------------|
-| 价格 | 完全免费 | $29/月 |
-| License | MIT | 专有 |
-| 功能复杂度 | 精简核心功能 | 全功能套件 |
-| 目标用户 | 基础演示需求 | 专业创作者 |
-| 水印 | 无 | 无（付费后）|
-
-### 1.3 核心数据
-
-| 指标 | 数值 |
-|------|------|
-| GitHub Stars | 23.2k |
-| GitHub Forks | 1.6k |
-| 贡献者 | 39 位 |
-| 最新版本 | v1.3.0（2026 年 4 月 2 日）|
-| 发布版本数 | 11 个 |
-| License | MIT |
-| 主要语言 | TypeScript 97.7% |
-
-### 1.4 技术标签
-
-```
-electron · open-source · screen-recorder · screen-capture · pixijs
-```
+- [一、项目现状：归档与两个后继](#一项目现状归档与两个后继)
+- [二、它做什么，不做什么](#二它做什么不做什么)
+- [三、核心功能](#三核心功能)
+- [四、安装：三平台各自的推荐路径](#四安装三平台各自的推荐路径)
+- [五、录制、编辑与导出](#五录制编辑与导出)
+- [六、平台差异：一张表讲完](#六平台差异一张表讲完)
+- [七、常见问题排查](#七常见问题排查)
+- [八、开发者指南](#八开发者指南)
+- [九、与 Screen Studio、OBS 怎么选](#九与-screen-studioobs-怎么选)
+- [自测题](#自测题)
+- [练习](#练习)
+- [进阶路径](#进阶路径)
+- [事实核验与数据口径](#事实核验与数据口径)
 
 ---
 
-## 2. 核心功能详解
+## 一、项目现状：归档与两个后继
 
-### 2.1 录制模式
+OpenScreen 是 siddharthvaddem 在 2025 年 10 月建的个人项目，九个月后以 v1.5.0 收尾。作者在最终版本的发布说明里交代了缘由：这本是帮独立开发者做演示的业余项目，最后拿到 12 万次下载、近 4 万 star，"该做的都做完了"，所以主动结束。
 
-OpenScreen 支持多种录制模式，满足不同场景需求：
+截至本文核对日（2026-10-05），原仓库的状态：
 
-**窗口录制**：只录制特定应用程序窗口，避免捕获敏感内容或桌面杂乱。适合录制软件教程、Demo 演示等场景。
+| 指标 | 数值 | 来源 |
+|------|------|------|
+| Stars | 39,941 | GitHub API |
+| Forks | 3,149 | GitHub API |
+| 贡献者 | 99 位（不含匿名） | GitHub API 分页统计 |
+| Release 数 | 13 个，最新 v1.5.0（2026-06-06） | GitHub API |
+| 仓库状态 | **archived**，最后推送 2026-06-17 | GitHub API |
+| License | MIT | GitHub API / LICENSE |
+| 主要语言 | TypeScript 约 82%，C++ 约 9% | GitHub API languages |
 
-**全屏录制**：录制整个屏幕内容。适合录制需要展示多窗口协作、快速切换等操作的场景。
+两个后继的去向不同：
 
-### 2.2 音频录制
+- **[getopenscreen/openscreen](https://github.com/getopenscreen/openscreen)**：原 README 顶部指向的"社区驱动分支"，由核心贡献者 EtienneLescot（原仓库第二大贡献者）牵头。归档后仍在更新，MIT 协议，规模约 3,600 star。想继续用 OpenScreen 这套东西的，从这里拿。
+- **[webadderallorg/Recordly](https://github.com/webadderallorg/Recordly)**：作者在 v1.5.0 说明里点名推荐的后继，定位是"不需要剪辑技巧也能出成品演示视频"，Mac/Windows/Linux 全平台，归档时已有约 3.3 万 star、如今仍在推送。它是独立实现，不是 OpenScreen 的 fork。
 
-| 音频源 | macOS | Windows | Linux |
-|---------|-------|---------|--------|
-| 麦克风 | ✅ 支持 | ✅ 支持 | ✅ 支持 |
-| 系统音频 | ✅ macOS 13+ | ✅ 支持 | ⚠️ 需 PipeWire |
-| 系统音频 (macOS 12-) | ❌ 不支持 | - | - |
+原仓库的 issue 区还有人，但归档仓库不会有人修——发现 bug 想报，去分支仓库。
 
-**macOS 音频限制说明**：
-- macOS 13+：支持系统音频录制，14.2+ 版本会提示授权音频捕获
-- macOS 12 及以下：不支持系统音频录制，麦克风仍可正常使用
+## 二、它做什么，不做什么
 
-### 2.3 缩放效果
+Screen Studio 把"录屏出精美演示"做成了订阅制产品，效果好但每月 29 美元。OpenScreen 的目标是这个场景里大多数人真正需要的那部分：录产品 demo、操作走查，发布到 X、Reddit 或 YouTube 之前自动把鼠标移动、缩放、背景都处理好。README 说得很直白：它不提供 Screen Studio 的每一个功能，但覆盖大部分核心能力。
 
-缩放是 OpenScreen 与普通屏幕录制工具的核心差异化功能，能够让演示更加流畅和专业：
+具体而言，它管录、管剪、管导出这一整条线：
 
-**自动缩放**：
-- 根据鼠标活动或时间自动触发缩放
-- 可调节缩放深度级别（Zoom Depth）
-- 可自定义缩放持续时间
-- 可设置缩放位置（居中、自定义坐标）
+- 录制：指定窗口或整屏，麦克风与系统音频，摄像头画中画；
+- 后期：自动/手动缩放、光标美化、文字与箭头注释、裁剪修剪、逐段变速；
+- 导出：MP4 或 GIF，八种画幅，画质三档。
 
-**手动缩放**：
-- 在录制过程中手动触发缩放
-- 精确控制缩放时机和位置
-- 适合需要强调特定内容的场景
+它不管的事也值得写明白，免得装完才发现：
 
-**运动模糊**：
-- 为平移和缩放效果添加运动模糊
-- 使画面过渡更加平滑自然
-- 显著提升专业感
+- **不直播**。推流请用 OBS；
+- **不是通用剪辑器**。时间轴只有裁剪、修剪、逐段速度三样，复杂剪辑去 Premiere 或 Final Cut；
+- **不是生产级软件**。作者本人在 README 的警告框里写的是"side project that blew up; not production grade and you'll hit bugs"——一个业余项目意外走红，你会遇到 bug。归档之后这句话只会更成立。
 
-### 2.4 背景设置
+## 三、核心功能
 
-录制时可选择多种背景样式：
+下面每一项都对照过归档时 main 分支的 README 与源码，不是宣传页转述。
 
-| 背景类型 | 说明 | 适用场景 |
-|----------|------|----------|
-| 壁纸 | 使用系统壁纸或自定义图片 | 保持品牌一致性 |
-| 纯色 | 单色背景 | 简洁演示 |
-| 渐变 | 两种颜色的渐变过渡 | 现代感设计 |
-| 自定义 | 上传自定义背景图片 | 品牌宣传 |
+**录制**：窗口录制（只抓目标应用，桌面杂物和敏感窗口不进画面）或全屏录制；音频可选麦克风、系统音频或两者；摄像头以画中画叠加，可拖位置、可镜像、可选形状遮罩（v1.4.0 起支持）。录制可暂停恢复，开始前有倒计时。
 
-### 2.5 注释功能
+**自动缩放**：这是它和普通录屏软件拉开差距的地方。自动模式下缩放跟随光标移动触发，深度、时长、缓动曲线、聚焦位置（像素级坐标）都可调；手动模式在时间轴上逐个放缩放点。相机动画在 v1.5.0 重做过，支持自动聚焦跟踪光标。
 
-录制或编辑时可添加多种注释元素：
+**光标处理**：v1.5.0 的招牌更新。自定义光标大小与主题、点击动效，录制完成后还能对光标路径做平滑。注意这条只在 macOS 和 Windows 上完整可用，Linux 只捕获光标位置（原因见第六节）。
 
-- **文字注释**：添加说明文字、标题、步骤编号
-- **箭头指示**：指向特定区域或元素
-- **图片水印**：添加 Logo、品牌标识
+**自动字幕**：给配音生成字幕，用 transformers.js（`@xenova/transformers`）在设备本地跑语音识别，不上传、可离线。
 
-### 2.6 后期编辑
+**注释**：文字、箭头、图片三类，文字带动画预设；v1.5.0 加了注释 Tab 循环切换。
 
-OpenScreen 提供完整的后期编辑能力：
+**时间轴**：裁剪、修剪、逐段变速（v1.4.0 起支持自定义速度值）；吸附参考线和音频波形辅助对齐；v1.4.0 起可用方向键逐帧移动播放头。v1.4.0 引入的模糊区域功能，在 v1.5.0 中已标记弃用。
 
-**裁剪**：裁剪视频的任意区域，可用于隐藏敏感信息或调整画面构图。
+**背景**：壁纸、纯色、渐变，或上传自己的图。
 
-**片段修剪**：删除不需要的片段，精简内容。
+**导出**：MP4 或 GIF；画幅八种——16:9、9:16、1:1、4:3、4:5、16:10、10:16、native；画质三档——原画（source）、medium（短边 720）、high（短边 1080），码率按分辨率和画质档自动计算。这些参数来自 `src/lib/exporter/mp4ExportSettings.ts` 和 `src/utils/aspectRatioUtils.ts`。
 
-**速度调节**：调整不同片段的播放速度，可实现快进、慢动作等效果。
+**界面语言**：13 种，含简体与繁体中文，语言文件在 `src/i18n/locales/` 下可查。
 
-### 2.7 导出选项
+## 四、安装：三平台各自的推荐路径
 
-支持多种输出配置：
+安装包都在 [GitHub Releases](https://github.com/siddharthvaddem/openscreen/releases) 页，但三个平台各有比手动下载更省事的方式。
 
-| 配置项 | 选项 |
-|--------|------|
-| 宽高比 | 16:9、4:3、1:1、9:16 等 |
-| 分辨率 | 720p、1080p、4K 等 |
-| 格式 | MP4（H.264/H.265）|
-
----
-
-## 3. 技术架构深度解析
-
-### 3.1 技术栈概览
-
-```
-┌─────────────────────────────────────────────────────────────┐
-│                      应用层 (React + TypeScript)                    │
-├─────────────────────────────────────────────────────────────┤
-│                      渲染引擎 (PixiJS)                              │
-├─────────────────────────────────────────────────────────────┤
-│                      Electron 主进程                              │
-├─────────────────┬─────────────────┬─────────────────────────┤
-│   屏幕捕获模块    │   音频处理模块    │      文件系统模块         │
-│ (desktopCapturer)│ (Web Audio API) │    (Node.js fs)       │
-└─────────────────┴─────────────────┴─────────────────────────┘
-```
-
-### 3.2 Electron 架构
-
-OpenScreen 基于 Electron 构建，利用其两大核心能力：
-
-**desktopCapturer API**：这是 Electron 提供的屏幕捕获接口，OpenScreen 使用它来枚举可用屏幕和窗口，并获取媒体流。
-
-```javascript
-const { desktopCapturer } = require('electron');
-
-const sources = await desktopCapturer.getSources({
-  types: ['window', 'screen'],
-  thumbnailSize: { width: 320, height: 180 }
-});
-```
-
-**主进程/渲染进程分离**：Electron 的主进程处理系统级操作（文件读写、系统通知），渲染进程使用 React 构建用户界面。
-
-### 3.3 PixiJS 渲染引擎
-
-PixiJS 是一个高性能的 2D 渲染引擎，OpenScreen 使用它来实现流畅的缩放和动画效果：
-
-- **硬件加速**：PixiJS 自动使用 WebGL 进行硬件加速渲染
-- **平滑过渡**：运动模糊效果由 PixiJS 的滤镜系统实现
-- **响应式布局**：支持不同分辨率和宽高比的导出设置
-
-### 3.4 项目目录结构
-
-```
-openscreen/
-├── .github/           # GitHub Actions 配置
-├── electron/            # Electron 主进程代码
-├── icons/              # 应用图标资源
-├── public/             # 静态资源
-├── scripts/            # 构建和脚本
-├── src/                # React 渲染进程源码
-│   ├── components/    # React 组件
-│   ├── hooks/          # 自定义 Hooks
-│   ├── stores/         # 状态管理
-│   └── utils/          # 工具函数
-├── tests/              # 测试文件
-├── package.json
-├── vite.config.ts
-└── tsconfig.json
-```
-
----
-
-## 4. 安装与配置
-
-### 4.1 下载安装包
-
-从 GitHub Releases 页面下载对应平台的最新安装包：
-
-| 平台 | 安装包格式 | 下载地址 |
-|------|----------|----------|
-| macOS | .dmg / .zip | Releases 页面 |
-| Windows | .exe / .msi | Releases 页面 |
-| Linux | .AppImage | Releases 页面 |
-
-### 4.2 macOS 安装
-
-**标准安装**：
-1. 下载 .dmg 安装包
-2. 双击打开，将 OpenScreen.app 拖入应用程序文件夹
-
-**Gatekeeper 绕过**：
-如果 macOS Gatekeeper 阻止了应用运行，执行以下命令：
+### macOS：用 Homebrew
 
 ```bash
-xattr -rd com.apple.quarantine /Applications/Openscreen.app
+brew install --cask siddharthvaddem/openscreen/openscreen
 ```
 
-**必要权限授予**：
-1. 进入「系统设置 > 隐私与安全性」
-2. 授予「屏幕录制」权限
-3. 授予「辅助功能」权限（用于控制其他应用窗口）
+brew 会按芯片（Apple Silicon 或 Intel）自动选构建，并且校验公证签名，Gatekeeper 不会拦。后续升级和卸载：
 
-### 4.3 Linux 安装
-
-**AppImage 方式**：
 ```bash
-# 下载 AppImage 文件
+brew upgrade --cask openscreen
+brew uninstall --cask openscreen   # 加 --zap 连应用数据一起清
+```
+
+偏好手动安装的，从 Releases 下载 `.dmg` 拖进应用程序文件夹。手动装绕不开 Gatekeeper 的处理办法见[第七节](#七常见问题排查)。
+
+### Windows：用 winget
+
+```bash
+winget install SiddharthVaddem.OpenScreen
+winget upgrade SiddharthVaddem.OpenScreen
+winget uninstall SiddharthVaddem.OpenScreen
+```
+
+不想用包管理器就从 Releases 下 `.exe` 安装包。
+
+### Linux：按发行版选包
+
+每个版本发布四种包：
+
+```bash
+# Debian / Ubuntu / Pop!_OS
+sudo apt install ./Openscreen-Linux-latest.deb
+
+# Arch / Manjaro
+sudo pacman -U Openscreen-Linux-latest.pacman
+
+# 任意发行版
 chmod +x Openscreen-Linux-*.AppImage
 ./Openscreen-Linux-*.AppImage
 ```
 
-**沙盒错误处理**：
-如果应用因沙盒错误无法启动，使用 `--no-sandbox` 参数：
+NixOS / Nix 用户可以不安装直接跑，或装进用户配置：
 
 ```bash
-./Openscreen-Linux-*.AppImage --no-sandbox
+nix run github:siddharthvaddem/openscreen
+nix profile install github:siddharthvaddem/openscreen
 ```
 
-**音频支持说明**：
-- Ubuntu 22.04+、Fedora 34+：默认使用 PipeWire，支持系统音频
-- 旧版 PulseAudio 系统：可能不支持系统音频录制，麦克风通常可用
+仓库还提供 NixOS 系统级 flake module（`openscreen.nixosModules.default`）和 Home Manager module（`openscreen.homeManagerModules.default`），开关都是 `programs.openscreen.enable = true;`。
 
-### 4.4 Windows 安装
+### 装完必做：授权限
 
-Windows 版本开箱即用，无需额外配置。安装程序会自动处理所有依赖。
+录屏工具不授权就录不了，这一步省不掉：
 
----
+- **macOS**：「系统设置 > 隐私与安全性」里授予**屏幕录制**和**辅助功能**两项。macOS 14.2+ 首次录系统音频时会再弹一次音频捕获授权。
+- **Windows**：开箱即用，无需额外授权。
+- **Linux**：视桌面环境可能需要授予屏幕录制权限。
 
-## 5. 使用流程详解
+授权完成后启动应用，录 10 秒测试片段并回放，确认画面与声音都在，安装才算完成。
 
-### 5.1 首次设置
+## 五、录制、编辑与导出
 
-首次启动 OpenScreen 时，需要完成以下设置：
+### 录制
 
-1. **选择录制来源**：在欢迎界面选择要录制的屏幕或窗口
-2. **配置音频**：选择是否录制系统音频和麦克风
-3. **设置背景**：选择录制时使用的背景样式
-4. **测试录制**：进行简短测试确保一切正常
+首次使用在欢迎界面选定屏幕/窗口来源和音频配置，然后开始录制。录制中可以暂停恢复，缩放点随自动模式或快捷键加入。停止后进入时间轴编辑器。
 
-### 5.2 录制操作流程
+### 编辑
 
-```
-开始录制 → 添加缩放标记 → 添加注释 → 结束录制 → 后期编辑 → 导出
-```
+时间轴上做四类事：裁剪画面区域（藏掉敏感信息或改构图）、修剪片段、逐段调速度、放缩放点和注释。吸附参考线和音频波形让修剪能对准节奏。界面改动会实时反映在预览里。
 
-**开始录制**：
-- 点击红色录制按钮或使用快捷键
-- 倒计时 3 秒后开始（可配置）
+### 导出
 
-**录制过程中**：
-- 使用快捷键触发缩放效果
-- 随时添加注释和标记
-- 监控录制时长和文件大小
+导出对话框里选三样：格式（MP4/GIF）、画幅（八种）、画质（原画/medium/high）。没有 4K 档——最高就是原画。GIF 走单独的导出管线（`src/lib/exporter/gifExporter.ts`），适合嵌文档和 README 的短循环演示。
 
-**结束录制**：
-- 点击停止按钮或使用快捷键
-- 自动进入后期编辑界面
+### 快捷键：默认值与自定义
 
-### 5.3 快捷键参考
+快捷键全部可自定义（设置里有 ShortcutsConfigDialog，冲突会提示交换）。默认绑定如下，来自 `src/lib/shortcuts.ts` 的 `DEFAULT_SHORTCUTS`（Ctrl 在 macOS 上即 Cmd）：
 
-| 功能 | 快捷键 |
-|------|--------|
-| 开始/停止录制 | ⌘⇧R（macOS）|
-| 全屏缩放 | ⌘⇧Z |
-| 窗口缩放 | ⌘⇧W |
-| 添加注释 | ⌘⇧A |
+| 动作 | 默认键 | 可自定义 |
+|------|--------|---------|
+| 打开应用（全局） | Ctrl/Cmd + Shift + O | 是 |
+| 添加缩放点 | `Z` | 是 |
+| 添加修剪点 | `T` | 是 |
+| 添加速度点 | `S` | 是 |
+| 添加注释 | `A` | 是 |
+| 添加模糊 | `B` | 是 |
+| 添加关键帧 | `F` | 是 |
+| 删除选中 | Ctrl/Cmd + D | 是 |
+| 播放/暂停 | 空格 | 是 |
 
----
+固定不可改的：撤销 Ctrl/Cmd+Z、重做 Ctrl/Cmd+Shift+Z 或 Ctrl/Cmd+Y、Tab / Shift+Tab 循环切换注释、Delete/退格删除、左右方向键逐帧、Ctrl+滚轮缩放时间轴、Shift+Ctrl+滚轮平移时间轴。
 
-## 6. 跨平台注意事项
+## 六、平台差异：一张表讲完
 
-### 6.1 macOS 特定问题
+编辑器和导出在三平台上完全一致——缩放、背景、运动模糊、裁剪修剪变速、注释、字幕、项目文件、导出、13 种语言都一样。差别全在**捕获**这一层：macOS 和 Windows 走原生管线，Linux 走浏览器管线。这也是仓库里 9% 的 C++ 代码的用处。
 
-**隐私权限**：
-- 屏幕录制权限必须在「系统设置」中单独授予
-- 辅助功能权限用于窗口级别的控制
+| 能力 | macOS | Windows | Linux |
+|------|-------|---------|-------|
+| 捕获管线 | ScreenCaptureKit（原生） | Windows Graphics Capture（原生） | 浏览器管线 |
+| 窗口级干净捕获 | 支持 | 支持 | 走浏览器管线实现 |
+| 光标捕获 | 完整（形状、点击、主题） | 完整（形状、点击、主题） | 仅位置（供自动缩放用） |
+| 摄像头 | 原生捕获 | 原生捕获 | 走浏览器，仍可画中画 |
+| 系统音频 | macOS 13+；14.2+ 需授权 | 开箱即用 | 需 PipeWire |
 
-**音频录制限制**：
-- macOS 13 以下版本不支持系统音频捕获
-- 建议使用外接麦克风录制配音
+系统音频在 Linux 上的具体边界：Ubuntu 22.04+、Fedora 34+ 默认就是 PipeWire，直接可用；老的纯 PulseAudio 环境可能录不进系统音频，麦克风通常不受影响。
 
-### 6.2 Linux 特定问题
+## 七、常见问题排查
 
-**PipeWire 要求**：
-- 较新的发行版（Ubuntu 22.04+、Fedora 34+）默认包含 PipeWire
-- 旧版系统可能需要手动安装 PipeWire
-
-**桌面环境兼容性**：
-- GNOME、KDE、XFCE 等主流桌面环境均可正常运行
-- 部分极简桌面环境可能存在兼容性问题
-
-### 6.3 Windows 特定问题
-
-Windows 版本无已知限制，所有功能均可正常使用。
-
----
-
-## 7. 开发者指南
-
-### 7.1 本地开发环境搭建
-
-```bash
-# 克隆仓库
-git clone https://github.com/siddharthvaddem/openscreen.git
-cd openscreen
-
-# 安装依赖
-npm install
-
-# 启动开发服务器
-npm run dev
-```
-
-### 7.2 技术规范
-
-**代码风格**：使用 Biome 进行代码格式化和 Lint 检查：
-
-```bash
-# 运行检查
-npm run lint
-
-# 自动修复
-npm run lint:fix
-```
-
-**提交规范**：
-- 提交前自动运行 pre-commit hook
-- 使用 Biome 进行代码检查
-
-### 7.3 构建发布包
-
-```bash
-# 构建 macOS
-npm run build:mac
-
-# 构建 Windows
-npm run build:win
-
-# 构建 Linux
-npm run build:linux
-
-# 构建所有平台
-npm run build:all
-```
-
-### 7.4 贡献指南
-
-项目欢迎社区贡献！贡献流程：
-
-1. 查看 open issues 和 project roadmap 了解当前开发方向
-2. Fork 仓库并创建功能分支
-3. 进行开发并确保通过所有测试
-4. 提交 Pull Request
-5. 等待代码审查和合并
-
----
-
-## 8. 与类似项目对比
-
-### 8.1 Screen Studio
-
-| 特性 | OpenScreen | Screen Studio |
-|------|-----------|--------------|
-| 价格 | 免费 | $29/月 |
-| License | MIT | 专有 |
-| 缩放效果 | ✅ 支持 | ✅ 支持 |
-| 运动模糊 | ✅ 支持 | ✅ 支持 |
-| 注释功能 | ✅ 支持 | ✅ 支持 |
-| 高级编辑 | 基础 | 完整套件 |
-
-### 8.2 OBS Studio
-
-| 特性 | OpenScreen | OBS Studio |
-|------|-----------|------------|
-| 定位 | 演示录制 | 专业直播/录制 |
-| 学习曲线 | 低 | 高 |
-| 录制目标 | 应用窗口/全屏 | 任意内容 |
-| 缩放效果 | 内置 | 需插件/脚本 |
-| 导出格式 | MP4 | 多种格式 |
-
----
-
-## 9. 常见问题
-
-### Q: macOS 显示"应用已损坏"怎么办？
-
-A: 这是 Gatekeeper 安全机制导致的。执行以下命令即可：
+**macOS 提示"应用已损坏"或被 Gatekeeper 拦截**（手动安装才有）。先在「系统设置 > 隐私与安全性」里给终端授予**完全磁盘访问权限**，再执行：
 
 ```bash
 xattr -rd com.apple.quarantine /Applications/Openscreen.app
 ```
 
-### Q: 录制时听不到系统音频？
+然后到「系统设置 > 隐私与安全性」授予屏幕录制与辅助功能权限。用 brew 装的不需要这一步——签名已公证。
 
-A: 检查以下几点：
+**升级后权限失效，屏幕录制/辅助功能勾了还是录不了**。这是跨版本升级的已知问题：先卸载旧版，到「系统设置 > 隐私与安全性」里把 OpenScreen 的既有条目删掉（屏幕录制和辅助功能两处都删），重新安装，再按提示重新授权。
 
-1. 确认 macOS 版本是否在 13 以上
-2. 在「系统设置 > 隐私与安全性」中检查屏幕录制权限
-3. 某些应用（如 Chrome）可能需要单独授权音频捕获
-
-### Q: Linux 版本无法启动？
-
-A: 尝试使用 `--no-sandbox` 参数运行：
+**Linux 启动报沙盒错误**：
 
 ```bash
 ./Openscreen-Linux-*.AppImage --no-sandbox
 ```
 
-### Q: 如何获得技术支持和反馈问题？
+**录制时听不到系统音频**。按平台查：macOS 确认版本 13+，并检查屏幕录制权限；某些应用（如 Chrome）需要单独授权音频捕获；Linux 确认 PipeWire 在运行（`pactl info` 看输出里的服务端名称）。
 
-A: 可以通过以下渠道：
+**归档仓库发现 bug 怎么办**。原仓库不再受理修复，去 [getopenscreen/openscreen](https://github.com/getopenscreen/openscreen) 开 issue；Recordly 的问题去它自己的仓库。
 
-- GitHub Issues：报告 Bug 和功能请求
-- Discord：加入社区讨论
-- GitHub Discussions：提出问题和分享用法
+## 八、开发者指南
 
----
+环境要求钉得比较死：Node 22.22.1、npm 10.9.4（`package.json` 的 `engines` 字段）。
 
-## 10. 总结
+```bash
+git clone https://github.com/siddharthvaddem/openscreen.git
+cd openscreen
+npm install
+npm run dev        # vite 开发服务器
+```
 
-OpenScreen 是一款专为演示场景设计的屏幕录制工具，它以开源免费的方式提供了 Screen Studio 的核心功能。对于需要创建产品演示、操作教程的创作者来说，OpenScreen 是一个极具性价比的选择。
+构建与检查命令，全部来自 `package.json` 的 `scripts`：
 
-**核心优势回顾**：
+| 命令 | 做什么 |
+|------|--------|
+| `npm run build:mac` | 先编译 ScreenCaptureKit 原生 helper，再 `tsc && vite build && electron-builder --mac` |
+| `npm run build:win` | 先编译 WGC helper，再构建 Windows 安装包 |
+| `npm run build:linux` | 一次产出 AppImage、deb、pacman 三种包 |
+| `npm run lint` / `lint:fix` | Biome 检查 / 自动修复 |
+| `npm run test` | vitest 单元测试 |
+| `npm run test:e2e` | Playwright 端到端测试 |
 
-- 完全免费，无隐藏收费或水印
-- MIT License，可自由使用和修改
-- 专注于演示场景，功能精简但实用
-- 跨平台支持（macOS、Windows、Linux）
-- 开源社区驱动，持续迭代
+注意 macOS 和 Windows 的构建脚本会先跑原生 helper 编译（`scripts/build-macos-screencapturekit-helper.mjs`、`scripts/build-windows-wgc-helper.mjs`），这正是第六节原生捕获管线的来源；Linux 构建不需要这一步。
 
-**适用场景**：
+代码风格由 Biome 管（`biome.json`），提交时 husky + lint-staged 自动跑检查。仓库还有 `CONTRIBUTING.md` 和 561 个文件规模的完整工程配置（vitest 双配置、Playwright、i18n 一致性检查 `npm run i18n:check`）。
 
-- 产品演示录制
-- 软件操作教程
-- Bug 复现录制
-- 在线演讲录制
-- 客户演示 Demo
+最后再提醒一次：**原仓库已归档，向它提 PR 不会再有人合并。** 想参与开发，去 getopenscreen/openscreen 分支仓库。
 
-**不适用的场景**：
+## 九、与 Screen Studio、OBS 怎么选
 
-- 直播推流（建议使用 OBS Studio）
-- 高级视频编辑（建议使用 Premiere、Final Cut）
-- 多机位录制
+三个工具其实不在同一赛道，选型看你要什么：
 
-随着远程办公和在线内容创作的普及，屏幕录制工具的需求日益增长。OpenScreen 以其简洁实用的设计和开源社区的力量，正在成为这一领域的的重要选择。
+- **要省心出成品、预算充足**：Screen Studio（每月 29 美元，专有软件）。OpenScreen 官方口径就承认自己不是它的完整克隆——功能覆盖的是"大多数人需要的核心部分"。
+- **要免费、可白嫖商用、能自己改**：OpenScreen 或其分支。MIT 协议对个人和商业用途都免费，无水印、无付费档（README 原话："no paid tiers, premium features, upsells"）。归档后选 getopenscreen/openscreen 分支拿持续维护。
+- **要直播推流、任意源录制**：OBS Studio。学习曲线陡，缩放效果要靠插件或脚本自己搭，但通用性和直播生态无可替代。
 
----
-
-**附录：相关资源**
-
-- GitHub 仓库：https://github.com/siddharthvaddem/openscreen
-- 应用官网：https://openscreen.vercel.app
-- 最新版本：v1.3.0
-- Discord 社区：https://discord.gg/yAQQhRaEeg
-- DeepWiki 文档：https://deepwiki.com/siddharthvaddem/openscreen
-
----
+一句话版本：**录 demo 给人看，用 OpenScreen 这一支；直播，用 OBS；不差钱要最 polish 的效果，用 Screen Studio。**
 
 ## 自测题
 
-### 问题 1：OpenScreen 的核心定位是什么？
+**1. OpenScreen 现在还能用吗？新装机该怎么选？**
+
 <details>
-<summary>查看参考答案</summary>
+<summary>参考答案</summary>
 
-OpenScreen 是一个开源屏幕录制与演示制作工具，旨在为用户提供 Screen Studio 的免费替代方案。它专注于录制产品演示和操作指南这两个核心场景，让用户无需支付 $29/月即可创建精美的屏幕录制内容。
-
-核心特点：
-- 完全免费，MIT License
-- 支持窗口录制、全屏录制、系统音频
-- 内置缩放效果、运动模糊、注释功能
-- 跨平台支持（macOS、Windows、Linux）
-
+能用。归档只是停止维护，v1.5.0 的安装包和全部功能都在。但新装机优先看两个后继：想继续 OpenScreen 这套体验用 getopenscreen/openscreen 分支；要"免剪辑出成品"的独立实现用 Recordly。只有在需要本文描述的确切行为时才装原版。
 </details>
 
-### 问题 2：如何在 macOS 上安装和配置 OpenScreen？
+**2. macOS 上为什么推荐 brew 而不是手动下 dmg？**
+
 <details>
-<summary>查看参考答案</summary>
+<summary>参考答案</summary>
 
-macOS 安装步骤：
-1. 下载 .dmg 安装包
-2. 双击打开，将 OpenScreen.app 拖入应用程序文件夹
-3. 如果 macOS Gatekeeper 阻止了应用运行，执行：`xattr -rd com.apple.quarantine /Applications/Openscreen.app`
-4. 进入「系统设置 > 隐私与安全性」，授予「屏幕录制」权限和「辅助功能」权限
-5. macOS 13+ 支持系统音频录制，14.2+ 版本会提示授权音频捕获
-
+brew cask 按芯片自动选构建，且校验公证签名，Gatekeeper 不拦截；手动装的 dmg 没过公证校验时需要先给终端完全磁盘访问权限，再用 `xattr` 命令移除隔离属性，步骤多且容易漏。
 </details>
 
-### 问题 3：OpenScreen 的技术架构是什么？
+**3. 同样录系统音频，三个平台的门槛分别是什么？**
+
 <details>
-<summary>查看参考答案</summary>
+<summary>参考答案</summary>
 
-OpenScreen 基于 Electron 构建，技术栈包括：
-- **应用层**：React + TypeScript
-- **渲染引擎**：PixiJS（高性能 2D 渲染）
-- **Electron 主进程**：处理系统级操作
-- **屏幕捕获**：desktopCapturer API
-- **音频处理**：Web Audio API
-- **文件系统**：Node.js fs
-
-项目目录结构清晰，使用 Vite 构建，Biome 进行代码格式化。
-
+macOS 要求 13+（14.2+ 会弹音频捕获授权，12 及以下录不了系统音频）；Windows 开箱即用；Linux 依赖 PipeWire（Ubuntu 22.04+、Fedora 34+ 默认有，老的纯 PulseAudio 环境可能不行）。
 </details>
 
-### 问题 4：如何解决 Linux 版本无法启动的问题？
+**4. 为什么光标主题和点击动效在 Linux 上用不了？**
+
 <details>
-<summary>查看参考答案</summary>
+<summary>参考答案</summary>
 
-Linux 版本无法启动的解决方案：
-1. 使用 `--no-sandbox` 参数运行：`./Openscreen-Linux-*.AppImage --no-sandbox`
-2. 检查是否使用 PipeWire（Ubuntu 22.04+、Fedora 34+ 默认包含）
-3. 旧版 PulseAudio 系统可能不支持系统音频录制，但麦克风通常可用
-4. 确保 AppImage 文件有执行权限：`chmod +x Openscreen-Linux-*.AppImage`
-
+macOS 和 Windows 走原生捕获管线，抓得到完整光标信息（形状、类型、点击）；Linux 走浏览器管线，只有光标位置——够自动缩放用，但撑不起主题和点击动效。
 </details>
 
-### 问题 5：OpenScreen 与 OBS Studio 的区别是什么？
+**5. 导出时能选 4K 吗？画质怎么算？**
+
 <details>
-<summary>查看参考答案</summary>
+<summary>参考答案</summary>
 
-OpenScreen 与 OBS Studio 的定位区别：
-- **OpenScreen**：专为演示录制设计，学习曲线低，内置缩放效果，适合应用窗口/全屏录制
-- **OBS Studio**：专业直播/录制工具，学习曲线高，支持任意内容录制，缩放效果需插件/脚本
-
-选择建议：
-- 如果需要快速录制产品演示或操作教程，选择 OpenScreen
-- 如果需要直播推流或高级视频编辑，选择 OBS Studio
-
+不能。画质三档：原画（source，跟随录制分辨率）、medium（短边 720）、high（短边 1080），码率按分辨率与画质档自动计算，实现在 `src/lib/exporter/mp4ExportSettings.ts`。想要高分辨率成片，录制源本身得够大，再选原画导出。
 </details>
-
----
 
 ## 练习
 
-### 练习 1：录制产品演示视频
-**目标**：使用 OpenScreen 录制一个产品演示视频
+**练习 1：录一条带自动缩放的产品演示**
 
-**步骤**：
-1. 下载并安装 OpenScreen
-2. 配置录制设置（窗口录制、系统音频+麦克风）
-3. 录制一个 2-3 分钟的产品功能演示
-4. 添加缩放效果强调关键功能
-5. 添加文字注释说明操作步骤
-6. 导出为 1080p MP4 格式
+1. 按第四节装好并授完权限；
+2. 用窗口录制 + 麦克风录一段 2 分钟的功能走查；
+3. 在时间轴加至少两个自动缩放点，一个文字注释；
+4. 按 16:9、high 档导出 MP4。
 
-**验证标准**：
-- 视频画面清晰，音频同步
-- 缩放效果流畅，突出关键内容
-- 注释准确，易于理解
+验收标准：回放时缩放跟随操作焦点、无跳帧；导出文件短边为 1080；在播放器和网页里各放一遍，画质与声音正常。
 
----
+**练习 2：不安装，先试用（Linux/Nix）**
 
-### 练习 2：配置自定义背景
-**目标**：为录制视频配置品牌化背景
+```bash
+nix run github:siddharthvaddem/openscreen
+```
 
-**步骤**：
-1. 准备一张品牌背景图片（尺寸适配 16:9）
-2. 在 OpenScreen 中选择"自定义"背景类型
-3. 上传背景图片
-4. 录制测试视频，验证背景效果
-5. 调整背景亮度和模糊度（如果有此功能）
+验收标准：应用窗口正常打开，能完成一次 10 秒的窗口录制并回放；退出后系统里没有残留安装项。
 
-**验证标准**：
-- 背景图片正确显示
-- 录制内容在背景上清晰可见
-- 品牌形象一致
+**练习 3：跑通开发环境**
 
----
+1. 克隆仓库，确认 Node 版本是 22.22.1；
+2. `npm install && npm run dev`；
+3. 跑 `npm run lint` 和 `npm run test`。
 
-### 练习 3：从源码构建 OpenScreen
-**目标**：从 GitHub 源码构建 OpenScreen
-
-**步骤**：
-1. 克隆仓库：`git clone https://github.com/siddharthvaddem/openscreen.git`
-2. 安装依赖：`npm install`
-3. 启动开发服务器：`npm run dev`
-4. 尝试构建一个平台的安装包：`npm run build:mac` 或 `npm run build:win`
-5. 验证构建结果
-
-**验证标准**：
-- 开发服务器成功启动
-- 构建过程无错误
-- 生成的安装包可以正常安装和运行
-
----
+验收标准：开发服务器正常启动；lint 无报错；vitest 全绿。
 
 ## 进阶路径
 
-如果你想深入掌握 OpenScreen 并基于它进行定制或贡献，建议按以下路径学习：
+想基于 OpenScreen 二次开发或读懂它的实现，按依赖顺序读：
 
-1. **理解 Electron 架构**：深入学习 Electron 的主进程/渲染进程模型、desktopCapturer API、IPC 通信机制
-2. **掌握 PixiJS**：学习 PixiJS 的渲染原理、滤镜系统、动画实现，理解如何实现平滑的缩放和运动模糊效果
-3. **研究项目源码**：阅读 OpenScreen 的源码，理解状态管理、组件设计、构建配置
-4. **定制功能**：尝试添加新功能，如新的注释类型、导出格式、音频处理选项
-5. **优化性能**：研究如何优化录制性能、减少内存占用、提高导出速度
-6. **贡献开源**：参与 OpenScreen 开源项目，提交 PR，改进文档或功能
-7. **跨平台适配**：研究如何解决 macOS、Windows、Linux 的兼容性问题，特别是系统音频录制、权限管理、打包分发
+1. **捕获层**：`electron/` 与 `src/native/`，外加 `scripts/build-macos-screencapturekit-helper.mjs`（ScreenCaptureKit helper 的编译入口）——三平台捕获差异的根源都在这里；
+2. **渲染层**：`src/` 下基于 pixi.js 8 的场景与滤镜（运动模糊、背景、光标叠加），动画调度用了 gsap；
+3. **导出管线**：`src/lib/exporter/`，MP4 与 GIF 双管线、逐帧渲染器、流式解码，配了完整的单元测试，是全仓库最值得精读的目录；
+4. **状态与快捷键**：`src/contexts/` 与 `src/lib/shortcuts.ts`；
+5. **工程化**：vitest 单元与浏览器双测试配置、Playwright e2e、Biome、husky、i18n 一致性检查——个人项目里少见的完整工程配置。
 
----
+改完代码想让它有人用：原仓库不接受贡献，发布到自己的 fork 或给 getopenscreen/openscreen 提 PR。
 
-## 资料口径说明
+## 事实核验与数据口径
 
-本文档基于以下来源编写，存在相应局限性：
-
-1. **信息来源**：主要基于 OpenScreen GitHub 仓库（https://github.com/siddharthvaddem/openscreen）和官方文档，部分信息可能因项目快速迭代而过时
-2. **版本时效性**：本文档编写时的最新版本是 v1.3.0（2026 年 4 月 2 日），新版本可能包含额外功能或改动
-3. **平台兼容性**：macOS、Windows、Linux 的兼容性说明基于项目文档和常见问题，实际体验可能因系统版本、硬件配置而异
-4. **功能完整性**：OpenScreen 仍在活跃开发中，部分功能可能在未来版本中变化或被移除
-5. **性能数据**：文档中未包含具体性能数据，实际录制性能取决于硬件配置、录制设置、内容复杂度
-6. **音频支持**：系统音频录制在不同平台和版本的兼容性可能有限制，特别是 macOS 12 及以下版本不支持系统音频捕获
-
----
-
-*撰写于 2026 年 4 月 6 日*
+本文所有仓库数据（stars、forks、贡献者数、release 列表、归档状态）来自 2026-10-05 的 GitHub API 读数；功能与安装方式对照归档时 main 分支的 `README.md`；快捷键默认值、导出参数、构建脚本逐条对照 `src/lib/shortcuts.ts`、`src/lib/exporter/mp4ExportSettings.ts`、`src/utils/aspectRatioUtils.ts`、`package.json` 源码；后继项目状态（getopenscreen/openscreen、webadderallorg/Recordly）同日经 GitHub API 核实。归档仓库的代码不再变动，stars 等计数仍会缓慢变化，引用时请注明核对日期。原仓库的官网域名与 Discord 邀请链接在核对时无法访问，本文不再引用；使用中遇到问题优先走 GitHub Issues。

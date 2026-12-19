@@ -1,510 +1,231 @@
 ---
-title: "ShareX 全面指南：Windows 最强截图与文件分享工具"
+title: "ShareX 深度解读：从一次按键到可分享链接，中间隔着一整条自动化管线"
 date: "2026-05-02T20:05:17+08:00"
+lastmod: "2026-10-09T00:00:00+08:00"
 slug: "sharex-screen-capture-windows-tool-guide"
 github_repo: "ShareX/ShareX"
 source_key: "gh:ShareX/ShareX"
-description: "ShareX 是 Windows 平台最全能的免费截图与文件分享工具。本文深入解析其多模态截图体系、上传器生态、自定义工作流与二次开发路径，覆盖从安装配置到自定义上传器的完整知识，助你从入门到精通。"
+description: "ShareX 的真正卖点不是截图本身，而是截图之后的处理链路。本文以 v21.0.0 源码为基准，拆解它的任务模型、上传器体系与自动化机制，并给出演进中的跨平台预览。"
 draft: false
 categories: ["技术笔记"]
-tags: ["Windows", "C#", "OCR"]
+tags: ["Windows", "C#", "开源"]
 ---
 
-# ShareX 全面指南：Windows 最强截图与文件分享工具
+# ShareX 深度解读：从一次按键到可分享链接，中间隔着一整条自动化管线
 
-## 学习目标
+大多数人把 ShareX 当成"功能多的截图工具"，这个理解错过了它的重点。截图本身没有任何门槛——Windows 自带的截图工具就能做到。ShareX 真正解决的是截图**之后**那一串事：标注、存档、上传、拿链接、粘贴分享。这串动作它做到了按一次按键自动完成，而且每一步都可以配置。
 
-在阅读完本文后，你应该能够：
+这决定了它的架构重心：截图引擎只是入口，任务模型和上传器体系才是主体。本文以 2026 年 7 月发布的 v21.0.0 源码为基准（develop 分支正在进行的 Avalonia 迁移单独标注），拆解这套系统怎么组织，以及哪些设计值得借鉴。
 
-1. **理解 ShareX 的核心价值**：掌握其"一次触发，全自动执行"的设计理念，以及它与其他截图工具（如 Snipaste）的区别
-2. **掌握技术架构**：理解 ShareX 的多项目（Multi-project）结构、模块化设计、截图技术栈（GDI+、BitBlt、RegionCaptureForm）、上传器架构（适配器模式）
-3. **配置与定制**：能够配置快捷键、图片后期处理、滚动截图、自定义上传器、云存储上传器
-4. **实战使用**：能够使用 ShareX 完成基础截图、屏幕录制 GIF/MP4、监控文件夹、上传到多个目标、截图后标注与注释
-5. **二次开发**：了解如何搭建开发环境、添加新的上传器、修改截图行为、管理热键
+## 一、系统地图：一个解决方案，十四个项目
 
-## 目录
+ShareX 从 2007 年开发至今（源码版权头写着 `Copyright (c) 2007-2026 ShareX Team`），GitHub 读数 39,933 stars / 3,947 forks，GPL-3.0 许可证（2026-10-09 API 读数）。仓库比多数人以为的要大：`ShareX.sln` 里挂着 14 个项目，按职责可以分成四组。
 
-1. [学习目标](#学习目标)
-2. [ShareX 是什么](#一sharex-是什么)
-3. [技术架构解析](#二技术架构解析)
-4. [安装与配置](#三安装与配置)
-5. [核心功能实战演示](#四核心功能实战演示)
-6. [高级配置与定制](#五高级配置与定制)
-7. [二次开发指南](#六二次开发指南)
-8. [配置清单与实践建议](#七配置清单与实践建议)
-9. [常见问题](#八常见问题)
-10. [自测题](#自测题)
-11. [练习](#练习)
-12. [进阶路径](#进阶路径)
-13. [资料口径说明](#资料口径说明)
+**捕获与媒体**
 
----
-
-## 📖 一、ShareX 是什么
-
-[ShareX](https://github.com/ShareX/ShareX) 是一款运行在 Windows 平台的开源免费工具，主打截图、录屏、文件分享三大功能。它诞生于 2007 年，由 Jaex（Kim Larsson）主导开发，目前托管于 GitHub，采用 GPL-3.0 开源许可证。截至 2026 年初，项目已积累约 36,500 颗星、3,600+ 个 Fork，在 GitHub 的截图工具分类中关注度很高。
-
-ShareX 的核心能力可以概括为"**一次触发，全自动执行**"：用户按下自定义快捷键，程序自动完成截图（或录屏）→ 图片注释/标注 → 上传到指定目标 → 将链接复制到剪贴板。整个流程可以在数秒内完成，途中无需人工干预。
-
-官方提供两种安装方式：
-
-- **Setup 安装包**（`ShareX-20.0.4-setup-x64.exe`）：标准安装，自动创建开始菜单快捷方式
-- **Portable 压缩包**（`ShareX-20.0.4-portable-x64.zip`）：解压即用，配置数据存储在程序目录下，适合放在 U 盘或重装系统时保持设置
-
-官网地址为 [getsharex.com](https://getsharex.com)，也上架了 [Steam](https://store.steampowered.com/app/400040/ShareX/) 和 [Microsoft Store](https://apps.microsoft.com/detail/9nblggh4z1sp)。
-
-## 🔬 二、技术架构解析
-
-### 2.1 模块化设计
-
-ShareX 采用多项目（Multi-project）结构，主仓库下包含 8 个独立模块，各自职责清晰：
-
-| 模块 | 职责 |
+| 项目 | 职责 |
 |------|------|
-| `ShareX` | 主程序入口、UI 层（WinForms）、热键管理、任务调度 |
-| `ShareX.HelpersLib` | 通用辅助函数、配置读写、跨模块工具类 |
-| `ShareX.HistoryLib` | 上传历史记录管理 |
-| `ShareX.ImageEditor` | 内置图片编辑器 |
-| `ShareX.ImageEffectsLib` | 图片特效滤镜（模糊、锐化、浮雕等） |
-| `ShareX.IndexerLib` | 图像内容索引与 OCR |
-| `ShareX.MediaLib` | 媒体文件处理（FFmpeg 集成、缩略图生成） |
-| `ShareX.ScreenCaptureLib` | 区域截图、滚动截图、屏幕录制核心逻辑 |
-| `ShareX.UploadersLib` | 全部上传器实现（60+ 种目标） |
-| `ShareX.NativeMessagingHost` | 浏览器扩展与主机进程的通信层 |
+| `ShareX.ScreenCaptureLib` | 区域截图、滚动截图、屏幕录制的核心逻辑 |
+| `ShareX.MediaLib` | 媒体辅助（含 FFmpeg 相关处理） |
+| `ShareX.ImageEffectsLib` | 图像效果，四类共 51 种效果 |
+| `ShareX.ImageEditor` / `ShareX.ImageEditor.App` | v21 起独立成库的图片编辑器，`.App` 是 Avalonia + SkiaSharp 的新编辑器 |
 
-主程序使用 **WinForms** 构建界面，这是一个常被现代开发者低估的框架——在高频 UI 交互场景下，WinForms 的消息循环足够轻量，配合自定义绘制可以实现高性能的截图覆盖层。`ShareX.ScreenCaptureLib/Forms/RegionCaptureForm.cs` 即负责区域截图时那个半透明边框 UI。
+**上传与网络**
 
-### 2.2 截图技术栈
+| 项目 | 职责 |
+|------|------|
+| `ShareX.UploadersLib` | 全部上传器实现，最大的模块 |
+| `ShareX.NativeMessagingHost` | 浏览器扩展与桌面端的通信桥 |
 
-ShareX 的截图能力建立在 Windows 原生 API 之上，核心调用链如下：
+**应用与支撑**
 
-1. **GDI+（Graphics Device Interface）**：`Graphics.CopyFromScreen` 是最基础的屏幕抓取方式，适用于全屏和窗口截图
-2. **BitBlt + CreateCompatibleDC**：对于区域截图，ShareX 通过 BitBlt（Bit Block Transfer）将指定屏幕区域位图块传输到内存 DC，再保存为 `System.Drawing.Bitmap`
-3. **`RegionCaptureForm` 覆盖层**：当用户启动区域截图时，ShareX 创建一个无边框透明窗体覆盖全屏，监听鼠标拖拽事件实时绘制选区边框。这个窗体通过 Win32 API 的 `SetWindowLong` 与 `SetLayeredWindowAttributes` 实现半透明效果
-4. **FFmpeg 集成**：屏幕录制功能通过调用系统已安装的 FFmpeg，将抓取的原始帧编码为 MP4/GIF。`ShareX.ScreenCaptureLib/Forms/ScreenRecordForm.cs` 负责录制控制，FFmpeg 参数可通过 UI 自定义（分辨率、帧率、编码器）
+| 项目 | 职责 |
+|------|------|
+| `ShareX` | 主程序（WinForms），热键、任务调度、历史记录 UI |
+| `ShareX.HelpersLib` | 通用库：配置框架、网络请求、原生 API 封装 |
+| `ShareX.HistoryLib` | 上传历史存储 |
+| `ShareX.IndexerLib` | 目录索引器——生成文件夹清单的 HTML/JSON/文本/XML 报告，与截图无关 |
+| `ShareX.Tools` | 独立工具集（仅 develop 分支，尚未发布） |
 
-关键代码路径在 `ShareX.ScreenCaptureLib/Forms/RegionCaptureForm.cs`，其中鼠标事件处理：
+**分发**
+
+| 项目 | 职责 |
+|------|------|
+| `ShareX.Setup` | 安装包构建 |
+| `ShareX.Steam` | Steam 版适配 |
+
+两个值得注意的边界：其一，主程序 TargetFramework 是 `net9.0-windows10.0.22621.0`，即 .NET 9，不是一些旧教程写的 .NET 8（v20.0.4 时就已升级）；其二，develop 分支已经出现 `ShareX.Avalonia` 项目，主程序的 WinForms 界面正在向 Avalonia 迁移——这是跨平台版本的 groundwork，截至本文核查时没有任何正式版包含它，想尝鲜只能装 dev builds。
+
+## 二、任务模型：一切皆 HotkeyType + 位标志
+
+理解 ShareX 的关键是先放下"功能清单"思维。它的主程序里只有一套统一的任务模型：
+
+- 每个全局热键绑定一个 `HotkeyType` 枚举值（矩形区域、全屏、录屏、上传剪贴板……枚举定义在 `ShareX/Enums.cs`，按上传、截图、录制、工具分组）；
+- 每个任务挂着两组位标志：`AfterCaptureTasks`（截图后做什么）和 `AfterUploadTasks`（上传后做什么），成员都是 `1 << n` 的位标志，可以任意叠加；
+- 任务再挂一个目的地设置（图片传 Imgur 还是 S3、文本传 Pastebin 还是 Gist）。
+
+默认值在 `ShareX/TaskSettings.cs` 里写得明明白白：
 
 ```csharp
-// ShareX.ScreenCaptureLib/Forms/RegionCaptureForm.cs（示意）
-protected override void OnMouseDown(MouseEventArgs e)
-{
-    _startPoint = e.Location;
-    _isSelecting = true;
-    // 开始绘制选区
-}
-
-protected override void OnMouseMove(MouseEventArgs e)
-{
-    if (_isSelecting)
-    {
-        _currentPoint = e.Location;
-        Invalidate(); // 触发 OnPaint 重绘
-    }
-}
-
-protected override void OnMouseUp(MouseEventArgs e)
-{
-    _isSelecting = false;
-    var region = new Rectangle(
-        Math.Min(_startPoint.X, _currentPoint.X),
-        Math.Min(_startPoint.Y, _currentPoint.Y),
-        Math.Abs(_currentPoint.X - _startPoint.X),
-        Math.Abs(_currentPoint.Y - _startPoint.Y));
-    CaptureRegion(region); // 执行实际截图
-}
+public AfterCaptureTasks AfterCaptureJob = AfterCaptureTasks.CopyImageToClipboard | AfterCaptureTasks.SaveImageToFile;
+public AfterUploadTasks AfterUploadJob = AfterUploadTasks.CopyURLToClipboard;
+public ImageDestination ImageDestination = ImageDestination.Imgur;
 ```
 
-### 2.3 上传器架构
+也就是说，开箱即用的行为是：截图 → 复制到剪贴板 + 存文件；上传后 → 复制链接。**"自动上传"不在默认任务里**——你需要在"截图后的任务"里勾选"上传到主机"才会有。很多新用户以为 ShareX 截图必上传，其实是勾选了这项任务的结果；反过来，隐私敏感用户只要不勾，截图就永远留在本地。
 
-`ShareX.UploadersLib` 是整个工具链中最复杂的部分。它采用了**适配器模式**（Adapter Pattern），每种上传目标都是一个独立类，统一实现 `IUploaderService` 接口（或继承 `Uploader` 基类）。
+这套位标志设计的好处是：热键可以覆盖默认任务组合。你可以给"工作截图"绑一个热键（标注 + 上传 + 复制链接），给"隐私截图"绑另一个（打码 + 只存文件），互不干扰。
 
-上传器配置由 `UploadersConfig` 类集中管理，该类继承 `SettingsBase<UploadersConfig>`，通过 JSON 序列化存储在 `%AppData%\ShareX\Uploaders.json`。上传器分为四大类：
+### 一次按键的完整流转
 
-- **图片上传器**：Imgur、Flickr、Chevereto、vgy.me 等
-- **文件上传器**：Dropbox、Google Drive、OneDrive、FTP、SFTP、Amazon S3、Google Cloud Storage、Backblaze B2、Box 等
-- **文本上传器**：Pastebin、 hastebin、dpaste 等
-- **短链接服务**：Bit.ly、tinyurl、tny.im 等
+以默认配置下按下 `Ctrl + PrintScreen`（矩形区域截图）为例，一次任务穿过系统的路径是：
 
-所有上传器共享一套 `UploadResult` 数据结构，包含 URL、删除 URL、文件名、文件大小等信息。任务完成后，结果通过 `NotificationForm`（通知气泡）或主界面任务列表呈现给用户。
+1. `ShareX/HotkeyManager.cs` 通过 Win32 `RegisterHotKey` 注册的全局热键收到 `WM_HOTKEY` 消息，查表得到 `HotkeyType.RectangleRegion`；
+2. 主程序创建 `WorkerTask`，进入 `ShareX.ScreenCaptureLib` 的 `RegionCaptureForm`——一个覆盖全屏的无边框窗体，画出半透明蒙版和取景框。这一层支持放大镜、按住 `Space` 快速全屏、数字键切换目标显示器、`Esc` 取消（完整快捷键表见官方 [keybinds 文档](https://getsharex.com/docs/keybinds)）；
+3. 松开鼠标，`Screenshot.CaptureRectangle` 用 GDI+ 从屏幕拷贝选区位图；
+4. 任务引擎按 `AfterCaptureJob` 位标志逐项执行：默认路径是写剪贴板、按命名规则存入截图文件夹；如果你勾选了标注，这里会打开图片编辑器；
+5. 勾选了上传的任务走到 `UploadManager`，按 `ImageDestination` 索引从 `UploaderFactory` 取出对应上传器实例，把文件交给它；
+6. 上传器返回 `UploadResult`（含 `URL`、`ThumbnailURL`、`DeletionURL`），`AfterUploadJob` 把 `URL` 复制到剪贴板；
+7. 任务落入 `ShareX.HistoryLib` 的历史记录，主窗口列表更新状态。
 
-### 2.4 自定义 Uploader 机制
+注意第 5 步的"按索引取一个上传器"——ShareX 的目的地模型是**每类内容单选一个目的地**，源码里是 `ImageDestination` 这样一个枚举索引，不存在"同时上传到多个目标"的机制。想换目标就换配置，想做"双保险"得靠自定义上传器在服务端转发。
 
-对于没有预设的上传目标，ShareX 支持**自定义 uploader**（Custom Uploader）。用户可以通过 JSON 格式配置请求参数：
+## 三、上传器体系：95 个类文件撑起的适配层
+
+`ShareX.UploadersLib` 是整个项目最大的模块。v21.0.0 里按目录计数：图片上传器 12 个类文件、文件上传器 42 个、文本上传器 12 个、短链接 15 个，另有 14 个分享服务类（如 X/Twitter、Facebook 客户端）。
+
+它的继承链不长，但分工清楚：
+
+```text
+Uploader                          （基类：错误处理、StopUpload）
+└── GenericUploader               （抽象方法：UploadResult Upload(Stream, string)）
+    ├── FileUploader              （封装 UploadFile：打开文件流后调 Upload）
+    │   ├── ImageUploader         （封装 UploadImage：SKBitmap 转流）
+    │   ├── TextUploader
+    │   └── URLShortener
+    └── 各具体服务实现（AmazonS3、GoogleCloudStorage、Imgur、Chevereto……）
+```
+
+所有具体上传器最终都实现同一个抽象方法：`public abstract UploadResult Upload(Stream stream, string fileName)`。同步、给流、拿结果，就这么简单。`IUploaderService` 接口则站在工厂这一侧，暴露 `ServiceIdentifier`、`ServiceName` 和 `CheckConfig` 三个元数据成员，供 `UploaderFactory` 反射发现与校验配置——它不是上传器本身的上传接口。
+
+这套设计的可借鉴点在于：**适配层的统一抽象要窄**。ShareX 没有给上传器设计复杂的生命周期或异步管道（异步在外层 `WorkerTask` 处理），就是一个"流进、结果出"的方法，新增一个服务的边际成本极低。42 个文件上传器就是这么堆出来的。
+
+配置存储在个人目录的 `UploadersConfig.json`（由 `UploadersConfig : SettingsBase<UploadersConfig>` 序列化，启动时 `CleanupManager` 还会按 `UploadersConfig-*.json` 模式清理历史备份），API 密钥等敏感信息集中在一个类里管理。
+
+### 自定义上传器：不写代码的扩展点
+
+内置目的地没有的服务，ShareX 提供了一套声明式的自定义上传器，可以导出为 `.sxcu` 文件分享（双击导入）。字段与源码 `CustomUploaderItem` 一一对应：
 
 ```json
 {
+  "Version": "1.0.0",
   "Name": "My Server",
-  "RequestUrl": "https://example.com/upload",
-  "FileFormName": "file",
+  "DestinationType": "ImageUploader",
+  "RequestMethod": "POST",
+  "RequestURL": "https://example.com/upload",
+  "Body": "MultipartFormData",
+  "FileFormName": "image",
   "Headers": {
     "Authorization": "Bearer YOUR_TOKEN"
   },
-  "ResponseType": "Text",
-  "URL": "https://example.com/files/{json:hash}"
+  "URL": "https://example.com/files/{json:url}",
+  "DeletionURL": "https://example.com/files/{json:delete_token}/delete"
 }
 ```
 
-`{json:hash}` 是一个内联变量，在上传完成后从服务器响应 JSON 中提取对应字段作为最终 URL。类似的变量还有 `{json:path.to.field}`、`{response}`（原始响应文本）等。这套机制足够灵活，可以对接任何 RESTful 风格的图床或文件服务器。
+`URL`、`DeletionURL` 这些字段不是模板，而是**响应解析规则**：`{json:url}` 表示从服务器响应的 JSON 里取 `url` 字段的值填进去。可用的解析函数在 `ShareX.UploadersLib/CustomUploader/Functions/` 下共 14 个，常用的有 `{json:路径}`、`{xml:路径}`、`{regex:模式}`、`{response}`（原始响应文本）、`{base64:...}`、`{input}`（文本/短链上传时的输入内容）。Body 支持六种类型：无、`multipart/form-data`、`application/x-www-form-urlencoded`、JSON、XML、二进制。
 
-## ⚙️ 三、安装与配置
+自建图床、公司内部对象存储、任何能收 HTTP 请求的服务，都能靠这套声明接进 ShareX，不需要动源码。官方文档站还提供了 [Amazon S3](https://getsharex.com/docs/amazon-s3)、[Google Cloud Storage](https://getsharex.com/docs/google-cloud-storage)、[Cloudflare R2](https://getsharex.com/docs/cloudflare-r2) 三篇内置上传器的配置指南。
 
-### 3.1 安装方式对比
+## 四、周边能力各就各位
 
-| 安装方式 | 安装包大小 | 配置存储位置 | 适合场景 |
-|------|------|------|------|
-| Setup 安装包 | ~116 MB | `%AppData%\ShareX` | 长期日常使用 |
-| Portable 压缩包 | ~173 MB | 程序同级目录 | 移动使用、重装系统保护 |
+**屏幕录制**走 FFmpeg：录制由 `ShareX.ScreenCaptureLib/Forms/ScreenRecordForm.cs` 控制——录屏时屏幕上出现一个可拖拽的录制边框，边框即控制条（开始/暂停/停止）。如果系统里没有 FFmpeg，ShareX 会弹窗提示，内置下载器（`FFmpegGitHubDownloader`）直接从 GitHub 拉取最新 ffmpeg.zip 并解压到指定目录，不需要自己配置 PATH。输出格式在任务设置里选编码器（MP4/GIF 等）。
 
-首次启动时，ShareX 会弹出**首次配置向导**（First Time Config Form），引导用户选择默认截图保存位置、默认上传器以及快捷键。建议在这一步配置好「截图后自动上传并复制链接」这一最核心的工作流。
+**滚动截图**的核心在 `ScrollingCaptureManager`：它向目标窗口模拟滚动，逐屏截图后拼接长图。滚动方式有四种，默认是模拟鼠标滚轮（`SendMouseWheel(-120 × 滚动格数)`，默认每次 2 格、间隔 300 毫秒），其余三种是发送下方向键、发送 PageDown、发送 `WM_VSCROLL` 滚动消息——最后一种只对传统 Win32 滚动条窗口有效，这也是某些应用里滚动截图失灵的原因。
 
-### 3.2 快捷键配置
+**OCR** 是 Windows 系统能力的封装：`ShareX/Tools/OCR/OCRHelper.cs` 调用 WinRT 的 `Windows.Media.Ocr`，要求 Windows 10 1903 及以上（源码常量 `SupportedVersion = "10.0.18362.0"`）。识别语言就是系统里安装的语言包，ShareX 自己不做模型推理。顺带纠正一个流传较广的说法：OCR 与仓库里的 `ShareX.IndexerLib` 毫无关系——后者是给文件夹生成索引报告的工具（HTML/JSON/文本/XML 四种输出），名字容易让人误会。
 
-ShareX 的快捷键体系非常精细，分为三个层级：
+**浏览器扩展**通过 Native Messaging 协议桥接：扩展把内容发给 `ShareX.NativeMessagingHost`，这个小程序把消息写进临时 JSON 文件，然后以 `-NativeMessagingInput` 参数拉起 ShareX 主程序处理。官网提供 Chrome 和 Firefox 扩展。
 
-**主快捷键**（在设置 → 快捷键中配置）：
+**图片编辑器**在 v21.0.0 完成了换代：新编辑器（`ShareX.ImageEditor.App`，Avalonia + SkiaSharp）成为默认，旧的 WinForms 画布编辑器退居 `UseLegacyImageEditor` 开关之后（首次打开编辑器时 ShareX 会弹一次选择框，官网 keybinds 文档已把旧编辑器标注为 "Legacy image editor"）。工具箱覆盖矩形、椭圆、箭头、文字、语音气泡、步骤编号、高亮、模糊、像素化、放大镜、聚光灯等，敏感信息用模糊/像素化/智能擦除处理。
 
-| 功能 | 默认快捷键 | 说明 |
-|------|------|------|
-| 全屏截图 | `PrintScreen` | 截取整个屏幕 |
-| 区域截图 | `Ctrl + Shift + PrtScn` | 拖拽选择区域 |
-| 窗口截图 | `Ctrl + Shift + W` | 截取指定窗口 |
-| 录屏 | `Ctrl + Shift + R` | 开始/停止屏幕录制 |
+图像效果（`ShareX.ImageEffectsLib`）按四类组织：色彩调整 15 种（灰度、棕褐、色相、饱和度等）、滤镜 18 种（高斯模糊、锐化、描边、阴影、像素化等）、绘制 8 种（边框、文字、棋盘格背景等）、几何变换 10 种（缩放、旋转、圆角、倾斜等）。官网 [image-effects 页](https://getsharex.com/image-effects)可以预览全部效果。
 
-**快速任务菜单**（Quick Task）：在托盘图标右键或通过热键呼出，可以临时选择不同的截图/上传组合。
+## 五、上手配置的四个要点
 
-**自定义工作流**：通过「Actions」功能，可以将多个步骤绑定到一个快捷键，例如"截图 → 模糊处理 → 上传到 Imgur → 复制链接"可以合并为一个快捷键。
+**安装渠道**：官网 [getsharex.com](https://getsharex.com)、GitHub Releases、[Steam](https://store.steampowered.com/app/400040/ShareX/) 和 [Microsoft Store](https://apps.microsoft.com/detail/9nblggh4z1sp) 四个渠道；安装包分 Setup（v21.0.0 约 133 MB）和 Portable（约 199 MB，解压即用）两种。首次启动的向导只问四件事：开机自启、资源管理器右键菜单、发送到菜单、Steam 游戏内显示——不涉及上传器和截图行为，那些都在主界面配置。
 
-### 3.3 图片后期处理
+**默认热键只有五个**（`ShareX/HotkeyManager.cs` 默认注册，可改）：
 
-截图后，ShareX 可以自动执行一系列「后期动作」：
-
-1. **图片编辑器**（Image Editor）：内置编辑器支持标注、画框、马赛克、箭头、文字等操作，底层由 `ShareX.ImageEditor` 模块驱动
-2. **图像效果**（Image Effects）：提供约 20 种预设滤镜，包括暗角（Vignette）、模糊（Blur）、锐化（Sharpen）、灰度、反转等
-3. **水印**：可配置文字或图片水印，支持位置、透明度、边距等参数
-4. **OCR 识别**：通过 `ShareX.IndexerLib` 调用 Windows 内置 OCR API，将截图中的文字提取出来。配置路径：设置 → 截图 → 启用「文字识别（OCR）」，快捷键为 `Ctrl + Shift + O`
-
-### 3.4 滚动截图（Scrolling Screenshot）
-
-ShareX 支持滚动截图，底层通过 `ShareX.ScreenCaptureLib/Forms/ScrollingCaptureForm.cs` 实现。其工作原理是：
-
-1. 用户选中目标窗口
-2. 模拟滚动（WM_VSCROLL / WM_HSCROLL 消息），分片截取可视区域
-3. 将所有切片在内存中垂直拼接
-4. 输出完整长图
-
-这个功能对于截取网页、聊天记录、文档等超长内容非常有用。滚动速度和每次滚动的像素量可在设置中调整，以适配不同应用窗口的滚动粒度。
-
-## 🎬 四、核心功能实战演示
-
-### 4.1 基础截图流程
-
-1. 按下 `Ctrl + Shift + PrtScn`（区域截图快捷键）
-2. 屏幕变暗，拖拽鼠标选择目标区域
-3. 松开鼠标，截图自动保存并上传到配置的图床
-4. 链接自动复制到剪贴板，直接 `Ctrl + V` 粘贴使用
-
-整个过程通常在 3 秒以内完成。
-
-### 4.2 屏幕录制 GIF/MP4
-
-1. 按 `Ctrl + Shift + R` 开始录制（或在快捷键设置中配置）
-2. 首次录制前，ShareX 会提示下载 FFmpeg（需要系统已安装或在设置中指定路径）
-3. 选择录制区域，开始录制。录制过程中可按 `Esc` 停止
-4. 停止后自动弹出编辑界面，可裁剪时长、添加字幕
-5. 输出格式支持 MP4 和 GIF，可通过设置 → 屏幕录制 → 输出格式切换
-
-GIF 录制是很多开发者制作 Demo 的首选方案，相较于 MP4，GIF 无需额外解码器，在多数平台直接嵌入展示。
-
-### 4.3 监控文件夹（Watch Folder）
-
-ShareX 支持**文件夹监控**（Watch Folder）功能：指定一个文件夹后，所有复制进去的文件都会自动触发上传。这对于频繁需要将本地文件分享到图床的场景特别有用。
-
-配置路径：设置 → 监控文件夹 → 添加文件夹路径、文件类型过滤、上传器选择。
-
-### 4.4 上传到多个目标
-
-ShareX 支持将同一文件**同时上传到多个上传器**。在「Destination」设置中，可以为不同文件类型配置不同的上传目标组合。例如：
-
-- 截图 → 自动上传到 Imgur + Chevereto（双保险）
-- 视频文件 → 上传到 Google Drive
-
-这个多目标上传机制基于 `UploadManager` 的 `Upload(WorkerTask task)` 方法，它会遍历 `task.destinations` 列表，串行执行每个上传任务。
-
-### 4.5 截图后的标注与注释
-
-区域截图完成后，ShareX 默认弹出**图片编辑器**，用户可以：
-
-- 使用**画笔工具**自由绘制（颜色、笔触大小可调）
-- 使用**箭头/矩形/椭圆**工具标注重点
-- 使用**模糊/马赛克工具**遮盖敏感信息
-- 使用**文字工具**添加注释
-- 使用**裁剪工具**调整画面范围
-
-编辑完成后，点击「上传」或「保存」完成后续流程。编辑器支持高 DPI 缩放，界面在 4K 显示器上也能清晰显示。
-
-## 🚀 五、高级配置与定制
-
-### 5.1 自定义截图后工作流（Actions）
-
-ShareX 的 **Actions** 功能是一个强大的任务编排工具。每个 Action 由一个触发条件（快捷键）和多个执行步骤组成：
-
-**示例：自动加水印并上传**
-
-```
-触发条件：Ctrl + Shift + W
-
-步骤 1：执行截图（区域截图）
-步骤 2：应用图像效果（添加水印）
-步骤 3：复制图像到剪贴板
-步骤 4：上传到 FTP 服务器
-步骤 5：复制链接到剪贴板
-```
-
-Actions 支持的条件包括：截图、文件复制到剪贴板、文件拖放入 ShareX、监控文件夹文件变化等。支持嵌套逻辑（If-Then）和变量传递，可以构建相当复杂的自动化流程。
-
-### 5.2 自定义上传器实战
-
-下面以配置一个自建图床为例，说明如何用自定义上传器对接私有 API：
-
-1. 打开 ShareX → 设置 → 上传器 → 目的地 → 添加新上传器 → 选择「自定义」
-2. 配置以下参数：
-   - **Request URL**：`https://your-imagehost.com/api/upload`
-   - **Method**：`POST`
-   - **File form name**：`image`
-   - **Headers**：`Authorization: Bearer YOUR_ACCESS_TOKEN`
-   - **URL**：`https://your-imagehost.com/{json:url}`（从响应 JSON 中取 url 字段）
-
-上传后，ShareX 会将 `{json:url}` 替换为服务器返回的 JSON 中 `url` 字段的值，实现动态 URL 获取。
-
-### 5.3 云存储上传器配置
-
-**Backblaze B2** 是一个性价比极高的对象存储，以下是 ShareX 中的配置要点：
-
-| 配置项 | 说明 |
+| 功能 | 默认热键 |
 |------|------|
-| Endpoint | `s3.us-west-000.backblazeb2.com`（根据 bucket 区域选择） |
-| Access Key | Backblaze B2 Application Key ID |
-| Secret Key | Application Key |
-| Bucket Name | 你的 bucket 名 |
-| 自定义域名 | 可在 URL 格式中填入自己的 CDN 域名 |
+| 矩形区域截图 | `Ctrl + PrintScreen` |
+| 全屏截图 | `PrintScreen` |
+| 截取活动窗口 | `Alt + PrintScreen` |
+| 屏幕录制 | `Shift + PrintScreen` |
+| GIF 录制 | `Ctrl + Shift + PrintScreen` |
 
-Amazon S3、Google Cloud Storage、Cloudflare R2 的配置方式与 B2 类似，都属于 S3 兼容存储，ShareX 内置了对应的上传器类（`AmazonS3.cs`、`GoogleCloudStorage.cs`）。
+其他一切功能（滚动截图、OCR、取色器、上传剪贴板等几十种任务）默认不占热键，需要时在"快捷键设置"里自己绑。这比"给每个功能都塞一个默认热键"的设计克制得多——全局热键是稀缺资源，塞满了总会跟其他软件打架。
 
-### 5.4 浏览器集成
+**目的地设置在主窗口**，按图片/文本/文件/短链四个类别分别选一个目标；截图后的动作（存文件、复制、上传、标注、打开编辑器）在"任务设置 → 截图后的任务"里勾选，默认只有"复制图像"和"保存图像文件"。
 
-ShareX 支持通过浏览器扩展（Chrome/Firefox）与桌面端联动。扩展通过 **`ShareX.NativeMessagingHost`** 与桌面程序通信，用户在网页上右键选择「截图并上传到 ShareX」即可将网页内容直接发送回桌面程序处理。
+**截图文件的临时处理**：上传过程中的临时文件放在系统临时目录的 `ShareX` 子目录（`%TEMP%\ShareX`），主程序每次启动时 `CleanupManager` 会清空它。截图的正式落盘位置默认在"图片\Screenshots"类的用户目录，可以在"任务设置"里改。
 
-安装路径：设置 → 程序 → 浏览器集成 → 下载对应浏览器的扩展
+## 六、二次开发：从哪读起，怎么加一个上传器
 
-## 🔧 六、二次开发指南
-
-### 6.1 开发环境搭建
-
-ShareX 使用 MSBuild / .NET 编译，推荐使用 Visual Studio 2022 或 JetBrains Rider 作为 IDE。克隆仓库后：
+仓库编译目标 .NET 9，推荐 Visual Studio 2022：
 
 ```bash
 git clone https://github.com/ShareX/ShareX.git
 cd ShareX
-dotnet restore
 dotnet build ShareX.sln
 ```
 
-运行时直接启动 `ShareX/bin/Debug/net8.0/ShareX.exe`（或对应的输出路径）。项目目前主要使用 .NET 8（从 `ShareX.csproj` 可以看到目标框架配置）。
+想读懂架构，按这个顺序看四个文件收益最高：`ShareX/Enums.cs`（HotkeyType 与各任务位标志，系统的"名词表"）、`ShareX/HotkeyManager.cs`（任务从哪触发）、`ShareX/TaskSettings.cs`（任务携带什么配置）、`ShareX/UploadManager.cs` 与 `ShareX/WorkerTask.cs`（任务怎么被执行）。捕获与上传两大领域再分别深入 `ShareX.ScreenCaptureLib` 和 `ShareX.UploadersLib`。
 
-### 6.2 添加新的上传器
-
-在 `ShareX.UploadersLib` 下新建类，继承 `Uploader` 或实现 `IUploaderService`：
+给新服务写一个上传器，就是继承对应基类并实现 `Upload` 方法。下面的骨架里，继承关系与方法签名与 v21.0.0 源码一致；完整实现直接参考 `ShareX.UploadersLib/FileUploaders/` 下结构最简单的现有实现，比如 `ImageBin.cs`：
 
 ```csharp
-// ShareX.UploadersLib/FileUploaders/MyCustomUploader.cs
 namespace ShareX.UploadersLib.FileUploaders
 {
-    public class MyCustomUploader : Uploader
+    public class MyUploader : FileUploader
     {
-        private readonly string _apiKey;
-        private readonly string _uploadUrl;
-
-        public MyCustomUploader(string apiKey, string uploadUrl)
+        public override UploadResult Upload(Stream stream, string fileName)
         {
-            _apiKey = apiKey;
-            _uploadUrl = uploadUrl;
-        }
-
-        public override Task<UploadResult> UploadAsync(Stream stream, string fileName)
-        {
-            var request = new HttpRequestSettings
-            {
-                Url = _uploadUrl,
-                Method = HttpMethod.POST,
-                Headers = new Dictionary<string, string>
-                {
-                    ["Authorization"] = $"Bearer {_apiKey}"
-                },
-                Data = stream,
-                FileFormName = "file"
-            };
-
-            return SendRequestAsync(request);
+            // 用 HelpersLib 的 HTTP 封装发送流，
+            // 解析响应后填充 UploadResult.URL
+            return new UploadResult { URL = "..." };
         }
     }
 }
 ```
 
-然后在 `UploadersConfig.cs` 中添加对应的配置字段，并在 `DestinationSettingsForm.cs`（上传器设置界面）中添加 UI 控件。
+之后在 `UploadersConfig` 里加配置字段、在 `UploaderFactory` 注册服务条目，编译即可。Write API 全部走 HelpersLib 的请求封装，错误重试和代理设置由外层统一处理。
 
-### 6.3 修改截图行为
+另一条路完全不用碰 C#：本文第三节的自定义上传器。社区在 [getsharex.com](https://getsharex.com) 和各处 gist 维护了大量现成的 `.sxcu`，先搜一搜再动手。
 
-如果需要修改区域截图的行为，核心文件是：
+## 七、采用建议与边界
 
-- `ShareX.ScreenCaptureLib/Forms/RegionCaptureForm.cs` — 区域选择框的 UI 与交互逻辑
-- `ShareX.ScreenCaptureLib/ScreenCaptureManager.cs` — 截图触发与图像获取
-- `ShareX/CaptureHelpers/` — 各种截图类型的辅助函数（窗口截图、全屏截图等）
+**适合认真配置的人用**。ShareX 的价值密度在配置里：热键、任务组合、目的地三样配好，截图分享的摩擦力趋近于零。适合开发者、技术写作者、客服和支持团队——任何"截图 → 别人要看"频率高的人。
 
-### 6.4 热键管理
+**三类场景不必选它**：只在 Windows 里偶尔截个图发微信，系统自带工具加 Snipaste（截图 + 贴图定位，无上传链路）更轻；要跨 macOS/Linux 用同款，ShareX 目前是 Windows 专属，跨平台版还在 develop 分支迁移 Avalonia，正式发布前建议观望；需要在截图里做重度后期，它的编辑器是标注定位，替代不了专业图像软件。
 
-热键管理由 `ShareX/HotkeyManager.cs` 实现，它通过 Win32 API `RegisterHotKey` 和 `UnregisterHotKey` 注册全局快捷键。当系统收到匹配的 WM_HOTKEY 消息时，会触发对应的 `WorkerTask` 执行。
+**两条提醒**：第三方上传目的地的可用性会随服务方 API 变化（文本类服务尤其明显，如 hastebin 这类服务本身已关闭，上传器代码仍留在仓库里），上传失败先怀疑服务端而不是 ShareX；隐私敏感的截图流程，养成"不勾选上传任务"的习惯比事后补救可靠——这套系统对"哪些动作自动发生"的控制权，本来就是设计给用户自己掌握的。
 
-如果需要新增快捷键功能，应在 `HotkeySettings.cs` 中定义枚举值，并在 `HotkeyManager.cs` 的消息分发逻辑中添加对应的处理分支。
+## 常见问题
 
-## 📋 七、配置清单与实践建议
+**Q：截图后没有自动上传？**
+默认任务里没有"上传"这一项。到主窗口勾选"截图后的任务 → 上传图片到主机"，或在任务设置里为特定热键定制组合。
 
-| 场景 | 推荐配置 |
-|------|------|
-| 日常截图分享 | 区域截图 + 自动上传 Imgur + 复制链接，保存到本地副本 |
-| 开发文档配图 | 全屏截图 + 添加水印 + 保存到项目文件夹 |
-| 长截图 | 滚动截图 + 压缩优化 + 保存 PNG |
-| GIF 录制 | 区域录制 + 帧率 15fps + 输出 GIF + 本地保存 |
-| 隐私截图 | 区域截图 + 马赛克处理 + 不上传直接保存 |
-| 团队协作 | 自建 S3 兼容图床 + 自定义上传器 + 分享域名 |
+**Q：录屏没反应或提示缺 FFmpeg？**
+首次录屏 ShareX 会主动弹窗下载 FFmpeg；如果你选择手动安装，在"任务设置 → 屏幕录制"里指定 ffmpeg.exe 路径即可，无须加入系统 PATH。
 
-**隐私建议**：默认情况下，截图会在上传前临时保存在 `%AppData%\ShareX\Temp` 目录，完成后自动清理。如果截图中包含敏感信息，建议在设置 → 截图 → 取消勾选「截图后自动保存到文件」，只保留剪贴板副本，降低本地残留风险。
+**Q：上传失败怎么排查？**
+主窗口任务列表里点开失败条目看具体错误。常见原因：目的地服务的 API 密钥过期或配额用尽、代理拦截、文件超出服务端限制。文本类和图片类第三方服务关停并不少见，换目的地或改用自定义上传器指向自己的存储是最稳的解法。
 
-## ❓ 八、常见问题
-
-**Q：ShareX 和 Snipaste 有什么区别？**
-
-两者都支持截图标注，但设计哲学不同。Snipaste 专注于截图 + 贴图（把截图钉在桌面上作为参考），轻量级。ShareX 的核心优势在于**上传工作流**，截图后可自动上传到云端并返回链接，适合需要频繁分享截图的开发者和写作者。另一个显著差异是 ShareX 支持屏幕录制和 GIF 制作，Snipaste 不支持。
-
-**Q：上传失败是什么原因？**
-
-常见原因包括：上传器 API 密钥过期、网络代理拦截、文件超出大小限制（各平台不同，Imgur 免费版限制 10MB）。可在 ShareX 主界面查看任务状态，点击失败任务查看详细错误信息。
-
-**Q：如何完全卸载 ShareX？**
-
-如果使用的是 Portable 版，直接删除文件夹即可。安装版用户需通过「设置 → 关于 → 卸载」或系统「应用与功能」卸载。配置文件默认保存在 `%AppData%\ShareX`，如需彻底清除可手动删除该目录。
-
-**Q：FFmpeg 录制没反应怎么办？**
-
-先确认 FFmpeg 已安装且路径已添加到系统 `PATH` 环境变量。在命令行输入 `ffmpeg -version` 验证。如果 ShareX 无法找到，可以在设置 → 屏幕录制中手动指定 FFmpeg 路径。
-
-**Q：能否同时截取多个屏幕？**
-
-可以。在全屏截图时，ShareX 会自动枚举系统中所有显示器，通过 `Screen.AllScreens` 获取显示区域并逐一截图合并。如果需要每个屏幕单独保存一个文件，可在设置 → 截图 → 取消勾选「合并多显示器截图」。
-
-## 自测题
-
-以下问题用于检验你对 ShareX 的理解程度：
-
-1. **ShareX 的核心设计理念是什么？与 Snipaste 的主要区别在哪里？**
-   <details>
-   <summary>点击查看答案</summary>
-   ShareX 的核心能力可以概括为"一次触发，全自动执行"：用户按下自定义快捷键，程序自动完成截图（或录屏）→ 图片注释/标注 → 上传到指定目标 → 将链接复制到剪贴板。与 Snipaste 的主要区别在于：Snipaste 专注于截图 + 贴图（把截图钉在桌面上作为参考），轻量级；ShareX 的核心优势在于上传工作流，截图后可自动上传到云端并返回链接，适合需要频繁分享截图的开发者和写作者。另一个显著差异是 ShareX 支持屏幕录制和 GIF 制作，Snipaste 不支持。
-   </details>
-
-2. **ShareX 的技术架构中，截图技术栈的核心调用链是什么？**
-   <details>
-   <summary>点击查看答案</summary>
-   ShareX 的截图能力建立在 Windows 原生 API 之上，核心调用链如下：1. GDI+（Graphics Device Interface）：Graphics.CopyFromScreen 是最基础的屏幕抓取方式；2. BitBlt + CreateCompatibleDC：对于区域截图，通过 BitBlt 将指定屏幕区域位图块传输到内存 DC；3. RegionCaptureForm 覆盖层：当用户启动区域截图时，创建一个无边框透明窗体覆盖全屏，监听鼠标拖拽事件实时绘制选区边框；4. FFmpeg 集成：屏幕录制功能通过调用系统已安装的 FFmpeg，将抓取的原始帧编码为 MP4/GIF。
-   </details>
-
-3. **ShareX 的上传器架构采用了什么设计模式？有哪些主要类型？**
-   <details>
-   <summary>点击查看答案</summary>
-   采用了适配器模式（Adapter Pattern），每种上传目标都是一个独立类，统一实现 IUploaderService 接口。上传器分为四大类：图片上传器（Imgur、Flickr、Chevereto 等）、文件上传器（Dropbox、Google Drive、OneDrive、FTP、SFTP、Amazon S3 等）、文本上传器（Pastebin、hastebin 等）、短链接服务（Bit.ly、tinyurl 等）。
-   </details>
-
-4. **如何配置 ShareX 的自定义上传器？**
-   <details>
-   <summary>点击查看答案</summary>
-   对于没有预设的上传目标，ShareX 支持自定义 uploader（Custom Uploader）。用户可以通过 JSON 格式配置请求参数：Name（名称）、RequestUrl（请求 URL）、FileFormName（文件表单字段名）、Headers（请求头）、ResponseType（响应类型）、URL（如何从响应中提取最终 URL）。{json:hash} 是一个内联变量，在上传完成后从服务器响应 JSON 中提取对应字段作为最终 URL。
-   </details>
-
-5. **ShareX 的 Actions 功能有什么用？请举例说明。**
-   <details>
-   <summary>点击查看答案</summary>
-   Actions 功能是一个强大的任务编排工具。每个 Action 由一个触发条件（快捷键）和多个执行步骤组成。示例：自动加水印并上传——触发条件 Ctrl+Shift+W，步骤 1：执行截图（区域截图），步骤 2：应用图像效果（添加水印），步骤 3：复制图像到剪贴板，步骤 4：上传到 FTP 服务器，步骤 5：复制链接到剪贴板。
-   </details>
-
-## 练习
-
-以下练习帮助你实践使用 ShareX：
-
-### 练习 1：配置 ShareX 实现"截图 → 上传 Imgur → 复制链接"工作流
-
-**任务**：配置 ShareX 实现一键截图并自动上传到 Imgur，然后将链接复制到剪贴板。
-
-**步骤**：
-1. 安装 ShareX（Setup 安装包或 Portable 压缩包）
-2. 首次启动时，在首次配置向导中选择默认上传器为 Imgur
-3. 配置快捷键：设置 → 快捷键 → 全屏截图设为 `PrintScreen`，区域截图设为 `Ctrl + Shift + PrtScn`
-4. 配置目的地：设置 → 上传器 → 目的地 → 图片上传器选择 Imgur
-5. 测试：按下 `Ctrl + Shift + PrtScn`，拖拽选择区域，验证是否自动上传并复制链接
-
-**参考答案**：配置成功后，按下区域截图快捷键，拖拽选择区域，松开鼠标后截图应自动上传到 Imgur，并将链接复制到剪贴板。可以直接 `Ctrl + V` 粘贴使用。
-
-### 练习 2：使用 ShareX 的滚动截图功能
-
-**任务**：使用 ShareX 的滚动截图功能，截取一个长网页的完整内容。
-
-**步骤**：
-1. 打开目标网页（如一个长文档或聊天记录）
-2. 按下滚动截图快捷键（或通过设置 → 截图 → 滚动截图来配置）
-3. 选择目标窗口
-4. ShareX 自动模拟滚动，分片截取可视区域
-5. 将所有切片在内存中垂直拼接，输出完整长图
-
-**参考答案**：滚动截图成功后，应该能得到整个网页的完整长图。如果截图有缺失或重复，可以在设置中调整滚动速度和每次滚动的像素量。
-
-### 练习 3：配置自定义上传器对接私有 API
-
-**任务**：配置一个自定义上传器，对接你自己的图床或文件服务器。
-
-**步骤**：
-1. 打开 ShareX → 设置 → 上传器 → 目的地 → 添加新上传器 → 选择「自定义」
-2. 配置以下参数：
-   - Request URL：你的图床 API 地址
-   - Method：`POST`
-   - File form name：API 接收文件的字段名
-   - Headers：认证信息（如 `Authorization: Bearer YOUR_ACCESS_TOKEN`）
-   - URL：从响应 JSON 中提取 URL 的字段路径（如 `https://your-imagehost.com/{json:url}`）
-3. 测试上传：使用配置好的自定义上传器上传一张图片，验证是否成功
-
-**参考答案**：配置成功后，使用自定义上传器上传图片，ShareX 会将 `{json:url}` 替换为服务器返回的 JSON 中 `url` 字段的值，实现动态 URL 获取。
-
-## 进阶路径
-
-如果你希望更深入地使用或定制 ShareX，可以按照以下路径进行：
-
-1. **掌握所有截图模式**：不要只停留在区域截图，尝试窗口截图、全屏截图、滚动截图、多边形截图、自由形状截图等多种模式
-2. **研究上传器源码**：深入阅读 `ShareX.UploadersLib` 下的上传器实现，理解适配器模式的具体应用
-3. **定制工作流**：使用 Actions 功能构建复杂的自动化工作流，如"截图 → 模糊处理 → 上传到多个目标 → 复制多个链接"
-4. **集成到开发环境**：将 ShareX 集成到你的开发工作流中，如自动截图并上传到团队图床、自动录制 GIF 演示操作步骤
-5. **参与开源贡献**：如果你修复了 bug 或添加了新功能，可以按照 CONTRIBUTING.md 的指南向 ShareX 仓库提交 Pull Request
-6. **研究代码执行安全**：虽然 ShareX 本身不执行用户自定义代码，但理解其文件处理、网络请求的安全性是很重要的
-7. **扩展到其他平台**：了解其他平台（如 macOS、Linux）上的类似工具，对比其设计哲学和功能差异
-
-## 资料口径说明
-
-本文档基于以下来源和假设：
-
-1. **信息来源**：本文主要基于 ShareX 的 GitHub 仓库（https://github.com/ShareX/ShareX）的 README、源码分析和技术文档。所有数字（36,500 颗星、3,600+ 个 Fork）来自仓库公开信息，截至本文写作时（2026-05-02）。
-2. **技术架构时效性**：文章描述了 ShareX 的技术架构（GDI+、BitBlt、RegionCaptureForm、FFmpeg 集成等），但这些技术栈可能会随 Windows 版本、.NET 版本而变化。请以最新源码为准。
-3. **功能兼容性**：文章描述了 ShareX 的各种功能（滚动截图、自定义上传器、Actions 等），但不同版本的 ShareX 可能功能有所差异。建议使用最新稳定版。
-4. **快捷键配置**：文章提及的默认快捷键可能会因版本或用户配置而变化。实际使用时，应以你当前版本的 ShareX 配置为准。
-5. **上传器兼容性**：文章提及的各种上传器（Imgur、Flickr、Dropbox 等）的 API 可能会变化，导致 ShareX 的上传器实现需要更新。如果遇到上传失败，建议查看 ShareX 主界面的任务状态，点击失败任务查看详细错误信息。
-6. **局限性**：本文未深入评估 ShareX 在大规模、高并发场景下的性能表现、资源消耗、以及与其他截图工具（如 Snipaste、LightShot、Greenshot）的详细对比。这些评估需要结合实际使用经验和基准测试。
+**Q：怎么彻底卸载？**
+安装版在系统"设置 → 应用"里卸载；Portable 版直接删目录。个人配置都在 `%AppData%\ShareX`（便携模式在程序目录），彻底清除就删这个文件夹。
 
 ---
 
-如果你日常需要频繁截图，值得花 1 小时配置好你的工作流——快捷键、上传目标、后期处理动作。配置好之后，截图和分享会快很多。
+一行总结：ShareX 把"截图"这件事拆成了热键、任务位标志、上传器三个可编程的自由度，让"按下按键"与"链接到手"之间不再需要人。这套任务管线的设计，比它的功能数量更值得看。

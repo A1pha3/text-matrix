@@ -1,7 +1,7 @@
 ---
 title: "Linux 内核开发指南：从源码结构到参与上游社区"
 date: "2026-05-02T15:03:42+08:00"
-lastmod: 2026-09-06T10:00:00+08:00
+lastmod: 2026-10-09T10:00:00+08:00
 slug: "linux-kernel-development-guide"
 github_repo: "torvalds/linux"
 source_key: "gh:torvalds/linux"
@@ -22,16 +22,16 @@ tags: ["Linux", "C语言", "开源"]
 
 如果你现在只想先判断这篇文章值不值得继续读，先记住下面 3 点：
 
-1. **Linux 内核是宏内核架构，所有内核代码运行在同一地址空间，系统调用是用户空间与内核空间的唯一合法接口。**
+1. **Linux 内核是宏内核架构，所有内核代码运行在同一地址空间；系统调用是用户程序请求内核服务的唯一正规入口。**
 2. **内核采用基于邮件列表的开发模型，而非 GitHub PR 流程；提交必须包含 `Signed-off-by:` 表示同意 DCO（开发者原产地证书）。**
 3. **新人入门建议：从修复编译警告或改进文档开始，不要试图一次性理解整个内核。**
 
 如果你带着不同目标阅读，可以直接按下面的顺序跳读：
 
-- **想快速了解内核结构**：先看 `§1`、`§2`
-- **想动手编译内核**：先看 `§3`
-- **想编写设备驱动**：先看 `§4`
-- **想参与社区贡献**：先看 `§5`、`§6`
+- **想快速了解内核结构**：先看 `§2`、`§3`
+- **想动手编译内核**：先看 `§4`
+- **想编写设备驱动**：先看 `§5`（编译环境在 `§4`）
+- **想参与社区贡献**：先看 `§6`
 
 ---
 
@@ -60,7 +60,7 @@ linux/
 ├── block/         # 块设备层
 ├── certs/         # 证书与签名相关
 ├── crypto/        # 加密算法框架
-├── Documentation/ # 内核文档（重）
+├── Documentation/ # 内核文档（必读）
 ├── drivers/       # 设备驱动（最庞大）
 ├── fs/            # 文件系统实现
 ├── include/       # 公共头文件
@@ -70,10 +70,10 @@ linux/
 ├── lib/           # 通用库函数
 ├── mm/            # 内存管理子系统
 ├── net/           # 网络协议栈
-├── rust/          # Rust 内核支持（6.1 起新增，6.12 起 Rust 驱动可用）
+├── rust/          # Rust 内核支持（6.1 起合入，6.7 起出现首批 Rust 驱动）
 ├── samples/       # 示例代码
 ├── scripts/       # 构建与工具脚本
-├── security/      # 安全模块（SELinux、smack 等）
+├── security/      # 安全模块（SELinux、Smack、AppArmor 等）
 ├── sound/         # 音频子系统
 ├── tools/         # 调试与性能分析工具
 ├── usr/           # initramfs 相关
@@ -92,24 +92,24 @@ linux/
 - `arch/riscv/` — RISC-V 架构
 - `arch/loongarch/` — 龙芯 LoongArch 架构（5.19 起合并）
 - `arch/powerpc/` — PowerPC 架构
-- `arch/s390/` — IBM System z 大型机架构
+- `arch/s390/` — IBM Z 大型机架构
 
 每种架构下通常包含：`boot/`（启动相关）、`kernel/`（架构级内核代码）、`mm/`（架构级内存管理）、`lib/`（架构级汇编优化）等。这种组织方式体现了 Linux 对硬件抽象的核心设计思想：**公共代码放在 `kernel/`、`mm/` 等通用目录，架构专用代码隔离在 `arch/` 下**。
 
 ### 2.3 语言构成
 
-内核源码的语言构成（按 OpenHub 对主线仓库的统计，2026 年 9 月）：
+内核源码总量早已突破 4000 万行。语言构成（按 GitHub 对 torvalds/linux 仓库的语言统计，2026 年 10 月，按文件字节数计算）：
 
-| 语言 | 代码行数（大致） | 占比 |
-| ---- | ---------------- | ---- |
-| C | ~3710 万行 | ~96% |
-| Assembly | ~26 万行 | ~0.7% |
-| Shell | ~26 万行 | ~0.7% |
-| Rust | ~12 万行 | ~0.3% |
-| Python | ~12 万行 | ~0.3% |
-| Makefile | — | 构建系统 |
+| 语言 | 字节占比 |
+| ---- | ---- |
+| C | ~98% |
+| Assembly | ~0.65% |
+| Rust | ~0.44% |
+| Shell | ~0.42% |
+| Python | ~0.32% |
+| Makefile、Perl 等 | 构建脚本与工具链 |
 
-Rust 的引入是近年来内核社区最重要的变化。内核从 6.1（2022 年底）起正式支持 Rust，2023 年底的 6.7 合并了第一批 Rust 驱动，2024 年底的 6.12 又加入了 Nova GPU 驱动原型。到 2025 年 12 月的内核维护者峰会上，Rust 被正式认定为内核的核心语言，不再是实验特性。对想进入内核开发的工程师来说，C 仍然是前提，但 Rust 驱动的需求正在快速增长。
+Rust 的引入是近年来内核社区最重要的变化。内核从 6.1（2022 年 12 月发布）起合入 Rust 支持，6.7 出现第一批 Rust 驱动（AX88796B 网卡 PHY 驱动，`drivers/net/phy/ax88796b_rust.rs`），6.12 合入 SFP 光模块驱动 `qt2025.rs`，6.15 迎来了 Nova GPU 驱动（`drivers/gpu/nova-core/`，长期目标是重写 NVIDIA 的 Nouveau 驱动）。2025 年 12 月的内核维护者峰会上，Torvalds 等核心开发者决定让 Rust 摘掉"实验"标签，与 C、汇编并列为内核正式支持的语言。但要留意：官方认可不等于随处可用，不少子系统至今没有 Rust 绑定（binding），能不能用 Rust 写某个驱动，取决于目标子系统是否提供了必要的 API 封装。对想进入内核开发的工程师来说，C 仍然是前提，Rust 则是快速增长的增量。
 
 ### 2.4 Documentation 目录
 
@@ -129,7 +129,7 @@ Rust 的引入是近年来内核社区最重要的变化。内核从 6.1（2022 
 
 ### 3.1 内核空间与用户空间
 
-Linux 采用宏内核（monolithic kernel）架构，所有内核代码运行在同一个地址空间（内核空间），与用户空间完全隔离。系统调用是两者之间的唯一合法接口。
+Linux 采用宏内核（monolithic kernel）架构，所有内核代码运行在同一个地址空间（内核空间），与用户空间完全隔离。系统调用是用户程序请求内核服务的唯一正规入口——vDSO 把读时钟这类纯计算操作搬进用户态执行，属于为性能开的特例，不是通用接口。
 
 ```
 ┌─────────────────────────┐
@@ -159,30 +159,31 @@ Linux 采用宏内核（monolithic kernel）架构，所有内核代码运行在
 6. **网络协议栈** — TCP/IP、UDP、Socket 编程接口
 7. **架构层** — 汇编级初始化、页表设置、特权模式切换
 
-理解这个层次，对于定位问题重要：网络超时既可能是协议栈问题，也可能是驱动问题；文件系统报错既可能是 VFS 层 bug，也可能是底层 ext4 实现的问题。
+理解这个层次，定位问题时才能分层排查：网络超时既可能是协议栈问题，也可能是驱动问题；文件系统报错既可能是 VFS 层 bug，也可能是底层 ext4 实现的问题。
 
 ### 3.3 内核配置系统（Kconfig / Makefile）
 
 内核使用 Kconfig 语言描述配置项，Makefile 描述构建规则。学习内核源码时，理解这两个系统是绕不开的：
 
 ```makefile
-# drivers/usb/Makefile 简化示例
-obj-y += core.o
-obj-$(CONFIG_USB) += host/
-obj-$(CONFIG_USB) += storage/
-obj-$(CONFIG_USB_ACM) += cdc_acm.o
+# drivers/usb/Makefile（节选）
+obj-$(CONFIG_USB_COMMON)  += common/
+obj-$(CONFIG_USB)         += core/
+obj-$(CONFIG_USB_SUPPORT) += phy/
+obj-$(CONFIG_USB_DWC3)    += dwc3/
 ```
 
 ```kconfig
-# drivers/usb/Kconfig 简化示例
+# USB 核心配置（依 drivers/usb 真实定义整理，help 有删节）
 config USB
-    bool "USB support"
-    default y
+    tristate "Support for Host-side USB"
     help
-      This option adds support for Universal Serial Bus.
+      Universal Serial Bus (USB) is a specification for a serial
+      bus subsystem. Say Y to build it into the kernel, M to build
+      it as the usbcore module, or N to leave it out.
 
 config USB_ACM
-    bool "USB Modem (CDC ACM) support"
+    tristate "USB Modem (CDC ACM) support"
     depends on USB
     help
       Say Y here if you want to use USB modems.
@@ -190,7 +191,7 @@ config USB_ACM
 
 配置系统通过 `make menuconfig`（或 `nconfig`、`xconfig`）提供交互式配置界面，配置结果写入 `.config` 文件。`CONFIG_XXX` 宏在源码中控制代码的编译与链接。
 
-> **实战经验**：第一次编译内核，推荐使用 `make localmodconfig` 从当前运行系统的 `.config` 出发，只保留当前硬件需要的配置项，可大幅缩短编译时间。
+> **实战经验**：第一次编译内核，先复制发行版配置，再跑 `make localmodconfig`——它读取当前已加载的模块清单，把用不到的模块全部关掉，编译时间能缩短一个数量级。
 
 ### 3.4 设备驱动模型
 
@@ -201,7 +202,7 @@ Linux 统一了设备抽象，核心概念包括：
 - **driver** — 驱动结构体，包含探测与操作函数
 - **class** — 设备类别（input、net、block 等）
 
-现代驱动通常使用**设备树**（Device Tree，`.dts` 文件）描述硬件平台，替代了早期硬编码的平台设备。设备树编译后生成 DTB（Device Tree Blob），在启动时传递给内核。
+现代内核描述硬件平台分两条线：嵌入式与 ARM、RISC-V 平台用**设备树**（Device Tree，`.dts` 文件），替代了早期硬编码的平台设备——设备树编译后生成 DTB（Device Tree Blob），在启动时传递给内核；x86 服务器与笔记本则沿用 ACPI 表，由固件在启动时向内核描述设备。
 
 ---
 
@@ -218,11 +219,11 @@ cd linux
 git tag | grep -E '^v[0-9]+\.[0-9]+$' | sort -V | tail -20
 ```
 
-注意：`master` 分支是开发中的前沿代码，生产环境应使用稳定版本标签或长期支持版（LTS）。截至 2026 年 9 月，最新稳定版是 7.2.x，仍受支持的 LTS 分支有 6.18.x、6.12.x（支持到 2028 年底）、6.6.x、6.1.x。对新手来说，6.12 LTS 是最稳妥的选择，Ubuntu、Debian 等发行版也围绕它构建。切换到特定版本：
+注意：`master` 分支是开发中的前沿代码，生产环境应使用稳定版本标签或长期支持版（LTS）。截至 2026 年 10 月，最新稳定版是 7.2.x（mainline 已推进到 7.3-rc）；仍受支持的 LTS 分支有 6.18.x、6.12.x（都维护到 2028 年底），以及 6.6.x、6.1.x（维护到 2027 年底）。6.19 之后版本号进入 7.x，这只是计数进位，与当年的 5.0、6.0 一样不代表任何架构断裂。对新手来说，选哪个 LTS 都可以：6.18 更新，6.12 打磨更久。切换到特定版本：
 
 ```bash
-# 例如切到 6.12 LTS 分支的最新小版本
-git checkout v6.12.108
+# 例如切到 6.12 LTS 分支的当前最新小版本
+git checkout v6.12.112
 ```
 
 ### 4.2 配置内核
@@ -255,26 +256,17 @@ make localmodconfig   # 仅编译当前已加载的模块（推荐笔记本用�
 
 ### 4.3 编译内核
 
-编译过程根据硬件不同可能需要 30 分钟到数小时。基础编译命令：
+编译过程根据硬件不同可能需要 30 分钟到数小时。常用构建目标只有三个：
 
 ```bash
-# 并行编译（-j 后数字建议为 CPU 核心数的 1.5-2 倍）
+# 全量构建（内核 + 全部模块；-j 后数字建议为 CPU 核心数的 1.5-2 倍）
 make -j$(nproc)
 
-# 如果编译 KVM 等模块需要完整编译，可选
+# 只构建压缩内核镜像，不碰模块
+make -j$(nproc) bzImage
+
+# 只构建模块（独立 .ko 文件）
 make -j$(nproc) modules
-```
-
-编译 bzImage（压缩内核镜像）：
-
-```bash
-make bzImage
-```
-
-编译模块（独立 `.ko` 文件）：
-
-```bash
-make modules
 ```
 
 ### 4.4 安装与引导
@@ -315,7 +307,7 @@ dmesg | grep "Linux version"
 
 ### 5.1 基本原理
 
-Linux 的设备分为字符设备（character device）和块设备（block device）。字符设备以字节流形式访问，典型如键盘、鼠标、串口。本节演示如何编写一个最简单的字符设备驱动，内核版本 6.x 兼容。
+Linux 的设备分为字符设备（character device）和块设备（block device），网络设备是第三类。字符设备以字节流形式访问，典型如键盘、鼠标、串口。本节写一个最简单的字符设备驱动，适用于 6.4 及以上内核（`class_create()` 从 6.4 起改为单参数签名，更老的内核要写 `class_create(THIS_MODULE, name)`）。
 
 ### 5.2 完整示例代码
 
@@ -527,7 +519,7 @@ dmesg | grep hello_char
 dmesg -w   # 实时监控
 ```
 
-如果希望消息同时出现在控制台（而不只是 `dmesg`），可以临时调低控制台日志级别。`/proc/sys/kernel/printk` 含四个值，第一个是控制台日志级别，默认通常为 4（只打印 KERN_WARNING 及以上）。`pr_info` 的级别是 6，需要临时放宽：
+如果希望消息同时出现在控制台（而不只是 `dmesg`），需要检查控制台日志级别。`/proc/sys/kernel/printk` 含四个值，第一个是控制台日志级别：内核编译默认值是 7，级别数值小于 7 的消息（含 `pr_info` 的 6）都会打到控制台；但发行版普遍带 `quiet` 启动参数，把它压到了 4，此时只有 KERN_ERR（3）及更严重的消息才上屏。调试时临时放宽：
 
 ```bash
 sudo sh -c 'echo 8 > /proc/sys/kernel/printk'   # 8 = 全部打印到控制台
@@ -548,7 +540,7 @@ Linux 内核采用**基于邮件列表**的分散式开发模型，而非 GitHub
                 ↓
           维护者 Review（通过邮件）
                 ↓
-          通过 → 进入-next 分支
+          通过 → 进入 linux-next 树
                 ↓
           Linus 拉取 → 合并至主线
 ```
@@ -571,9 +563,9 @@ Signed-off-by: Your Name <your@email.com>
 
 **核心规范**：
 
-- 第一行：`subsystem: description`，不超过 70 字符
-- 正文解释动机和影响，描述"为什么"而非"做了什么"
-- 每行不超过 75 字符
+- 第一行：`subsystem: description`，控制在 70-75 字符内，同时说清"改了什么"和"为什么"
+- 正文重点写动机：让几个月后忘记讨论细节的读者也能看懂为什么这么改，并用祈使语气（写 `make xyzzy do frotz`，不写 `[This patch] makes xyzzy do frotz`）
+- 正文每行不超过 75 字符
 - 必须包含 `Signed-off-by:`（表示开发者同意 Developer Certificate of Origin，DCO）
 
 DCO（Developer Certificate of Origin）是参与内核的准入门槛，签署 DCO 表示你有权贡献该代码并愿意在 GPLv2 下开源。
@@ -599,15 +591,15 @@ DCO（Developer Certificate of Origin）是参与内核的准入门槛，签署 
 # 查找补丁应该发给谁
 ./scripts/get_maintainer.pl path/to/changed/file.c
 
-# 发送补丁
-git send-email --to <maintainer@example.com> commit-file.patch
+# 发送补丁（收件人与抄送列表以 get_maintainer.pl 的输出为准）
+git send-email --to <maintainer@example.com> --cc <list@example.com> commit-file.patch
 ```
 
 ### 6.4 测试框架
 
 内核测试分两层：KUnit 单元测试跑在内核内部，kselftest 自测以用户空间进程方式运行。
 
-**KUnit** 从 5.5 起内置，面向内核内部单元测试。测试文件以 `_kunit.c` 结尾、放在被测代码旁（如 `lib/list-test.c`），输出机器可解析的 TAP 格式。官方封装脚本会把内核构建成 User Mode Linux（UML，一种把内核编译成普通可执行文件的架构），在宿主机上直接启动并解析结果，无需真实硬件或虚拟机：
+**KUnit** 从 5.5 起内置，面向内核内部单元测试。测试文件通常以 `_kunit.c` 结尾，6.13 起逐步集中到 `lib/tests/` 一类目录（如链表测试 `lib/tests/list-test.c`），输出机器可解析的 TAP（Test Anything Protocol）格式。官方封装脚本会把内核构建成 User Mode Linux（UML，一种把内核编译成普通可执行文件的架构），在宿主机上直接启动并解析结果，无需真实硬件或虚拟机：
 
 ```bash
 ./tools/testing/kunit/kunit.py run
@@ -635,8 +627,8 @@ make TARGETS="mm timers" kselftest  # 只构建并运行指定子系统
 
 1. **修复编译警告** — 内核代码库庞大，编译时总会有些警告。找到自己熟悉子系统的警告并修复，是最简单有效的起步。
 2. **文档改进** — `Documentation/` 目录中很多描述已经过时，帮助更新文档是纯粹的文字工作，不需要硬件环境。
-3. **testsuite 扩展** — 为现有测试添加新测试用例，是理解代码库的好方法。
-4. **回复邮件列表中的简单问题** — 社区需要帮助者回答问题。
+3. **测试用例补充** — 为现有的 KUnit/kselftest 测试添加新用例，是理解代码库的好方法。
+4. **回复邮件列表里的简单问题** — 社区一直缺人回答初学者的问题。
 
 无论哪种方式，第一步永远是阅读相关子系统的 MAINTAINERS 文件，找到负责维护者，再订阅对应的邮件列表。
 
@@ -646,48 +638,48 @@ make TARGETS="mm timers" kselftest  # 只构建并运行指定子系统
 
 ### 7.1 Rust 融入内核
 
-Linux 6.1（2022 年底）正式引入 Rust 支持，这是内核社区近十年最重大的技术变化。2025 年 12 月的维护者峰会上，Rust 被从实验特性转为内核核心语言，社区对其定位是：现有约 3700 万行 C 代码不重写，新写的驱动和子系统优先考虑 Rust。Rust 的引入目标是：
+Linux 6.1（2022 年底）正式引入 Rust 支持，这是内核社区近十年最重大的技术变化。2025 年 12 月的维护者峰会上，Rust 正式摘掉"实验"标签，社区对其定位也随之明确：现有近 4000 万行 C 代码不重写，新写的驱动和子系统优先考虑 Rust。Rust 的引入目标是：
 
 - **内存安全**：在驱动层面减少 use-after-free、空指针解引用等常见 bug
 - **类型安全**：通过类型系统约束 API 使用错误
 - **并发安全**：编译期减少数据竞争
 
-Rust 驱动示例（`samples/rust/`）展示了如何用 Rust 编写平台驱动和字符设备。目前 Rust 代码约 12 万行，占比不到 0.5%，但增长很快，Nova GPU 驱动、Apple AGX 驱动等新项目都选择了 Rust。对熟悉 Rust 的工程师，这是切入内核开发的一条新赛道，社区也在持续招募 Rust 驱动作者。
+Rust 驱动示例就在 `samples/rust/` 里（平台驱动 `rust_driver_platform.rs`、字符设备 `rust_misc_device.rs` 等）。按 GitHub 的字节统计，Rust 目前约占全库 0.44%，体量仍远小于 C，但增长很快：主线里的 Nova GPU 驱动，以及尚未合入主线、由 Asahi Linux 开发的 Apple Silicon GPU 驱动 AGX，都用 Rust 写成。对熟悉 Rust 的工程师，这是切入内核开发的一条新赛道。
 
 ### 7.2 BPF（Berkeley Packet Filter）
 
 BPF 是近年来 Linux 最强大的动态追踪工具。通过 `llvm/clang` 编译的 BPF 程序可以在内核运行时动态注入，监控任意函数调用、追踪性能瓶颈，而无需重新编译内核或重启服务：
 
 ```bash
-# 安装 bpftool
-sudo apt install bpftool   # Debian/Ubuntu
+# 安装 bpftrace（独立工具，Debian/Ubuntu）
+sudo apt install bpftrace
 
-# 查看当前加载的 BPF 程序
-bpftool prog list
-bpftool map list
+# 查看当前已加载的 BPF 程序与 map（bpftool 属于 linux-tools 系列）
+bpftool prog show
+bpftool map show
 
-# 示例：跟踪 openat 系统调用次数
+# 示例：统计每个进程名调用 openat 的次数
 sudo bpftrace -e 'tracepoint:syscalls:sys_enter_openat { @[comm]++; }'
 ```
 
-BPF 的完整生态（bcc、libbpf、bpftrace）是每个内核工程师值得深入的方向。
+排查线上问题时，一行 bpftrace 脚本常常就能定位；要把观测能力做成正式工具，则看 libbpf 加 CO-RE（Compile Once, Run Everywhere，一次编译、处处加载）的组合。内核 `Documentation/bpf/` 目录收录了完整的设计文档。
 
 ### 7.3 调试技术
 
 内核调试的主要手段：
 
 - **`printk` / `pr_debug`**：最朴素的调试方式，通过日志输出状态
-- **`WARN_ON()` / `BUG_ON()`**：触发 panic 用于捕获严重错误
-- **`kgdb`**：内核级 GDB 调试，需要串口或网络连接
+- **`WARN_ON()` / `BUG_ON()`**：前者记录告警和调用栈，系统继续运行；后者直接触发 panic，只用于无法继续运行的场景
+- **`kgdb`**：内核级 GDB 调试，通过串口（`kgdboc`）或 QEMU 的 gdbstub 连接
 - **`kprobe`**：动态追踪任意内核函数调用
-- **`ftrace`**：函数级追踪框架，`/sys/kernel/debug/tracing/` 提供接口
-- **`crash`**：分析 vmcore 转储文件
+- **`ftrace`**：函数级追踪框架，tracefs 接口在 `/sys/kernel/tracing/`（老系统挂在 `/sys/kernel/debug/tracing/`）
+- **`crash`**：配合 kdump 抓取的 vmcore 做崩溃后分析
 
 ```bash
-# 启用 ftrace（需要 root）
-echo function > /sys/kernel/debug/tracing/current_tracer
-echo 1 > /sys/kernel/debug/tracing/tracing_on
-cat /sys/kernel/debug/tracing/trace
+# 启用 ftrace（需要 root；老系统把 tracefs 挂在 /sys/kernel/debug/tracing/）
+echo function > /sys/kernel/tracing/current_tracer
+echo 1 > /sys/kernel/tracing/tracing_on
+cat /sys/kernel/tracing/trace
 ```
 
 ---
@@ -700,7 +692,7 @@ cat /sys/kernel/debug/tracing/trace
 
 ```bash
 sudo apt install ccache
-export CCACHE_DIR=/tmp/ccache
+export CCACHE_DIR=~/.cache/ccache   # 别放 /tmp，重启就清空
 make -j$(nproc) CC="ccache gcc"
 ```
 
@@ -751,7 +743,7 @@ qemu-system-x86_64 -kernel arch/x86/boot/bzImage \
 2. 为什么内核社区使用邮件列表而不是 GitHub PR？
 3. 为什么提交信息要解释"为什么"而不是"做了什么"？
 
-如果你能把这三个问题讲清楚，说明你已经抓住了内核开发的核心思想。
+这三个问题没有标准答案，但答案都藏在正文里；讲不清楚，就回到对应小节重读。
 
 ### 9.2 应用型练习
 
@@ -785,7 +777,7 @@ qemu-system-x86_64 -kernel arch/x86/boot/bzImage \
 - 我知道如何找到适合自己的第一个贡献点
 - 我知道 Rust 融入内核的现状和意义
 
-如果以上 7 项你都能确认，说明你已经掌握了 Linux 内核开发的基础知识。
+哪一项拿不准，就回到对应小节再读一遍——这份清单同时也是目录。
 
 ---
 
@@ -805,8 +797,8 @@ qemu-system-x86_64 -kernel arch/x86/boot/bzImage \
 
 Linux 内核是开源世界里技术深度最深、参与门槛最高、影响力最广的项目之一。本文从仓库结构出发，依次覆盖了核心架构、编译构建、驱动编写实战、开发流程与社区参与路径，以及 Rust 融合、BPF 等进阶方向。
 
-建议只有两个字：**动手**。克隆仓库、编译内核、写一个字符设备、给内核邮件列表发第一个补丁——这是真正进入内核开发的唯一路径。文档和书籍是地图，真正的旅程从你开始编译第一个内核开始。
+建议只有两个字：**动手**。克隆仓库、编译内核、写一个字符设备、给内核邮件列表发第一个补丁——这是真正进入内核开发的唯一路径。文档和书籍是地图，路要自己走。
 
 ---
 
-本文由钳岳星君撰写，更新于 2026-06-27。
+本文由钳岳星君撰写，更新于 2026-10-09。

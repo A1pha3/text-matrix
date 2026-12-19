@@ -1,6 +1,7 @@
 ---
 title: "Linux服务器安全加固实战指南：从SSH到防火墙的完整清单"
 date: "2026-05-14T10:51:00+08:00"
+lastmod: "2026-10-06T00:00:00+08:00"
 slug: "linux-server-security-hardening-guide"
 github_repo: "imthenachoman/How-To-Secure-A-Linux-Server"
 source_key: "gh:imthenachoman/How-To-Secure-A-Linux-Server"
@@ -71,7 +72,7 @@ flowchart TB
 
 ## 第一道关口：SSH 从开放服务收成受邀入口
 
-SSH 是 Linux 服务器暴露面最大的服务，也是绝大多数自动化攻击的入口。Shodan 上 22 端口暴露的主机数以百万计，每台暴露的主机每天收到的 SSH 暴力破解尝试通常以千计。把 SSH 从对全网开放的登录服务收成只对受邀来源开放的入口，这一步收益最大、成本最低。
+SSH 是 Linux 服务器暴露面最大的服务，也是绝大多数自动化攻击的入口。Shodan 上 22 端口暴露的主机数以百万计，任何一台暴露在公网的 SSH 服务都会立刻招来持续的自动化爆破，auth.log 很快堆满 Failed password 记录。把 SSH 从对全网开放的登录服务收成只对受邀来源开放的入口，这一步收益最大、成本最低。
 
 ### 为什么密码登录是最大的攻击面
 
@@ -116,7 +117,7 @@ AllowUsers user@10.0.0.0/8
 AllowUsers user@192.168.1.0/24
 ```
 
-`AllowUsers` 比 `PasswordAuthentication no` 更靠前的一道防线：不在白名单里的来源连 TCP 握手都过不了 SSH 进程。代价是来源 IP 变了就得改配置——出差、临时办公网络、家庭宽带动态 IP 都会让这条规则把自己拒之门外。生产环境通常配合堡垒机或 VPN 使用，让 SSH 来源收敛到一个固定网段。
+`AllowUsers` 是比 `PasswordAuthentication no` 更靠前的一道闸：不在白名单里的来源虽然能建立 TCP 连接，但在 SSH 协议握手阶段就被直接断开，到不了提交凭证的环节。代价是来源 IP 变了就得改配置——出差、临时办公网络、家庭宽带动态 IP 都会让这条规则把自己拒之门外。生产环境通常配合堡垒机或 VPN 使用，让 SSH 来源收敛到一个固定网段。
 
 ### 2FA：在密钥泄露和密钥未泄露之间加一道时间窗
 
@@ -162,8 +163,9 @@ getent group sudo
 # 把 sudo 组的标准授权写入独立的 sudoers.d 文件（不要直接编辑 /etc/sudoers）
 echo "%sudo ALL=(ALL) ALL" | sudo tee /etc/sudoers.d/sudo-group
 
-# 为特定用户配置无密码 sudo（谨慎使用）
-username ALL=(ALL) NOPASSWD: /usr/bin/apt, /usr/bin/systemctl
+# 为 CI 专用账号限定可免密执行的命令，改完做语法校验
+echo "deploy ALL=(ALL) NOPASSWD: /opt/scripts/deploy.sh" | sudo tee /etc/sudoers.d/deploy-ci
+sudo visudo -c
 ```
 
 `NOPASSWD` 看起来方便，实际是把"知道密码"这道确认环节去掉了。CI/CD runner 上常用 `NOPASSWD` 让部署脚本免交互，但范围必须严格收敛到具体命令——写成 `NOPASSWD: ALL` 等于把 root 权限完全交给这个用户，一旦账号被攻破，攻击者直接拿到 root。
@@ -181,7 +183,7 @@ minlen = 14
 dcredit = -1  # 至少一位数字
 ucredit = -1  # 至少一位大写
 lcredit = -1  # 至少一位小写
-maxclassrepeat = 4  # 同一字符最多连续出现4次
+maxclassrepeat = 4  # 同一字符类别（数字/大写/小写/其他）最多连续出现4次；单字符连续重复用 maxrepeat
 ```
 
 如果已经禁用了密码登录，密码策略还有没有用？有。本地控制台登录、`su` 切换、`sudo` 提权、单用户模式恢复——这些场景仍然走密码。密码策略管的是这些"非 SSH"路径的兜底强度。`pwquality` 的规则只能挡住"明显弱"的密码，挡不住"符合规则但出现在泄露字典里"的密码——`libpwquality` 底层已内置 cracklib 词库，会直接拒绝常见弱密码；再配合订阅 Have I Been Pwned 这类泄露库查询能进一步收敛，但成本和复杂度也更高。
@@ -204,7 +206,7 @@ Unattended-Upgrade::Automatic-Reboot-Time "03:00";
 
 `unattended-upgrades` 默认只装安全补丁，不装功能升级，所以稳定性风险较低。这里要权衡的是 `Automatic-Reboot "true"`：内核补丁需要重启才生效，自动重启意味着服务会中断一次。对个人服务器和小规模服务可以接受；对有严格 SLA 的生产服务，更常见的做法是 `Automatic-Reboot "false"`，把重启纳入维护窗口统一调度。
 
-`Mail` 配置很重要——它让你知道"今天装了什么补丁"。补丁管理最容易出问题的环节是"以为装了其实没装"，邮件报告比"我去检查一下"靠谱得多。
+`Mail` 配置很重要——它让你知道"今天装了什么补丁"，但前提是本机有可用的邮件通道（postfix 或其他 MTA，没有的话这个配置只是摆设）。补丁管理最容易出问题的环节是"以为装了其实没装"，邮件报告比"我去检查一下"靠谱得多。
 
 ## 防火墙与入侵检测：UFW、Fail2Ban、CrowdSec 各管什么
 
@@ -220,16 +222,18 @@ Unattended-Upgrade::Automatic-Reboot-Time "03:00";
 ### UFW：默认拒绝，按端口放行
 
 ```bash
-# 安装并启用
+# 安装
 sudo apt install ufw
-sudo ufw enable
 
 # 默认策略：拒绝入站，允许出站
 sudo ufw default deny incoming
 sudo ufw default allow outgoing
 
-# 开放必要端口
+# 先放行 SSH，再启用防火墙
 sudo ufw allow 22/tcp comment 'SSH'
+sudo ufw enable
+
+# 开放必要端口
 sudo ufw allow 80/tcp comment 'HTTP'
 sudo ufw allow 443/tcp comment 'HTTPS'
 
@@ -406,8 +410,8 @@ OSSEC 最实用的是文件完整性监控（FIM）：对 `/etc`、`/usr/bin`、
 
 ```bash
 sudo apt install clamav clamav-daemon
-sudo systemctl stop clamav-freshclam
-sudo freshclam  # 更新病毒库（首次较慢）
+sudo systemctl stop clamav-freshclam  # 停掉自动更新服务，避免病毒库锁冲突
+sudo freshclam  # 手动更新一次病毒库（首次较慢；平时让 clamav-freshclam 常驻自动更新即可）
 
 # 扫描指定目录
 sudo clamscan -r /home -i --remove
@@ -503,7 +507,7 @@ sudo systemctl enable fail2ban && sudo systemctl start fail2ban
 
 **Q：禁用密码登录后还能用 `su` 切换用户吗？**
 
-能。`PasswordAuthentication no` 只影响 SSH 登录，`su` 和 `sudo` 走的是 PAM 本地认证，不受影响。但 `su` 目标用户的密码要符合 `pwquality` 策略，否则切换会失败。
+能。`PasswordAuthentication no` 只影响 SSH 登录，`su` 和 `sudo` 走的是 PAM 本地认证，不受影响。`pwquality` 只在设置或修改密码时检查强度，不参与 `su` 的认证——只要密码本身是对的，切换就成功。
 
 **Q：Fail2Ban 把自己 IP 封了怎么办？**
 
@@ -511,7 +515,7 @@ sudo systemctl enable fail2ban && sudo systemctl start fail2ban
 
 **Q：CrowdSec 上报会泄露本机信息吗？**
 
-会上报攻击者的 IP、场景名、攻击起止时间，不上报本机业务数据和日志原文。信号共享默认开启（opt-out）：安装后即通过 CAPI 参与社区，上报本地检测信号并拉取社区 blocklist；`cscli console enroll` 只是连接 Web 控制台做可视化和管理，不影响是否参与共享。合规要求严格的场景，在 `/etc/crowdsec/config.yaml` 的 `api.server.online_client` 下设置 `sharing: false` 关闭信号上报（仍可保留 blocklist 拉取），重启 `crowdsec` 生效。
+上报的只有信号元数据：触发的场景名与版本、决策时间戳、machine_id、攻击者 IP 及其地理位置，不上报本机业务数据和日志原文。而且只有来自 hub 且未被修改的场景信号才会上报——自定义场景、被篡改的场景和手动决策默认不共享。信号共享默认开启，想彻底退出（信号上报和社区 blocklist 拉取一起停），注释掉 `/etc/crowdsec/config.yaml` 里的 `online_client` 段并重启 `crowdsec`。`cscli console enroll` 是另一回事：它只决定要不要把自定义、手动、受污染场景的告警和上下文转发到 Web 控制台，不额外改变社区共享的范围。
 
 **Q：unattended-upgrades 自动重启把生产服务打挂了？**
 
@@ -527,14 +531,14 @@ sudo systemctl enable fail2ban && sudo systemctl start fail2ban
 
 **Q：CrowdSec 误封了办公室 NAT 出口 IP，整个办公室都连不上了？**
 
-CrowdSec 的社区情报是共享的，如果某个 IP 在别处有过恶意行为，CrowdSec 会直接封禁。NAT 出口 IP 被封会导致整个办公室都无法访问。回滚路径：通过 VNC 登录后执行 `sudo cscli decisions delete --ip YOUR_OFFICE_IP`。预防方法：用 `cscli` 的 AllowLists 把办公室网段加入白名单（CrowdSec 1.6.8+ 支持，改动即时生效）：
+CrowdSec 的社区情报是共享的，如果某个 IP 在别处有过恶意行为，CrowdSec 会直接封禁。NAT 出口 IP 被封会导致整个办公室都无法访问。回滚路径：通过 VNC 登录后执行 `sudo cscli decisions delete --ip YOUR_OFFICE_IP`。预防方法：用 `cscli` 的集中式 AllowLists 把办公室网段加入白名单（CrowdSec 1.6.6 引入，改动即时生效）：
 
 ```bash
 sudo cscli allowlists create office
 sudo cscli allowlists add office 203.0.113.0/24
 ```
 
-1.6.8 之前的版本没有 AllowLists，需要在 `/etc/crowdsec/parsers/s02-enrich/` 下新建一个白名单文件（该目录默认已有一条 whitelists 软链接，不要直接改它），改完重启 `crowdsec` 生效。
+1.6.6 之前的版本没有 AllowLists，需要在 `/etc/crowdsec/parsers/s02-enrich/` 下新建自己的白名单文件（目录里已有 hub 自带的 `crowdsecurity/whitelists.yaml`，别动它，新建文件即可），改完重启 `crowdsec` 生效。
 
 **Q：所有工具都装完后，/var/log 增长很快，磁盘报警了？**
 
@@ -544,7 +548,7 @@ Fail2Ban、CrowdSec、OSSEC、Logwatch 都会产生日志。默认配置下 `/va
 
 回到开头的判断：Linux 服务器安全加固的核心是按攻击面分层收敛。本文覆盖的四层——身份认证、网络入口、文件系统、运行时检测——每一层都有最小必要措施，也都有过度加固的代价。工具堆多了，规则冲突、日志噪声、维护负担会反过来把真正的入侵信号淹没。
 
-判断加固是否到位，可以拿四个问题自测：攻击者最可能从哪条路径进来？这条路径上有几道防线？每道防线失效了下一道能不能接住？被攻破之后多久能发现？答得清楚，加固就到位了；答不清楚，再多工具也只是心理安慰。
+判断加固是否到位，可以拿四个问题自测：攻击者最可能从哪条路径进来？这条路径上有几道防线？每道防线失效了下一道能不能接住？被攻破之后多久能发现？答得清楚，加固就到位了；答不清楚，说明你其实不知道那些工具在挡什么。
 
 ### 自测清单
 
