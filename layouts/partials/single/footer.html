@@ -141,4 +141,42 @@
       data-topic="{{ with $topics }}{{ index . 0 }}{{ end }}"
     >{{ $contextTitle }}中的全部文章 <span aria-hidden="true">→</span></a>
   </nav>
+
+  {{- /* 早报系列导航：仅当文章属于某个 series 时渲染（快讯；技术文章无 series 不受影响）。 */ -}}
+  {{- with (.GetTerms "series") -}}
+    {{- $term := index . 0 -}}
+    {{- $issues := $term.Pages.ByDate -}}
+    {{- $prevIssue := false -}}
+    {{- $nextIssue := false -}}
+    {{- if gt (len $issues) 1 -}}
+      {{- range $i, $p := $issues -}}
+        {{- if eq $p.RelPermalink $.RelPermalink -}}
+          {{- if gt $i 0 -}}{{- $prevIssue = index $issues (sub $i 1) -}}{{- end -}}
+          {{- if lt $i (sub (len $issues) 1) -}}{{- $nextIssue = index $issues (add $i 1) -}}{{- end -}}
+        {{- end -}}
+      {{- end -}}
+    {{- end -}}
+    <nav class="issue-nav" aria-label="早报系列">
+      <div class="issue-nav-head">
+        <a class="issue-nav-name" href="{{ $term.RelPermalink }}">{{ $term.Title }}</a>
+        <span class="issue-nav-count">共 {{ len $issues }} 期</span>
+      </div>
+      {{- if or $prevIssue $nextIssue -}}
+        <div class="issue-nav-pager">
+          {{- with $prevIssue -}}
+            <a class="issue-nav-link issue-nav-prev" href="{{ .RelPermalink }}" data-event="series_nav_click" data-target="prev">
+              <span class="issue-nav-dir">← 上一期</span>
+              <time class="issue-nav-date" datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006-01-02" }}</time>
+            </a>
+          {{- end -}}
+          {{- with $nextIssue -}}
+            <a class="issue-nav-link issue-nav-next" href="{{ .RelPermalink }}" data-event="series_nav_click" data-target="next">
+              <span class="issue-nav-dir">下一期 →</span>
+              <time class="issue-nav-date" datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006-01-02" }}</time>
+            </a>
+          {{- end -}}
+        </div>
+      {{- end -}}
+    </nav>
+  {{- end -}}
 </footer>

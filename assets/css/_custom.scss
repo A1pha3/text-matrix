@@ -1980,6 +1980,167 @@
   font-size: .78rem;
 }
 
+/* 早报系列：文章底部系列导航 */
+.issue-nav {
+  margin-top: 1.15rem;
+  padding-top: .9rem;
+  border-top: 1px solid rgba(28, 25, 23, .1);
+
+  [theme=dark] & {
+    border-color: rgba(231, 229, 228, .1);
+  }
+}
+
+.issue-nav-head {
+  display: flex;
+  align-items: baseline;
+  gap: .6rem;
+}
+
+.issue-nav-name {
+  color: #0f766e;
+  font-weight: 600;
+  text-decoration: none;
+
+  &:hover {
+    text-decoration: underline;
+    text-underline-offset: .22em;
+  }
+
+  [theme=dark] & {
+    color: #5eead4;
+  }
+}
+
+.issue-nav-count {
+  color: #78716c;
+  font-size: .82rem;
+
+  [theme=dark] & {
+    color: #a8a29e;
+  }
+}
+
+.issue-nav-pager {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: .5rem 1rem;
+  margin-top: .6rem;
+}
+
+.issue-nav-link {
+  display: inline-flex;
+  align-items: baseline;
+  gap: .45rem;
+  min-height: 44px;
+  padding: .3rem 0;
+  color: #1c1917;
+  font-size: .9rem;
+  text-decoration: none;
+
+  &:hover {
+    color: #115e59;
+  }
+
+  [theme=dark] & {
+    color: #f5f5f4;
+
+    &:hover {
+      color: #99f6e4;
+    }
+  }
+}
+
+.issue-nav-next {
+  margin-left: auto;
+  text-align: right;
+}
+
+.issue-nav-dir {
+  font-weight: 500;
+}
+
+.issue-nav-date {
+  color: #78716c;
+  font-family: "SFMono-Regular", Menlo, Monaco, Consolas, monospace;
+  font-size: .78rem;
+
+  [theme=dark] & {
+    color: #a8a29e;
+  }
+}
+
+/* 系列总览页 */
+.series-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: .9rem;
+  margin-top: 1.2rem;
+}
+
+.series-card {
+  display: flex;
+  flex-direction: column;
+  gap: .35rem;
+  min-height: 44px;
+  padding: 1rem 1.05rem;
+  border: 1px solid rgba(28, 25, 23, .1);
+  border-radius: .7rem;
+  color: inherit;
+  text-decoration: none;
+
+  &:hover,
+  &:focus-visible {
+    border-color: #0f766e;
+  }
+
+  [theme=dark] & {
+    border-color: rgba(231, 229, 228, .12);
+
+    &:hover,
+    &:focus-visible {
+      border-color: #5eead4;
+    }
+  }
+}
+
+.series-card-title {
+  font-weight: 600;
+}
+
+.series-card-desc {
+  color: #78716c;
+  font-size: .86rem;
+  line-height: 1.5;
+
+  [theme=dark] & {
+    color: #a8a29e;
+  }
+}
+
+.series-card-meta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: .3rem .6rem;
+  margin-top: auto;
+  color: #0f766e;
+  font-size: .82rem;
+
+  [theme=dark] & {
+    color: #5eead4;
+  }
+}
+
+.series-card-latest {
+  color: #78716c;
+
+  [theme=dark] & {
+    color: #a8a29e;
+  }
+}
+
 /* 尊重减弱动态偏好：关闭装饰性动画与过场 */
 @media (prefers-reduced-motion: reduce) {
   *,

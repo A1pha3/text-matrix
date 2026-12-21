@@ -48,6 +48,18 @@
         </nav>
         {{- end -}}
 
+        {{- if and (eq $taxonomy "category") (eq .Title "行业快讯") -}}
+        <nav class="home-topic-strip archive-topic-strip" aria-label="早报系列">
+            <span class="home-topic-label">系列</span>
+            {{- range (slice "ai-morning-news" "financial-morning-news" "web3-morning-news" "ai-side-hustle" "web3-evening-news") -}}
+                {{- with site.GetPage (printf "/series/%s" .) -}}
+                    <a href="{{ .RelPermalink }}">{{ .Title }} →</a>
+                {{- end -}}
+            {{- end -}}
+            <a href="{{ "/series/" | relURL }}">全部系列 →</a>
+        </nav>
+        {{- end -}}
+
         {{- if .Pages -}}
             {{- $pages := .Pages.GroupByDate "2006" -}}
             {{- with .Site.Params.list.paginate | default .Site.Params.paginate -}}

@@ -211,6 +211,9 @@
 {{- /* Theme script */ -}}
 {{- dict "Source" "js/theme.js" "Minify" true "Fingerprint" $fingerprint | dict "Scratch" .Scratch "Data" | partial "scratch/script.html" -}}
 
+{{- /* 搜索快捷键：/ 或 Ctrl/Cmd+K 跳到搜索页并聚焦输入框（全站，极小） */ -}}
+{{- dict "Source" "js/search-shortcut.js" "Minify" true "Fingerprint" $fingerprint | dict "Scratch" .Scratch "Data" | partial "scratch/script.html" -}}
+
 {{- /* 文章结束区：项目级分享、埋点、焦点同步与 Giscus 状态机 */ -}}
 {{- if (.Scratch.Get "this").articleEnd -}}
     {{- dict "Source" "js/article-end.js" "Minify" true "Fingerprint" $fingerprint | dict "Scratch" .Scratch "Data" | partial "scratch/script.html" -}}

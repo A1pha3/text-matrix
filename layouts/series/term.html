@@ -1,0 +1,40 @@
+{{- define "title" -}}
+    {{- .Title }} · 早报系列 - {{ .Site.Title -}}
+{{- end -}}
+
+{{- define "content" -}}
+    {{- $taxonomy := .Data.Singular -}}
+    <div class="page archive series-page" data-pagefind-ignore="all">
+        <div class="discovery-hero">
+            <h2 class="single-title">{{ .Title }}</h2>
+            <p class="discovery-intro">
+                {{- .Content | plainify -}}
+                共 {{ len .Pages }} 期，按时间倒序。
+                <a href="{{ "/series/" | relURL }}">全部系列</a>
+            </p>
+        </div>
+
+        {{- if .Pages -}}
+            {{- $pages := .Pages.GroupByDate "2006" -}}
+            {{- with .Site.Params.list.paginate | default .Site.Params.paginate -}}
+                {{- $pages = $.Paginate $pages . -}}
+            {{- else -}}
+                {{- $pages = .Paginate $pages -}}
+            {{- end -}}
+            {{- range $pages.PageGroups -}}
+                <h3 class="group-title">{{ .Key }}</h3>
+                {{- range .Pages -}}
+                    <article class="archive-item">
+                        <time class="archive-item-date" datetime="{{ .Date.Format "2006-01-02" }}">
+                            {{- .Date.Format "2006-01-02" -}}
+                        </time>
+                        <a href="{{ .RelPermalink }}" class="archive-item-link">
+                            {{- .Title | emojify -}}
+                        </a>
+                    </article>
+                {{- end -}}
+            {{- end -}}
+            {{- partial "paginator.html" . -}}
+        {{- end -}}
+    </div>
+{{- end -}}
