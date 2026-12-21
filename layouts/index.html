@@ -19,12 +19,12 @@
         {{- with $featuredPost -}}
         <section class="home-featured" data-pagefind-ignore="all">
             <div class="home-kicker-row">
-                <span class="home-kicker">本周重点</span>
+                <span class="home-kicker">最近更新</span>
                 <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006-01-02" }}</time>
             </div>
             <h3 class="home-featured-title"><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
             <p class="home-featured-summary">{{ .Description | default (.Summary | plainify) }}</p>
-            <p class="home-featured-meta">{{ with .Params.categories }}{{ index . 0 }} · {{ end }}{{ .ReadingTime }} 分钟阅读</p>
+            <p class="home-featured-meta">{{ with .Params.categories }}{{ index . 0 }} · {{ end }}{{ partial "reading-time.html" . }} 分钟阅读</p>
         </section>
         {{- end -}}
 
@@ -38,7 +38,7 @@
                     {{- range after 1 $techPosts -}}
                     <a class="home-row" href="{{ .RelPermalink }}">
                         <span class="home-row-title">{{ .Title }}</span>
-                        <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "01-02" }}</time>
+                        <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006-01-02" }}</time>
                     </a>
                     {{- end -}}
                 </div>
@@ -53,7 +53,7 @@
                     {{- range $videoPosts -}}
                     <a class="home-row" href="{{ .RelPermalink }}">
                         <span class="home-row-title">{{ .Title }}</span>
-                        <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "01-02" }}</time>
+                        <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006-01-02" }}</time>
                     </a>
                     {{- end -}}
                 </div>
@@ -70,7 +70,7 @@
                     {{- range $latestNews -}}
                     <a class="home-row" href="{{ .RelPermalink }}">
                         <span class="home-row-title">{{ .Title }}</span>
-                        <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "01-02" }}</time>
+                        <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006-01-02" }}</time>
                     </a>
                     {{- end -}}
                 </div>
@@ -85,7 +85,7 @@
                     {{- range $thoughtPosts -}}
                     <a class="home-row" href="{{ .RelPermalink }}">
                         <span class="home-row-title">{{ .Title }}</span>
-                        <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "01-02" }}</time>
+                        <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006-01-02" }}</time>
                     </a>
                     {{- end -}}
                     {{- if not $thoughtPosts -}}

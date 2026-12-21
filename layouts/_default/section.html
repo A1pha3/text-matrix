@@ -45,7 +45,7 @@
                 {{- range .Pages -}}
                     <article class="archive-item">
                         <time class="archive-item-date" datetime="{{ .Date.Format "2006-01-02" }}">
-                            {{- $.Site.Params.section.dateFormat | default "01-02" | .Date.Format -}}
+                            {{- .Date.Format "2006-01-02" -}}
                         </time>
                         <a href="{{ .RelPermalink }}" class="archive-item-link">
                             {{- .Title | emojify -}}

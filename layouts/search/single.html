@@ -5,7 +5,8 @@
   {{- $postsCount := len (where $regularPages "Section" "posts") -}}
   {{- $pagesCount := len $regularPages -}}
   {{- $tagsCount := len .Site.Taxonomies.tags -}}
-  {{- $suggestions := slice "AI Agent" "Hugo" "Cloudflare" "GitHub Pages" "量化交易" "系统设计" -}}
+  {{- $suggestions := slice "AI Agent" "Claude Code" "MCP" "Codex" "RAG" "开源" -}}
+  {{- $popularTags := first 12 .Site.Taxonomies.tags.ByCount -}}
   {{- $featuredDiscovery := slice
     (dict "title" "AI Agent 学习路径" "url" "/ai-agent/" "description" "从概念、框架、记忆到生产化，按顺序进入站内 Agent 内容。")
     (dict "title" "Coding Agent 工作流" "url" "/coding-agent/" "description" "聚焦 Claude Code、Codex、Cline 与 MCP/Skills 的工程实践。")
@@ -50,6 +51,16 @@
               </article>
               {{- end -}}
             </section>
+            {{- with $popularTags -}}
+            <section class="search-popular-tags" aria-label="常用标签">
+              <p class="search-popular-label">常用标签</p>
+              <div class="search-popular-list">
+                {{- range . -}}
+                  <a href="{{ .Page.RelPermalink }}">{{ .Page.Title }} <span>{{ .Count }}</span></a>
+                {{- end -}}
+              </div>
+            </section>
+            {{- end -}}
         </div>
 
         <script src="{{ "pagefind/pagefind-ui.js" | relURL }}"></script>

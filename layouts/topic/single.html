@@ -56,6 +56,35 @@
             {{- end -}}
         </nav>
 
+        {{- $topicSlug := "" -}}
+        {{- if strings.HasSuffix $current "/ai-agent/" -}}
+            {{- $topicSlug = "ai-agent" -}}
+        {{- else if strings.HasSuffix $current "/coding-agent/" -}}
+            {{- $topicSlug = "coding-agent" -}}
+        {{- else if strings.HasSuffix $current "/open-source-ai-tools/" -}}
+            {{- $topicSlug = "open-source-ai-tools" -}}
+        {{- end -}}
+        {{- $topicPosts := slice -}}
+        {{- if $topicSlug -}}
+            {{- $topicPosts = first 8 (sort (where (where .Site.RegularPages "Type" "posts") "Params.topics" "intersect" (slice $topicSlug)) "Date" "desc") -}}
+        {{- end -}}
+        {{- with $topicPosts -}}
+        <section class="topic-recent" data-pagefind-ignore="all">
+            <div class="topic-recent-heading">
+                <h2>这个专题最近更新</h2>
+                <a href="{{ "/search/" | relURL }}">去搜索 →</a>
+            </div>
+            <div class="topic-recent-list">
+                {{- range . -}}
+                <a class="topic-recent-item" href="{{ .RelPermalink }}">
+                    <span class="topic-recent-title">{{ .Title }}</span>
+                    <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006-01-02" }}</time>
+                </a>
+                {{- end -}}
+            </div>
+        </section>
+        {{- end -}}
+
         <div class="pagefind-document topic-content-shell" data-pagefind-body>
             {{- with $params.subtitle -}}
                 <h2 class="single-subtitle">{{ . }}</h2>

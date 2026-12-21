@@ -10,7 +10,7 @@
                 {{- if eq .Data.Plural "categories" -}}
                     按板块浏览全部内容。
                 {{- else -}}
-                    按主题词横向检索。
+                    按主题词横向检索。常用标签排在前面，也可以直接筛选。
                 {{- end -}}
             </p>
         </div>
@@ -44,11 +44,22 @@
                 {{- end -}}
             </div>
         {{- else if eq .Data.Plural "tags" -}}
-            <div class="tag-cloud-tags">
-                {{- range .Data.Terms.Alphabetical -}}
-                    <a href="{{ .Page.RelPermalink }}">{{ .Page.Title }}</a>
-                {{- end -}}
+            {{- $terms := .Data.Terms.ByCount -}}
+            <div class="tag-browser" data-tag-browser>
+                <label class="tag-browser-label" for="tag-filter">筛选标签</label>
+                <input id="tag-filter" class="tag-browser-input" type="search" data-tag-filter placeholder="输入标签名，例如 Claude Code、MCP" autocomplete="off">
+                <p class="tag-browser-meta">共 {{ len $terms }} 个标签，按文章数量排序。</p>
+                <div class="tag-browser-list">
+                    {{- range $terms -}}
+                        <a class="tag-browser-item" href="{{ .Page.RelPermalink }}" data-tag-item="{{ .Page.Title }}">
+                            <span class="tag-browser-name">{{ .Page.Title }}</span>
+                            <span class="tag-browser-count">{{ .Count }}</span>
+                        </a>
+                    {{- end -}}
+                </div>
+                <p class="tag-browser-empty" data-tag-empty hidden>没有匹配的标签。</p>
             </div>
+            {{- .Scratch.SetInMap "this" "tagBrowser" true -}}
         {{- end -}}
     </div>
 {{- end -}}

@@ -20,6 +20,17 @@
 {{- range $ref := $explicit -}}
   {{- $candidate := site.GetPage $ref -}}
   {{- if not $candidate -}}
+    {{- $want := $ref -}}
+    {{- if not (strings.HasSuffix $want "/") -}}
+      {{- $want = printf "%s/" $want -}}
+    {{- end -}}
+    {{- range site.RegularPages -}}
+      {{- if eq .RelPermalink $want -}}
+        {{- $candidate = . -}}
+      {{- end -}}
+    {{- end -}}
+  {{- end -}}
+  {{- if not $candidate -}}
     {{- errorf "%s: relatedPosts 指向不存在页面 %q" $page.File.Path $ref -}}
   {{- else if $seen.Get $candidate.RelPermalink -}}
     {{- errorf "%s: relatedPosts 包含自身或重复页面 %q" $page.File.Path $ref -}}

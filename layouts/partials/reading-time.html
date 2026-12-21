@@ -1,0 +1,4 @@
+{{- $visibleChars := countrunes (replaceRE "\\s+" "" (plainify .Content)) -}}
+{{- $readingSpeed := .Site.Params.readingSpeedCJK | default 400 -}}
+{{- $readingTime := cond (gt $visibleChars 0) (div (add $visibleChars (sub $readingSpeed 1)) $readingSpeed) 1 -}}
+{{- return $readingTime -}}

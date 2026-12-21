@@ -3,17 +3,51 @@
 {{- end -}}
 
 {{- define "content" -}}
+    {{- $taxonomy := .Data.Singular -}}
     <div class="page archive" data-pagefind-ignore="all">
-        <h2 class="single-title">
-            {{- $taxonomy := .Data.Singular -}}
-            {{- if eq $taxonomy "category" -}}
-                <i class="far fa-folder-open" aria-hidden="true"></i>&nbsp;{{ .Title }}
-            {{- else if eq $taxonomy "tag" -}}
-                <i class="fas fa-tag" aria-hidden="true"></i>&nbsp;{{ .Title }}
-            {{- else -}}
-                {{- printf "%v - %v" (T $taxonomy | default $taxonomy) .Title -}}
-            {{- end -}}
-        </h2>
+        <div class="discovery-hero">
+            <h2 class="single-title">
+                {{- if eq $taxonomy "category" -}}
+                    {{ .Title }}
+                {{- else if eq $taxonomy "tag" -}}
+                    {{ .Title }}
+                {{- else -}}
+                    {{- printf "%v - %v" (T $taxonomy | default $taxonomy) .Title -}}
+                {{- end -}}
+            </h2>
+            <p class="discovery-intro">
+                {{- if eq $taxonomy "category" -}}
+                    {{- if eq .Title "技术笔记" -}}
+                        适合长期回看的深度文章。可以先走专题路径，再按时间往下翻。
+                    {{- else if eq .Title "行业快讯" -}}
+                        高频快讯集中在这里，按日期倒序。
+                    {{- else if eq .Title "视频精读" -}}
+                        高价值视频的结构化笔记。
+                    {{- else if eq .Title "财富自由" -}}
+                        长期复利的工具、方法与记录。
+                    {{- else if eq .Title "思考与随笔" -}}
+                        更新慢，但值得慢读。
+                    {{- else -}}
+                        本分类全部内容，按时间倒序。
+                    {{- end -}}
+                {{- else if eq $taxonomy "tag" -}}
+                    带有这个标签的文章，按时间倒序。共 {{ len .Pages }} 篇。
+                    <a href="{{ "/tags/" | relURL }}">返回全部标签</a>
+                {{- else -}}
+                    按时间倒序浏览。
+                {{- end -}}
+            </p>
+        </div>
+
+        {{- if and (eq $taxonomy "category") (eq .Title "技术笔记") -}}
+        <nav class="home-topic-strip archive-topic-strip" aria-label="专题">
+            <span class="home-topic-label">专题</span>
+            <a href="{{ with .Site.GetPage "/ai-agent" }}{{ .RelPermalink }}{{ end }}">AI Agent 学习路径 →</a>
+            <a href="{{ with .Site.GetPage "/coding-agent" }}{{ .RelPermalink }}{{ end }}">Coding Agent 工作流 →</a>
+            <a href="{{ with .Site.GetPage "/open-source-ai-tools" }}{{ .RelPermalink }}{{ end }}">开源 AI 工具 →</a>
+        </nav>
+        {{- end -}}
+
         {{- if .Pages -}}
             {{- $pages := .Pages.GroupByDate "2006" -}}
             {{- with .Site.Params.list.paginate | default .Site.Params.paginate -}}
@@ -26,7 +60,7 @@
                 {{- range .Pages -}}
                     <article class="archive-item">
                         <time class="archive-item-date" datetime="{{ .Date.Format "2006-01-02" }}">
-                            {{- $.Site.Params.list.dateFormat | default "01-02" | .Date.Format -}}
+                            {{- .Date.Format "2006-01-02" -}}
                         </time>
                         <a href="{{ .RelPermalink }}" class="archive-item-link">
                             {{- .Title | emojify -}}
