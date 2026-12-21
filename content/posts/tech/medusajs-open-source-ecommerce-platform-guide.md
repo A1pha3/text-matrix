@@ -7,6 +7,7 @@ title = 'MedusaJS：开源 Headless 商务平台'
 slug = 'medusajs-open-source-ecommerce-platform-guide'
 description = 'Medusa 是基于 Node.js/TypeScript 的开源商务平台：17 个核心商务模块加一套定制框架，模块隔离架构，工作流编排，适合 B2B、多渠道市场等需要深度定制的电商场景。'
 categories = ['技术笔记']
+topics = ["open-source-ai-tools"]
 tags = ['开源', 'Node.js', 'TypeScript']
 +++
 

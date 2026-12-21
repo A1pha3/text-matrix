@@ -8,6 +8,7 @@ description: "Agent Skills 是 Anthropic 发起的 AI Agent 能力扩展开放�
 lastmod: "2026-09-20T16:00:00+08:00"
 draft: false
 categories: ["技术笔记"]
+topics: ["ai-agent"]
 tags: ["AI Agent", "Anthropic"]
 ---
 

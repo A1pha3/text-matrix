@@ -8,6 +8,7 @@ source_key: "gh:nicobailon/pi-subagents"
 description: "pi-subagents 是 Pi 编码代理的子代理委托扩展：一个父会话雇佣多个专注子代理，任务有合同、完成要证据、越界有守卫。内置 7 个角色，还能把 Claude Code、Codex、Cursor 作为子代理纳入，配 FleetView 观测、mission 存档与可选 watchdog 审查。本文按 v0.75.0 拆解其机制与采用路径。"
 draft: false
 categories: ["技术笔记"]
+topics: ["coding-agent"]
 tags: ["AI Agent", "工作流编排", "Pi", "开源"]
 ---
 

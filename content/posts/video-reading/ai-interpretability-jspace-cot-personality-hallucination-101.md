@@ -3,8 +3,9 @@ title: "AI 可解释性的「全球工作空间」：J-Space、思维链、AI �
 slug: ai-interpretability-jspace-cot-personality-hallucination-101
 date: 2026-08-29T11:15:00+08:00
 draft: false
-tags: ["AI 可解释性", "J-Space", "J-CoT", "思维链", "SAE", "circuit tracing", "AI 人格", "幻觉", "sycophancy", "全球工作空间理论", "Global Workspace Theory", "Aryaman Arora", "Stanford NLP", "硅谷101", "视频精读"]
+tags: ["AI 可解释性", "硅谷101", "视频精读"]
 categories: ["视频精读"]
+topics: ["open-source-ai-tools"]
 description: "深度解读硅谷 101 「AI 可解释性与对齐：J-Space，思维链，AI 人格，幻觉，与金门大桥」（BV1gyhF6wEDD，2026-08 上线，时长 53 分 7 秒）。采访对象 Aryaman Arora 是 Stanford NLP 博士生、机制可解释性研究者，参与 J-Space / J-CoT / circuit tracing / pyvene 等工作。本文按视频 9 段章节结构组织，串起三条主线：①能不能「看见」模型的内部推理（J-Space、Jacobian lens、SAE、circuit tracing）；②能不能把看到的「读出来用」（思维链、AI 人格、幻觉、对齐）；③看见之后是否就能改（counterfactual reflection training、steering、representation finetuning）。一条副线是 Global Workspace Theory 如何从神经科学流入 LLM 解释学，并提出一个朴素但刺眼的问题：模型会不会已经有了某种「类意识访问」的特权表征，而我们对此既无法证伪、也不敢轻言证实。"
 author: 钳岳
 ---

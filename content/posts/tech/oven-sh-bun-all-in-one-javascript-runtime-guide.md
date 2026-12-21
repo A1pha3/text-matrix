@@ -7,8 +7,10 @@ date: 2026-07-12T02:58:14+08:00
 lastmod: 2026-09-28T00:00:00+08:00
 draft: false
 categories: ["技术笔记"]
+topics: ["coding-agent"]
 tags: ["Bun", "Node.js", "Rust", "性能优化"]
 description: "Bun 把 runtime、包管理器、bundler、test runner 压进一个二进制。2025 年底被 Anthropic 收购，2026 年年中用 11 天把 53.5 万行 Zig 重写为约 78 万行 Rust，v1.4 起成为 Claude Code 的运行底座。本文拆解重写动机、JavaScriptCore 的去留、文本 lockfile 与性能数字的读法。"
+relatedPosts: ["/posts/tech/bun-javascript-runtime-all-in-one/"]
 ---
 
 # Bun 三重变奏：被 Anthropic 收购、重写为 Rust、成为 Claude Code 的底座

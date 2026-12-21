@@ -8,6 +8,7 @@ source_key: "gh:wrtnlabs/autobe"
 description: "AutoBE 用 40 多个 Agent 按瀑布式流水线把自然语言需求变成可编译的 NestJS 后端，AST 编译管道保证 100% 编译成功率。编译保证不等于运行保证，本文拆解它的三条机制、Benchmark 的读法与当前版本的适用边界。"
 draft: false
 categories: ["技术笔记"]
+topics: ["ai-agent"]
 tags: ["TypeScript", "NestJS", "AI Agent", "代码生成"]
 ---
 

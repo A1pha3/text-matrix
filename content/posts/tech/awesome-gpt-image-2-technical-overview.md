@@ -7,7 +7,8 @@ source_key: "gh:YouMind-OpenLab/awesome-gpt-image-2"
 description: "Awesome GPT Image 2 用 GitHub Issue 收稿，Payload CMS 做单一数据源，TypeScript 脚本定时生成 16 种语言 README，收录 17,700+ 提示词。本文拆解其三条并行机制、提示词结构设计与采用建议，全部数据核对自仓库源码与 GitHub API。"
 draft: false
 categories: ["技术笔记"]
-tags: ["OpenAI", "提示词工程", "开源项目"]
+topics: ["open-source-ai-tools"]
+tags: ["OpenAI", "Prompt Engineering", "开源"]
 ---
 
 # Awesome GPT Image 2：17,700 条提示词背后的众包流水线

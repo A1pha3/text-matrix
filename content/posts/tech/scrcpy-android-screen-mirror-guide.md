@@ -8,6 +8,7 @@ source_key: "gh:Genymobile/scrcpy"
 description: "全面介绍 GitHub 近 15 万 Stars 的 scrcpy Android 屏幕镜像与控制工具，涵盖安装配置、USB/无线连接、屏幕录制、音频转发、键盘鼠标/游戏手柄控制、OTG 模式、摄像头镜像、虚拟显示器、性能优化与常见问题排查。"
 draft: false
 categories: ["技术笔记"]
+topics: ["open-source-ai-tools"]
 tags: ["Android"]
 ---
 

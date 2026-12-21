@@ -5,7 +5,7 @@ slug: ai-side-hustle-morning-news-2026-11-20
 description: "2026年11月20日 AI副业早报：蚂蚁招聘 AI/Agent 方向全栈与前端工程师（上海杭州，3年+经验，做过 Agent/RAG/模型服务接入优先）；微软 GPU Model Optimization 实习生（北京/苏州/上海，LLM 推理优化、CUDA/Triton、量化、投机解码）；远程高级 AI 视频创作岗 15-30K（ComfyUI 节点级开发 + LoRA 微调）；AI 质量评估岗 20-35K 明确要开发转岗；杭州西湖区坐班兼职 AI 产品交互设计师 + AI 应用测试。"
 draft: false
 categories: ["行业快讯"]
-tags: ["AI副业", "Agent", "CUDA", "AI评测", "兼职"]
+tags: ["AI副业", "AI Agent", "CUDA", "AI评测"]
 hiddenFromHomePage: true
 ---
 

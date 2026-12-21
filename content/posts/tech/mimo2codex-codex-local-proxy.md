@@ -8,7 +8,8 @@ description: "把 mimo2codex 0.5.29 跑起来读源码：Responses 与 Chat Comp
 draft: false
 lastmod: "2026-09-21T06:30:00+08:00"
 categories: ["技术笔记"]
-tags: ["TypeScript", "Codex", "MiMo", "DeepSeek", "OpenAI 兼容", "协议网关"]
+topics: ["coding-agent"]
+tags: ["TypeScript", "Codex", "MiMo", "DeepSeek", "OpenAI兼容"]
 ---
 
 字段映射是这篇文章最不值得读的部分。

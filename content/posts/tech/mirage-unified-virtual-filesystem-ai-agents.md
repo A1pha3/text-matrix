@@ -8,6 +8,7 @@ source_key: "gh:strukto-ai/mirage"
 description: "对照 main 分支 README、官方示例与源码拆解 strukto-ai/mirage：虚拟终端定位下的五条主线（VFS、虚拟 CLI、运行时路由、Profile 策略、两层缓存）各自解决什么问题，官方 OpenAI Agents SDK 示例的完整任务流，以及 preview 阶段的采用建议。版本、Stars、代码均核查于 2026-09-29。"
 draft: false
 categories: ["技术笔记"]
+topics: ["ai-agent"]
 tags: ["AI Agent", "TypeScript", "Python"]
 ---
 

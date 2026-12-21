@@ -7,7 +7,8 @@ source_key: "gh:PunithVT/ai-avatar-system"
 description: "ai-avatar-system 是 493 stars 的开源数字人平台，用 Whisper、Claude/Ollama、Chatterbox、MuseTalk 串出实时唇形同步对话：token 级流式 + 按句切片把首帧压进 2–4 秒，TTS 与引擎层层降级保证永不无声。"
 draft: false
 categories: ["技术笔记"]
-tags: ["MuseTalk", "Chatterbox", "Whisper", "FastAPI", "WebSocket", "数字人"]
+topics: ["open-source-ai-tools"]
+tags: ["MuseTalk", "Whisper", "FastAPI", "WebSocket"]
 ---
 
 # AvatarAI：把一张照片变成实时对话数字人，token 级流式管线才是护城河

@@ -5,7 +5,7 @@ slug: web3-morning-news-2026-10-14
 description: "BTC 重回 8.3 万美元上方；BNY 与城堡证券完成首笔代币化美债三方回购；Ledger 东南亚渠道疑遭硬件植入、多国暂停销售；IBKR 推出 ETH 质押；代币化股票总值近 33 亿美元。"
 draft: false
 categories: ["行业快讯"]
-tags: ["代币化", "质押", "硬件钱包", "比特币", "监管"]
+tags: ["代币化", "比特币", "监管"]
 hiddenFromHomePage: true
 ---
 

@@ -8,7 +8,8 @@ source_key: "gh:cordiverse/cordis"
 description: "Cordis 是 DeepSeek Harness 底层以 vendor 方式引入的插件元框架，把插件、上下文、服务依赖、类型化事件与可逆副作用做成运行时机制。本文对照 main 分支源码（core 4.0.0-rc.10）与官方文档，核实五大概念、五种事件分发模式与 vendor 前后的双包名，并用一个插件从加载到卸载的完整任务流串起全部机制。"
 draft: false
 categories: ["技术笔记"]
-tags: ["插件框架", "依赖注入", "Cordis", "DeepSeek Harness"]
+topics: ["open-source-ai-tools"]
+tags: ["插件框架", "Cordis"]
 ---
 
 # Cordis：把「可逆副作用」做成插件框架的元框架

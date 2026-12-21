@@ -10,7 +10,8 @@ aliases:
 description: "读 whichllm 0.5.19 源码并在本机实跑：显存四项怎么算、速度为什么按带宽反推、benchmark 证据分六档打三次折、多卡预算为什么不是把显存相加。"
 draft: false
 categories: ["技术笔记"]
-tags: ["Hugging Face", "Ollama", "Python", "本地大模型", "选型工具"]
+topics: ["open-source-ai-tools"]
+tags: ["Hugging Face", "Ollama", "Python", "本地大模型"]
 ---
 
 「这张卡能塞下哪个模型」是一个有确定答案的问题，所以它也是最不值得单独问的问题。塞得下的候选通常有几十个，量化格式有三十多种，公开分数来自两三个已经停更的榜单。HuggingFace 上还混着官方仓库、社区转换、微调分支，以及只换了打包方式的重传版本。

@@ -7,7 +7,9 @@ source_key: "gh:luongnv89/claude-howto"
 description: "luongnv89/claude-howto 是 Claude Code 视觉化教程仓库，覆盖 10 模块、29 hook 事件、MCP/Subagents/Plugins，本文梳理分层与边界。"
 draft: false
 categories: ["技术笔记"]
+topics: ["coding-agent"]
 tags: ["Claude Code", "AI Agent", "教程", "MCP"]
+relatedPosts: ["/posts/tech/ai-agent/claude-howto-master-guide/"]
 ---
 
 # Claude-Howto 实战指南：一份跟着 Claude Code 节奏同步更新的视觉化教程

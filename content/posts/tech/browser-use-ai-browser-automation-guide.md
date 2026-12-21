@@ -7,6 +7,7 @@ source_key: "gh:browser-use/browser-use"
 description: "Browser-Use 把 LLM 的任务理解、浏览器页面控制和可扩展工具集成进一个开源库。本文讲三种使用方式、安装配置、模型选择、CLI、自定义工具扩展、生产部署和故障排查。"
 draft: false
 categories: ["技术笔记"]
+topics: ["ai-agent"]
 tags: ["AI Agent", "浏览器自动化", "Playwright"]
 ---
 

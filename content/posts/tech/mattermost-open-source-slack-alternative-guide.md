@@ -8,6 +8,7 @@ source_key: "gh:mattermost/mattermost"
 description: "Mattermost 是 39.3k Stars 的开源自托管协作平台，Go+React 单二进制、v11 起仅支持 PostgreSQL。本文拆解自部署路径、Slack 迁移的真实工具链与适用边界。"
 draft: false
 categories: ["技术笔记"]
+topics: ["open-source-ai-tools"]
 tags: ["自托管", "DevSecOps"]
 ---
 

@@ -4,7 +4,8 @@ date: "2026-05-06T20:05:34+08:00"
 lastmod: "2026-10-05T12:00:00+08:00"
 draft: false
 categories: ["技术笔记"]
-tags: ["LLM", "API", "开源项目", "资源清单"]
+topics: ["open-source-ai-tools"]
+tags: ["LLM", "API", "开源"]
 description: "cheahjs/free-llm-api-resources 曾是 GitHub 上最较真的免费 LLM API 清单，2026-08-06 至 09-26 之间被作者删除。本文整理它两年多的完整时间线、2026 年 5 月快照里 13 家免费层与 13 家试用积分层的全部限额数字、清单三个月一轮的换血记录，以及删库之后查免费额度信息的可行路径。"
 slug: "free-llm-api-resources-guide"
 github_repo: "cheahjs/free-llm-api-resources"

@@ -5,7 +5,7 @@ slug: ai-morning-news-2026-06-19
 description: "2026年6月19日 AI 新闻早报，覆盖过去 24 小时内 Midjourney 推出全身超声波扫描仪与 Spa 体检门店、Noam Shazeer 正式加盟 OpenAI 担任架构负责人、SK Telecom 与 Anthropic Mythos 模型出口管制争议、智谱 MiniMax 双雄不同走势、何恺明组 258M 小参数文生图、九章云极 AI 工厂战略、OpenAI Q1 财务泄露、何恺明组 ABot-Earth0.5 登顶 Hugging Face 三榜、美图 AI 转型、国产算力 Token 标准化等关键事件。"
 draft: false
 categories: ["行业快讯"]
-tags: ["OpenAI", "Anthropic", "文生图", "智谱", "MiniMax", "出口管制", "国产算力", "具身智能", "Transformer"]
+tags: ["OpenAI", "Anthropic", "文生图", "智谱", "MiniMax"]
 hiddenFromHomePage: true
 ---
 

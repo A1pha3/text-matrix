@@ -5,7 +5,7 @@ slug: ai-morning-news-2026-11-24
 description: "2026年11月24日 AI 新闻早报：英伟达董事会全票恢复黄仁勋 CEO 职务股价收涨 31%，OpenAI 用 GPT 重写芯片 RTL 代码不到 5 个月提升 14% PPA，腾讯阿里百度三季度经营现金流转负合计流出 1080 亿，蚂蚁开源医疗健康大模型，无界方舟 1450 亿参数端侧模型登顶 HuggingFace 榜单。"
 draft: false
 categories: ["行业快讯"]
-tags: ["AI新闻", "英伟达", "端侧模型", "具身智能", "芯片设计"]
+tags: ["AI新闻", "英伟达", "具身智能", "芯片设计"]
 hiddenFromHomePage: true
 ---
 

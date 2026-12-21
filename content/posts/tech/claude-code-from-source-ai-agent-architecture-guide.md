@@ -7,6 +7,7 @@ source_key: "gh:alejandrobalderas/claude-code-from-source"
 description: "Claude Code from Source（2,950 Stars）用 npm 源码地图逆向分析 Anthropic Claude Code 的完整架构。36 个 AI Agent 历时 6 小时写成，覆盖 Agent 循环、工具执行、多 Agent 编排、记忆系统、性能工程等 10 大核心架构模式。"
 draft: false
 categories: ["技术笔记"]
+topics: ["coding-agent"]
 tags: ["Claude Code", "Anthropic", "AI Agent", "架构分析", "MCP"]
 ---
 

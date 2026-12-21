@@ -5,7 +5,7 @@ slug: web3-morning-news-2026-09-15
 description: "2026年9月15日 Web3 早报：美国参院就 Clarity Act 迎来关键程序性投票，S&P Global 领投 Kaiko 延展 B 轮至 1.1 亿美元，Bitmine 增持 2.7 万枚 ETH 逼近全球 5% 供应目标，Strive 持仓达 2.5 万枚 BTC。"
 draft: false
 categories: ["行业快讯"]
-tags: ["Web3", "加密货币", "ClarityAct", "BTC", "ETH"]
+tags: ["Web3", "加密货币", "Clarity Act", "BTC", "ETH"]
 hiddenFromHomePage: true
 ---
 

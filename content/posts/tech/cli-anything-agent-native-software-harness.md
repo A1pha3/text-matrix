@@ -8,7 +8,12 @@ source_key: "gh:HKUDS/CLI-Anything"
 description: "HKUDS/CLI-Anything 把没有 API 的桌面软件包装成 Agent 可调用的有状态 CLI：79 个现成工具经 CLI-Hub 一键安装，SKILL.md 让 Agent 自助读懂用法。本文拆解 harness 的真实目录结构、SKILL.md 规范与多平台接入方式。"
 draft: false
 categories: ["技术笔记"]
+topics: ["ai-agent"]
 tags: ["AI Agent", "Python"]
+aliases:
+  - "/posts/tech/hkuds-cli-anything-universal-cli-ai/"
+  - "/posts/tech/hkuds-cli-anything-universal-cli-ai"
+relatedPosts: ["/posts/tech/cli-anything-command-line-interface-ai-guide/"]
 ---
 
 # CLI-Anything：把任意软件变成 Agent 可调用的 CLI 工具

@@ -7,6 +7,7 @@ slug: system-design-primer
 github_repo: "donnemartin/system-design-primer"
 source_key: "gh:donnemartin/system-design-primer"
 categories: ["技术笔记"]
+topics: ["open-source-ai-tools"]
 tags: ["系统设计", "面试", "分布式系统"]
 ---
 

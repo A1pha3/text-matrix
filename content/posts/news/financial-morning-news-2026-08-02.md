@@ -5,7 +5,7 @@ slug: financial-morning-news-2026-08-02
 description: "2026年8月2日经济财经早报，汇总过去24小时中东局势骤升、四大行大额存单回归、美股7月拥挤交易回调、运价飙升与AI企业级营收高增等关键动态。"
 draft: false
 categories: ["行业快讯"]
-tags: ["财经", "早报", "中东局势", "美债", "运价"]
+tags: ["财经", "早报", "中东局势", "美债"]
 hiddenFromHomePage: true
 ---
 

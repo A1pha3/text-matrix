@@ -9,6 +9,7 @@ aliases:
 description: "Qlib 是微软研究院开源的 AI 量化投资平台，本文梳理其三层架构（数据层、模型层、策略层）、表达式引擎、因子库、qrun 自动化工作流与实验管理，并给出可运行的安装与上手示例。"
 draft: false
 categories: ["技术笔记"]
+topics: ["open-source-ai-tools"]
 tags: ["量化投资", "机器学习", "Python"]
 ---
 

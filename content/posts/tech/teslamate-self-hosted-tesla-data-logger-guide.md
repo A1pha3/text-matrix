@@ -8,7 +8,8 @@ source_key: "gh:teslamate-org/teslamate"
 description: "TeslaMate 是用 Elixir 写的自托管 Tesla 数据记录器：采集端 + PostgreSQL + Grafana + MQTT 四个容器，持续记录行程、充电与电池健康，并在车辆空闲时尽快让它入睡。本文覆盖架构与数据流、官方 docker-compose 部署、token 生成、MQTT 与 Home Assistant 集成、22 张预置仪表盘与适用边界。事实核对截至 2026-10-03（v4.3.0）。"
 draft: false
 categories: ["技术笔记"]
-tags: ["自托管", "Tesla", "Home Assistant"]
+topics: ["open-source-ai-tools"]
+tags: ["自托管", "Home Assistant"]
 ---
 
 # teslamate-org/teslamate：自托管 Tesla 数据记录器，第一设计约束是别把车弄醒

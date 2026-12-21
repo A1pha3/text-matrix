@@ -5,7 +5,7 @@ slug: ai-side-hustle-morning-news-2026-10-09
 description: "10-09 副业机会速览：阿里安全部、拓竹、腾讯云 Agent Runtime 三家大厂集中释放 AI 相关岗位；Product Hunt 上 Semwright、Polylane、Claude for Google Workspace 三款 AI 工具同日上线；Reddit 独立开发者晒出 £19.99 解锁收入与 10 天 code review 工具实战复盘。"
 draft: false
 categories: ["行业快讯"]
-tags: ["AI副业", "招聘", "独立开发", "ProductHunt", "AI工具"]
+tags: ["AI副业", "招聘", "独立开发", "Product Hunt", "AI 工具"]
 hiddenFromHomePage: true
 ---
 

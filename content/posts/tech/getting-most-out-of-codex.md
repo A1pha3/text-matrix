@@ -7,6 +7,7 @@ description: "基于 jxnlco 长帖与 OpenAI 官方文档，梳理 Codex 的持�
 summary: "沿着一次真实任务，整理 Codex 怎么保留上下文、在执行中纠偏、在人离开后继续推进长任务，并把代码和网页结果留在同一条线程里审查。"
 tags: ["OpenAI", "Codex", "AI Coding Agent", "自动化"]
 categories: ["技术笔记"]
+topics: ["coding-agent"]
 draft: false
 ---
 

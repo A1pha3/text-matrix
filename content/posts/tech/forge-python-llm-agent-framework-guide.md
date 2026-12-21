@@ -6,8 +6,9 @@ slug: forge-python-llm-agent-framework-guide
 github_repo: "antoinezambelli/forge"
 source_key: "gh:antoinezambelli/forge"
 categories: ["技术笔记"]
+topics: ["ai-agent"]
 created: 2026-05-22
-tags: ["LLM", "AI Agent", "Python", "RAG", "工具调用", "自托管"]
+tags: ["LLM", "AI Agent", "Python", "RAG", "工具调用"]
 ---
 
 ## 项目速览

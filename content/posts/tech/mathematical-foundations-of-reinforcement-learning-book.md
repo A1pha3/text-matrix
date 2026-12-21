@@ -7,6 +7,7 @@ source_key: "gh:MathFoundationRL/Book-Mathematical-Foundation-of-Reinforcement-L
 description: "15K Stars强化学习数学专著完整解读：由施若石编写、Springer出版的《Mathematical Foundations of Reinforcement Learning》，涵盖10章核心内容、54节配套视频、网格世界贯穿始终，210万播放量验证的教学品质。"
 draft: false
 categories: ["技术笔记"]
+topics: ["open-source-ai-tools"]
 tags: ["RL", "强化学习", "Python"]
 ---
 

@@ -7,6 +7,7 @@ source_key: "gh:yangshun/tech-interview-handbook"
 description: "Tech Interview Handbook：超 100 万人受益的免费技术面试准备手册，Blind 75 → Grind 75 的演化，与 Cracking the Coding Interview 的差异。"
 draft: false
 categories: ["技术笔记"]
+topics: ["open-source-ai-tools"]
 tags: ["面试", "算法"]
 hiddenFromHomePage: true
 ---

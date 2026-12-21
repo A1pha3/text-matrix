@@ -8,6 +8,7 @@ source_key: "gh:BuilderIO/agent-native"
 description: "agent-native 是 Builder.io 开源的 agentic 应用框架：能力用 defineAction 定义一次，UI、Agent、HTTP、MCP、A2A、CLI 六个入口共用，状态收敛在同一个 SQL 数据库里。本文拆解它的动作抽象、产品形态谱系、协议整合与选型边界，数字、命令与模板清单均核对至 2026-09-29 的仓库现状。"
 draft: false
 categories: ["技术笔记"]
+topics: ["ai-agent"]
 tags: ["AI Agent", "MCP"]
 ---
 

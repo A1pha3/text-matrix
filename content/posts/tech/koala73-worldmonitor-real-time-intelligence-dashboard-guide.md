@@ -5,6 +5,7 @@ slug: koala73-worldmonitor-real-time-intelligence-dashboard-guide
 description: "koala73/worldmonitor 用 276 个 proto 文件定义 34 个服务域，65+ 上游数据源 + 双地图引擎 + Country Instability Index + Ollama 本地 AI 把冲突、军事、市场、灾害信号拼成一张实时态势图。本文拆解其分层架构、协议先行策略与 6 站点变体复用机制。"
 draft: false
 categories: ["技术笔记"]
+topics: ["open-source-ai-tools"]
 tags: ["OSINT", "TypeScript"]
 ---
 

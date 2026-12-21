@@ -8,6 +8,7 @@ source_key: "gh:huggingface/OpenEnv"
 description: "发文四个月后复核 huggingface/OpenEnv：修正四处写作时误读（StepResult 无 info、Pydantic 而非 dataclass、示例环境数等），漂移面追到 Kubernetes Provider 被撤回占位、委员会扩到 12 家、CLI 源码 12 组命令，重心从「发布共享」转向「可验证、可训练」。"
 draft: false
 categories: ["技术笔记"]
+topics: ["ai-agent"]
 tags: ["AI Agent", "RL", "Docker", "Hugging Face"]
 ---
 

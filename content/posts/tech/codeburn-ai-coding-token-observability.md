@@ -7,6 +7,7 @@ source_key: "gh:getagentseal/codeburn"
 description: "CodeBurn 读取 AI 编码工具写在本地磁盘的会话文件，把账单算不到的细节——按项目、模型、任务类型的 Token 去向，以及一次性编辑成功率——全部算出来。本文拆解它的数据采集、任务分类与定价引擎，并给出从查账到省钱的完整命令路径。"
 draft: false
 categories: ["技术笔记"]
+topics: ["coding-agent"]
 tags: ["Claude Code", "Cursor", "Codex", "Token", "TypeScript"]
 lastmod: "2026-10-02T00:00:00+08:00"
 ---

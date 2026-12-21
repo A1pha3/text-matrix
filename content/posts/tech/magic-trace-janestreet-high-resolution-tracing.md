@@ -3,12 +3,14 @@ github_repo = "janestreet/magic-trace"
 source_key = "gh:janestreet/magic-trace"
 date = '2026-05-24T00:00:00+08:00'
 lastmod = 2026-09-29
-draft = false
+draft = true
 title = 'magic-trace：Jane Street 开源的高性能实时追踪工具'
 slug = 'magic-trace-janestreet-high-resolution-tracing'
 description = 'magic-trace 是 Jane Street 开源的追踪工具，基于 Intel Processor Trace，开销约 2%-10%，分辨率约 40 纳秒，可事后回放进程的完整控制流，定位微秒级性能问题。'
 categories = ['技术笔记']
+topics = ["open-source-ai-tools"]
 tags = ['开源', 'OCaml', '工具']
+recommend = false
 +++
 
 # magic-trace：Jane Street 开源的高性能实时追踪工具

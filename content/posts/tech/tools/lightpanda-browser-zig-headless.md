@@ -9,6 +9,7 @@ aliases:
 description: "深度解读 Lightpanda Browser：25.5k Stars 的 AI 自动化无头浏览器，从零构建（非 Chromium Fork）、用 Zig 编写、内存占用仅 Chrome 的 1/9、速度提升 11 倍。"
 draft: false
 categories: ["技术笔记"]
+topics: ["open-source-ai-tools"]
 tags: ["Zig", "CDP"]
 ---
 

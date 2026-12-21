@@ -6,6 +6,7 @@ slug: "nautechsystems-nautilus-trader-rust-native-trading-engine-guide"
 description: "nautechsystems/nautilus_trader 用 Rust 内核跑确定性事件驱动引擎，用 Python 控制面写策略与编排，同一份策略代码在回测与实盘间复用。本文拆解其内核组件、双时钟模型、适配器与 v2 转型。"
 draft: false
 categories: ["技术笔记"]
+topics: ["open-source-ai-tools"]
 tags: ["Rust", "Python", "量化交易"]
 ---
 

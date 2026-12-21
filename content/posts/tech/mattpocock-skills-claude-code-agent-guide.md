@@ -7,6 +7,7 @@ source_key: "gh:mattpocock/skills"
 description: "全面介绍 Matt Pocock Skills 开源技能集合，涵盖17个Agent技能的定位、场景和用法，以及完整的开发流程工作流。"
 draft: false
 categories: ["技术笔记"]
+topics: ["coding-agent"]
 tags: ["Claude Code", "Agent Skills", "TDD"]
 ---
 

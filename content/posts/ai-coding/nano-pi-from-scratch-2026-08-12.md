@@ -4,7 +4,8 @@ date: "2026-08-12T17:30:00+08:00"
 slug: "nano-pi-from-scratch"
 description: "从 llm.ts 的 SSE 翻译层、agent.ts 的 while 循环、tools.ts 的 4 个最小工具到 tui 与 agent 的事件协议分离，逐层拆解 SaladDay/pi-from-scratch 的设计取舍——为什么 600 行代码能让一个 coding agent 跑起来，以及它故意没写的东西。"
 categories: ["技术笔记"]
-tags: ["AI Agent", "开源项目深拆", "TypeScript", "LLM", "Coding Agent"]
+topics: ["coding-agent"]
+tags: ["AI Agent", "开源", "TypeScript", "LLM", "Coding Agent"]
 toc: true
 band: review
 gates: ["事实性", "去AI味", "观点依据"]

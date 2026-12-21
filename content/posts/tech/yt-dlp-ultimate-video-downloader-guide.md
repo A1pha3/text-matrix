@@ -7,7 +7,9 @@ title = 'yt-dlp：开源视频下载器'
 slug = 'yt-dlp-ultimate-video-downloader-guide'
 description = 'yt-dlp 是 youtube-dl 的社区分支，支持 YouTube、Twitter、B 站等数千个网站，是命令行视频音频下载工具中维护最活跃的一个。'
 categories = ['技术笔记']
+topics = ["open-source-ai-tools"]
 tags = ['开源', 'Python', '工具', '视频']
+relatedPosts = ["/posts/tech/yt-dlp-video-download-tool-guide/"]
 +++
 
 # yt-dlp：开源视频下载器

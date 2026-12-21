@@ -7,6 +7,7 @@ source_key: "gh:PriorLabs/TabPFN"
 description: "TabPFN 是一个基于 Transformer 架构的表格数据 Foundation Model，完全在合成数据上训练，可同时处理分类与回归任务，无需传统训练过程即可在数秒内完成推理。本文详细介绍其关键概念、使用方法、适用边界与生态体系。"
 draft: false
 categories: ["技术笔记"]
+topics: ["open-source-ai-tools"]
 tags: ["机器学习", "Python", "Transformer", "深度学习"]
 ---
 

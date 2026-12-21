@@ -6,7 +6,7 @@ slug: ai-cognitive-survival-guide-five-papers
 description: "五篇关于 AI 与批判性思维的研究放在一起，方向一致：AI 最适合增强判断，不适合接管判断。"
 draft: false
 categories: ["思考与随笔"]
-tags: ["LLM", "微软", "批判性思维"]
+tags: ["LLM", "微软"]
 band: "essay"
 gates: ["事实性", "去AI味", "观点依据"]
 hiddenFromHomePage: false

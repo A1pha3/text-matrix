@@ -7,6 +7,7 @@ source_key: "gh:EbookFoundation/free-programming-books"
 description: "全面介绍 GitHub 第7大项目 385k Stars 的 free-programming-books，涵盖 4,000+ 免费编程书籍的导航方法、精选推荐、贡献指南、社区生态，以及如何高效利用这个海量学习资源。"
 draft: false
 categories: ["技术笔记"]
+topics: ["open-source-ai-tools"]
 tags: ["GitHub"]
 ---
 

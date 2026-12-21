@@ -10,7 +10,9 @@ aliases:
 description: "Go 1.26 在 2026 年 2 月发布。本文按语言、运行时、工具链、标准库、编译器五个层面拆解这一版的关键变化，包括 new(expr) 表达式操作数、自引用泛型约束、Green Tea GC 默认启用、cgo 基线开销降 30%、crypto/hpke 与 simd/archsimd 等新包，并讨论 Go 在 AI Infra 中的位置与升级路径。"
 draft: false
 categories: ["技术笔记"]
+topics: ["open-source-ai-tools"]
 tags: ["Go", "Golang", "编程语言", "AI Infra"]
+relatedPosts: ["/posts/tech/golang-1-27-preview-and-roadmap/"]
 ---
 
 # Go 1.26 新特性解读：AI 时代为什么 Go 又一次上 trending

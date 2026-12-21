@@ -7,8 +7,10 @@ source_key: "gh:humanlayer/12-factor-agents"
 description: "Skill 是一个纯粹的应用层抽象，而非协议层概念。本文通过 7 步协议交互拆解 Skill 的完整生命周期，揭示 Skill 如何被 Cursor 等 IDE 编译成 system prompt 片段、tool schema 和多轮 tool calling 循环的组合。"
 draft: false
 categories: ["技术笔记"]
+topics: ["coding-agent"]
 tags: ["Agent Skills", "LLM", "HTTP", "Cursor"]
 lastmod: "2026-09-20T11:00:00+08:00"
+relatedPosts: ["/posts/tech/12-factor-agents-production-llm-guide/"]
 ---
 
 # Agent Skill 的 HTTP 底层：Skill 如何被编译成 OpenAI 协议原语

@@ -10,7 +10,8 @@ aliases:
 description: "基于 AgentScope v2.0.8，系统解读统一 Agent 类、Toolkit、MCP、权限系统、Workspace、上下文压缩、长期记忆、Realtime 与 A2A，覆盖 SDK、Agent Service 与生态的三层设计。"
 draft: false
 categories: ["技术笔记"]
-tags: ["AI Agent", "ReAct", "MCP", "多智能体", "AgentScope"]
+topics: ["ai-agent"]
+tags: ["AI Agent", "ReAct", "MCP", "Multi-Agent"]
 ---
 
 # AgentScope 2.0：生产级 AI Agent 框架完全指南

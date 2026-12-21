@@ -5,7 +5,8 @@ slug: "NomaDamas-k-skill-korean-life-skill-bundle"
 description: "NomaDamas/k-skill 是一个面向编码代理的韩国生活场景技能合集，125 个技能覆盖出行、政务、税务、购房、求职、金融等高频操作；查询类技能走托管 proxy 无需用户密钥，强身份场景保留浏览器 handoff。"
 draft: false
 categories: ["技术笔记"]
-tags: ["Agent Skills", "Claude Code", "Codex", "韩国本地服务", "生活自动化"]
+topics: ["coding-agent"]
+tags: ["Agent Skills", "Claude Code", "Codex"]
 ---
 
 ## 一句话判断

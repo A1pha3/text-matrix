@@ -8,6 +8,7 @@ source_key: "gh:nothings/stb"
 description: "stb 是 Sean Barrett 维护的 21 个单文件 C/C++ 公共领域库，51,166 行代码覆盖图像、字体、音频、容器。它解决的不是解码或渲染本身，而是『引入一个库』的流程成本：两次粘贴即可编译，公共领域许可无需署名。代价官方也直说：功能更少、更慢、内存更多。"
 draft: false
 categories: ["技术笔记"]
+topics: ["open-source-ai-tools"]
 tags: ["C", "C++", "开源", "游戏开发"]
 ---
 

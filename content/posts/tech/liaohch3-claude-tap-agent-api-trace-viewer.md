@@ -5,7 +5,8 @@ lastmod: 2026-10-05T00:00:00+08:00
 draft: false
 categories:
   - 技术笔记
-tags: ["AI Agent", "可观测性", "开源项目", "调试工具"]
+topics: ["coding-agent"]
+tags: ["AI Agent", "可观测性", "开源", "调试工具"]
 slug: liaohch3-claude-tap-agent-api-trace-viewer
 github_repo: "liaohch3/claude-tap"
 source_key: "gh:liaohch3/claude-tap"

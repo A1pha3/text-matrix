@@ -5,7 +5,7 @@ slug: ai-side-hustle-morning-news-2026-10-02
 description: "2026年10月2日 AI 副业早报，精选过去 24 小时内 V2EX 上的 AI Agent 联合创始人招募、海外产品商务招聘、后端工程师岗位与跨境收付款实操经验。"
 draft: false
 categories: ["行业快讯"]
-tags: ["AI副业", "招聘", "V2EX", "AI Agent", "跨境"]
+tags: ["AI副业", "招聘", "V2EX", "AI Agent"]
 hiddenFromHomePage: true
 ---
 

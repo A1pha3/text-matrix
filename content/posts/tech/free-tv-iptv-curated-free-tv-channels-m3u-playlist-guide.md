@@ -7,6 +7,7 @@ source_key: "gh:Free-TV/IPTV"
 description: "Free-TV/IPTV 是一个独立运营 5 年的 M3U 数据策展项目，把 DVB-S/T、YouTube Live 上的免费频道整理成一份统一 playlist。本文拆解它的策展哲学、目录组织、生成管线与跟 iptv-org 的取舍差异。"
 draft: false
 categories: ["技术笔记"]
+topics: ["open-source-ai-tools"]
 tags: ["FFmpeg"]
 ---
 

@@ -3,7 +3,8 @@ title: "GhostTrack: 开源OSINT定位追踪工具完整指南"
 date: "2026-04-29T03:02:00+08:00"
 lastmod: 2026-04-29T03:02:00+08:00
 categories: ["技术笔记"]
-tags: ["OSINT", "开源工具", "信息收集", "Python"]
+topics: ["open-source-ai-tools"]
+tags: ["OSINT", "开源", "信息收集", "Python"]
 slug: "ghosttrack-osint-location-tracking-tool-guide"
 github_repo: "HunxByts/GhostTrack"
 source_key: "gh:HunxByts/GhostTrack"

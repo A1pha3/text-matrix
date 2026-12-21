@@ -8,7 +8,8 @@ source_key: "gh:openclaw/clawsweeper"
 description: "ClawSweeper 是 OpenClaw 官方的保守派维护机器人：提案与执行分离，只在证据充分时关闭 Issue/PR，五个月里从单文件审查脚本长成带修复与 automerge 通道的多仓库维护平台。本文拆解它的双 Lane 架构、安全模型与演进过程。"
 draft: false
 categories: ["技术笔记"]
-tags: ["OpenClaw", "代码审查", "自动化", "GitHub Actions", "Codex", "TypeScript"]
+topics: ["coding-agent"]
+tags: ["OpenClaw", "代码审查", "自动化", "GitHub Actions", "Codex"]
 hiddenFromHomePage: false
 ---
 

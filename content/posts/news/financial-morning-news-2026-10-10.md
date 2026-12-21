@@ -5,7 +5,7 @@ slug: financial-morning-news-2026-10-10
 description: "2026年10月10日经济财经早报，覆盖美股高开与美债抛售、伊朗局势与原油供应、法国债务警示、智利铜矿罢工、中欧贸易磋商与中国财政发力等过去 24 小时内重要变化。"
 draft: false
 categories: ["行业快讯"]
-tags: ["财经", "美股", "美债", "原油", "中欧经贸"]
+tags: ["财经", "美股", "美债", "原油"]
 hiddenFromHomePage: true
 ---
 

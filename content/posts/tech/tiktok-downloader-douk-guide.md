@@ -7,6 +7,7 @@ source_key: "gh:JoeanAmier/TikTokDownloader"
 description: "TikTokDownloader 是一个抖音和 TikTok 数据采集与下载工具，支持批量下载、Web API 和终端交互功能。"
 draft: false
 categories: ["技术笔记"]
+topics: ["open-source-ai-tools"]
 tags: ["抖音", "爬虫", "Python"]
 ---
 

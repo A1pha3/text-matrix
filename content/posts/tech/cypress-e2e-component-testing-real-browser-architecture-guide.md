@@ -8,6 +8,7 @@ source_key: "gh:cypress-io/cypress"
 description: "对照 cypress-io/cypress develop 分支与 npm cypress@16.1.0 拆解 Cypress：测试代码为什么必须在浏览器里执行、Chromium 走 CDP 而 Firefox 走 WebDriver BiDi 的双通道驱动层、16 版把 Chrome 系流量交还浏览器原生网络之后 cy.intercept 的九处行为差异，以及自动等待、Studio、Cypress Cloud 编排的真实边界。"
 draft: false
 categories: ["技术笔记"]
+topics: ["open-source-ai-tools"]
 tags: ["JavaScript", "测试框架", "前端工程", "CI"]
 ---
 

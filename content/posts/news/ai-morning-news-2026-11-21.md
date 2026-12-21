@@ -5,7 +5,7 @@ slug: ai-morning-news-2026-11-21
 description: "2026年11月21日 AI 新闻早报：Anthropic 数学家 Levent Alpöge 公布黎曼猜想的形式化证明代码；OpenAI 内部研究报告披露 Agent 自主完成率升至 46%；贝佐斯联合创办的 Prometheus 估值 410 亿美元；英伟达单日蒸发 4850 亿美元市值，SEC 调查其会计问题。"
 draft: false
 categories: ["行业快讯"]
-tags: ["AI", "形式化验证", "具身智能", "大模型", "资本"]
+tags: ["形式化验证", "具身智能", "LLM"]
 hiddenFromHomePage: true
 ---
 

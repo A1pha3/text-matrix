@@ -6,6 +6,7 @@ source_key: "gh:zilliztech/claude-context"
 date: "2026-04-22T16:35:00+08:00"
 description: "zilliztech/claude-context 是一个 MCP 插件，为 Claude Code 等 AI 编码助手提供混合检索（BM25 + 稠密向量）代码搜索，索引存入 Milvus 或 Zilliz Cloud，按需加载相关代码，官方对照评估在检索质量相当前提下省约 40% token。"
 categories: ["技术笔记"]
+topics: ["coding-agent"]
 tags: ["MCP", "Claude Code", "向量数据库"]
 ---
 

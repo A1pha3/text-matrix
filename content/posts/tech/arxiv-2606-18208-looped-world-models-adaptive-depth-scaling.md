@@ -5,7 +5,8 @@ lastmod: 2026-10-05T10:00:00+08:00
 draft: false
 slug: "arxiv-2606-18208-looped-world-models-adaptive-depth-scaling"
 categories: ["技术笔记"]
-tags: ["世界模型", "强化学习", "论文解读", "Scaling"]
+topics: ["open-source-ai-tools"]
+tags: ["世界模型", "强化学习", "论文解读", "scaling"]
 description: FaceMind Research Asia 的 Looped World Models（LoopWM，arXiv 2606.18208）把同一组 transformer 参数反复迭代来换取计算深度，在 ScienceWorld 的 14 个子任务上以约 1B 参数平均超过 claude-opus-4-6-max 21.2 个百分点 EM，Lifespan 子任务从 0% 拉到 100%。文章拆解谱约束状态保留、Poisson 变深训练、exit gate 早退、延迟解码四个关键设计，并指出它的对比基线全是 LLM、尚未与 Dreamer 系世界模型正面对比——迭代深度这条 scaling 轴跑通了第一步，但还远没有定论。
 ---
 

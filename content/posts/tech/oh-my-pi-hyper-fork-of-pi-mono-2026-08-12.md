@@ -2,8 +2,9 @@
 title: "oh-my-pi 深度解读：把 pi-mono 重写成 80k 行 Rust、堆出 21 个新能力、接 60+ provider——它在解决 pi 没解决的那个问题"
 date: 2026-08-12T23:55:00+08:00
 draft: false
-tags: ["AI Agent", "开源项目深拆", "Rust", "TypeScript", "Coding Agent", "omp", "oh-my-pi"]
+tags: ["AI Agent", "开源", "Rust", "TypeScript", "Coding Agent"]
 categories: ["技术笔记"]
+topics: ["coding-agent"]
 description: "can1357/oh-my-pi（omp）是 pi-mono 的工程级 hyper-fork，~80k 行 Rust 核心 + 31 工具 + 14 LSP ops + 28 DAP ops + 60+ providers + 23 search backends，把 pi-mono 拒绝做的'工程累人部分'（grep fork-exec、bash 解析、DAP/LSP 协议、content-hash 编辑、native addon 跨平台）全部原生实现，再加 21 个差异化能力（Python/Bun eval 跨工具回调 / TTSR 流中注入 / advisor 监督 / Agent Hub subagent / collab 协作 / hashline 编辑 / //:// scheme 透明 / conflict:// / ast_edit 等）。这篇文章不讲 pi-mono 已经讲过的部分——讲的是 oh-my-pi 解决 pi 没解决的'该有的工程基础设施'问题，以及它为'让 agent 真的能上线'付出的具体代价。"
 slug: "oh-my-pi-hyper-fork-of-pi-mono"
 band: "review"

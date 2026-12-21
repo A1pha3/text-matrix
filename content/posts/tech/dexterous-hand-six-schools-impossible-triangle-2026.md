@@ -7,6 +7,7 @@ source_key: "gh:TetherIA/aero-hand-open"
 description: "从 Shadow Robot、Tesla Optimus、Chestnut Robotics Aero Hand Open、Gaia Hand、Sharpa Wave 与 VLA 论文出发，拆解灵巧手在性能、成本、可靠性之间的真实取舍。"
 draft: false
 categories: ["技术笔记"]
+topics: ["open-source-ai-tools"]
 tags: ["具身智能", "机器人", "VLA"]
 ---
 

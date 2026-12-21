@@ -5,7 +5,7 @@ slug: ai-side-hustle-morning-news-2026-09-05
 description: "2026年9月5日 AI 副业早报，精选过去 24 小时内 V2EX 酷工作的 AI/Agent 招聘、Web3 交易所远程岗位，以及 Reddit SideProject 上的真实变现案例。"
 draft: false
 categories: ["行业快讯"]
-tags: ["AI副业", "招聘", "V2EX", "SideProject", "远程工作"]
+tags: ["AI副业", "招聘", "V2EX", "Side Project", "远程工作"]
 hiddenFromHomePage: true
 ---
 

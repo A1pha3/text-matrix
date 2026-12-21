@@ -7,6 +7,7 @@ source_key: "gh:mui/material-ui"
 description: "介绍 Material UI React 组件库：项目定位、安装配置、主题定制、组件实战，以及 v6、v7、v9 三轮大版本的迁移要点与升级路径。"
 draft: false
 categories: ["技术笔记"]
+topics: ["open-source-ai-tools"]
 tags: ["React"]
 ---
 

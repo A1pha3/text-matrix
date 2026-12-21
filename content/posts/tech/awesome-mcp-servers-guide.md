@@ -7,7 +7,8 @@ source_key: "gh:punkpeye/awesome-mcp-servers"
 description: "awesome-mcp-servers 收录 4100+ 个 MCP 服务器、覆盖 61 个分类，是目前最大的 MCP 生态导航。本文拆解它的组织方式、图标图例与 glama 交叉验证信号，并给出一条从识别能力到跑起来的查找路径。"
 draft: false
 categories: ["技术笔记"]
-tags: ["MCP", "AI Agent", "开源", "生态导航"]
+topics: ["ai-agent"]
+tags: ["MCP", "AI Agent", "开源"]
 ---
 
 # awesome-mcp-servers：9.5 万 Stars 的 MCP 服务器地图

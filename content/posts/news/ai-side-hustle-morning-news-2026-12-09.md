@@ -5,7 +5,7 @@ slug: ai-side-hustle-morning-news-2026-12-09
 description: "2026年12月9日 AI 副业早报：一位从小哑巴英语的开发者在加拿大做了 Joe Speaking 雅思口语 AI 陪练，完整覆盖 Part 1 到 Part 3 全真模考、逐句改原话、错题变复习卡、预估分追踪，采用自带 API Key 免费用加点数包 38 元起的双轨定价；另一位开发者用 TanStack Start + Cloudflare Workers + D1 + R2 做了 HappyWan 在线视频工作台，把 HappyWan、Seedance、Veo 3.1、Nano Banana 等模型接进同一个后台，新注册送 20 积分可免费跑一次；节日小站 Hang My Ornament 让用户 30 秒建一棵圣诞树、生成链接发给朋友挂饰品写愿望，愿望封存到 12 月 25 日当地时间零点才能拆；Mac 打字氛围工具 Happy Typing 下载量破 100，开发者做了三款限定皮肤免费送。"
 draft: false
 categories: ["行业快讯"]
-tags: ["AI副业", "独立开发", "BYOK", "Cloudflare", "产品增长"]
+tags: ["AI副业", "独立开发", "BYOK", "Cloudflare"]
 hiddenFromHomePage: true
 ---
 

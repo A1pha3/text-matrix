@@ -5,7 +5,7 @@ slug: ai-side-hustle-morning-news-2026-12-07
 description: "2026年12月7日 AI 副业早报：一位文科生用 codex 写了一个帮助内向的人更好地表达情绪和需求的工具，起因是与前男友五年感情中性格错位——外向急躁 vs 内向敏感，有什么事就想着快点沟通然后解决 vs 很多心事藏在心里；另一个开发者为反重力（Antigravity）做了零依赖本地记忆插件 Hakimem，改善『开个新对话，哈基米就又傻又笨』的痛点——项目目录结构、之前敲定的技术方案、踩过的坑、自己的开发习惯，每次都得从头喂一遍，直接写 AGENTS.md 只能定死规矩和基础人设，但日常干活需要的远不止这些；CFDeck 是一款开源的桌面端与 Android Cloudflare 管理控制台，连接账户后可管理域名和 DNS 记录、查看 Tunnel 状态和 Workers 部署；ToneStave 在线音乐分轨工具可把歌曲拆分成人声、鼓、贝斯和钢琴，每天免费体验一次。"
 draft: false
 categories: ["行业快讯"]
-tags: ["AI副业", "独立开发", "开源工具", "Coding Agent", "音乐工具"]
+tags: ["AI副业", "独立开发", "开源", "Coding Agent"]
 hiddenFromHomePage: true
 ---
 

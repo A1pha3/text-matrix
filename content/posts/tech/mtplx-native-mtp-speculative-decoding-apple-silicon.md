@@ -7,7 +7,8 @@ source_key: "gh:youssofal/MTPLX"
 description: "MTPLX 是首个在 Apple Silicon 上运行模型自带 MTP 头的推理运行时，用精确拒绝采样做投机解码，不引入外部草稿模型。本文拆解其核心机制、Turbo/Sustained 模式分工与基准解读边界。"
 draft: false
 categories: ["技术笔记"]
-tags: ["MLX", "Apple Silicon", "投机解码", "MTP", "LLM推理"]
+topics: ["open-source-ai-tools"]
+tags: ["MLX", "Apple Silicon", "投机解码", "LLM推理"]
 ---
 
 # MTPLX：让模型用上自己的 MTP 头——Apple Silicon 上的原生投机解码

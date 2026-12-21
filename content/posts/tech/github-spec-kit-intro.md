@@ -8,6 +8,7 @@ source_key: "gh:github/spec-kit"
 description: "Spec Kit 是 GitHub 官方开源的规格驱动开发工具包，v1.0 后提供三条独立流程：规格驱动开发、缺陷修复与想法评估，配合 AI 编码智能体把需求变成有工件、可核查、可收敛的实现。本文解析其核心命令、收敛循环、扩展生态与采用建议。"
 draft: false
 categories: ["技术笔记"]
+topics: ["ai-agent"]
 tags: ["GitHub", "Spec-Driven Development", "AI Agent", "Python"]
 ---
 

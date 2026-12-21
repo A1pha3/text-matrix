@@ -12,6 +12,7 @@ aliases:
 description: "微软官方 AI Agents for Beginners 课程完整解析，涵盖 18 节核心课程、Microsoft Agent Framework 与 Microsoft Foundry Agent Service V2 架构详解，以及从工具调用、多 Agent 协作到生产级部署的完整学习路径。"
 draft: false
 categories: ["技术笔记"]
+topics: ["ai-agent"]
 tags: ["AI Agent", "Microsoft"]
 ---
 

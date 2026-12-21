@@ -8,7 +8,9 @@ source_key: "gh:tech-leads-club/agent-skills"
 description: "tech-leads-club-release-bot 本体闭源，但它驱动的 agent-skills 发布流水线完全开源：GitHub App 身份层、Nx Release 分组发布、Snyk Agent Scan 前置门禁与防自触发设计，本文逐层拆解"
 draft: false
 categories: ["技术笔记"]
-tags: ["CI/CD", "GitHub Actions", "Nx", "TypeScript"]
+topics: ["open-source-ai-tools"]
+tags: ["CI/CD", "GitHub Actions", "TypeScript"]
+relatedPosts: ["/posts/tech/agent-skills-secure-validated-skill-registry/"]
 ---
 
 # tech-leads-club-release-bot：一个闭源 GitHub App 背后的开源发布流水线

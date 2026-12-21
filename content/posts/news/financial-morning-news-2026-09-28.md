@@ -5,7 +5,7 @@ slug: financial-morning-news-2026-09-28
 description: "2026年9月28日经济财经早报，汇总过去24小时美债收益率与PMI加息预期、AI算力政治化与基础设施瓶颈、原油受地缘冲击、中美经贸最新表态与本周重磅日程。"
 draft: false
 categories: ["行业快讯"]
-tags: ["美债收益率", "PMI", "AI算力", "原油", "中美经贸", "黄金"]
+tags: ["美债收益率", "PMI", "AI 算力", "原油", "中美经贸"]
 hiddenFromHomePage: true
 ---
 

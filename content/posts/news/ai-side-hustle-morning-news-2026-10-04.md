@@ -5,7 +5,7 @@ slug: ai-side-hustle-morning-news-2026-10-04
 description: "2026年10月4日 AI 副业早报，精选过去 24 小时 Hacker News Show HN 上的编码代理管理工具、AI 副业项目与独立开发新品。"
 draft: false
 categories: ["行业快讯"]
-tags: ["AI副业", "独立开发", "编码代理", "ShowHN"]
+tags: ["AI副业", "独立开发", "编码代理", "Show HN"]
 hiddenFromHomePage: true
 ---
 

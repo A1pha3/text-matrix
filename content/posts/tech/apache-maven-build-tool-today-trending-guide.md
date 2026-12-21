@@ -6,6 +6,7 @@ draft: false
 slug: "apache-maven-build-tool-today-trending-guide"
 description: "Maven 4 的第一个判断：它真正解决的不是构建速度，而是 POM 模型 4.0.0 被冻结近二十年、无法演进的问题。本文拆解 consumer POM、模型 4.1.0、subprojects、生命周期改树结构、mvnup 迁移工具，以及当前 RC 阶段的采用边界。"
 categories: ["技术笔记"]
+topics: ["open-source-ai-tools"]
 tags: ["Java", "Apache"]
 author: "text-matrix"
 ---

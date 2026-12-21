@@ -10,7 +10,8 @@ aliases:
 description: "openai/skills 是 OpenAI 为 Codex 建立的官方技能目录，2026 年 6 月废弃，由 openai/plugins 接替。本文解读它留下的技能包契约、skill-installer 分发机制与新旧货架的迁移对照。"
 draft: false
 categories: ["技术笔记"]
-tags: ["OpenAI", "Codex", "Agent Skills", "AI Agent", "开源项目"]
+topics: ["coding-agent"]
+tags: ["OpenAI", "Codex", "Agent Skills", "AI Agent", "开源"]
 ---
 
 # openai/skills 谢幕解读：Agent Skills 官方样本库的遗产与迁移路径

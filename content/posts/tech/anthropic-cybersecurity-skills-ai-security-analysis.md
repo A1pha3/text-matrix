@@ -7,6 +7,7 @@ title = 'Anthropic Cybersecurity Skills：Claude AI 安全分析工具包'
 slug = 'anthropic-cybersecurity-skills-ai-security-analysis'
 description = 'Anthropic Cybersecurity Skills 是一套面向 AI Agent 的网络安全技能库，把资深分析师的决策流程编码成 818 条技能，覆盖 34 个安全领域、映射 6 个行业框架，兼容 Claude Code、Cursor、Codex CLI 等 26+ 平台。'
 categories = ['技术笔记']
+topics = ["coding-agent"]
 tags = ['安全', 'Claude', 'AI Agent']
 +++
 

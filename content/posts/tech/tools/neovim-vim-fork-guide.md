@@ -7,6 +7,7 @@ source_key: "gh:neovim/neovim"
 aliases:
   - /posts/tech/neovim-vim-fork-guide/
 categories: ["技术笔记"]
+topics: ["open-source-ai-tools"]
 tags: ["LSP"]
 description: "Neovim 从 Vim 分叉而来，把 UI 和核心拆开，用 msgpack-RPC 让任意语言能调用编辑器，用 Lua 取代了以 Vimscript 为主的扩展方式。"
 ---

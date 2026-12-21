@@ -7,6 +7,7 @@ source_key: "gh:opendataloader-project/opendataloader-pdf"
 description: "OpenDataLoader-PDF是专为构建大规模PDF数据集设计的开源数据处理基础设施，支持任意规模处理、10倍性能提升、隐私优先本地处理。本文深入解析其技术架构、多后端设计、表格检测与异步处理能力。"
 draft: false
 categories: ["技术笔记"]
+topics: ["open-source-ai-tools"]
 tags: ["开源"]
 ---
 

@@ -8,6 +8,7 @@ source_key: "gh:ShareX/ShareX"
 description: "ShareX 的真正卖点不是截图本身，而是截图之后的处理链路。本文以 v21.0.0 源码为基准，拆解它的任务模型、上传器体系与自动化机制，并给出演进中的跨平台预览。"
 draft: false
 categories: ["技术笔记"]
+topics: ["open-source-ai-tools"]
 tags: ["Windows", "C#", "开源"]
 ---
 

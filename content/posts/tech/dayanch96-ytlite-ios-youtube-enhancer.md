@@ -6,6 +6,7 @@ source_key: "gh:dayanch96/YTLite"
 date: "2026-04-22T17:50:00+08:00"
 description: "YTLite 是 iOS 版 YouTube 增强工具，支持视频/音频下载、界面定制、画中画等功能，通过 GitHub Actions 自动构建。"
 categories: ["技术笔记"]
+topics: ["open-source-ai-tools"]
 tags: ["iOS", "YouTube"]
 ---
  

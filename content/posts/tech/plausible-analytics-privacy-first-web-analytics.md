@@ -3,7 +3,8 @@ title: "Plausible 拆解：隐私优先是架构约束，不是营销标签"
 date: "2026-05-18T19:56:00+08:00"
 lastmod: "2026-09-29T00:00:00+08:00"
 categories: ["技术笔记"]
-tags: ["隐私保护", "开源", "网站分析", "Elixir", "ClickHouse"]
+topics: ["open-source-ai-tools"]
+tags: ["隐私保护", "开源", "Elixir", "ClickHouse"]
 slug: "plausible-analytics-privacy-first-web-analytics"
 github_repo: "plausible/analytics"
 source_key: "gh:plausible/analytics"

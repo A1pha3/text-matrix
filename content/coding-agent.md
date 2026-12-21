@@ -91,7 +91,7 @@ Coding Agent 和传统「AI 写代码」不是一回事，先把这一层差别�
 
 1. [Treat Coding Agents Like Developers](/posts/tech/treat-coding-agents-like-developers/)
 2. [How Claude Code Works in Large Codebases](/posts/tech/how-claude-code-works-in-large-codebases/)
-3. [React Doctor：AI Coding Agent 如何理解前端代码](/posts/tech/react-doctor-ai-coding-agent/)
+3. [React Doctor：给 AI 编码智能体把脉的 React 代码质量工具](/posts/tech/react-doctor-ai-agent-react-code-quality/)
 
 ### 2. 从 Claude Code 进入主流工作流
 
@@ -115,7 +115,7 @@ Claude Code 相关内容在站内积累最深，适合作为主路径入口。�
 
 Coding Agent 上限的提升，更多来自工具调用、技能系统、浏览器环境、上下文组织这几件事，而不只是换个更强的模型。
 
-1. [Awesome Codex Skills：Codex Agent Skills 目录](/posts/tech/awesome-codex-skills-codex-agent-skills/)
+1. [Awesome Codex Skills：Codex CLI 的技能宝库，让 AI 代理真正替你干活](/posts/tech/awesome-codex-skills/)
 2. [Browserbase Skills：让 Claude Code 拥有浏览器自动化能力](/posts/tech/browserbase-skills-claude-code-browser-automation-guide/)
 3. [Chrome DevTools MCP 与 AI Coding Agents 使用指南](/posts/tech/chrome-devtools-mcp-ai-coding-agents-guide/)
 4. [CodeGraph：把 AI Coding Agent 的代码探索变成图查询](/posts/tech/codegraph-semantic-code-knowledge-graph-for-ai-coding-agents/)
@@ -124,10 +124,17 @@ Coding Agent 上限的提升，更多来自工具调用、技能系统、浏览�
 
 当单 Agent 已经能稳定完成一段工作之后，再去看多 Agent、Harness、自动化例行任务和更长链路的编排才值得。
 
-1. [Ruflo：Claude Code 多 Agent Swarm 指南](/posts/tech/ruflo-claude-code-multi-agent-swarm-guide/)
+1. [Ruflo：给 Claude Code 装上群体智能的 Agent 元脚手架](/posts/tech/ruflo-agent-meta-harness-multi-agent-swarms/)
 2. [Claude Code Routines：自动化例行工作流](/posts/tech/claude-code-routines-automation/)
-3. [JCode：Coding Agent Harness 设计](/posts/tech/jcode-coding-agent-harness/)
-4. [Everything Claude Code Agent Harness Performance](/posts/tech/everything-claude-code-agent-harness-performance/)
+3. [jcode：下一代高性能 Coding Agent Harness](/posts/tech/jcode-coding-agent-harness/)
+4. [ECC: Agent 性能优化系统，跨 Codex/Claude Code/Cursor 的多 harness](/posts/tech/ecc-agent-harness-performance-optimization-system/)
+
+## 最近值得补的几篇
+
+1. [Elephant-Goldfish Model：让 AI 评审自己的设计，靠的是清空上下文](/posts/tech/google-elephant-goldfish-model-review-protocol/)
+2. [Agent Vault：把密钥留在代理进程之外，让 prompt 注入无凭据可偷](/posts/tech/infisical-agent-vault-credential-broker/)
+3. [magpie：把 90 个 AI agent 客户端的模型配置，收进一个本地网关](/posts/tech/yetone-magpie-local-gateway-agent-model-routing/)
+4. [QM：把「一个人一个 Agent」换成「一个 scope 一个 Agent」的团队级 harness](/posts/tech/yc-software-qm-multiplayer-agent-harness/)
 
 ## 如果你只想先看 6 篇
 

@@ -8,7 +8,9 @@ source_key: "gh:TencentCloud/TencentDB-Agent-Memory"
 description: "TencentDB Agent Memory 是腾讯云开源的 Agent 记忆层，主打「符号化短期记忆 + 分层长期记忆」双轴架构。在 OpenClaw 上接入后，长任务 token 消耗最高下降 61.38%、任务通过率相对提升最高 51.52%。"
 draft: false
 categories: ["技术笔记"]
+topics: ["ai-agent"]
 tags: ["AI Agent", "OpenClaw"]
+relatedPosts: ["/posts/tech/tencentdb-agent-memory-layered-symbolic-architecture/"]
 ---
 
 # TencentDB Agent Memory：用分层 + 符号化对抗 Agent 上下文膨胀

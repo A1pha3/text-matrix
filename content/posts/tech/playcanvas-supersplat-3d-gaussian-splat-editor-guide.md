@@ -6,6 +6,7 @@ slug: playcanvas-supersplat-3d-gaussian-splat-editor-guide
 github_repo: "playcanvas/supersplat"
 source_key: "gh:playcanvas/supersplat"
 categories: ["技术笔记"]
+topics: ["open-source-ai-tools"]
 tags: ["计算机视觉", "开源", "浏览器", "WebGPU"]
 description: "PlayCanvas 开源的 SuperSplat 把 3D Gaussian Splat 的查看、清理、优化、发布搬进浏览器。2026 年 9 月的 v3.0 用 WebGPU 重写了渲染器与数据模型，本文梳理它的架构、工具链与实际用法。"
 ---

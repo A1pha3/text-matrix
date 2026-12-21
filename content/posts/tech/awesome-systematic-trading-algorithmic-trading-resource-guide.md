@@ -7,7 +7,11 @@ source_key: "gh:paperswithbacktest/awesome-systematic-trading"
 description: "awesome-systematic-trading 按策略分类整理了量化交易的研究论文、代码库和数据集。本文按动量、均值回归、统计套利、机器学习、加密货币五大方向，梳理核心论文、代码示例和工具链。"
 draft: false
 categories: ["技术笔记"]
+topics: ["open-source-ai-tools"]
 tags: ["量化交易", "Python", "金融", "算法"]
+aliases:
+  - "/posts/tech/paperswithbacktest-awesome-systematic-trading-guide/"
+  - "/posts/tech/paperswithbacktest-awesome-systematic-trading-guide"
 ---
 
 ## 这个仓库是什么

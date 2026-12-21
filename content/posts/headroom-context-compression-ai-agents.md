@@ -3,10 +3,12 @@ title: "Headroom 深度解析：让 AI Agent 上下文压缩 60-95% 的可逆压
 date: "2026-06-05T23:05:00+08:00"
 slug: "headroom-context-compression-ai-agents"
 description: "从 ContentRouter 的内容类型分发、SmartCrusher/CodeCompressor/Kompress-base 三种压缩器选型逻辑、CacheAligner 稳定前缀提高 KV cache 命中率到 CCR（Content-Code Reversible）可逆压缩存储策略，逐层拆解 Headroom 的工程取舍——为什么它把压缩层做成可插拔的 proxy、library、MCP 三种接入形态。"
-draft: false
+draft: true
 categories: ["技术笔记"]
-tags: ["AI Agent", "Token 优化", "MCP", "开源项目深拆", "LLM"]
+topics: ["ai-agent"]
+tags: ["AI Agent", "Token 优化", "MCP", "开源", "LLM"]
 toc: true
+recommend: false
 ---
 
 ## 这篇文章在回答什么

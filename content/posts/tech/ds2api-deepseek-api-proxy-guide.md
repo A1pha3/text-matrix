@@ -6,7 +6,8 @@ source_key: "gh:CJackHwang/ds2api"
 description: "DS2API 是一个以 Go 实现的协议适配中间件，把 DeepSeek Web 对话能力转成 OpenAI、Claude、Gemini 甚至 Ollama 兼容的 HTTP 接口。用邮箱/手机号登录托管账号、自动刷新 token，支持多账号轮询与并发队列，可部署到 Docker、Vercel、Zeabur 或本机。"
 date: "2026-04-28T11:35:00+08:00"
 categories: ["技术笔记"]
-tags: ["DeepSeek", "API代理", "OpenAI兼容", "Go", "模型代理"]
+topics: ["open-source-ai-tools"]
+tags: ["DeepSeek", "API代理", "OpenAI兼容", "Go"]
 hiddenFromHomePage: false
 draft: false
 ---

@@ -5,7 +5,7 @@ slug: ai-morning-news-2026-11-03
 description: "2026年11月3日 AI 新闻早报，聚焦 Anthropic 招股书披露 AI 自加速、OpenAI 更新模型准则、MIT 权重空间编程、DeepSeek 开源 Super-agent 等过去 24 小时关键动态。"
 draft: false
 categories: ["行业快讯"]
-tags: ["Anthropic", "OpenAI", "AI安全", "Agent", "开源模型"]
+tags: ["Anthropic", "OpenAI", "AI 安全", "AI Agent", "开源模型"]
 hiddenFromHomePage: true
 ---
 

@@ -8,7 +8,8 @@ source_key: "gh:LadybirdBrowser/ladybird"
 description: "Ladybird 是不基于 Chromium/WebKit/Gecko 的独立浏览器引擎，由 501(c)(3) 非营利组织治理，WPT 通过 208 万+ 子测试、test262 通过率 97.8%。本文拆多进程架构、Rust 迁移取舍与 benchmark 解读，并给出谁该现在用的判断。"
 draft: false
 categories: ["技术笔记"]
-tags: ["浏览器引擎", "Ladybird", "C++", "Rust", "Web 标准", "开源"]
+topics: ["open-source-ai-tools"]
+tags: ["浏览器引擎", "C++", "Rust", "开源"]
 ---
 
 ## 判断：它解决的不是「再造一个浏览器」

@@ -8,6 +8,7 @@ source_key: "gh:open-gsd/gsd-core"
 description: "GSD Core（原 get-shit-done-redux）是 open-gsd 维护的 AI 编程工作流框架。它把重活分给干净上下文的子 agent，用 .planning 目录跨会话保存项目状态，以 discuss → plan → execute → verify → ship 循环逐个推进 phase，并对每轮结果做人工验收。本文覆盖核心机制、上手路径、配置要点与 2026 年这次社区接管的背景。"
 draft: false
 categories: ["技术笔记"]
+topics: ["coding-agent"]
 tags: ["AI 编程", "Claude Code", "工作流", "上下文工程", "Spec-Driven Development"]
 ---
 

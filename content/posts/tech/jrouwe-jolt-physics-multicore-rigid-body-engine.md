@@ -6,6 +6,7 @@ github_repo: "jrouwe/JoltPhysics"
 source_key: "gh:jrouwe/JoltPhysics"
 description: "Jolt Physics 是 Jorrit Rouwe 写的 C++ 多核友好刚体物理与碰撞检测库，11.5k stars，被《Horizon Forbidden West》与《Death Stranding 2》采用。本文拆解它的核心设计判断（后台批量预构造 body、查询与修改并行、不自动唤醒、确定性仿真）、系统地图（Jolt 源码分层）、与 PhysX/Bullet 的横向对比，以及 GDC 2022 演讲背后的工程取舍。"
 categories: ["技术笔记"]
+topics: ["open-source-ai-tools"]
 tags: ["C++", "游戏开发"]
 ---
 

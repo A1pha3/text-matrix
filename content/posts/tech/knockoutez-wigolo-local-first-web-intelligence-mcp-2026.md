@@ -3,8 +3,9 @@ title: "wigolo 架构深潜：从 Agent Loop 状态机到端侧 ML 栈的工程�
 date: 2026-08-05T22:30:00+08:00
 draft: false
 summary: "逐层拆解 wigolo 的核心工程决策：agent tool 的 plan-fetch-synthesize 状态机、research 的 fan-out 流水线、find_similar 的三路融合、持久化缓存的变更检测、端侧 ML 模型选型、11 个 skill catalog 的训练注入，以及 slim/full 双 Docker 镜像策略——每个模块的 trade-off 都基于 README 一手信息反推。"
-tags: ["MCP", "Local-First", "AI Agent", "Architecture", "On-Device ML"]
+tags: ["MCP", "Local-First", "AI Agent", "architecture"]
 categories: ["技术笔记"]
+topics: ["ai-agent"]
 authors: ["钳岳"]
 github_repo: "KnockOutEZ/wigolo"
 source_key: "gh:KnockOutEZ/wigolo"

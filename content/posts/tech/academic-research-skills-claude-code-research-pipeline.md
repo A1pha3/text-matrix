@@ -9,6 +9,7 @@ aliases:
     - "/posts/tech/academic-research-skills-claude-code-scientific-writing/"
 description: "深度分析 academic-research-skills 的 10 阶段流水线设计、Integrity Gate 门控机制、三层引用审计架构，以及 Lu et al. (2026, Nature) 和 Zhao et al. (2026) 两篇论文如何定义了这套工具的设计边界。"
 categories: ["技术笔记"]
+topics: ["coding-agent"]
 tags: ["Claude Code", "Python"]
 ---
 

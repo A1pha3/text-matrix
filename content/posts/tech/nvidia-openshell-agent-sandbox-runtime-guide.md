@@ -7,6 +7,7 @@ source_key: "gh:ai-openshell/openshell"
 description: "OpenShell 是开源的自主 AI Agent 安全运行时，用内核级沙箱约束文件、系统调用与网络访问，用形式化验证审查策略变更。本文拆解其 gateway、supervisor、sandbox 三层架构与采用边界。"
 draft: false
 categories: ["技术笔记"]
+topics: ["ai-agent"]
 tags: ["AI Agent", "NVIDIA", "沙箱", "形式化验证", "开源"]
 ---
 

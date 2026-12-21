@@ -9,6 +9,7 @@ aliases:
 description: "Nginx 1.31.1 mainline 修复了 ngx_http_rewrite 模块的 buffer overflow 漏洞（CVE-2026-9256）。本文解读这个 2004 年问世项目的现代部署方式、与 Caddy/Traefik 的对比，以及它在 AI Agent 网关场景的用法。"
 draft: false
 categories: ["技术笔记"]
+topics: ["coding-agent"]
 tags: ["DevOps"]
 ---
 

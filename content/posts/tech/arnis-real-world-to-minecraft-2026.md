@@ -8,6 +8,7 @@ source_key: "gh:louis-e/arnis"
 description: "Arnis 是一个 Rust + Tauri 桌面应用，把 OpenStreetMap 矢量数据、ESA WorldCover 卫星土地分类、AWS Terrain Tiles 高程数据、Overture Maps 机器学习建筑足迹、3DMR + Wikidata 真实 3D 地标，融合成可游玩的 Minecraft Java / Bedrock / Luanti 世界。本文以 v2.9.0 源码为口径，拆开它的多源数据拼装、高程处理流水线（AWS 博客八步口径与现行实现的对照）、8 种屋顶 + 9 种墙面风格系统、mimalloc + rayon + 流式落盘的性能取舍，并覆盖发布之后的 v3.0 Contour、v3.1 Canopy、v3.2 Horizon 三连发。"
 draft: false
 categories: ["技术笔记"]
+topics: ["open-source-ai-tools"]
 tags: ["Rust", "Tauri", "OpenStreetMap", "Minecraft"]
 hiddenFromHomePage: false
 ---

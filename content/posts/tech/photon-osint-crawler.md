@@ -7,7 +7,8 @@ source_key: "gh:s0md3v/Photon"
 description: "Photon 是 Somdev Sangwan 开发的 13.2K Stars 极速 OSINT 爬虫，专为安全研究员设计。支持 8 种数据提取（URL/参数/Intel/文件/密钥/JS 端点/正则/DNS），多线程并发，集成 Wayback Machine 和 DNSdumpster 插件，可导出 JSON/CSV。"
 draft: false
 categories: ["技术笔记"]
-tags: ["安全", "OSINT", "爬虫", "BugBounty", "信息收集", "渗透测试"]
+topics: ["open-source-ai-tools"]
+tags: ["安全", "OSINT", "爬虫", "BugBounty", "信息收集"]
 ---
 
 # Photon：极速 OSINT 爬虫——域名发现、敏感信息提取与情报收集指南

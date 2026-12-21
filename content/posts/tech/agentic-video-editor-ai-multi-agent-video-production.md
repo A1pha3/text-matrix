@@ -8,7 +8,8 @@ lastmod: "2026-09-20T12:00:00+08:00"
 description: "一个开源的 CLI 视频剪辑工具：把素材库和创意简报交给四个 AI 智能体——Director 选镜头、TrimRefiner 校准切点、Editor 渲染、Reviewer 打分返工——一条命令出成片。本文基于仓库源码拆解它的流水线编排、A-Roll/B-Roll 叙事机制与质量评审回路。"
 draft: false
 categories: ["技术笔记"]
-tags: ["多智能体", "Gemini", "FFmpeg", "Python", "LLM"]
+topics: ["ai-agent"]
+tags: ["Multi-Agent", "Gemini", "FFmpeg", "Python", "LLM"]
 ---
 
 # Agentic Video Editor：用多智能体架构重新定义视频剪辑

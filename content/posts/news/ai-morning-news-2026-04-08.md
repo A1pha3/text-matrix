@@ -4,7 +4,7 @@ slug: "ai-morning-news-2026-04-08"
 date: "2026-04-08T20:25:00+08:00"
 lastmod: 2026-04-08T20:25:00+08:00
 categories: ["行业快讯"]
-tags: ["LLM", "Anthropic", "OpenAI", "Google", "视频生成", "AI Agent"]
+tags: ["LLM", "Anthropic", "OpenAI", "Google", "视频生成"]
 description: "AI新闻早报汇总，涵盖模型发布、行业动态、技术突破等重要AI资讯。"
 draft: false
 hiddenFromHomePage: true

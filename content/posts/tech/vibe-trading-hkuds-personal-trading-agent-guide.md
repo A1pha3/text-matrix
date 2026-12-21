@@ -7,6 +7,7 @@ source_key: "gh:HKUDS/Vibe-Trading"
 description: "HKUDS 开源的 Vibe-Trading 个人交易智能体工作台：88 个金融 skills、460+ alpha 因子、12 家券商连接器、9 个市场回测，含 Shadow Account 行为复盘与 Robinhood 受限实盘护栏解析。"
 draft: false
 categories: ["技术笔记"]
+topics: ["ai-agent"]
 tags: ["量化交易", "AI Agent", "MCP"]
 ---
 

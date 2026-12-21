@@ -4,7 +4,8 @@ description: "Caddy 是 Matthew Holt 2014 年起开发的 Web 服务器平台，
 date: 2026-10-06T03:25:00+08:00
 draft: false
 categories: ["技术笔记"]
-tags: ["Caddy", "Web 服务器", "HTTPS", "Go", "反向代理"]
+topics: ["open-source-ai-tools"]
+tags: ["Caddy", "Go"]
 github_repo: "caddyserver/caddy"
 source_key: "gh:caddyserver/caddy"
 slug : caddy-automatic-https-web-server

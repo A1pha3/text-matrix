@@ -8,7 +8,8 @@ github_repo: "geeklee/srt-whiteboard-animation"
 source_key: "gh:geeklee/srt-whiteboard-animation"
 description: "这不是又一个 AI 视频生成项目，而是一份把 SRT 字幕变成 16:9 白板手绘动画的协作剧本：mask 编排管顺序，stream 画法管笔触，7 个 stop-and-wait gate 把 AI 拽回可控范围。"
 categories: ["技术笔记"]
-tags: ["开源项目", "白板动画", "OpenCV", "Python", "AI Agent", "skill", "流式笔迹"]
+topics: ["ai-agent"]
+tags: ["开源", "Python", "AI Agent", "Agent Skills"]
 keywords: ["srt-whiteboard-animation", "白板动画", "手绘视频", "mask 编排", "stream 画法", "OpenCV", "AI Agent skill", "张-苏细化", "骨架追踪", "墨迹聚类"]
 toc: true
 ---

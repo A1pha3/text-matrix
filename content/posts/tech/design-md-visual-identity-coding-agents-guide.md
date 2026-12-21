@@ -8,7 +8,9 @@ github_repo = 'google-labs-code/design.md'
 source_key = 'gh:google-labs-code/design.md'
 description = '对着 google-labs-code/design.md 的 README、docs/spec.md 与 packages/cli 源码逐条核查后的项目解读：双层结构如何把设计系统变成 Agent 可消费的纯文本、linter 的 11 条规则、四个 CLI 命令与退出码、Windows 下的 designmd 别名坑，以及哪些流行写法在官方规范里并不存在。'
 categories = ['技术笔记']
+topics = ["coding-agent"]
 tags = ['设计系统', '前端', 'AI Agent']
+relatedPosts = ["/posts/tech/google-labs-code-design-md-visual-identity-spec/"]
 +++
 
 > **判断**：DESIGN.md 解决的问题不是「让 AI 画得更好看」，而是让 AI 生成的前端代码有据可依。设计系统住在 Figma 的二进制文件里，Coding Agent 吃的是纯文本，两边没有桥梁，于是同一个 Agent 两次生成的按钮颜色、间距、圆角各不相同。这个项目给出的桥是一份 Markdown 文件：YAML front matter 放机器可读的设计 token，Markdown 正文放人类可读的设计理由，再配一套 CLI 做 lint、diff、导出和规范注入。它更像设计系统界的 `.editorconfig`——文件本身不渲染任何像素，价值在于让「设计约束」成为 Agent 上下文里可校验的部分。项目仍在 alpha，格式会变，但五个月里 stars 从一万涨到两万八，方向已经有人用脚投票。

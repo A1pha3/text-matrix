@@ -7,7 +7,8 @@ source_key: "gh:ravindu644/Droidspaces-OSS"
 description: "Droidspaces 用 LXC 式命名空间在已 root 的 Android 手机上跑完整 Linux 发行版，不模拟也不虚拟。本文拆解它的容器生命周期、五种网络模式、rootfs 挂载与 volatile 覆盖层、权限降级边界，以及它为何在安全文档里明确声明容器内 root 就是设备 root。"
 draft: false
 categories: ["技术笔记"]
-tags: ["容器运行时", "Android", "Linux", "命名空间", "开源"]
+topics: ["open-source-ai-tools"]
+tags: ["容器运行时", "Android", "Linux", "开源"]
 ---
 
 > **判断**：Droidspaces 的技术难点不在容器，在容器外面——它要在一台大多数用户没 root 的手机上造出 root，在一台厂商 ROM 锁死内核选项的设备上打开命名空间，在一块 f2fs 分区上做 OverlayFS 下层。仓库自己的 `SECURITY.md` 把话说得很直白：容器里的 root 就是设备上的 root，mask、seccomp、capability 丢弃是为了防手滑，不是为了关住一个想逃逸的 root。接受这个前提之后，它剩下的设计就都收敛成一句话：用一个 450 KB 的静态二进制，把 LXC 那套「每容器一个 init、一套网络命名空间、一份 rootfs」搬进手机。

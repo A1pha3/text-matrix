@@ -7,7 +7,8 @@ date: 2026-07-11T02:50:00+08:00
 lastmod: 2026-09-29T12:00:00+08:00
 draft: false
 categories: ["技术笔记"]
-tags: ["Agent Skills", "Archify", "Mermaid", "AI 工具", "diagram"]
+topics: ["ai-agent"]
+tags: ["Agent Skills", "AI 工具", "diagram"]
 description: "按 Archify v3.0.1 拆解这个 73.9k star 的 agent skill：五种图类型、typed JSON IR 生成—校验—交付管线、bin/archify.mjs CLI、Architecture Delta 对比、更新检查的隐私边界，以及它与 Mermaid/Excalidraw 的真实关系（不是 Mermaid 主题，也不是画图编辑器）。"
 ---
 

@@ -7,7 +7,8 @@ date: 2026-07-11T02:50:00+08:00
 lastmod: 2026-09-13T00:00:00+08:00
 draft: false
 categories: ["技术笔记"]
-tags: ["GPU", "C++", "图形学", "glTF"]
+topics: ["open-source-ai-tools"]
+tags: ["GPU", "C++"]
 description: "meshoptimizer 是 GPU 网格优化的标准库（v1.2，MIT 协议）：顶点缓存优化、过度绘制削减、QEM 网格简化、meshlet 切分与专用压缩编解码。本文拆解其算法域、核心管线的处理顺序、各算法的适用边界与验证手段，并给出 gltfpack/three.js 集成路径。"
 ---
 

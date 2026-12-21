@@ -5,7 +5,7 @@ slug: financial-morning-news-2026-07-30
 description: "2026年7月30日经济财经早报，汇总过去24小时全球市场、美联储决议、企业财报与宏观经济的关键变化。"
 draft: false
 categories: ["行业快讯"]
-tags: ["财经", "美联储", "美股", "原油", "苹果财报", "中国GDP"]
+tags: ["财经", "美联储", "美股", "原油"]
 hiddenFromHomePage: true
 ---
 

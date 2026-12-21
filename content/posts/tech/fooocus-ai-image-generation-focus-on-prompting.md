@@ -7,7 +7,8 @@ github_repo: "lllyasviel/Fooocus"
 source_key: "gh:lllyasviel/Fooocus"
 description: "Fooocus 是 lllyasviel 开源的本地 AI 图像生成工具，基于 Stable Diffusion XL（SDXL）。它的取舍是把采样器、CFG、负面提示词这些参数全部收进后台，只留下提示词和风格选择，目标是让非参数型用户也能一键出高质量图。本文拆解它的简化逻辑、生成流程、安装方式和适用边界。"
 categories: ["技术笔记"]
-tags: ["图像生成", "开源", "SDXL"]
+topics: ["open-source-ai-tools"]
+tags: ["图像生成", "开源"]
 ---
 
 # Fooocus：基于 SDXL 的零门槛 AI 图像工具，专注提示词与生成

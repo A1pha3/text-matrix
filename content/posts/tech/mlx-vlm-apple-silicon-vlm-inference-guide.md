@@ -7,6 +7,7 @@ source_key: "gh:Blaizzy/mlx-vlm"
 description: "MLX-VLM 是 Blaizzy 维护的 MLX 套件，用于在 Apple Silicon 上推理与微调视觉语言模型和全能模型。本文覆盖架构、支持模型、视觉特征缓存、KV Cache 量化、LoRA 微调与 FastAPI 服务器部署。"
 draft: false
 categories: ["技术笔记"]
+topics: ["open-source-ai-tools"]
 tags: ["MLX", "Apple Silicon", "VLM", "本地AI"]
 ---
 

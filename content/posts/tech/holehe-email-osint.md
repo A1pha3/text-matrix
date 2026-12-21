@@ -7,7 +7,8 @@ source_key: "gh:megadose/holehe"
 description: "holehe 是一个 OSINT（开源情报）工具，通过注册、登录与忘记密码入口的非侵入式探测，判断一个邮箱注册过哪些平台，覆盖 Twitter、Instagram、imgur 等 120+ 网站，且不会给目标邮箱发提醒。本文讲清原理、用法与合规边界。"
 
 categories: ["技术笔记"]
-tags: ["OSINT", "安全", "邮箱", "开源情报", "Python"]
+topics: ["open-source-ai-tools"]
+tags: ["OSINT", "安全", "Python"]
 ---
 
 # holehe：用"忘记密码"机制探测邮箱注册了哪些网站

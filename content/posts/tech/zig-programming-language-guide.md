@@ -5,6 +5,7 @@ slug: zig-programming-language-guide
 description: "Zig 是 C 的现代替代而非 Rust 的竞争者：用显式分配器、comptime 和无隐藏控制流换取系统编程的可读性与可控性。"
 draft: false
 categories: ["技术笔记"]
+topics: ["open-source-ai-tools"]
 tags: ["Zig", "编程语言"]
 github_repo: "michal-z/zig-zmath"
 source_key: "gh:michal-z/zig-zmath"

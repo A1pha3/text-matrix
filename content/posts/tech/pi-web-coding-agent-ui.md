@@ -8,7 +8,8 @@ source_key: "gh:agegr/pi-web"
 description: "Pi Web 是 pi 编程智能体的本地浏览器界面，提供会话浏览、实时对话、模型配置、终端和项目管理功能。本文解析它的架构与机制，并给出采用建议。"
 draft: false
 categories: ["技术笔记"]
-tags: ["Pi Web", "AI编程代理", "开发者工具", "TypeScript", "开源"]
+topics: ["coding-agent"]
+tags: ["Pi Web", "开发者工具", "TypeScript", "开源"]
 ---
 
 ## 项目定位

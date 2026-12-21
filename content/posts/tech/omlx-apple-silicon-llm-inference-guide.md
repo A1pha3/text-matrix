@@ -7,7 +7,8 @@ source_key: "gh:jundot/omlx"
 description: "深度解析 jundot/omlx：Apple Silicon 原生 LLM 推理服务器，支持连续批处理和热冷两级 KV 缓存，从 macOS 菜单栏一键管理，兼容 OpenAI 与 Anthropic API。"
 draft: false
 categories: ["技术笔记"]
-tags: ["LLM", "Apple Silicon", "macOS", "MLX", "本地部署", "性能优化"]
+topics: ["open-source-ai-tools"]
+tags: ["LLM", "Apple Silicon", "macOS", "MLX", "本地部署"]
 hiddenFromHomePage: true
 ---
 

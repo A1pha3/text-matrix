@@ -9,7 +9,9 @@ summary: "n8n 是一款采用 fair-code 模式发布的工作流自动化平台�
 description: "n8n 的执行模型、节点架构、凭证加密、queue 模式扩展，以及 Docker/npm 安装配置、可视化编辑器实战、社区节点开发与生产环境部署建议。"
 draft: false
 categories: ["技术笔记"]
-tags: ["n8n", "工作流自动化", "TypeScript", "AI Agent", "无代码", "LangChain", "Docker"]
+topics: ["ai-agent"]
+tags: ["n8n", "工作流自动化", "TypeScript", "AI Agent", "无代码"]
+relatedPosts: ["/posts/tech/n8n-workflow-automation-guide/"]
 ---
 
 > **目标读者**：希望搭建自动化工作流、或将 n8n 作为 AI Agent 执行引擎的后端工程师与全栈开发者。

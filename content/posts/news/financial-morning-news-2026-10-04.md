@@ -5,7 +5,7 @@ slug: financial-morning-news-2026-10-04
 description: "2026年10月4日经济财经早报，汇总过去24小时美国CCC级利差升破1000bp、AI资本开支推升长端美债收益率、美股四季度逼空条件成型、9月AI债发行骤降温、特斯拉交付超预期但盈利承压、一线城市楼市临近供平过租等关键变化。"
 draft: false
 categories: ["行业快讯"]
-tags: ["财经", "早报", "信用利差", "美债", "美股", "AI资本开支", "特斯拉"]
+tags: ["财经", "早报", "美债", "美股", "AI资本开支"]
 hiddenFromHomePage: true
 ---
 

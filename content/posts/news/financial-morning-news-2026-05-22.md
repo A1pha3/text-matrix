@@ -5,7 +5,7 @@ slug: financial-morning-news-2026-05-22
 description: "2026年5月22日经济财经早报，汇总过去24小时内全球市场动态、地缘政治与重要财经新闻。"
 draft: false
 categories: ["行业快讯"]
-tags: ["财经", "早报", "美股", "原油", "黄金", "地缘政治"]
+tags: ["财经", "早报", "美股", "原油", "黄金"]
 hiddenFromHomePage: true
 ---
 

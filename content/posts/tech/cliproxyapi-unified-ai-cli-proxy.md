@@ -8,7 +8,8 @@ source_key: "gh:router-for-me/CLIProxyAPI"
 description: "从路由、OAuth 与 auth-files 出发，拆解 CLIProxyAPI 如何把 Claude Code、Codex、Gemini、Kimi 等订阅制 CLI 接成统一 API，并讲清 v8 配置迁移、部署、账号池与观测边界。"
 draft: false
 categories: ["技术笔记"]
-tags: ["CLIProxyAPI", "API 网关", "Claude Code", "OpenAI Codex"]
+topics: ["coding-agent"]
+tags: ["CLIProxyAPI", "API网关", "Claude Code", "OpenAI Codex"]
 ---
 
 CLIProxyAPI 把 Claude Code、Codex、Gemini、Kimi 这类原本依赖本地 OAuth 会话的订阅制 CLI，整理成程序可以稳定调用的统一 API。对外它是一个兼容 OpenAI、Gemini、Claude 协议的接口服务；对内还要处理协议翻译、身份代理、账号调度和运行态管理。

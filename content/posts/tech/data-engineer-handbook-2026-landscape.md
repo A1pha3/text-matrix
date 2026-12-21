@@ -7,7 +7,8 @@ source_key: "gh:DataExpert-io/data-engineer-handbook"
 description: "DataExpert-io/data-engineer-handbook 是 43k★ 的数据工程资源汇总仓库，覆盖书籍、社区、工具、白皮书、训练营与社交媒体账号。本文按数据工程师的能力维度拆解它收录的资源结构与适用人群，标注每条目录的真正用途。"
 draft: false
 categories: ["技术笔记"]
-tags: ["数据工程", "学习路径", "开源资源", "DataExpert", "知识地图"]
+topics: ["open-source-ai-tools"]
+tags: ["数据工程", "学习路径"]
 ---
 
 > **先给判断**：data-engineer-handbook 不是一本书，也不是一门课。它是一份 2026 年仍在被维护的资源地图——按"想成为数据工程师需要什么"这条主轴，把书、社区、工具、白皮书和社交媒体账号归拢起来。本文只做一件事：把它当成一张目录，告诉你每个抽屉里放的什么、什么时候去翻。

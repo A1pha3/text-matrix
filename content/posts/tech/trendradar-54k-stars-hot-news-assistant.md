@@ -7,6 +7,7 @@ date: "2026-04-22T15:50:00+08:00"
 lastmod: "2026-10-03T00:00:00+08:00"
 description: "对照 sansan0/TrendRadar 源码与 README（v6.10.0，MCP v4.1.0）拆解 TrendRadar：newsnow 聚合 11 个热榜平台，关键词与 AI 双轨筛选，timeline 调度分时段切换策略，10 个推送渠道，以及一个只读本地新闻库的 MCP 服务。"
 categories: ["技术笔记"]
+topics: ["open-source-ai-tools"]
 tags: ["MCP", "RSS", "GitHub Actions"]
 ---
 

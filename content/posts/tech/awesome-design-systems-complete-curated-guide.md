@@ -8,6 +8,7 @@ source_key: "gh:alexpate/awesome-design-systems"
 description: "alexpate/awesome-design-systems 用四个标签（组件、语言规范、设计文件、源码）给 163 个设计系统做资产标注：96% 附带组件，42% 给出 Voice & Tone 文案规范，73% 公开源码但官方提醒开源不等于可用。本文拆解清单的真实结构、统计口径与一次选型的完整走法。"
 draft: false
 categories: ["技术笔记"]
+topics: ["open-source-ai-tools"]
 tags: ["设计系统", "组件库", "前端"]
 ---
 

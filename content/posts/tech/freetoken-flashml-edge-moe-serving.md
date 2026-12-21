@@ -6,7 +6,8 @@ slug: "freetoken-flashml-edge-moe-serving"
 description: "FlashML-org/FreeToken 深度解析：edge-native MoE serving 引擎如何用双层缓冲 prefill、语义锚点状态缓存和 q⋆ 带宽自适应策略，让 35B 跑进 8GB 笔记本、284B 跑上游戏台式机、753B 的 GLM-5.2 跑上单卡工作站，并把 CUDA-graph 兼容的 LRU 专家缓存做成整套机制。"
 draft: false
 categories: ["技术笔记"]
-tags: ["MoE", "边缘推理", "LLM Serving", "vLLM", "SGLang", "FTW"]
+topics: ["open-source-ai-tools"]
+tags: ["MoE", "vLLM", "SGLang"]
 github_repo: "FlashML-org/FreeToken"
 source_key: "gh:FlashML-org/FreeToken"
 ---

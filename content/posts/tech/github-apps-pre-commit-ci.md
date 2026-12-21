@@ -8,6 +8,7 @@ source_key: "gh:apps/pre-commit-ci"
 description: "pre-commit.ci 是为 pre-commit 框架提供的云端 CI 服务：安装 GitHub App 后自动在 PR 上运行 hooks，格式问题自动修复，hook 版本每周自动更新。本文覆盖 ci: 段全部配置项、与 GitHub Actions 的两种配合方式和分支保护门禁的搭建。"
 draft: false
 categories: ["技术笔记"]
+topics: ["open-source-ai-tools"]
 tags: ["GitHub", "DevOps", "CI", "代码质量"]
 ---
 

@@ -8,6 +8,7 @@ source_key: "gh:earendil-works/pi"
 aliases:
   - /posts/tech/pi-mono-ai-agent-toolkit/
 categories: ["技术笔记"]
+topics: ["coding-agent"]
 tags: ["AI Agent", "LLM", "Coding Agent", "TypeScript"]
 description: "Pi（原 badlogic/pi-mono，现 earendil-works/pi）是 minimal agent harness：统一 LLM API、Agent 循环、终端编码 Agent 与定制生态，本文按 v0.87.1 口径解读其架构、机制与设计取舍。"
 ---

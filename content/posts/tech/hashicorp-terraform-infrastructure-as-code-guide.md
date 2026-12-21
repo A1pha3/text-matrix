@@ -5,6 +5,7 @@ date: 2026-07-11T02:50:00+08:00
 lastmod: 2026-10-09T00:00:00+08:00
 draft: false
 categories: ["技术笔记"]
+topics: ["open-source-ai-tools"]
 tags: ["DevOps"]
 description: "Terraform 用声明式 HCL 配置 + provider 插件架构 + 状态文件(state file)把多云基础设施编排统一在一个工具里。本文拆解其核心机制、状态管理与锁、provider 生态、模块体系,以及与 Pulumi/CDK/OpenTofu 的工程取舍。"
 ---

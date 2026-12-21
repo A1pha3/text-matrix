@@ -5,6 +5,7 @@ lastmod: 2026-09-07T00:00:00+08:00
 draft: false
 categories:
   - 技术笔记
+topics: ["ai-agent"]
 tags:
   - GitHub-Trending
 slug: agent-governance-toolkit-microsoft-ai-agent-security

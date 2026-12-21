@@ -7,7 +7,9 @@ source_key: "gh:can1357/oh-my-pi"
 description: "can1357/oh-my-pi（omp）是 Stencil Labs 维护的终端 AI 编程 Agent，fork 自 Mario Zechner 的 pi-mono，33.9k Stars（2026-10-01）。它用 hashline 锚定编辑把 str_replace 的失败模式（whitespace 不一致、anchor 漂移、整段重打）从根上拆掉；用 31 个内置工具 + 14 LSP + 28 DAP + 约 80k 行 Rust 内核构建\"Agent 真的能调的工具\"。文章拆 hashline 的 [PATH#TAG] 格式与 PUT/CUT 操作符、基准数据的读法、与同类 Agent 的对比，以及在生产 Agent 中的适用边界。"
 draft: false
 categories: ["技术笔记"]
-tags: ["AI Coding Agent", "Rust", "TypeScript", "LSP", "MCP", "工具调用"]
+topics: ["coding-agent"]
+tags: ["AI Coding Agent", "Rust", "TypeScript", "LSP", "MCP"]
+relatedPosts: ["/posts/tech/oh-my-pi-hyper-fork-of-pi-mono/"]
 ---
 
 # oh-my-pi：把 hash-anchored 编辑做进终端 AI 编程 Agent

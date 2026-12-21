@@ -12,8 +12,9 @@ aliases:
   - /posts/tech/everything-claude-code-agent-harness-performance/
 categories: ["技术笔记"]
 topics: ["coding-agent"]
-tags: ["Claude Code", "AI 编程", "Anthropic", "Agent"]
+tags: ["Claude Code", "AI 编程", "Anthropic", "AI Agent"]
 description: "基于 affaan-m/ECC 当前公开仓库状态，讲清这个项目如何从一份 Claude Code 入门资料演进为跨 Codex、Claude Code、Cursor 等终端的 Agent 工作流系统，以及 skills、instincts、memory、security 这些资产各自解决什么问题。"
+relatedPosts: ["/posts/tech/affaan-m-ecc-agent-harness-os-engineering-guide/"]
 ---
 
 # Everything Claude Code：从入门资料库到跨终端 Agent 工作流系统

@@ -6,6 +6,7 @@ draft: false
 slug: "ansible-ansible-it-automation-today-trending-guide"
 description: "Ansible 主仓库再次登上 GitHub Trending。本文基于 2026 年 9 月的仓库与版本现状，拆解 ansible-core 2.19~2.21 主线：模板引擎重构、Python 基线收紧、执行环境（EE）容器化、collections 治理，以及今天该不该用 Ansible 的判断。"
 categories: ["技术笔记"]
+topics: ["open-source-ai-tools"]
 tags: ["DevOps", "Python"]
 author: "text-matrix"
 ---

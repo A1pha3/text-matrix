@@ -2,6 +2,7 @@
 title: "PaddleOCR：PDF 和图片转结构化数据的 AI 工具"
 date: "2026-04-01T12:00:00+08:00"
 categories: ["技术笔记"]
+topics: ["open-source-ai-tools"]
 tags: ["OCR"]
 slug: paddleocr-pdf-image-to-structured-data
 github_repo: "PaddlePaddle/PaddleOCR"
@@ -10,6 +11,7 @@ aliases:
   - /posts/tech/paddleocr-pdf-image-to-structured-data/
 description: "PaddleOCR是百度飞桨开源的OCR工具箱，支持100+语言，可将PDF和图片文档转换为结构化数据，填补大模型输入短板。"
 draft: false
+relatedPosts: ["/posts/tech/tools/paddleocr-ocr-document-ai-engine-guide/"]
 ---
 
 # PaddleOCR：PDF 和图片转结构化数据的 AI 工具

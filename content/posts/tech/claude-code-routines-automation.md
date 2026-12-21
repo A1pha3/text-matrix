@@ -8,7 +8,9 @@ source_key: "gh:anthropics/claude-code"
 description: "Claude Code Routines 是官方推出的云端自动化框架，用定时调度、API 回调、GitHub 事件三种触发器，让 Claude Code 在电脑关机后继续运行。文章讲清三种触发器的边界、一条完整的执行链路，以及从低风险定时任务到实时响应的采用顺序。"
 draft: false
 categories: ["技术笔记"]
-tags: ["Claude Code", "AI Agent", "自动化", "GitHub", "DevOps", "工作流"]
+topics: ["coding-agent"]
+tags: ["Claude Code", "AI Agent", "自动化", "GitHub", "DevOps"]
+relatedPosts: ["/posts/tech/anthropics-claude-code_official_cli_guide/"]
 ---
 
 # Claude Code Routines：用三种触发器把 Claude Code 变成云端无人值守 Agent

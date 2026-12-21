@@ -5,7 +5,7 @@ slug: ai-morning-news-2026-08-01
 description: "2026年8月1日 AI 新闻早报，汇总过去 24 小时内模型发布、产品更新、安全事件与行业动态。"
 draft: false
 categories: ["行业快讯"]
-tags: ["AI", "模型发布", "视频生成", "安全事件"]
+tags: ["模型发布", "视频生成", "安全事件"]
 hiddenFromHomePage: true
 ---
 

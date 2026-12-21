@@ -9,7 +9,8 @@ description: "对照 2026 年 10 月的 main 分支拆解 SocialAutoUpload 的�
 summary: "广度与深度分层：CLI 覆盖 10 个平台，skill 与验收文档集中在抖音、快手、小红书、Bilibili。先跑通这 4 条主线，再按需扩到视频号、百家号、YouTube 等其余 CLI 平台。"
 draft: false
 categories: ["技术笔记"]
-tags: ["社交媒体", "Python", "AI Agent", "开源项目深拆"]
+topics: ["ai-agent"]
+tags: ["社交媒体", "Python", "AI Agent", "开源"]
 toc: true
 ---
 

@@ -2,12 +2,16 @@
 title: "ECC：把 68 个 agent / 292 个 skill / 22 套语言规则塞进一个 harness-native 控制平面"
 date: 2026-09-13T23:42:00+08:00
 categories: ["技术笔记"]
-tags: ["ecc", "agent-harness", "claude-code", "codex", "cursor", "mcp", "opencode", "agentshield", "supply-chain", "everything-claude-code", "项目解读"]
+topics: ["coding-agent"]
+tags: ["ecc", "Agent Harness", "Claude Code", "Codex", "Cursor"]
 github_repo: "affaan-m/ECC"
 source_key: "gh:affaan-m/ECC"
 description: "ECC（affaan-m/ECC，257k★/38.5k fork，MIT）是一个 harness-native agent operating system，把 68 个 agent、292 个 skill、94 个 legacy command、22 套语言 rules、9 套 hook runtime 装进同一个包；用一份 catalog + 一份 manifest + 一份 adapter matrix 同时驱动 Claude Code / Codex / Cursor / OpenCode / Gemini / Zed / Antigravity / Qwen / Hermes / OpenClaw / Kimi Code / CodeBuddy / JoyCode / Copilot。本文是它的一份工程解读——围绕 catalog 一致性、harness adapter 矩阵、Hook fingerprint 体系、AgentShield 供应链扫描、ECC Memory Vault 跨 harness 状态交接五个维度展开。"
 draft: false
 slug: affaan-m-ecc-agent-harness-os-engineering-guide
+aliases:
+  - "/posts/ecc-harness-native-agentic-operator-system/"
+  - "/posts/ecc-harness-native-agentic-operator-system"
 ---
 
 你装了 Claude Code、装了 Cursor、装了 Codex，想让它们跑同一套工作流——plan → test → implement → review → verify → remember → improve。试过把 5 段 prompt 复制 5 份贴进 5 个工具，3 周后 prompt 已经飘到 5 个不同的版本。`affaan-m/ECC` 就是冲着这件事来的。

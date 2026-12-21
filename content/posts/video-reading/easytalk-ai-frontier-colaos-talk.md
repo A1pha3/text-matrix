@@ -7,7 +7,8 @@ github_repo: marswaveai/skills
 source_key: yt:ToK8L3b-aCA
 description: "易论 AI 2026-09-01 上线的 93 分钟对谈（YouTube ID ToK8L3b-aCA），嘉宾是 MarsWave / ColaOS 团队的继刚、归藏、橘子。本文按 video-digest 档组织（事实性 / 去 AI 味 / 转写保真三道门槛），把视频 description 列出的 6 条核心思考、colaos.ai 官网与 marswaveai GitHub 组织 13 个仓库（ColaMD 1071⭐ / TypeNo 896⭐ / devils-advocate-skill 29⭐ 等）交叉拼成一张可读的现场图——但视频本身没有官方字幕轨，所有原句只来自 description 与高赞评论；时间点不标注。"
 categories: ["视频精读"]
-tags: ["易论AI", "ColaOS", "MarsWave", "Cola", "ColaMD", "TypeNo", "Skill", "FDE", "Forward Deployed Engineer", "Prompt Engineering", "Context Engineering", "Agent OS", "归藏", "李继刚", "橘子", "AI转型", "B2B", "下沉市场", "个人开发者", "Agent", "AI产品", "AI服务"]
+topics: ["open-source-ai-tools"]
+tags: ["易论AI", "ColaOS", "Agent Skills", "FDE", "Forward Deployed Engineer"]
 author: 钳岳
 ---
 

@@ -7,6 +7,7 @@ source_key: "gh:sherlock-project/sherlock"
 aliases:
   - /posts/tech/sherlock-social-media-osint-tool/
 categories: ["技术笔记"]
+topics: ["open-source-ai-tools"]
 tags: ["OSINT", "Python", "渗透测试"]
 description: "Sherlock 是一款开源的 OSINT 侦查工具，通过用户名在 400+ 社交网络平台搜索目标账户。本文从安装配置、基本使用、代理匿名、云端部署、源码解析到开发扩展，全面讲解 Sherlock 的使用与原理。"
 ---

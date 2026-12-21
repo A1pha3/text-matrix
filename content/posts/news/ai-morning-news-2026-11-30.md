@@ -5,7 +5,7 @@ slug: ai-morning-news-2026-11-30
 description: "2026年11月30日 AI 新闻早报：端侧 AI 芯片公司影微创新半年融资超 20 亿元、年出货破千万颗；蚂蚁百灵开源 Ming-Image-0.2-Design 模型，登顶开放权重文生图总榜；MiniMax 披露内部模型用 200 万行 Rust 复刻闭源软件，还原率达 94%；Manifold AI 具身模型以 36.05 分登顶 RoboDojo 主榜；Claude 猜出 55.4% 匿名审稿人身份；日本拟修订《人工智能法》对防范 AI 失控不力企业设罚则。"
 draft: false
 categories: ["行业快讯"]
-tags: ["AI新闻", "端侧AI", "开源模型", "AI安全", "具身智能"]
+tags: ["AI新闻", "端侧AI", "开源模型", "AI 安全", "具身智能"]
 hiddenFromHomePage: true
 ---
 

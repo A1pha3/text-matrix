@@ -5,7 +5,7 @@ slug: financial-morning-news-2026-08-30
 description: "2026年8月30日经济财经早报，关注A股银行半年报收官中的息差与风险迁徙、英特尔14A制程重大进展、美团Q2财报超预期与巴克莱拆解AI行业利润链条。"
 draft: false
 categories: ["行业快讯"]
-tags: ["财经", "早报", "A股", "银行", "AI算力"]
+tags: ["财经", "早报", "A股", "银行", "AI 算力"]
 hiddenFromHomePage: true
 ---
 

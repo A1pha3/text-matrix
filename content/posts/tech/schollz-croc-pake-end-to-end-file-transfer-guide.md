@@ -4,6 +4,7 @@ date: 2026-07-23T03:00:00+08:00
 lastmod: 2026-10-06T00:00:00+08:00
 draft: false
 categories: ["技术笔记"]
+topics: ["open-source-ai-tools"]
 tags: ["端到端加密", "CLI工具"]
 description: "Croc 用 PAKE 协议把跨平台加密传文件收敛成一行命令：P2P 优先、中继回退，加密暂存把'传东西'扩展到不同时在线，croc ssh 又把边界推到了共享终端。"
 slug: schollz-croc-pake-end-to-end-file-transfer-guide

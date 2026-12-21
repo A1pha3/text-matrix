@@ -7,6 +7,7 @@ source_key: "gh:yamadashy/repomix"
 description: "Repomix 把 Git 仓库打包成 AI 可读的单一文件，内置安全检查、Token 计数和 Tree-sitter 压缩。从 CLI 到 CI 集成全覆盖。"
 draft: false
 categories: ["技术笔记"]
+topics: ["open-source-ai-tools"]
 tags: ["Claude", "LLM", "Git"]
 ---
 

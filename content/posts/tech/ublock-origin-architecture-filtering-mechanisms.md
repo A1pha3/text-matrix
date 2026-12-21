@@ -7,6 +7,7 @@ source_key: "gh:gorhill/uBlock"
 description: "对照源码拆解 uBlock Origin 的过滤体系：动态规则、静态引擎与页面层过滤的优先级链，token 索引、BidiTrie 与 WASM 如何让单次 URL 判定与规则库总量基本无关，并给出平台现状与规则编写建议。"
 draft: false
 categories: ["技术笔记"]
+topics: ["open-source-ai-tools"]
 tags: ["开源", "性能优化"]
 ---
 

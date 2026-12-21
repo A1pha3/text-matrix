@@ -10,6 +10,7 @@ aliases:
 description: "Scrapling 是一个现代网页爬虫框架，具有自适应解析、反反爬绕过、并发爬取等功能，文本提取速度约为 MechanicalSoup 的 776 倍。"
 draft: false
 categories: ["技术笔记"]
+topics: ["open-source-ai-tools"]
 tags: ["爬虫", "Python"]
 ---
 

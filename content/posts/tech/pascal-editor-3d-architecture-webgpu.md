@@ -7,7 +7,9 @@ source_key: "gh:pascalorg/editor"
 description: "Pascal Editor是一个用React Three Fiber和WebGPU构建的3D建筑编辑器，采用Turborepo monorepo架构，核心包@pascal-app/core负责状态管理，@pascal-app/viewer负责3D渲染，可在Next.js应用中集成。"
 draft: false
 categories: ["技术笔记"]
+topics: ["open-source-ai-tools"]
 tags: ["WebGPU", "TypeScript", "Next.js"]
+relatedPosts: ["/posts/tech/pascal-org-editor-learn-programming/"]
 ---
 
 ## 学习目标

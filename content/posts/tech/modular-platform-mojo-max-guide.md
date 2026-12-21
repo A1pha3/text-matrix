@@ -8,7 +8,8 @@ source_key: "gh:modular/modular"
 description: "Modular 官方 monorepo 同时承载 MAX 推理框架与 Mojo 编程语言。本文梳理该仓库的组件地图、Mojo 与 MAX 的分工，以及从快速上手到参与贡献的路径，帮助读者理解这套 AI 基础设施的真实边界。"
 draft: false
 categories: ["技术笔记"]
-tags: ["Modular", "Mojo", "MAX", "AI 基础设施"]
+topics: ["open-source-ai-tools"]
+tags: ["Modular", "AI基础设施"]
 ---
 # Modular 平台：Mojo 语言与 MAX 框架如何走到一起
 

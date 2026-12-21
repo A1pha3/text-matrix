@@ -7,6 +7,7 @@ source_key: "gh:byJoey/yx-tools"
 description: "CFnew 是一款基于 Cloudflare Workers 和 Pages 的代理订阅管理工具，支持 VLESS、Trojan、xhttp 多协议，可生成 Clash、Surge、Sing-box 等多种客户端配置。本文详细解析其架构、部署流程、配置策略和高级用法。"
 tags: ["Cloudflare", "代理", "网络工具"]
 categories: ["技术笔记"]
+topics: ["open-source-ai-tools"]
 author: 钳岳星君
 ---
 

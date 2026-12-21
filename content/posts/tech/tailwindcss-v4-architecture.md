@@ -7,7 +7,8 @@ source_key: "gh:tailwindlabs/tailwindcss"
 description: "Tailwind v4 常被说成『Rust 重写』，仓库拆开看是另一回事：扫描与候选提取下沉到 Rust oxide，候选编译成 CSS 的核心仍是主包 TypeScript，CSS 优化走 lightningcss。本文基于 tailwindcss 仓库（97.7k★）的 crates + packages 双轨结构拆解这套混合架构，附 v4 与 v3 的关键边界差异。"
 draft: false
 categories: ["技术笔记"]
-tags: ["Tailwind CSS", "CSS 工具类", "Rust", "PostCSS", "前端工程化", "oxide"]
+topics: ["open-source-ai-tools"]
+tags: ["Tailwind CSS", "Rust"]
 ---
 
 > **先给判断**：Tailwind v4 常被概括成「Rust 重写」，仓库拆开看并不是。它是一次分层重构：扫描与候选提取下沉到 Rust（oxide），CSS 优化交给 lightningcss（Rust 内核），而把候选编译成 CSS 的核心仍是主包里的 TypeScript。三层职责各自落进一个包边界——`@tailwindcss/oxide`、`tailwindcss`、`@tailwindcss/node`——这个划分比「全 Rust」的说法更值得看清，因为它决定了升级 v4 时哪里能期待数量级的提速（扫描、优化），哪里的行为仍由 JS 侧代码定义（编译语义）。

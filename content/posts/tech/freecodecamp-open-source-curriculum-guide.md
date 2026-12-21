@@ -8,7 +8,8 @@ source_key: "gh:freeCodeCamp/freeCodeCamp"
 description: "freeCodeCamp 六个月复核：v9 课程全面考试化，取证靠项目攒资格、考试发证；API 服务器实际跑在 Fastify 5 + Prisma 6 上，登录走 Auth0。本文拆解课程结构、代码库引擎、本地开发与贡献入口。"
 draft: false
 categories: ["技术笔记"]
-tags: ["Web开发", "开源", "在线教育"]
+topics: ["open-source-ai-tools"]
+tags: ["Web开发", "开源"]
 ---
 
 # freeCodeCamp 复核：课程改考试制，代码库换引擎

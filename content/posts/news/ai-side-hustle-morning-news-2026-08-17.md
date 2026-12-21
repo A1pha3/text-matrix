@@ -5,7 +5,7 @@ slug: ai-side-hustle-morning-news-2026-08-17
 description: "2026年8月17日 AI 副业早报，精选过去 24 小时内 DeepSeek Harness 生态的开源插件与编排引擎、Agent 目录站、Amazon AI 生图工具、Codex 浏览器插件平替与原生 macOS 视频客户端等可落地的独立开发机会。"
 draft: false
 categories: ["行业快讯"]
-tags: ["AI副业", "独立开发", "V2EX", "DeepSeek", "Agent"]
+tags: ["AI副业", "独立开发", "V2EX", "DeepSeek", "AI Agent"]
 hiddenFromHomePage: true
 ---
 

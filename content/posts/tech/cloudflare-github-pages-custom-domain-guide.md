@@ -7,6 +7,7 @@ source_key: "gh:username/text-matrix"
 description: "详细讲解如何将 Spaceship 购买的域名通过 Cloudflare DNS 解析，并绑定到 GitHub Pages 上，包含完整配置步骤与常见问题排查。"
 draft: false
 categories: ["技术笔记"]
+topics: ["open-source-ai-tools"]
 tags: ["Cloudflare", "DNS", "域名"]
 ---
 

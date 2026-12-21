@@ -3,12 +3,14 @@ github_repo = "HKUDS/CLI-Anything"
 source_key = "gh:HKUDS/CLI-Anything"
 date = '2026-05-17T20:15:00+08:00'
 lastmod = 2026-10-02
-draft = false
+draft = true
 title = 'CLI-Anything：将任意软件变成 AI Agent 可用的 CLI 工具'
 slug = 'hkuds-cli-anything-universal-cli-ai'
 description = 'HKUDS/CLI-Anything 用一条命令把有源码的软件改造成 Agent 可调用的 CLI。导论篇：三层结构、七个半阶段的生成管道、CLI-Hub 安装，以及 69 个 harness 的厚薄实测。'
 categories = ['技术笔记']
+topics = ["ai-agent"]
 tags = ['AI Agent', 'CLI', '开源']
+recommend = false
 +++
 
 # CLI-Anything：将任意软件变成 AI Agent 可用的 CLI 工具

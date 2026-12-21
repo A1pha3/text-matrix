@@ -7,6 +7,7 @@ source_key: "gh:Dao-AILab/flash-attention"
 description: "Flash Attention 是 Tri Dao 提出的 Transformer 注意力加速算法，通过 tiling 和 online softmax 将内存复杂度从 O(N²) 降到 O(N)，在 A100 上实现 2-4 倍加速，PyTorch SDPA、HuggingFace Transformers、vLLM 等主流框架都把它的内核作为 attention 后端。"
 draft: false
 categories: ["技术笔记"]
+topics: ["open-source-ai-tools"]
 tags: ["Transformer", "深度学习", "GPU"]
 ---
 

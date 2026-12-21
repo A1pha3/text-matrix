@@ -4,7 +4,8 @@ date: 2026-08-01T02:54:21+08:00
 lastmod: 2026-09-28
 draft: false
 categories: ["技术笔记"]
-tags: ["FaceSwap", "深度学习", "换脸", "计算机视觉", "Python"]
+topics: ["open-source-ai-tools"]
+tags: ["FaceSwap", "深度学习", "计算机视觉", "Python"]
 description: "FaceSwap（deepfakes/faceswap）是 GitHub 上 star 数最高的开源换脸项目（57.5k+），完整的 Extract-Train-Convert 三步工作流，11 种模型架构，PyTorch 后端，支持 NVIDIA/AMD/Apple Silicon/CPU 四种运行方式，附带 GUI 和 CLI 双模式，伦理声明写进了 README 正文。"
 slug: deepfakes-faceswap-deep-learning-face-swap-guide
 github_repo: "deepfakes/faceswap"

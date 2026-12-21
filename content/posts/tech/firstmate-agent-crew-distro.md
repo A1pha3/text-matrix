@@ -7,7 +7,8 @@ source_key: "gh:kunchenguid/firstmate"
 description: "firstmate 不是框架、不是 CLI、不是 MCP 服务器，而是一套 agent distro——通过 AGENTS.md 指令集、tmux 会话后端和 git worktree 隔离，让你只跟一个「大副」对话，它自动派遣多条并行 agent 分别在独立 worktree 中完成任务，交回 PR 或调研报告。"
 draft: false
 categories: ["技术笔记"]
-tags: ["AI Agent", "多智能体协作", "Git Worktree", "tmux", "Coding Agent"]
+topics: ["coding-agent"]
+tags: ["AI Agent", "Multi-Agent", "Git Worktree", "tmux", "Coding Agent"]
 ---
 
 # firstmate：一个 agent distro 如何让你只跟一个 AI 对话，却指挥一支开发舰队

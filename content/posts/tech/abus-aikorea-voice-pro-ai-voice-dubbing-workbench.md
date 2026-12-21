@@ -7,7 +7,8 @@ source_key: "gh:abus-aikorea/voice-pro"
 description: "Voice-Pro（abus-aikorea/voice-pro）把 yt-dlp 下载、Demucs 人声分离、Whisper 识别、Deep-Translator 翻译、F5-TTS/CosyVoice 声音克隆串成一条本地 Gradio 流水线。项目已完全开源（GPL-3.0）、完全免费，但作者已暂停更新。本文拆它的工序、机制、排查方法和该不该用。"
 draft: false
 categories: ["技术笔记"]
-tags: ["AI 语音", "Whisper", "F5-TTS", "CosyVoice", "Edge-TTS", "ElevenLabs 替代"]
+topics: ["open-source-ai-tools"]
+tags: ["AI 语音", "Whisper"]
 ---
 
 # Voice-Pro：跑在本地 Gradio 里的 YouTube 配音流水线

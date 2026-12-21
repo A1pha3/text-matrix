@@ -7,6 +7,7 @@ source_key: "bv:BV1cDTe6QE4p"
 description: "【视频精读 · 方法论说明】本文基于《甲小姐对话》董彬访谈视频（B 站 BV1cDTe6QE4p）的官方 desc 与公开学术资料综合整理，**未观看完整视频**——该 2:16:15 视频无字幕轨且未检索到公开文字稿，除 desc 明确署名的一句引语外，董彬的视频原声均不引用。本文用国际 AI for Math 同行的工作（DeepMind AlphaEvolve/AlphaGeometry/AlphaProof、Axiom Math 的 Lean 形式化验证、Lean 4.31 等）作为对照背景，尝试为视频中提到的 8 个核心话题提供一个有质感的解读框架。"
 tags: ["DeepMind", "视频精读", "B站反写"]
 categories: ["视频精读"]
+topics: ["open-source-ai-tools"]
 author: "钳岳星君"
 draft: false
 hiddenFromHomePage: false

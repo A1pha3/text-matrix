@@ -8,7 +8,8 @@ source_key: "gh:oven-sh/bun"
 description: "Bun 把运行时、bundler、测试框架和包管理器收进一个可执行文件：2021 年开源，最初用 Zig 编写，2026 年 8 月的 1.4 起核心重写为 Rust。本文从运行时、包管理、打包、测试到框架集成做完整技术解读，并给出适用场景与采用顺序建议。"
 draft: false
 categories: ["技术笔记"]
-tags: ["Bun", "JavaScript", "TypeScript", "测试框架", "Rust", "Node.js", "性能优化"]
+topics: ["open-source-ai-tools"]
+tags: ["Bun", "JavaScript", "TypeScript", "测试框架", "Rust"]
 ---
 
 # Bun：让你可以放弃 npm/yarn/vite/jest 的 JavaScript 运行时

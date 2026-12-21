@@ -7,6 +7,7 @@ source_key: "gh:kepano/obsidian-skills"
 description: "全面介绍 20.2k Stars 的 Obsidian Skills 技能集，涵盖 obsidian-markdown、obsidian-bases、json-canvas、obsidian-cli、defuddle 五大技能，以及在 Claude Code、Codex CLI、OpenCode 中的安装和用法。"
 draft: false
 categories: ["技术笔记"]
+topics: ["coding-agent"]
 tags: ["Obsidian", "Agent Skills", "Claude Code", "Markdown", "知识管理"]
 ---
 

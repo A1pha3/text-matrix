@@ -7,6 +7,7 @@ source_key: "gh:coreyhaines31/marketingskills"
 description: "coreyhaines31/marketingskills 是为 Claude Code、OpenAI Codex、Cursor、Windsurf 等 AI 编码代理准备的 50 个营销技能包（覆盖 CRO、SEO、文案、付费投放、A/B 测试、留存、增长工程、Sales/RevOps 等），遵循 Agent Skills 规范，product-marketing 作为所有技能的前置上下文，安装方式覆盖 npx skills、Claude Code plugin、git submodule、SkillKit 等多种路径。"
 draft: false
 categories: ["技术笔记"]
+topics: ["coding-agent"]
 tags: ["AI Agent", "Claude Code", "Cursor", "Agent Skills"]
 ---
 

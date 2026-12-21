@@ -9,10 +9,12 @@ summary: "把 GitHub 仓库、官网、课程和博客拆开来看，更关心�
 aliases:
   - /posts/tech/awesome-systematic-trading-guide/
 
-draft: false
+draft: true
 categories: ["技术笔记"]
-tags: ["量化交易", "系统化交易", "回测框架", "开源", "Python"]
+topics: ["open-source-ai-tools"]
+tags: ["量化交易", "开源", "Python"]
 toc: true
+recommend: false
 ---
 <!-- markdownlint-disable-file MD003 MD041 -->
 

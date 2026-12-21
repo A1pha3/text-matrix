@@ -8,7 +8,8 @@ source_key: "gh:soxoj/maigret"
 description: "对着 soxoj/maigret 0.6.6 的源码、data.json 与 sites.md 逐条核查后拆解它：用户名存在性检查为什么不是一个请求问题而是一个知识库维护问题，22 个引擎如何分摊 5897 条站点条目，58.58% 的弱信号检查怎样决定误报率，递归为什么没有深度参数，以及哪些调查场景应该直接换手段。"
 draft: false
 categories: ["技术笔记"]
-tags: ["OSINT", "Python", "开源工具", "架构分析", "开源项目解读"]
+topics: ["open-source-ai-tools"]
+tags: ["OSINT", "Python", "开源", "架构分析", "开源项目解读"]
 ---
 
 > **判断**：用户名枚举在表面上是一个网络问题——构造 URL、发请求、看返回。Maigret 的实际工程量不在这里，而在第二件事：让五千多条「某个站点上 X 意味着账户存在」的断言长期保持可用。下面三件事决定了它的全部结构——站点知识如何压缩存储（引擎继承）、单次检查的可信度有多高（检查类型分布）、断言失效后如何被发现（自动更新与自检）。README 里那句 "site checks break over time and need active maintenance" 不是免责声明。它就是这个项目存在的形式。

@@ -7,7 +7,8 @@ source_key: "gh:iamgio/quarkdown"
 description: "Quarkdown 是构建在 CommonMark 与 GFM 之上的 Markdown 超集，通过图灵完备的函数系统为文档引入计算能力，可把单一源文件编译成 HTML、PDF、Markdown 与纯文本。"
 draft: false
 categories: ["技术笔记"]
-tags: ["Kotlin", "Markdown", "编译器", "排版", "知识库"]
+topics: ["open-source-ai-tools"]
+tags: ["Kotlin", "Markdown", "编译器", "知识库"]
 ---
 
 写文档时你多半遇到过的场景：同一份内容要出网页、出 PDF，还要做演示文稿；文档里有表格、有公式，还想让读者动动手就运行一段代码。传统 Markdown 写什么就是什么，没有计算、没有变量、没有逻辑，这些需求往往被拆成三份工具来维护。Quarkdown 想用一套语法把这些收拢回一个源文件：你在文档里写函数、定义变量、做条件判断和循环，编译器负责算出结果并决定最终输出成哪一种形态。

@@ -7,6 +7,7 @@ slug: "ornith-1-self-improving-agentic-coding-model-deep-dive"
 github_repo: "deepreinforce-ai/Ornith-1"
 source_key: "gh:deepreinforce-ai/Ornith-1"
 categories: ["技术笔记"]
+topics: ["coding-agent"]
 tags: ["vLLM", "SGLang", "SWE-bench"]
 description: 把 deepreinforce-ai 团队 Ornith-1.0 模型发布说明完整译为中文——一篇 90 行、覆盖"自改进训练框架 / 4 个尺寸选型 / Benchmark 全景 / vLLM+SGLang+Transformers+llama.cpp 多框架部署 / OpenHands+OpenCode+Hermes Agent 集成"的工程化深度解读。
 ---

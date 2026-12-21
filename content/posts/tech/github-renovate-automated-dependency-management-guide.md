@@ -7,6 +7,7 @@ slug: github-renovate-automated-dependency-management-guide
 github_repo: "renovatebot/renovate"
 source_key: "gh:renovatebot/renovate"
 categories: ["技术笔记"]
+topics: ["open-source-ai-tools"]
 tags: ["DevOps", "CI/CD", "依赖管理", "自动化"]
 description: "Renovate 自动扫描仓库中的过期依赖并自动开 PR 更新：官方 90+ 包管理器、多平台托管、preset 配置共享与 Dependabot 的真实差距。本文按 44.x 版本线拆配置项、运行方式与排障路径。"
 toc: true

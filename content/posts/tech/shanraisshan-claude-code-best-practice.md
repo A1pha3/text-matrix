@@ -7,7 +7,9 @@ github_repo: "shanraisshan/claude-code-best-practice"
 source_key: "gh:shanraisshan/claude-code-best-practice"
 description: "GitHub Trending 榜首、日均 220 star 的 Claude Code 最佳实践仓库。真正的价值不在 83 条 tips，在它用一个天气系统把 Command、Agent、Skill 三层编排的规矩立住了。"
 categories: ["技术笔记"]
-tags: ["AI Agent", "Claude Code", "Skills", "Command", "Subagent"]
+topics: ["coding-agent"]
+tags: ["AI Agent", "Claude Code", "Agent Skills", "Subagent"]
+relatedPosts: ["/posts/tech/ai-agent/claude-code-best-practice-guide/"]
 ---
 
 # 拆解 13k Star 的 claude-code-best-practice：一套 Command → Agent → Skill 的编排内功

@@ -5,7 +5,8 @@ slug: "openai-tibo-codex-chatgpt-merger-ultra-fast-agents"
 description: "Matthew Berman 采访 OpenAI Tibo 一小时的精读：harness 演进痛点、Codex 合并 ChatGPT 的模型逻辑、14× ultra-fast 解锁的新工作流，以及 soul 优化 Luna 推理栈背后的递归自改进。"
 draft: true
 categories: ["视频精读"]
-tags: ["AI Agent", "OpenAI", "Codex", "产品演进", "推理优化"]
+topics: ["coding-agent"]
+tags: ["AI Agent", "OpenAI", "Codex", "推理优化"]
 ---
 
 ## 这场访谈真正泄露的边界

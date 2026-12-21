@@ -6,6 +6,7 @@ source_key: "gh:aws/agent-toolkit-for-aws"
 date: "2026-06-25T21:05:40+08:00"
 draft: false
 categories: ["技术笔记"]
+topics: ["coding-agent"]
 tags: ["AWS", "MCP", "Claude Code", "Cursor"]
 description: "AWS Agent Toolkit 是 AWS 官方在 2026 年 4 月推出的 AI 编码助手增强包，把托管的 AWS MCP Server、Skills、Rules 打包成插件，覆盖 Claude Code、Codex、Cursor，并支持 Kiro 等 agent 通过 MCP + Skills 接入。"
 ---

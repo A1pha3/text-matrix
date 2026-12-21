@@ -2,8 +2,9 @@
 title: "当 Agent 学会用 IPython 当操作系统的全部家底：拆解 Prime Agent 的 RLM 编程模型与 Continual Harness"
 slug: primeintellect-prime-agent-rlm-continual-harness
 date: 2026-08-18T11:43:00+08:00
-tags: ["Prime Agent", "RLM", "Recursive Language Model", "IPython", "Persistent Kernel", "Continual Harness", "Daemon", "ZeroMQ", "Jupyter", "Long-running Agent", "Skills", "TypeScript", "Python", "Subagent", "PrimeIntellect", "Self-improving", "Coding Agent"]
+tags: ["Prime Agent", "RLM", "IPython", "Jupyter", "Agent Skills"]
 categories: ["技术笔记"]
+topics: ["ai-agent"]
 description: "深度解读 github.com/PrimeIntellect-ai/prime-agent。一个 17,177 stars 的自我改进 RLM 智能体（agent）：把 prompt 当变量、把子 agent 当函数调用塞进一个长生命周期的 IPython REPL，配套 Daemon-backed worker + 进程隔离 supervisor + 自动 compaction + 持久化 goals + /refine 增量自改进。本文基于 README + 9 篇 docs（architecture / rlm / rlm-runtime / daemon / compaction / skills / long-running-agents / quickstart / usage）+ AGENTS.md + 10 个核心源码模块（compaction.ts / branch-summarization.ts / session-manager.ts / ipython.ts / kernel/index.ts / agent-session.ts / rlm-runtime.ts / rlm/ Python shim / packages/tui / packages/ai）+ GitHub API 整合而成。"
 
 author: 钳岳

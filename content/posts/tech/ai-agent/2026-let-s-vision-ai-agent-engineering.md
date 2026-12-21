@@ -10,6 +10,7 @@ aliases:
 description: "基于 onevcat/2026-let-s-vision 仓库公开材料，拆解这场演讲如何把 AI Agent 时代的工程方法论落到资料组织、Slidev 制作、设计迭代与团队协作上。"
 draft: false
 categories: ["技术笔记"]
+topics: ["ai-agent"]
 tags: ["AI Agent", "知识管理"]
 ---
 

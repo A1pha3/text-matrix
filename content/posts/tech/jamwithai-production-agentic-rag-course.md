@@ -7,6 +7,7 @@ source_key: "gh:jamwithai/production-agentic-rag-course"
 description: "jamwithai 是 6.5K stars 的 7 周 RAG 教学，反 AI-first「先 BM25 后向量」路线，含 LangGraph Agentic RAG + Telegram Bot。"
 draft: false
 categories: ["技术笔记"]
+topics: ["ai-agent"]
 tags: ["RAG", "LangGraph", "FastAPI"]
 ---
 

@@ -8,6 +8,7 @@ source_key: "gh:yikart/AiToEarn"
 description: "AiToEarn 把 AI 创作、多平台分发、评论互动和商单结算放进同一条内容流水线。本文对照官网、README、部署文档与后端源码，拆清四块能力的真实边界、Claude Agent SDK 构成的 Agent 内核、35 个对外 MCP 工具覆盖到哪一步，以及 Docker 自部署在 v2.5.0 之后的配置方式。"
 draft: false
 categories: ["技术笔记"]
+topics: ["coding-agent"]
 tags: ["MCP", "OpenClaw", "内容营销", "Docker", "AI Agent"]
 toc: true
 ---

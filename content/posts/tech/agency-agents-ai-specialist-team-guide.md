@@ -11,6 +11,7 @@ aliases:
 description: "The Agency 是一个包含 230+ 个专业 AI Agent 的开源项目，按 18 个部门组织，覆盖工程、设计、销售、营销、专业服务等领域。每个 Agent 拥有独特人格、专业流程和可衡量产出，可接入 Claude Code、Cursor、Codex 等主流 AI 编程工具。本文详解其架构设计、Agent 分类、集成方式与实际应用场景。"
 draft: false
 categories: ["技术笔记"]
+topics: ["coding-agent"]
 tags: ["AI Agent", "Claude Code", "Cursor", "OpenClaw"]
 ---
 

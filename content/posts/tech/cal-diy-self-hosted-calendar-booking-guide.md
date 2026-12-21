@@ -4,13 +4,15 @@ date: 2026-05-17T20:25:00+08:00
 lastmod: 2026-09-29T08:19:28+08:00
 draft: false
 author: "钳岳星君"
-tags: ["开源", "自托管", "Docker", "Cal.com"]
+tags: ["开源", "自托管", "Docker"]
 categories: ["技术笔记"]
+topics: ["open-source-ai-tools"]
 github_repo: "calcom/cal.diy"
 source_key: "gh:calcom/cal.diy"
 description: "Cal.diy 是 Cal.com 拆分出的开源社区版：100% MIT 许可，删掉了 Teams、Workflows、SAML SSO 等企业功能。本文按官方仓库核实它的部署流程、配置变量与功能边界，给出 Docker Compose 部署、日历与视频集成、备份升级和选型判断。"
 keywords: ["cal.diy", "cal.com", "自托管", "开源日程预订", "Calendly 替代", "Docker Compose", "自托管预约系统"]
 slug: cal-diy-self-hosted-calendar-booking-guide
+relatedPosts: ["/posts/tech/cal-diy-self-hosted-calendar-guide/"]
 ---
 
 # Cal.diy：把 Cal.com 开源社区版部署到自己的服务器

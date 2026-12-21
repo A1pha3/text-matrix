@@ -8,6 +8,7 @@ source_key: "gh:YishenTu/claudian"
 description: "Claudian 是一个把编码 Agent（Claude Code、Codex CLI、Grok Build、OpenCode、Pi）嵌入 Obsidian 笔记库的插件，笔记库即 Agent 的工作目录。本文按 2026-09-29 的仓库状态拆解它的交互机制、MCP 演进、隐私边界与维护模式。"
 draft: false
 categories: ["技术笔记"]
+topics: ["coding-agent"]
 tags: ["Obsidian", "Claude Code", "知识管理", "MCP", "第二大脑"]
 ---
 

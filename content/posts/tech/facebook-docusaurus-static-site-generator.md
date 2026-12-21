@@ -3,7 +3,8 @@ title: "facebook/docusaurus 深度解析：Meta 把文档站做成了 React 单�
 date: 2026-08-08T10:42:00+08:00
 draft: false
 categories: ["技术笔记"]
-tags: ["github", "docusaurus", "静态站点生成器", "SSG", "文档站", "Meta", "MDX", "React"]
+topics: ["open-source-ai-tools"]
+tags: ["GitHub", "SSG", "Meta", "React"]
 description: "Docusaurus v3.10 是 Meta 开源的内容站静态生成器：React + MDX + 插件 + 主题四层架构，i18n、versioning、Algolia 搜索开箱即用。它真正解决的问题不是 Markdown 渲染，而是把内容、主题、构建解耦后留给工程师的扩展空间。"
 github_repo: "facebook/docusaurus"
 source_key: "gh:facebook/docusaurus"

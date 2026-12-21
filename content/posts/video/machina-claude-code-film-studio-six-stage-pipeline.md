@@ -6,7 +6,8 @@ slug: "machina-claude-code-film-studio-six-stage-pipeline"
 description: "翻译 Machina (@EXM7777) 2026-07-28 X 长文：用 Higgsfield Supercomputer + Claude Code + Seedance 2.0 把 Claude Code 改造成可全天候运转的 AI 短片工作室。拆解六阶段管线——从电影里萃取风格契约、批量出帧、Agent 写分镜、运动语法、并行子代理舰队、文本化剪辑——并讨论 loop engineering（循环工程）作为 Agent 时代内容生产的核心范式。"
 draft: false
 categories: ["视频精读"]
-tags: ["AI视频生成", "Claude Code", "Agent工作流", "Higgsfield", "Seedance", "loop engineering"]
+topics: ["coding-agent"]
+tags: ["AI视频生成", "Claude Code", "Seedance", "Loop Engineering"]
 ---
 
 > **来源**：X @EXM7777（Machina），[原帖链接](https://x.com/EXM7777/status/2082107255449919582)，发布时间 2026-07-28

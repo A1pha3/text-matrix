@@ -8,6 +8,7 @@ source_key: "gh:steipete/CodexBar"
 description: "CodexBar（steipete/CodexBar，MIT）是一个 macOS 14+ 菜单栏小工具，统一显示 Codex / Claude / Cursor / Gemini / Copilot / Grok / ElevenLabs / AWS Bedrock / OpenRouter / LiteLLM 等 89 家 AI 编程服务的额度、花费和重置倒计时（2026-10-03 核验）。隐私优先：复用已有登录会话，不存密码；另有全平台 CLI、Linux Qt 6 桌面版与社区 Windows 版。"
 draft: false
 categories: ["技术笔记"]
+topics: ["coding-agent"]
 tags: ["macOS", "AI 编程"]
 ---
 

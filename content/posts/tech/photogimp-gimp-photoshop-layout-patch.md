@@ -7,7 +7,9 @@ source_key: "gh:Diolinux/PhotoGIMP"
 description: "PhotoGIMP 是 Diolinux 维护的开源补丁，不改 GIMP 一行代码，只覆盖配置文件，把工具布局、快捷键与启动画面对齐到 Photoshop 的习惯。本文讲清它的边界、安装验收与排障方法。"
 draft: false
 categories: ["技术笔记"]
-tags: ["开源", "图像处理", "GIMP"]
+topics: ["open-source-ai-tools"]
+tags: ["开源", "图像处理"]
+relatedPosts: ["/posts/tech/photogimp-gimp-3-photoshop-patch/"]
 ---
 
 # PhotoGIMP：把 Photoshop 的操作习惯搬进 GIMP 3

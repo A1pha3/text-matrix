@@ -8,7 +8,8 @@ source_key: "gh:drawdb-io/drawdb"
 description: "drawDB 是一个纯前端的数据库实体关系图编辑器，无需注册账号即可在浏览器中拖拽建表、设外键，导出七种方言的 SQL 和迁移脚本。本文拆解它的主线功能、反向工程、迁移机制、自托管路径与选型边界。"
 draft: false
 categories: ["技术笔记"]
-tags: ["数据库设计", "ER图", "SQL生成", "前端工具", "开源"]
+topics: ["open-source-ai-tools"]
+tags: ["数据库设计", "开源"]
 ---
 
 ## drawDB 值得用吗

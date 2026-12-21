@@ -7,7 +7,8 @@ source_key: "bv:BV1s37P6AE5d"
 description: "B 站 UP 毕英杰 Johnathan 在视频里给了四本反常识的书：Weber、Aristotle、Girard、Kripal。没有一本讲 AI，没有一本是 self-help。但它们拼成一台诊断器，能回答 AI 时代真正的问题——不是学什么技能，而是怎么重新理解工作、欲望、好生活和意识。"
 draft: false
 categories: ["视频精读"]
-tags: ["哲学", "书单", "AI时代", "社会理论"]
+topics: ["open-source-ai-tools"]
+tags: ["哲学"]
 hiddenFromHomePage: false
 ---
 

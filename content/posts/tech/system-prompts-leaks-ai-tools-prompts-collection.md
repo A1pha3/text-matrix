@@ -7,6 +7,7 @@ source_key: "gh:asgeirtj/system_prompts_leaks"
 description: "asgeirtj/system_prompts_leaks 收录 14 家厂商 100+ 套 AI 系统提示词，是公开最完整的 prompt 档案。本文拆解归档结构、版本演进、引用方式与合规边界。"
 tags: ["Prompt Engineering", "Claude", "ChatGPT", "Gemini", "AI 工具"]
 categories: ["技术笔记"]
+topics: ["open-source-ai-tools"]
 author: 钳岳星君
 ---
 

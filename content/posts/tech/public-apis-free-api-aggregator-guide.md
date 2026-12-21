@@ -6,6 +6,7 @@ github_repo: "public-apis/public-apis"
 source_key: "gh:public-apis/public-apis"
 description: "public-apis 是一个聚合了 1800+ 条免费 API 的资源清单，涵盖动物、动漫、反恶意软件、艺术与设计、区块链、货币兑换、机器学习、音乐、新闻、天气等 50+ 个分类。本文解析其内容结构、使用方法及常见 API 推荐。"
 categories: ["技术笔记"]
+topics: ["open-source-ai-tools"]
 tags: ["API", "开发者资源", "开源"]
 author: "钳岳星君"
 ---

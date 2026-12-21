@@ -8,7 +8,9 @@ source_key: "gh:addyosmani/agent-skills"
 description: "Addy Osmani 的 agent-skills 把资深工程师的开发流程拆成 25 个可被 AI 调用的 skill，按 Define/Plan/Build/Verify/Review/Ship 六阶段组织，9 个斜杠命令做入口。本文拆解其分层结构与设计原则，用一次任务的完整流转串起各机制，并给出与 Superpowers、Matt Pocock skills 的官方对比。"
 draft: false
 categories: ["技术笔记"]
+topics: ["coding-agent"]
 tags: ["AI Agent", "Agent Skills", "Claude Code", "工作流", "Cursor"]
+relatedPosts: ["/posts/tech/agent-skills-addyosmani-production-engineering-guide/"]
 ---
 
 # addyosmani/agent-skills：把 25 个生产级工作流封进 Coding Agent

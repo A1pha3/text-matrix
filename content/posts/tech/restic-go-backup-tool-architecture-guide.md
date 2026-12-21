@@ -8,7 +8,8 @@ source_key: "gh:restic/restic"
 description: "对着 restic main 分支与 doc/design.rst 逐条核查后拆解它：四层存储格式之外还有一条读写顺序契约，CDC 分块与 pack 聚合各自省下什么、赔上什么，check 默认根本不读仓库数据，repair 有三个子命令，以及哪些备份场景该直接换工具。"
 draft: false
 categories: ["技术笔记"]
-tags: ["Go", "备份", "加密", "架构分析", "开源项目解读"]
+topics: ["open-source-ai-tools"]
+tags: ["Go", "加密", "架构分析", "开源项目解读"]
 ---
 
 > **判断**：restic 面对的实际问题不是「把文件复制一份」，而是「备份存储不可信时，加密、去重、增量、多后端这四件事如何同时成立，并且对运维仍然只是一条命令行」。README 里的五条设计原则——Easy / Fast / Verifiable / Secure / Efficient——是这条约束在五个方向上的投影：Easy 面向运维，Fast 面向数据量，Verifiable 面向恢复链路，Secure 面向不可信后端，Efficient 面向存储成本。四者同时满足的做法在仓库里写得很具体：对象只写不改，数据靠内容哈希共享，回收只由一个命令负责。`doc/design.rst` 用一节 "Read and Write Ordering" 把它落成四条不变量，本文其余部分基本沿着这条主线展开。

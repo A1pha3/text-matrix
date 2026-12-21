@@ -5,7 +5,7 @@ slug: ai-side-hustle-morning-news-2026-11-27
 description: "2026年11月27日 AI 副业早报：VAST（Tripo）招 AI 全栈研发实习生，日薪 500 元且明确承诺 Claude/Codex Token 自由，岗位内容是把运营里反复需要人工衔接的环节做成真正有人用的工具或 Agent；Agent 研发岗的 JD 再次精确划线：不是只做 Demo、只调 API，而是处理工具调用、流程编排、上下文记忆、评测、稳定性和成本；微软 CoreAI 团队内推帖自述已有一百多位候选人通过拿到 Offer；一个 AI Infra 岗把 GPU 共享方案（MIG、MPS、时间片、显存算力隔离与配额）写进了岗位职责；远程产品经理岗位要求有 AI 短剧内容分发优化的实绩。"
 draft: false
 categories: ["行业快讯"]
-tags: ["AI副业", "招聘", "Agent研发", "远程办公", "V2EX"]
+tags: ["AI副业", "招聘", "远程办公", "V2EX"]
 hiddenFromHomePage: true
 ---
 

@@ -8,7 +8,8 @@ source_key: "gh:firecrawl/pdf-inspector"
 description: "pdf-inspector 是 Firecrawl 开源的 Rust PDF 分类与文本提取库，默认采样 8 页内容流，在 10-50 毫秒内判断 PDF 是文本型、扫描型、图片型还是混合型，把文本型 PDF 直接转为 Markdown，并从 v1.15 起内置选择性 OCR 兜底。本文基于 2026-10-04 的 v1.25.2 源码与文档。"
 draft: false
 categories: ["技术笔记"]
-tags: ["Rust", "PDF处理", "Firecrawl", "文本提取", "OCR"]
+topics: ["open-source-ai-tools"]
+tags: ["Rust", "OCR"]
 ---
 
 ## 核心判断

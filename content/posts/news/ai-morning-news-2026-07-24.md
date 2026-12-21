@@ -5,7 +5,7 @@ slug: ai-morning-news-2026-07-24
 description: "2026年7月24日 AI新闻早报：Kimi K3登顶Arena榜单、谷歌Gemini跌出前十、百度文心助手Agent全球第一、OpenAI硬件野心曝光、AI公司隐性债务引关注。"
 draft: false
 categories: ["行业快讯"]
-tags: ["AI", "Kimi K3", "Gemini", "百度", "OpenAI", "开源模型"]
+tags: ["Kimi K3", "Gemini", "百度", "OpenAI", "开源模型"]
 hiddenFromHomePage: true
 ---
 

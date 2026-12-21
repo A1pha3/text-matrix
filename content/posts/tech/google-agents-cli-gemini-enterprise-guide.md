@@ -8,7 +8,8 @@ lastmod: "2026-09-19T00:00:00+08:00"
 description: "google/agents-cli 是 Google 官方的 CLI + Skill 套件，让 Antigravity CLI、Claude Code、Codex 等编程助手按同一套流程创建、评估、部署和观测 ADK 智能体。本文按 1.6.1 版逐项核对命令面、Skill 设计、评估指标与部署差异，并说明它在 1.0 GA 时砍掉 RAG 路径的原因。"
 draft: false
 categories: ["技术笔记"]
-tags: ["Google Cloud", "Gemini", "AI Agent", "CLI", "Claude Code", "Codex", "ADK"]
+topics: ["coding-agent"]
+tags: ["Google Cloud", "Gemini", "AI Agent", "CLI", "Claude Code"]
 ---
 
 # google/agents-cli：把 ADK 智能体的上线流程拆成命令和技能

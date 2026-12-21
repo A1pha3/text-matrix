@@ -85,6 +85,52 @@
 /tags/桌面环境/  /tags/  301
 /tags/袁晓鹏/  /tags/  301
 
+# ========== 近重复文章主文跳转 ==========
+# 同一 GitHub 仓库、标题高度相似的旧文 301 到保留主文。
+/posts/tech/agents-towards-production-llm-agents-guide/  /posts/tech/agents-towards-production-ai-agents-production-guide/  301
+/posts/tech/agents-towards-production-llm-agents-guide  /posts/tech/agents-towards-production-ai-agents-production-guide/  301
+/posts/tech/andrej-karpathy-skills/  /posts/tech/andrej-karpathy-skills-claude-code-guide/  301
+/posts/tech/andrej-karpathy-skills  /posts/tech/andrej-karpathy-skills-claude-code-guide/  301
+/posts/tech/open-generative-ai-open-source-ai-image-video-studio/  /posts/tech/open-generative-ai-studio-guide/  301
+/posts/tech/open-generative-ai-open-source-ai-image-video-studio  /posts/tech/open-generative-ai-studio-guide/  301
+/posts/tech/paperswithbacktest-awesome-systematic-trading-guide/  /posts/tech/awesome-systematic-trading-algorithmic-trading-resource-guide/  301
+/posts/tech/paperswithbacktest-awesome-systematic-trading-guide  /posts/tech/awesome-systematic-trading-algorithmic-trading-resource-guide/  301
+/posts/tech/chatwoot-chatwoot-omnichannel-support-guide/  /posts/tech/chatwoot-open-source-customer-support-platform-guide/  301
+/posts/tech/chatwoot-chatwoot-omnichannel-support-guide  /posts/tech/chatwoot-open-source-customer-support-platform-guide/  301
+/posts/tech/hkuds-cli-anything-universal-cli-ai/  /posts/tech/cli-anything-agent-native-software-harness/  301
+/posts/tech/hkuds-cli-anything-universal-cli-ai  /posts/tech/cli-anything-agent-native-software-harness/  301
+/posts/tech/gstack-claude-code-virtual-engineering-team/  /posts/tech/garrytan-gstack-claude-code-ceo-setup-guide/  301
+/posts/tech/gstack-claude-code-virtual-engineering-team  /posts/tech/garrytan-gstack-claude-code-ceo-setup-guide/  301
+/posts/tech/magic-trace-janestreet-high-resolution-tracing/  /posts/tech/janestreet-magic-trace-high-resolution-tracing/  301
+/posts/tech/magic-trace-janestreet-high-resolution-tracing  /posts/tech/janestreet-magic-trace-high-resolution-tracing/  301
+/posts/tech/qiaomu-anything-to-notebooklm-claude-skill/  /posts/tech/qiaomu-anything-to-notebooklm-guide/  301
+/posts/tech/qiaomu-anything-to-notebooklm-claude-skill  /posts/tech/qiaomu-anything-to-notebooklm-guide/  301
+/posts/tech/rag-anything-hku-multimodal-rag/  /posts/tech/rag-anything-multimodal-rag-framework/  301
+/posts/tech/rag-anything-hku-multimodal-rag  /posts/tech/rag-anything-multimodal-rag-framework/  301
+/posts/tech/the-book-of-secret-knowledge-developer-sysadmin-resource/  /posts/tech/the-book-of-secret-knowledge-sysadmin-toolkit/  301
+/posts/tech/the-book-of-secret-knowledge-developer-sysadmin-resource  /posts/tech/the-book-of-secret-knowledge-sysadmin-toolkit/  301
+
+# ========== 根目录旧文跳转 ==========
+# 误放在 content/posts/ 根目录、且已有更完整技术笔记的旧文。
+/posts/headroom-context-compression-ai-agents/  /posts/tech/headroom-context-compression-ai-agents/  301
+/posts/headroom-context-compression-ai-agents  /posts/tech/headroom-context-compression-ai-agents/  301
+/posts/magic-trace-janestreet-high-resolution-tracing/  /posts/tech/janestreet-magic-trace-high-resolution-tracing/  301
+/posts/magic-trace-janestreet-high-resolution-tracing  /posts/tech/janestreet-magic-trace-high-resolution-tracing/  301
+/posts/open-notebook-ai-research-privacy-first/  /posts/tech/open-notebook-lfnovo-ai-research-notebook-guide/  301
+/posts/open-notebook-ai-research-privacy-first  /posts/tech/open-notebook-lfnovo-ai-research-notebook-guide/  301
+/posts/longlive-nvfp4-long-video-generation-infrastructure/  /posts/tech/nvlabs-longlive-2-nvfp4-long-video-generation/  301
+/posts/longlive-nvfp4-long-video-generation-infrastructure  /posts/tech/nvlabs-longlive-2-nvfp4-long-video-generation/  301
+/posts/finceptterminal-modern-finance-terminal/  /posts/tech/fincept-terminal-open-source-finance-intelligence/  301
+/posts/finceptterminal-modern-finance-terminal  /posts/tech/fincept-terminal-open-source-finance-intelligence/  301
+/posts/anthropic-cybersecurity-skills-ai-agents-security-analysis/  /posts/tech/mukul975-anthropic-cybersecurity-skills-guide/  301
+/posts/anthropic-cybersecurity-skills-ai-agents-security-analysis  /posts/tech/mukul975-anthropic-cybersecurity-skills-guide/  301
+/posts/hermes-agent-self-improving-ai-agent/  /posts/tech/hermes-agent-nousresearch-self-improving-agent-guide/  301
+/posts/hermes-agent-self-improving-ai-agent  /posts/tech/hermes-agent-nousresearch-self-improving-agent-guide/  301
+/posts/ecc-harness-native-agentic-operator-system/  /posts/tech/affaan-m-ecc-agent-harness-os-engineering-guide/  301
+/posts/ecc-harness-native-agentic-operator-system  /posts/tech/affaan-m-ecc-agent-harness-os-engineering-guide/  301
+/posts/sim-studio-ai-agent-workflow-platform/  /posts/tech/simstudioai-sim-ai-agent-guide/  301
+/posts/sim-studio-ai-agent-workflow-platform  /posts/tech/simstudioai-sim-ai-agent-guide/  301
+
 # ========== 3. 分类动态（40） ==========
 /categories/agent-工程/*  /categories/技术笔记/:splat  301
 /categories/agent-框架/*  /categories/技术笔记/:splat  301

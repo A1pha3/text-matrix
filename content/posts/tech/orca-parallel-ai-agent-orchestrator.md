@@ -4,11 +4,13 @@ date: 2026-08-10T03:35:00+08:00
 lastmod: 2026-10-03T00:00:00+08:00
 draft: false
 categories: ["技术笔记"]
-tags: ["orca", "ai-agent", "parallel-agents", "developer-tools", "open-source"]
+topics: ["coding-agent"]
+tags: ["orca", "AI Agent", "Developer Tools", "开源"]
 description: "Orca 是 Stably AI 开源的桌面编排器：把 Claude Code、Codex 等 CLI 代理扇出到隔离的 git worktree 并行执行，本地、SSH、自建服务器、按需云虚拟机四种运行模式承接算力，配合移动端伴侣与开源 relay 覆盖远程监控。本文梳理其架构、CLI 机制与适用边界。"
 github_repo: "stablyai/orca"
 source_key: "gh:stablyai/orca"
 slug: "orca-parallel-ai-agent-orchestrator"
+relatedPosts: ["/posts/ai-coding/orca-ai-orchestrator-100x-builders/"]
 ---
 
 > 本文初版发表于 2026-08-10（v1.4.177 时点）；2026-10-03 对照仓库 main 分支、v1.4.219 release 与官方文档全面修订。Orca 处于日更节奏，具体命令与界面以 [官方 changelog](https://github.com/stablyai/orca/releases) 为准。

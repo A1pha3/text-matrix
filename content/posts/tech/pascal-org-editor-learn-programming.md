@@ -7,6 +7,7 @@ source_key: "gh:pascalorg/editor"
 description: "Pascal.org Editor 是在线 Pascal 编程学习平台，18 Stars。本文从入门到精通，涵盖 Pascal 语法基础、函数过程、文件操作、Web 端解释器原理和技术架构分析。"
 draft: false
 categories: ["技术笔记"]
+topics: ["open-source-ai-tools"]
 tags: ["Web开发", "教育"]
 ---
 

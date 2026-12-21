@@ -3,12 +3,14 @@ github_repo = "multica-ai/andrej-karpathy-skills"
 source_key = "gh:multica-ai/andrej-karpathy-skills"
 date = '2026-05-19T23:58:56+08:00'
 lastmod = '2026-09-21T12:00:00+08:00'
-draft = false
+draft = true
 title = 'Andrej Karpathy Skills：AI 编程行为指南'
 slug = 'andrej-karpathy-skills'
 description = '根据 Karpathy 对 LLM 编程通病的观察整理的一份 CLAUDE.md 行为准则：让 AI 在动手前暴露假设、保持最小改动、按可验证的目标收尾。'
 categories = ['技术笔记']
+topics = ["coding-agent"]
 tags = ['Claude', 'AI Agent', '开发工具']
+recommend = false
 +++
 
 ## 快速信息卡

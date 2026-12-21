@@ -8,7 +8,8 @@ source_key: "gh:antirez/ds4"
 description: "对着 antirez/ds4 的 main@8db1d1d 逐条核查后拆解它：为什么它拒绝做通用 GGUF 运行器、磁盘 KV 缓存按什么寻址、为什么恢复会话不是瞬时动作、SSD streaming 与跨机张量并行各自换到什么、DSpark 与 MTP 现在是什么关系，以及那份官方向量回归怎么挡住「贪婪 token 没变但 logits 坏了」。"
 draft: false
 categories: ["技术笔记"]
-tags: ["DeepSeek", "推理引擎", "Metal", "CUDA", "架构分析", "开源项目解读"]
+topics: ["open-source-ai-tools"]
+tags: ["DeepSeek", "推理引擎", "Metal", "CUDA", "架构分析"]
 ---
 
 > **判断**：这个项目真正下注的，不是「在个人机器上把大语言模型（LLM）跑起来」，而是智能体（代理）负载里那笔反复支付的 prefill 开销——同一份系统提示与历史，每轮请求都要从词元（令牌，即 token）序列的开头重算一次。它为此让掉了通用性：不链接 GGML、只认自己产出的权重包、模型支持明写「机会主义」，换来一条把会话状态当资产管理的路：可寻址、有预算、带淘汰、跨重启还在。看懂这条主线，`ds4.c`、engine、session、server、KVC 文件里每个字段才各归其位；把它当成又一个 llama.cpp 分叉来读，处处会觉得多余。

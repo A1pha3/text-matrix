@@ -4,7 +4,8 @@ date: 2026-09-21T03:45:00+08:00
 lastmod: 2026-09-27T10:30:00+08:00
 draft: false
 categories: ["技术笔记"]
-tags: ["cilium", "ebpf", "kubernetes", "网络"]
+topics: ["open-source-ai-tools"]
+tags: ["cilium", "ebpf", "Kubernetes", "网络"]
 description: "Cilium 是 CNCF 毕业级的 eBPF 网络、可观测与安全方案，用内核态数据面替代 kube-proxy，以身份而非 IP 地址执行 L3-L7 策略。本文拆解其组件结构、身份模型与落地路径。"
 github_repo: "cilium/cilium"
 source_key: "gh:cilium/cilium"

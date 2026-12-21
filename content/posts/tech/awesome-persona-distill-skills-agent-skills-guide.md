@@ -8,7 +8,8 @@ source_key: "gh:xixu-me/awesome-persona-distill-skills"
 description: "xixu-me 收录的人格蒸馏 Agent Skills 清单解读：生态从同事.skill 到 45 再到 71 个条目的演进，女娲.skill 的真实工作流程，Agent Skills 开放标准与贡献机制，以及两条可复现的任务流。"
 draft: false
 categories: ["技术笔记"]
-tags: ["Agent Skills", "AI助手", "记忆系统", "Claude Code", "开源项目"]
+topics: ["coding-agent"]
+tags: ["Agent Skills", "AI 助手", "记忆系统", "Claude Code", "开源"]
 ---
 
 # Awesome Persona Distill Skills：人格蒸馏 Agent Skills 的完整指南

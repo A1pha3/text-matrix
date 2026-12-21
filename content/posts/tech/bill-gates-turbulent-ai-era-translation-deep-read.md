@@ -2,8 +2,9 @@
 title: "Bill Gates 2026 博文《A Turbulent AI Era and Critical Choices to Make》深度导读与公开信息源综述"
 date: 2026-08-27T12:05:00+08:00
 draft: false
-tags: ["Bill Gates", "AI Governance", "AI Risk", "AI Education", "Microsoft", "Foundation Model", "AGI", "Translation"]
+tags: ["Bill Gates", "Microsoft", "Foundation Model", "AGI"]
 categories: ["技术笔记"]
+topics: ["open-source-ai-tools"]
 description: "Bill Gates 2026-08 在 Gates Notes 发布博客《A Turbulent AI Era and Critical Choices to Make》，提出 AI 进入 turbulent era 框架下人类必须做出一系列 critical choices。本文是「翻译尝试 + 公开信息源深度导读 + 评论」hybrid 文——原文 gatesnotes.com 因 Akamai 反爬 + DNS 拦墙无法直读，遂基于 Bill Gates 在 2024-2026 年公开演讲、《Source Code》新书节选、Microsoft 年度报告、AI Now Institute/AI 安全峰会公开信等可验证公开资料，重构其论点骨架并加上技术性评论。"
 slug: bill-gates-turbulent-ai-era-translation-deep-read
 ---

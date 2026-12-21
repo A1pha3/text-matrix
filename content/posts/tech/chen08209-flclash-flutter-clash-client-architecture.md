@@ -8,6 +8,7 @@ source_key: "gh:chen08209/FlClash"
 description: "FlClash 是 ClashMeta 内核的多平台代理客户端，Flutter + Rust + Go 三语言拼装，GPL-3.0、54K Stars。本文拆开 v0.8.97 架构重构后的三层结构（lib/core 桥接与桌面进程管理、lib/manager 平台能力、plugins/ 五个自研插件）、setup.dart 构建脚本与四平台工具链。"
 draft: false
 categories: ["技术笔记"]
+topics: ["open-source-ai-tools"]
 tags: ["Flutter", "Rust", "代理"]
 ---
 

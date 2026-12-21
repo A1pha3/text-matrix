@@ -7,7 +7,9 @@ source_key: "gh:MadsLorentzen/ai-job-search"
 description: "AI Job Search 是一套基于 Claude Code 的开源求职框架，30K Stars，覆盖从简历设置、岗位搜索、匹配评估到自动投递的全流程。本文拆解其核心工作流、drafter-reviewer 双代理设计以及 PDF 验证循环。"
 draft: false
 categories: ["技术笔记"]
-tags: ["Claude Code", "AI Agent", "求职自动化", "开源"]
+topics: ["coding-agent"]
+tags: ["Claude Code", "AI Agent", "开源"]
+relatedPosts: ["/posts/tech/mads-lorentzen-ai-job-search-engineering-philosophy/"]
 ---
 
 ## 学习目标

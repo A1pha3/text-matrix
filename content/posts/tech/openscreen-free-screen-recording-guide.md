@@ -8,7 +8,8 @@ lastmod: "2026-10-05T00:00:00+08:00"
 description: "对照归档前的最终版本 v1.5.0 拆解 OpenScreen：它拿什么对标每月 29 美元的 Screen Studio，三平台各自怎么装、原生捕获管线差在哪、快捷键和导出参数的真实默认值，以及停更之后该用哪个后继分支。"
 draft: false
 categories: ["技术笔记"]
-tags: ["Electron", "屏幕录制", "开源工具"]
+topics: ["open-source-ai-tools"]
+tags: ["Electron", "开源"]
 ---
 
 # OpenScreen：免费开源的屏幕录制与演示制作工具

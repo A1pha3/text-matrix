@@ -7,6 +7,7 @@ date: "2026-04-20T11:30:00+08:00"
 lastmod: "2026-09-30T00:00:00+08:00"
 description: "对着 paperless-ngx main 分支文档逐条核查后的项目解读：消费流水线与协作容器、OCR 模式的真实取值、Tantivy 检索语法、机器学习建议与 Workflows 的分工、备份的版本锁，以及哪些流行配置变量在官方文档里根本不存在。"
 categories: ["技术笔记"]
+topics: ["open-source-ai-tools"]
 tags: ["Python", "Docker", "自托管", "OCR", "开源"]
 draft: false
 ---

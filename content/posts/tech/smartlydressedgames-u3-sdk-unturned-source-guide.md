@@ -6,6 +6,7 @@ github_repo: "SmartlyDressedGames/U3-SDK"
 source_key: "gh:SmartlyDressedGames/U3-SDK"
 tags: ["游戏开发", "C#"]
 categories: ["技术笔记"]
+topics: ["open-source-ai-tools"]
 description: "拆解 SmartlyDressedGames 维护的 U3-SDK 仓库——Unturned 这款 Steam 长期热门生存沙盒游戏的完整客户端源码，以及它如何通过 Unity 2022.3 + C# 支撑一个持续运营 9 年的沙盒游戏。"
 ---
 

@@ -7,7 +7,9 @@ source_key: "gh:humanlayer/12-factor-agents"
 description: "humanlayer/12-factor-agents 是一套从 100+ 位 SaaS 构建者的实战访谈中提炼出的设计原则。本文逐一拆解 12 条正式原则加 1 条荣誉提及的工程动机、实现边界和常见翻车现场，并给出从哪条开始的采用路线图。"
 draft: false
 categories: ["技术笔记"]
+topics: ["ai-agent"]
 tags: ["AI Agent", "LLM", "工程实践", "上下文工程", "Python"]
+relatedPosts: ["/posts/tech/12-factor-agents-production-llm-guide/"]
 ---
 
 # 12-Factor Agents：把 LLM 应用从 Demo 拉进生产线的工程原则

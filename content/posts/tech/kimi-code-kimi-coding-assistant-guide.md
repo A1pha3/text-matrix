@@ -10,6 +10,7 @@ aliases:
 description: "Kimi Code CLI 是 Moonshot AI 开源的终端 AI 编程 Agent，基于 TypeScript monorepo 架构，支持子 Agent 并行、对话式 MCP 配置、生命周期 Hooks 等特性。本文解析其 monorepo 结构、核心组件职责与任务流转路径。"
 draft: false
 categories: ["技术笔记"]
+topics: ["coding-agent"]
 tags: ["AI 编程", "Kimi", "TypeScript", "AI Agent", "MCP"]
 ---
 

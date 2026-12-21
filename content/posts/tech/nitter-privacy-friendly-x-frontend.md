@@ -8,7 +8,8 @@ source_key: "gh:zedeus/nitter"
 description: "Nitter 是用 Nim 编写的 X（Twitter）隐私友好替代前端：无 JavaScript、无广告、流量比官方轻约 15 倍，所有请求走后端以隔离 IP 与指纹追踪，并提供 RSS 订阅。2026 年 8 月收到 X Corp. 停止函、9 月仓库归档为只读，README 宣布项目将继续存在。本文梳理其技术形态、三起两落的时间线、自建路径与法律风险。"
 draft: false
 categories: ["技术笔记"]
-tags: ["隐私", "Nim", "开源", "反追踪", "RSS"]
+topics: ["open-source-ai-tools"]
+tags: ["隐私", "开源", "RSS"]
 ---
 
 ## 核心判断

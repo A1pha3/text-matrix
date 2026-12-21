@@ -8,7 +8,9 @@ source_key: "gh:volcengine/OpenViking"
 description: "火山引擎开源的 OpenViking 把记忆、知识库和技能统一挂载为 viking:// 虚拟文件系统，用目录级 L0/L1/L2 三层加载控制 token 开销，检索走意图分析加全局向量加可选 rerank。本文对照 v0.4.22 源码拆解其核心设计、基准数据与采用顺序。"
 draft: false
 categories: ["技术笔记"]
+topics: ["ai-agent"]
 tags: ["OpenViking", "AI Agent", "上下文工程", "RAG", "Agent 记忆"]
+relatedPosts: ["/posts/tech/ai-agent/openviking-context-database-ai-agents/"]
 ---
 # OpenViking：把 Agent 上下文做成一个可 ls 的数据库
 

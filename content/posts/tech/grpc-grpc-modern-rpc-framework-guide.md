@@ -7,7 +7,8 @@ date: 2026-07-11T02:50:00+08:00
 lastmod: 2026-09-18T00:00:00+08:00
 draft: false
 categories: ["技术笔记"]
-tags: ["gRPC", "微服务", "Protocol Buffers", "HTTP/2"]
+topics: ["open-source-ai-tools"]
+tags: ["gRPC", "微服务"]
 description: "gRPC 是 Google 开源的现代 RPC 框架，基于 HTTP/2 + Protocol Buffers + 多语言代码生成，已成为微服务通信的事实标准。本文拆解其传输层、IDL、消息帧格式、四种 streaming 模型，以及生产工程的常见取舍。"
 ---
 

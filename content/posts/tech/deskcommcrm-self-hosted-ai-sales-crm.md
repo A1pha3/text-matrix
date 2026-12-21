@@ -8,6 +8,7 @@ source_key: "gh:melgarafael/DeskcommCRM"
 description: "DeskcommCRM 是 Next.js 16 + React 19 + Supabase 栈的自托管开源销售系统，AI 代理在 WhatsApp 上接待、资格判定与跟进，内置 72 个工具的 MCP 服务端，语音另有 WhatsApp 通话与 SIP 电话两条线。本文拆解其安装器设计、事件驱动架构与适用边界。"
 draft: false
 categories: ["技术笔记"]
+topics: ["ai-agent"]
 tags: ["CRM", "AI Agent", "WhatsApp", "自托管", "Next.js"]
 ---
 

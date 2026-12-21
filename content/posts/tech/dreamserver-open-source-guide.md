@@ -8,7 +8,8 @@ source_key: "gh:Osmantic/ODS"
 description: "ODS（前身 DreamServer）是 Osmantic 开源的本地 AI 服务器方案：一条命令自动检测硬件、选模型、启动全套服务——推理、聊天、语音、Agent、工作流、RAG、图片生成，数据不出本机。本文解析其架构、安装、硬件分级与运行模式，并给出采用建议。"
 draft: false
 categories: ["技术笔记"]
-tags: ["开源", "本地部署", "LLM", "Docker", "RAG", "语音AI", "n8n", "ODS", "LiteLLM"]
+topics: ["ai-agent"]
+tags: ["开源", "本地部署", "LLM", "Docker", "RAG"]
 band: review
 gates: ["事实性", "去AI味", "观点依据"]
 ---

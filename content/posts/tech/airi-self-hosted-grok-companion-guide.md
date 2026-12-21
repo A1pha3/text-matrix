@@ -7,6 +7,7 @@ title = 'AIRI：自托管 AI 数字伴侣'
 slug = 'airi-self-hosted-grok-companion-guide'
 description = 'AIRI 是 moeru-ai 复现 Neuro-sama 的开源项目：把 Live2D/VRM 虚拟角色带到桌面与手机，能实时语音对话、接入近 30 家大模型提供商，还能进 Minecraft、Factorio 玩游戏，数据自持。'
 categories = ['技术笔记']
+topics = ["open-source-ai-tools"]
 tags = ['开源', 'Live2D', '自托管']
 +++
 

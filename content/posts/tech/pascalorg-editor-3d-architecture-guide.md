@@ -7,7 +7,8 @@ source_key: "gh:pascalorg/plugin-trees"
 description: "Pascal Editor 是一个基于 React Three Fiber 和 WebGPU 的 3D 建筑编辑器，拥有 20k Stars。本文从 monorepo 架构、节点模型、脏标记渲染管线、CSG 几何运算、插件机制和垂直建模模型六个维度，拆解其工程设计与取舍。"
 draft: false
 categories: ["技术笔记"]
-tags: ["Three.js", "WebGPU", "3D 建筑建模", "React Three Fiber", "编辑器架构"]
+topics: ["open-source-ai-tools"]
+tags: ["Three.js", "WebGPU"]
 ---
 
 Pascal Editor 解决的问题不是"在浏览器里画 3D 盒子"——这种东西 Three.js 教程里到处都是。它真正要做的，是在浏览器里跑起一套**结构化的建筑信息编辑器**：用户画一面墙，系统自动处理墙角斜切（mitering）、门窗开洞（CSG cutout）、楼板高程（slab elevation）、屋顶适配（roof clamp）和楼层堆叠（level stacking），同时保持撤销/重做、实时渲染和插件可扩展性。

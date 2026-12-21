@@ -8,7 +8,9 @@ title = 'scrcpy：开源 Android 屏幕投射与设备控制'
 slug = 'scrcpy-android-screen-mirroring-guide'
 description = 'scrcpy 是 Genymobile 开源的 Android 设备投射工具，通过 USB 或 TCP/IP 将手机屏幕镜像至电脑，支持键盘鼠标控制设备，无需 root，手机端也不装任何 App。'
 categories = ['技术笔记']
+topics = ["open-source-ai-tools"]
 tags = ['Android', '开源', '工具']
+relatedPosts = ["/posts/tech/scrcpy-android-screen-mirror-guide/"]
 +++
 
 # scrcpy：开源 Android 屏幕投射与设备控制

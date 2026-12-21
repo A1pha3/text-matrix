@@ -7,6 +7,7 @@ date: 2026-07-11T02:50:00+08:00
 lastmod: 2026-09-18T09:00:00+08:00
 draft: false
 categories: ["技术笔记"]
+topics: ["open-source-ai-tools"]
 tags: ["Next.js", "React"]
 description: "Next.js 是 React 全栈框架的事实标准，渲染模型从 CSR/SSR/SSG/ISR 演进到 RSC 与 Cache Components。本文拆解其渲染模型演进、App Router 数据获取、部署路径，以及与 Remix/Astro/SvelteKit 的取舍。"
 ---

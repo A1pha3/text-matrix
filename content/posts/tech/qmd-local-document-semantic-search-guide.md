@@ -8,7 +8,8 @@ source_key: "gh:tobi/qmd"
 description: "QMD（Query Markup Documents）用 SQLite、sqlite-vec 和三个本地 GGUF 模型跑通 BM25、向量检索与 LLM 重排的完整管线，并为 AI Agent 提供 CLI、SDK、MCP、HTTP 四套接口。本文按 2026-10-05 复核的 main 分支（v2.8.3）撰写。"
 draft: false
 categories: ["技术笔记"]
-tags: ["本地检索", "BM25", "MCP", "AI Agent"]
+topics: ["ai-agent"]
+tags: ["本地检索", "MCP", "AI Agent"]
 ---
 
 本地文档搜索并不缺工具，缺的是另一件事：把"查询扩展、多路召回、融合排序、LLM 重排"这条真正决定检索质量的完整管线，在不碰任何云服务的前提下跑起来。QMD（Query Markup Documents）把这条管线整体塞进一台笔记本——SQLite 存索引，sqlite-vec 存向量，三个合计约 2GB 的 GGUF 模型分别负责嵌入、重排和查询扩展，全部经 node-llama-cpp 在本地推理。仓库描述里那句 "Tracking current sota approaches while being all local"（跟进当下最好的检索做法，同时保持全本地），就是这个项目的全部野心。

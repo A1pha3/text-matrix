@@ -5,7 +5,7 @@ slug: financial-morning-news-2026-08-12
 description: "2026年8月12日经济财经早报，汇总过去24小时内全球市场、地缘政治、大宗商品与国内宏观的重要变化。"
 draft: false
 categories: ["行业快讯"]
-tags: ["财经", "早报", "油价", "人民币", "A股", "美联储"]
+tags: ["财经", "早报", "油价", "人民币", "A股"]
 hiddenFromHomePage: true
 ---
 

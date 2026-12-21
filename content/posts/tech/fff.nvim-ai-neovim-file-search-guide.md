@@ -7,6 +7,7 @@ source_key: "gh:dmtrKovalenko/fff.nvim"
 description: "全面介绍 FFF.nvim 极速文件搜索工具，涵盖 AI Agent MCP 集成、Neovim 配置、Frecency 排序、三种搜索模式和高级用法。"
 draft: false
 categories: ["技术笔记"]
+topics: ["ai-agent"]
 tags: ["MCP", "AI Agent"]
 ---
 

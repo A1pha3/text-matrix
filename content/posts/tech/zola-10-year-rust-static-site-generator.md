@@ -4,8 +4,9 @@ slug: zola-10-year-rust-static-site-generator
 date: 2026-08-17T13:50:00+08:00
 lastmod: 2026-09-28
 
-tags: ["Zola", "Gutenberg", "Rust", "Static Site Generator", "SSG", "Tera", "Hugo", "Jekyll", "11ty", "Astro", "mdBook", "axum", "tokio", "Single Binary", "EUPL", "MIT", "Content First", "i18n", "Pagination", "Taxonomy", "Search"]
+tags: ["Zola", "Rust", "SSG", "Hugo", "Astro"]
 categories: ["技术笔记"]
+topics: ["open-source-ai-tools"]
 description: "深度解读 github.com/getzola/zola。一个维护近十年的 Rust 单二进制静态站点生成器：作者 Vincent Prouillet 因厌恶 Hugo 模板引擎而写，如今自带 Tera 模板 / 12 个 workspace crate / EUPL+MIT 双协议 / 可选中文搜索 / 一键部署。全文基于 README、Cargo.toml、12 个 components crate 与核心 commit hash 核实而成，保留全部事实来源。"
 author: 钳岳
 github_repo: getzola/zola

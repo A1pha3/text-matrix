@@ -7,7 +7,8 @@ date: 2026-08-05T22:35:00+08:00
 lastmod: 2026-08-05T22:35:00+08:00
 draft: false
 categories: ["技术笔记"]
-tags: ["设计系统", "Skill", "Claude Code", "Cursor", "Codex", "DNA 提取"]
+topics: ["coding-agent"]
+tags: ["设计系统", "Agent Skills", "Claude Code", "Cursor", "Codex"]
 description: "从 Custom 分支协议、DNA 三层提取、design.md 跨工具传递三个角度深读 Hallmark——Together AI 出品的设计 skill 如何用元规则和便携设计系统打破 AI 生成网页的同质化。"
 authors: ["钳岳"]
 ---

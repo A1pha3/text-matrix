@@ -8,7 +8,8 @@ source_key: "gh:huggingface/diffusers"
 description: "MIT 6.S184《Generative AI with Stochastic Differential Equations》2026 版讲义（84 页）的核心论点：flow matching 与 denoising diffusion 共用同一条概率路径，采样时加多少噪声是一个训练之后仍可改的自由参数。本文按讲义章节逐条精读，并核对 Stable Diffusion 3、Meta Movie Gen、离散扩散语言模型的实现细节。"
 draft: false
 categories: ["技术笔记"]
-tags: ["DiT", "Flow Matching", "扩散模型", "生成模型", "MIT 课程"]
+topics: ["open-source-ai-tools"]
+tags: ["DiT", "Flow Matching", "扩散模型"]
 ---
 
 ## 这篇精读解决什么问题

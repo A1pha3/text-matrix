@@ -8,6 +8,7 @@ source_key: "gh:VeNoMouS/cloudscraper"
 description: "对照 VeNoMouS/cloudscraper 的 master（提交 9ea528a，v3.0.0）与 PyPI 1.2.71 逐条读源码：四类挑战页各自的检测判据、只有 v1 会调用 JS 解释器算出 jschl_answer、v2 提交空应答、v3 回退到哈希或随机数、get_tokens 返回的是二元组，以及默认开启的节流与密码套件轮换带来的每秒请求数上限。"
 draft: false
 categories: ["技术笔记"]
+topics: ["open-source-ai-tools"]
 tags: ["Python", "爬虫", "Cloudflare", "JavaScript"]
 ---
 

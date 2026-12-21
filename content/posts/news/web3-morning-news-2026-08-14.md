@@ -5,7 +5,7 @@ slug: web3-morning-news-2026-08-14
 description: "2026年8月14日 Web3 早报：SEC 推迟 Reg Crypto 提案，Tether 完成 KPMG 审计，Kalshi 估值冲刺 400 亿美元，Figure 营收翻倍。"
 draft: false
 categories: ["行业快讯"]
-tags: ["Web3", "BTC", "ETH", "SEC", "Tether", "Kalshi"]
+tags: ["Web3", "BTC", "ETH", "SEC", "Tether"]
 hiddenFromHomePage: true
 ---
 

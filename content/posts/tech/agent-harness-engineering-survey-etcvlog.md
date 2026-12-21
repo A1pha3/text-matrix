@@ -7,6 +7,7 @@ source_key: "gh:Picrew/awesome-agent-harness"
 description: "深度解读 2026 年 CMU、耶鲁、亚马逊等 11 家机构联合 Survey，介绍 ETCLOVG 七层框架如何重构 AI Agent 执行基础设施，涵盖 E/T/C/L/O/V/G 七层 Taxonomy、开源生态项目分布、五大开放问题及其对 Agent 工程化的意义。"
 draft: false
 categories: ["技术笔记"]
+topics: ["ai-agent"]
 tags: ["AI Agent", "Harness Engineering", "Context Engineering"]
 lastmod: "2026-09-20T10:00:00+08:00"
 ---

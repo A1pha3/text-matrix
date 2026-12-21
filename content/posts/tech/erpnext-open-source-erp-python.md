@@ -8,7 +8,9 @@ source_key: "gh:frappe/erpnext"
 description: "ERPNext 是建在 Frappe 框架上的开源 ERP，会计、库存、制造、资产、项目共享同一套数据。本文核对它的真实模块边界——人事与薪资已拆到独立的 Frappe HR 应用——并给出部署方式选择、销售单据流拆解与选型建议。"
 draft: false
 categories: ["技术笔记"]
+topics: ["open-source-ai-tools"]
 tags: ["ERP", "开源", "Python", "企业管理"]
+relatedPosts: ["/posts/tech/erpnext-open-source-erp-system-guide/"]
 ---
 
 ERPNext 不是一个小项目。截至 2026 年 10 月，它在 GitHub 上有约 4 万 Stars、1.3 万 Forks，由 Frappe 公司维护，GPL-3.0 协议。它做的事是把一家公司的财务、库存、采购、销售、制造、资产、项目放进同一套数据库：一张销售单确认后，库存、应收、报表同时变动，不需要人在几套软件之间搬运数据。

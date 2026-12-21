@@ -7,7 +7,9 @@ source_key: "gh:github/spec-kit"
 description: "Spec Kit 是 GitHub 官方开源的规范驱动开发（SDD）工具包，通过将规格文档变成可执行资产，直接生成工作实现而非仅作为编码指导。v1.x 版本包含规范驱动开发、bug 修复、想法评估三条流程，40 个 AI 编码 Agent 集成，以及扩展、预设、工作流、捆绑包四层定制机制。"
 draft: false
 categories: ["技术笔记"]
+topics: ["coding-agent"]
 tags: ["Spec-Driven Development", "GitHub", "AI Coding Agent", "Python"]
+relatedPosts: ["/posts/tech/github-spec-kit-spec-driven-development/"]
 ---
 
 # Spec Kit：GitHub 官方推出的规范驱动开发工具包，让规格文档直接生成代码

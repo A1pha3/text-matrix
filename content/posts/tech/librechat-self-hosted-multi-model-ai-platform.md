@@ -4,8 +4,9 @@ slug: librechat-self-hosted-multi-model-ai-platform
 date: 2026-09-17T03:22:42+08:00
 lastmod: 2026-09-30T00:00:00+08:00
 
-tags: ["LibreChat", "Self-Hosted", "AI Chat", "MCP", "Agents", "TypeScript", "OpenAI", "Anthropic", "Azure", "Gemini", "DeepSeek", "Ollama", "OpenRouter", "RAG", "Code Interpreter", "Multi-User", "Docker", "MIT", "AI Gateway"]
+tags: ["LibreChat", "Self-Hosted", "MCP", "AI Agent", "TypeScript"]
 categories: ["技术笔记"]
+topics: ["ai-agent"]
 description: "深度解读 github.com/LibreChat-AI/LibreChat。一个 45,127 stars 的 MIT 开源自托管 AI 聊天平台：TypeScript 写就，把 OpenAI、Anthropic、Gemini、DeepSeek、Ollama 等几十个模型端点统一到一个多用户界面里，还长出了 Agents、MCP、Skills、Code Interpreter、RAG 和 Admin Panel。2025 年 11 月被 ClickHouse 收购。本文基于 README 全文 + GitHub API 仓库元数据核实写成，保留事实来源。"
 author: 钳岳
 github_repo: LibreChat-AI/LibreChat

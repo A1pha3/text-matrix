@@ -7,7 +7,9 @@ source_key: "gh:imthenachoman/How-To-Secure-A-Linux-Server"
 description: "How-To-Secure-A-Linux-Server 是 imthenachoman 维护的开源 Linux 服务器加固指南（31.7k 星，CC-BY-SA-4.0），按 SSH 入口、系统基础、网络边界、审计监控的顺序组织成可跟随执行的路线图，每节提供 Why/Goals/Steps 与可复制的命令片段，另有 Ansible 自动化版本。"
 draft: false
 categories: ["技术笔记"]
+topics: ["open-source-ai-tools"]
 tags: ["Linux", "SSH"]
+relatedPosts: ["/posts/tech/linux-server-security-hardening-guide/"]
 ---
 
 # How-To-Secure-A-Linux-Server：一份按顺序执行就能生效的 Linux 加固路线图

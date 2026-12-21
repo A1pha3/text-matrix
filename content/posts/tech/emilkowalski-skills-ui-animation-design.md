@@ -8,7 +8,8 @@ source_key: "gh:emilkowalski/skills"
 description: "emilkowalski/skills 把动画工作拆成生产、审查、审计、找机会、术语反查五个岗位，每个技能的 description 都声明边界并指向兄弟技能。本文对照发文时与 2026-10-05 两版仓库，拆解十项动画标准、审计工作流与四问门槛，并记录两个月里 8→14 的扩张与课程品牌转向。"
 draft: false
 categories: ["技术笔记"]
-tags: ["UI设计", "动画", "AI代理", "开源", "用户体验"]
+topics: ["open-source-ai-tools"]
+tags: ["UI 设计", "动画", "AI代理", "开源"]
 ---
 
 ## 开场判断

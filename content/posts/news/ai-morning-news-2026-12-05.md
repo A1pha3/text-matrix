@@ -5,7 +5,7 @@ slug: ai-morning-news-2026-12-05
 description: "2026年12月5日 AI 早报：Cognition 再融超 30 亿美元、估值升至 780 亿美元成全球最贵 AI 编程独角兽；OpenAI 年化营收停滞在 500 亿美元、融资目标两度下调仍未凑齐；Qwen4-35B-A3B 以 3.8B 激活参数与 1M 上下文开源；Claude 被曝用 5 行 Safe Rust 代码攻穿编译器类型安全防线；NSA 后量子密码警报引发量子股大涨、比特币单日蒸发 1204 亿美元市值。"
 draft: false
 categories: ["行业快讯"]
-tags: ["AI", "投融资", "开源模型", "AI安全", "密码学"]
+tags: ["投融资", "开源模型", "AI 安全", "密码学"]
 hiddenFromHomePage: true
 ---
 

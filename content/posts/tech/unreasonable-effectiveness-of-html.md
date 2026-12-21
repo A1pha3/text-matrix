@@ -8,6 +8,7 @@ description: "基于 Thariq 的 html-effectiveness 项目，拆解 20 个自包�
 summary: "这篇文章围绕 Thariq 的 html-effectiveness 项目，分析单文件 HTML 为什么能在方案比较、PR 审查、概念讲解、SVG 资产和临时编辑器等场景里，成为比线性文档更有效的工作介质。"
 draft: false
 categories: ["技术笔记"]
+topics: ["open-source-ai-tools"]
 tags: ["HTML", "Markdown", "浏览器"]
 ---
 

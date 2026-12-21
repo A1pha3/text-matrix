@@ -7,6 +7,7 @@ source_key: "gh:argoproj/argo-cd"
 description: "Argo CD 是 Kubernetes 上的声明式 GitOps 持续交付工具，核心由 API Server、Repository Server、Application Controller 三大组件协同。本文拆解其同步机制、漂移修复、Helm/Kustomize/plain 三类任务流，以及多租户边界。"
 draft: false
 categories: ["技术笔记"]
+topics: ["open-source-ai-tools"]
 tags: ["Kubernetes"]
 ---
 

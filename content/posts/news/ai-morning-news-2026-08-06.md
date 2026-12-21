@@ -5,7 +5,7 @@ slug: ai-morning-news-2026-08-06
 description: "2026年8月6日 AI 新闻早报，Sand.ai 开源千亿 MoE 视频生成模型，微软叫停 Tokenmaxxing，OpenAI 挖来黑客祖师爷，Ilya 首个模型被曝本月上线，Google DeepMind 管理层重大重组。"
 draft: false
 categories: ["行业快讯"]
-tags: ["AI", "模型开源", "行业动态", "视频生成", "网络安全"]
+tags: ["模型开源", "行业动态", "视频生成", "网络安全"]
 hiddenFromHomePage: true
 ---
 

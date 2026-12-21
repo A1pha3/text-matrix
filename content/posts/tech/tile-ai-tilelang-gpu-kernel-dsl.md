@@ -8,7 +8,8 @@ github_repo: "tile-ai/tilelang"
 source_key: "gh:tile-ai/tilelang"
 description: "TileLang 是构建在 TVM 之上的 Pythonic GPU/CPU/NPU kernel 领域语言：用 T.copy/T.gemm 这类 tile 级原语描述分块计算，编译器负责 pipeline、warp specialization、TMA 等底层优化，从 CUDA/ROCm/Metal 到华为昇腾 950 一个语言全覆盖，DeepSeek MLA 等生产级 kernel 已在仓库里。"
 categories: ["技术笔记"]
-tags: ["GPU", "编译器", "高性能计算", "Python"]
+topics: ["open-source-ai-tools"]
+tags: ["GPU", "编译器", "Python"]
 ---
 
 # TileLang：用 100 行 Python 写出接近手调 CUDA 的 GPU Kernel

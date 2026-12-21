@@ -8,6 +8,7 @@ title = '从 ESPHome 组件到 Wi-Fi 感知平台：espectre 四个月复盘'
 slug = 'espectre-wifi-csi-motion-detection-esp32'
 description = 'espectre（francescopace/espectre）把一块约 10 欧元的 ESP32 变成无摄像头、无麦克风的本地 Wi-Fi 动检传感器。发文四个月后，项目从单一 ESPHome 组件长成感知平台：四条固件路线（ESPHome / Native / Matter / Micro-ESPectre）、C++ SDK 上架 ESP Component Registry、浏览器工具链与 CLI、GPLv3 + 商业双许可；检测器整体换代——Gain Lock 与 NBVI 退役，MVS / ML 更名 Lightweight / High Accuracy，改用增益不变特征与时间时隙调度。9,462 stars（2026-10-04 读数）。'
 categories = ['技术笔记']
+topics = ["open-source-ai-tools"]
 tags = ['Home Assistant', '智能家居', '隐私', '开源']
 +++
 

@@ -8,6 +8,7 @@ source_key: "gh:addyosmani/agent-skills"
 description: "9.7 万 Stars 的生产级工程技能框架——25 个结构化技能和 9 条 slash 命令，强制 AI 按 Define→Plan→Build→Verify→Review→Ship 的完整生命周期工作。"
 draft: false
 categories: ["技术笔记"]
+topics: ["coding-agent"]
 tags: ["AI 编程", "Claude Code"]
 ---
 

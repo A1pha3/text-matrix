@@ -8,7 +8,8 @@ source_key: "gh:Zackriya-Solutions/meetily"
 description: "Meetily（Zackriya-Solutions/meetily）是隐私优先的开源 AI 会议助手：录音、实时转写在本机完成，总结可选内置 GGUF 模型、Ollama、OpenAI/Claude/Groq/OpenRouter 或自建端点。基于 Tauri + Rust，Whisper 12 档模型与 Parakeet v3 双转写引擎，数据存本地 SQLite。"
 draft: false
 categories: ["技术笔记"]
-tags: ["Tauri", "Whisper", "Parakeet", "本地AI", "Rust", "llama.cpp"]
+topics: ["open-source-ai-tools"]
+tags: ["Tauri", "Whisper", "Parakeet", "本地AI", "Rust"]
 ---
 
 ## 快速信息卡

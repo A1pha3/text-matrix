@@ -5,7 +5,7 @@ slug: ai-side-hustle-morning-news-2026-08-29
 description: "2026年8月29日 AI 副业早报，精选过去 24 小时内 V2EX 招聘、AI Coding 兼职、字节大模型匿名测试等真实机会。"
 draft: false
 categories: ["行业快讯"]
-tags: ["AI副业", "招聘", "V2EX", "AI Coding"]
+tags: ["AI副业", "招聘", "V2EX", "AI 编程"]
 hiddenFromHomePage: true
 ---
 

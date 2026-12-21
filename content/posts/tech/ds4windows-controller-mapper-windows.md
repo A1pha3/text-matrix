@@ -7,6 +7,7 @@ source_key: "gh:Ryochan7/DS4Windows"
 description: "DS4Windows是一款开源的PlayStation手柄映射工具，可将DualShock 4和DualSense模拟成Xbox控制器，在Windows 10/11上实现PS手柄的完整支持包括陀螺仪、自适应扳机和触控板。"
 draft: false
 categories: ["技术笔记"]
+topics: ["open-source-ai-tools"]
 tags: ["Windows"]
 ---
 

@@ -4,7 +4,8 @@ date: 2026-07-17T02:58:00+08:00
 lastmod: 2026-09-30T12:00:00+08:00
 draft: false
 categories: ["技术笔记"]
-tags: ["Apache", "语义层", "数据建模", "BI", "dbt", "规范"]
+topics: ["open-source-ai-tools"]
+tags: ["Apache", "语义层"]
 description: "Apache Ossie（前身 Open Semantic Interchange）进孵化三个多月，main 上的 0.2.0.dev0 已经把顶层文档形状改掉：semantic_model 数组不再合法。读完整个仓库并把校验器与 Pydantic 参考模型各跑一遍之后，能确认的东西比 README 能告诉你的多得多——包括 11 个方言里只有 5 个真被校验、16 个转换器没有一个上了 PyPI、以及四份互相不一致的 vendor 清单。"
 slug: "apache-ossie-semantic-model-interchange-spec-guide"
 github_repo: "apache/ossie"

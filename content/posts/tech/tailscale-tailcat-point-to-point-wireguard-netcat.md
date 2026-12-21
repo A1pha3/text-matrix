@@ -4,7 +4,8 @@ date: 2026-09-07T03:23:17+08:00
 draft: false
 description: tailscale/tailcat 把 Tailscale 的数据面从整套控制面里拆出来，封装成一只不需要账号、不需要 root 的 netcat 式工具。本文拆解它的架构取舍、五种玩法、密钥信任模型与安全边界。
 categories: ["技术笔记"]
-tags: ["tailscale", "wireguard", "网络", "go"]
+topics: ["open-source-ai-tools"]
+tags: ["tailscale", "WireGuard", "网络", "Go"]
 github_repo: "tailscale/tailcat"
 source_key: "gh:tailscale/tailcat"
 slug : tailscale-tailcat-point-to-point-wireguard-netcat

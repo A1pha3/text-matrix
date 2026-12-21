@@ -5,6 +5,7 @@ slug: "instagram-theme-page-money-methodology"
 description: "基于 Reddit 热门案例与评论追问，拆解 Instagram 主题页（Theme Page）的变现路径、广告合作、平台奖金、卖号逻辑、版权争议与 2026 年平台风险。"
 draft: false
 categories: ["技术笔记"]
+topics: ["open-source-ai-tools"]
 tags: ["副业"]
 ---
 

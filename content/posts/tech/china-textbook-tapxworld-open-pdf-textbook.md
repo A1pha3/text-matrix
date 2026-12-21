@@ -8,7 +8,8 @@ title = 'ChinaTextbook 拆解：小初高教材官方本来就免费，这个 8 
 slug = 'china-textbook-tapxworld-open-pdf-textbook'
 description = 'TapXWorld/ChinaTextbook 把人教版为主的小初高教材 PDF 集中成一个可克隆的 GitHub 仓库。本文对着 GitHub API 与 README 核实后拆解：目录的三层结构、35MB 分片与合并工具的由来、中小学与大学版权边界差异、40 GB 全量克隆的真实成本，以及更新停滞之后该用什么替代。'
 categories = ['技术笔记']
-tags = ['教育资源', '开源', 'PDF', '中文']
+topics = ["open-source-ai-tools"]
+tags = ["教育资源", "开源", "PDF"]
 +++
 
 > **判断**：中国的义务教育教材不缺官方免费来源——国家实行教科书免费提供政策，人教社官网和国家中小学智慧教育平台都能下载电子版。真正稀缺的是一条集中、稳定、可离线的获取渠道：官网栏目分散、海外访问不畅，而有人在某站把免费 PDF 加上私人水印再卖钱。`TapXWorld/ChinaTextbook` 对着这两件事做的是同一动作：把官方已经公开的 PDF 集中到一个可克隆、可镜像、可验证的 git 仓库。它不是 2026 年的新项目——仓库 2020 年 1 月就创建了，2025 年才进入公众视野，2025 年 10 月之后内容更新停滞。

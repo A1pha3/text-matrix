@@ -4,7 +4,8 @@ slug: "zai-glm-inference-infrastructure-explained"
 date: 2026-09-17T19:10:00+08:00
 draft: false
 categories: ["技术笔记"]
-tags: ["ai", "infra", "recursive-self-improvement", "inference", "zhipu", "技术科普"]
+topics: ["open-source-ai-tools"]
+tags: ["infra", "RecursiveSelfImprovement"]
 description: "用通俗语言解读 z.ai 官方博客：当 GLM 模型开始替自己搭建推理基础设施，从 100,000+ 颗国产加速器集群的部署到 3× 端到端吞吐量提升，再到「Infra Agent 反馈循环」，这是「递归自我改进」RSI 的早期样本。"
 ---
 

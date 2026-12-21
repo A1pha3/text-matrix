@@ -7,7 +7,8 @@ source_key: "gh:usekaneo/kaneo"
 description: "usekaneo/kaneo 用 MIT 许可把自托管项目管理压进单个容器：Hono + Drizzle + PostgreSQL + React 19 的 TypeScript 全栈，功能克制，但 MCP、webhook、OAuth/OIDC 接口齐全。本文基于 2026-09-12 的仓库与文档数据，拆解其架构、任务流转路径、部署方式与适用边界。"
 draft: false
 categories: ["技术笔记"]
-tags: ["项目管理", "自托管", "看板", "开源", "Hono", "React", "MCP"]
+topics: ["open-source-ai-tools"]
+tags: ["项目管理", "自托管", "开源", "React", "MCP"]
 ---
 
 # Kaneo 拆解：功能做减法、接口做加法的自托管项目管理

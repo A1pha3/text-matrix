@@ -8,7 +8,8 @@ source_key: "gh:google-deepmind/weathernext"
 description: "WeatherNext 是 Google DeepMind 的全球中期大气与气旋预报模型家族，仓库收纳 WN2、GraphCast、GenCast 三代模型与预训练权重。本文梳理模型谱系、FGN 机制、四条数据通道、benchmark 含义、本地运行门槛，以及 WN3 发布后这个仓库的边界。"
 draft: false
 categories: ["技术笔记"]
-tags: ["DeepMind", "气象预报", "机器学习", "JAX"]
+topics: ["open-source-ai-tools"]
+tags: ["DeepMind", "机器学习", "JAX"]
 ---
 
 # WeatherNext 2：Google DeepMind 开源气象预报模型家族解析

@@ -8,6 +8,7 @@ aliases:
 date: "2026-03-31T15:45:00+08:00"
 lastmod: "2026-09-21T12:00:00+08:00"
 categories: ["技术笔记"]
+topics: ["coding-agent"]
 tags: ["AI Agent", "Claude Code", "Agent Skills", "内容创作"]
 description: "宝玉（JimLiu）开源的 26k Stars AI Agent 技能集：21 个技能覆盖内容生成、多平台发布与效率工具，含 11 家图像 API 统一入口、微信公众号三通道发布与 EXTEND.md 定制机制。本文以 v2.5.2 为口径拆解其结构、机制与工程取舍。"
 ---

@@ -5,7 +5,7 @@ slug: ai-side-hustle-morning-2026-06-26
 description: "2026年6月26日 AI 副业早报，覆盖 V2EX 招聘：海外华人初创招对话模型训练工程师（NSFW对话产品 SFT/DPO/LoRA）、Crypto CEX 招远程 React/Next.js 前端 20K-40K、Mercari 东京全英文 iOS 工程师、Brand001 招远程产品/Go/AI 全栈/前端组长；V2EX 副业法律参考：劳动仲裁后续外包顾问协议踩坑；Reddit 副业项目：meshra.ai 文字生成 CAD、api-doctor 抓 AI 写假 API、Feasio AI 商业可行性、BatonBot local-first Kanban 编排 AI coding agents、Pitwall 多 agent 仪表盘、CVApplyr 印度 AI 自动投递简历；Reddit 本地 AI 工程：audio.cpp ggml runtime 12 音频模型。"
 draft: false
 categories: ["行业快讯"]
-tags: ["AI副业", "V2EX", "Reddit", "AI招聘", "独立开发", "AI工程"]
+tags: ["AI副业", "V2EX", "Reddit", "AI 招聘", "独立开发"]
 hiddenFromHomePage: true
 ---
 

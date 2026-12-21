@@ -4,8 +4,9 @@ slug: ai-advanced-packaging-2026-supply-chain
 date: 2026-08-18T15:55:00+08:00
 lastmod: 2026-09-20T14:30:00+08:00
 draft: false
-tags: ["AI先进封装", "CoWoS", "SoIC", "3DFabric", "Chiplet", "2.5D", "3D", "HBM", "HBM4", "混合键合", "Fan-Out", "FOPLP", "CoPoS", "玻璃基板", "台积电", "盛合晶微", "长电科技", "通富微电", "灼识咨询", "Yole", "Morgan Stanley", "Citigroup", "实体清单", "出口管制", "先进制程", "ABF载板", "FCBGA"]
+tags: ["AI先进封装", "台积电", "出口管制"]
 categories: ["技术笔记"]
+topics: ["open-source-ai-tools"]
 description: "深度解读《AI先进封装技术与产业链深度调研-V3》（18 页 WPS 演示导出 PDF / 6,876 字符数据密度高）。三重物理约束（光罩极限858mm²/内存墙/功耗墙2000W+）催生 2.5D/3D/Fan-Out/FOPLP 四大技术路线；台积电 3DFabric 体系 CoWoS-S/R/L 三代同堂 + SoIC 混合键合 9→4.5µm + CoWoS 月产能三年十倍（2023 1.7万→2027E 17万+片）+ 需求结构英伟达60%/博通15%/AMD11%；国产三家分工接力——盛合晶微（前段2.5D大陆市占~85%）/ 长电科技（XDFOI 有机RDL）/ 通富微电（后段 FCBGA + AMD 绑定）；2.5D 代差2-3年 / 3D 混合键合代差4-6年；Yole 估2025 550亿美元 →2031 超1200亿美元 CAGR ~14%；五大趋势（FOPLP / 玻璃基板 / HBM4 回摆微凸块 / 4.5µm 混合键合 / 国产从拼流程到建生态）。本文基于 Yole Group + 大摩 + 花旗 + 灼识咨询 + Counterpoint + TrendForce + 台积电技术论坛 + IEDM + 各公司公告/招股书 共9 信源整合而成。"
 author: 钳岳
 ---

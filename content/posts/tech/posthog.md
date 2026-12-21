@@ -7,7 +7,9 @@ source_key: "gh:PostHog/posthog"
 description: "PostHog 是一个开源产品工程平台，提供产品分析、会话回放、Feature Flags、实验、错误追踪、AI 可观测性等能力。本文从产品矩阵、Monorepo 架构、开源策略三个角度拆解其方法论。"
 draft: false
 categories: ["技术笔记"]
+topics: ["open-source-ai-tools"]
 tags: ["Python", "开源"]
+relatedPosts: ["/posts/tech/posthog-posthog-open-source-product-platform-architecture/"]
 ---
 
 # PostHog：开源产品工程平台

@@ -7,6 +7,7 @@ source_key: "gh:jellyfin/jellyfin"
 description: "Jellyfin 把媒体库的存储、索引、转码与权限控制全部留在本地进程里，不向任何外部云服务发请求。这篇文章从不转码的直接播放讲到要转码的完整链路，从部署到底层机制，讲清楚为什么硬件转码免费、什么场景该选它、什么时候该选别的方案。"
 draft: false
 categories: ["技术笔记"]
+topics: ["open-source-ai-tools"]
 tags: ["开源", "Docker"]
 ---
 

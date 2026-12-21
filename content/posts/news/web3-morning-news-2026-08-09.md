@@ -5,7 +5,7 @@ slug: web3-morning-news-2026-08-09
 description: "2026年8月9日 Web3 早报：BIP-110 软分叉在矿工支持率不足 3% 下进入强制信号期，BTCPay Server 漏洞致商户 Lightning 节点资金被盗，巴西央行要求大额跨境加密转账延迟结算，T. Rowe Price 在 1.9 万亿美元资产规模下将 memecoin 纳入主动型加密 ETF。"
 draft: false
 categories: ["行业快讯"]
-tags: ["Web3", "BTC", "Lightning", "XRPL", "监管"]
+tags: ["Web3", "BTC", "监管"]
 hiddenFromHomePage: true
 ---
 

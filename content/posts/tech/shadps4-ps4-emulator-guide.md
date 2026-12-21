@@ -8,6 +8,7 @@ source_key: "gh:shadps4-emu/shadPS4"
 description: "shadPS4 是用 C++ 从零编写的开源 PS4 模拟器，本文发表时 star 已过 3 万，半年后连发四个版本：新配置系统、自研网络后端 shadnet、ZArchive 单文件游戏、Mesa KosmicKrisp 驱动落地 macOS。本文拆解它的三件套分工、四平台构建门槛、兼容性报告纪律，以及为什么《血源》至今仍是 Ingame 而非 Playable。"
 draft: false
 categories: ["技术笔记"]
+topics: ["open-source-ai-tools"]
 tags: ["C++", "模拟器", "开源"]
 ---
 

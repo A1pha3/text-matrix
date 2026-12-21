@@ -5,7 +5,7 @@ slug: web3-morning-news-2026-05-22
 description: "2026年5月22日 Web3 早报，汇总过去 24 小时内主流币价格、监管动态与链上安全事件变化。"
 draft: false
 categories: ["行业快讯"]
-tags: ["Web3", "BTC", "ETH", "SOL", "监管", "安全"]
+tags: ["Web3", "BTC", "ETH", "SOL", "监管"]
 hiddenFromHomePage: true
 ---
 

@@ -7,7 +7,8 @@ github_repo: "tw93/Kaku"
 source_key: "gh:tw93/Kaku"
 description: "Kaku 是 tw93 基于 WezTerm 引擎打造的 macOS 终端：字体、主题、快捷键、shell 工具全部预设好，AI 助手接你自己的 OpenAI 兼容服务。本文按 V0.21.0 拆解它的默认体验、AI 助手机制与交付工程。"
 categories: ["技术笔记"]
-tags: ["终端", "Rust", "AI 编程", "macOS", "WezTerm"]
+topics: ["open-source-ai-tools"]
+tags: ["终端", "Rust", "AI 编程", "macOS"]
 draft: false
 ---
 

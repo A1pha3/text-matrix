@@ -7,6 +7,7 @@ source_key: "gh:waditu/czsc"
 aliases:
   - /posts/tech/czsc-chanlun-technical-analysis-tool-guide/
 categories: ["技术笔记"]
+topics: ["open-source-ai-tools"]
 tags: ["量化交易", "Python"]
 description: "CZSC 缠中说禅技术分析工具完全指南，涵盖缠论核心概念、分型笔识别、信号-事件-交易体系，从安装配置到量化策略开发的全方位讲解。"
 ---

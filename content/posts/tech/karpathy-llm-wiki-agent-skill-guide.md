@@ -6,6 +6,7 @@ source_key: "gh:Astro-Han/karpathy-llm-wiki"
 date: "2026-04-08T11:10:00+08:00"
 lastmod: "2026-09-27T07:00:00+08:00"
 categories: ["技术笔记"]
+topics: ["open-source-ai-tools"]
 tags: ["知识管理", "Agent Skills", "LLM"]
 description: "Astro-Han/karpathy-llm-wiki 把 Karpathy 的 LLM Wiki 想法做成可安装的 Agent Skill：raw 不可变、wiki 由模型维护，用 431 行的 check_evidence.py 把「有据可查」做成可复算的不变量。本文以整仓读完加实跑的方式，拆解它的摄入流程、检查器边界与刻意不做的 11 件事。"
 draft: false

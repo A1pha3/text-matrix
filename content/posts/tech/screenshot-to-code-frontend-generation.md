@@ -8,7 +8,8 @@ source_key: "gh:abi/screenshot-to-code"
 description: "abi/screenshot-to-code 用多模型视觉能力把截图、设计稿、Figma、网站录屏甚至一段文字描述转成干净可运行的前端代码，支持 HTML/React/Vue 等六种栈，80k Stars、MIT 协议。本文拆解其多模型分工、资产抽取与无头浏览器自检机制，并给出上手路径与排查指引。"
 draft: false
 categories: ["技术笔记"]
-tags: ["前端", "AI 生成代码", "开源", "多模态"]
+topics: ["open-source-ai-tools"]
+tags: ["前端", "开源", "多模态"]
 ---
 
 # screenshot-to-code：80k Stars 的截图转代码项目，截图、Figma、录屏都能变成前端页面

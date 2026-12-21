@@ -7,7 +7,9 @@ source_key: "gh:pbakaus/impeccable"
 description: "全面解析 Impeccable (15k Stars)：1个技能+20个命令+反模式库，帮助AI写出专业前端代码。基于Anthropic frontend-design技能，支持Cursor/Claude Code/OpenCode等9个工具。"
 draft: false
 categories: ["技术笔记"]
+topics: ["coding-agent"]
 tags: ["Claude Code", "Cursor", "OpenCode", "设计系统"]
+relatedPosts: ["/posts/tech/pbakaus-impeccable-frontend-design-skill/"]
 ---
 
 # Impeccable：AI 前端设计技能套件完全指南

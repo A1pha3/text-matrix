@@ -3,6 +3,7 @@ title: "WrenAI：让 AI Agent 真正可信任的 GenBI Context Layer"
 date: 2026-07-20T03:02:36+08:00
 lastmod: 2026-10-02T00:00:00+08:00
 categories: ["技术笔记"]
+topics: ["ai-agent"]
 tags: ["AI Agent", "RAG"]
 description: "WrenAI 是 Canner 开源的 GenBI 引擎：在 LLM Agent 和数据仓库之间放一层可审查的 context layer（MDL + knowledge/ + memory），Agent 生成的 SQL 先过 dry-plan 和 dry-run 才执行，业务定义以 YAML/Markdown 落在 Git 里。本文基于 2026-10 仓库现状拆解其架构与适用边界。"
 slug: canner-wrenai-genbi-context-layer

@@ -8,7 +8,8 @@ source_key: "gh:google/magika"
 description: "Magika 是 Google 开源的文件内容类型检测工具：一个几 MB 的专用深度学习模型，200+ 内容类型约 99% 平均精确率/召回率，单文件毫秒级推理，Gmail、Drive、Safe Browsing 每周数千亿样本在用。本文拆解其输入切分、双层标签与按类型阈值机制，并给出 CLI 与 Python API 的采用建议。"
 draft: false
 categories: ["技术笔记"]
-tags: ["深度学习", "安全", "Google", "Python", "Rust", "开源"]
+topics: ["open-source-ai-tools"]
+tags: ["深度学习", "安全", "Google", "Python", "Rust"]
 ---
 
 # Magika 解读：Google 用几 MB 的专用模型替代 50 年的 magic bytes

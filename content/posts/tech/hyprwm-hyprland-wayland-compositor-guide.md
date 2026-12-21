@@ -8,7 +8,8 @@ source_key: "gh:hyprwm/Hyprland"
 description: "对着 hyprwm/Hyprland main 分支逐条核查后拆解它：README 里那句「100% independent」到底排除了什么、又留下了哪六个自家仓库；布局为什么从 IHyprLayout 改叫 algorithm；配置文件怎么从 hyprlang 换到 Lua；插件的 ABI 约束和函数钩子的 x86_64 限制从哪来；以及 391 个配置项、38 条 IPC 命令怎么读。"
 draft: false
 categories: ["技术笔记"]
-tags: ["C++", "Wayland", "Linux 桌面", "架构分析", "开源项目解读"]
+topics: ["open-source-ai-tools"]
+tags: ["C++", "架构分析", "开源项目解读"]
 ---
 
 > **判断**：Hyprland 真正的工程选择不是「自己写一个合成器」，而是「不要 wlroots，但也不要重新发明后端」。它的做法是把后端交给自己的 aquamarine，把工具层交给另外五个 hyprwm 库（hyprutils、hyprlang、hyprcursor、hyprgraphics、hyprwayland-scanner），主仓库只留合成器本体。理解这一点，才能理解它的插件为什么必须同编译器同机器编译、函数钩子为什么只在 x86_64 上可用、以及视觉能力的边界画在哪里。

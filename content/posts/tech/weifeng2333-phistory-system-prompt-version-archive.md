@@ -4,7 +4,8 @@ date: 2026-06-27T02:34:00+08:00
 draft: false
 categories:
   - 技术笔记
-tags: ["AI Agent", "开源项目", "可观测性"]
+topics: ["coding-agent"]
+tags: ["AI Agent", "开源", "可观测性"]
 slug: weifeng2333-phistory-system-prompt-version-archive
 github_repo: "WEIFENG2333/phistory"
 source_key: "gh:WEIFENG2333/phistory"

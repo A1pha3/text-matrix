@@ -7,7 +7,8 @@ source_key: "gh:dubzeb/awesome-gemini-spark-prompts"
 description: "dubzeb/awesome-gemini-spark-prompts 收录了 580+ 经实战验证的 Gemini 与 Spark 提示词，覆盖 9 大领域，把零散的 prompt 沉淀成 SKILL.md 打包规范、Loop Engineering 架构、4 角色 Swarm 编排与 Chrome @gemini Omnibox 技能。本文给读者一张系统地图、一个最小任务流与一份采用顺序。"
 draft: false
 categories: ["技术笔记"]
-tags: ["Gemini", "Prompt Engineering", "SKILL.md", "Agent", "Loop Engineering", "Spark"]
+topics: ["ai-agent"]
+tags: ["Gemini", "Prompt Engineering", "SKILL.md", "AI Agent", "Loop Engineering"]
 ---
 
 面向在评估 AI 工作流资产库、要决定是否把团队 prompt 沉淀成可复用 skill 的工程师与产品经理。前置知识：会用一种大模型（Gemini / GPT / Claude 任意一个都够），知道 system prompt 大概是什么，了解 cron / trigger / loop 等基础术语更好。

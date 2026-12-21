@@ -8,7 +8,8 @@ source_key: "gh:blakeblackshear/frigate"
 description: "对照 blakeblackshear/frigate 的 dev 分支（提交 f084e6a）与 v0.18.0 发布说明拆解 Frigate：运动检测如何决定推理次数、13 个检测器插件背后的真实运行时、record 保留策略的当前字段、frigate/events 的载荷结构，以及 0.18 把配置搬进界面之后哪些旧写法已经失效。"
 draft: false
 categories: ["技术笔记"]
-tags: ["Home Assistant", "NVR", "目标检测", "边缘计算"]
+topics: ["open-source-ai-tools"]
+tags: ["Home Assistant", "目标检测", "边缘计算"]
 ---
 
 > **目标读者**：已经在跑或准备跑 Home Assistant、想把摄像头从「录像机」变成「传感器」的人，以及在 Coral、Hailo、Intel 核显、NVIDIA 独显之间做选型的工程师。

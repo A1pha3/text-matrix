@@ -8,6 +8,7 @@ source_key: "gh:iptv-org/iptv"
 description: "拆解 iptv-org/iptv 的数据流水线：Issue 表单加审批标签构成输入轨道，Actions 每日跑带回滚的 ETL，12 个生成器切出约 1277 个公开 m3u 播放列表。"
 draft: false
 categories: ["技术笔记"]
+topics: ["open-source-ai-tools"]
 tags: ["GitHub", "TypeScript", "GitHub Actions", "开源"]
 ---
 

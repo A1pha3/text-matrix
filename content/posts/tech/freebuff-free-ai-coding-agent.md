@@ -8,7 +8,8 @@ source_key: "gh:CodebuffAI/freebuff"
 description: "Freebuff 是 CodebuffAI 开源的免费 AI 编程智能体，靠文字广告覆盖模型成本，提供 CLI、桌面端、Web、Cloud 和 Chat 五种产品形态。模型目录一个半月换了一轮血：GLM 5.3 Flash 接任最深推理，GPT-6 Luna 上位，免费额度从会话制改成 Freebucks 货币制。本文解析其产品矩阵、多智能体架构、镜像式开发模式与免费模式的技术和商业逻辑。"
 draft: false
 categories: ["技术笔记"]
-tags: ["AI Agent", "Freebuff", "Codebuff", "开源", "AI编程工具"]
+topics: ["coding-agent"]
+tags: ["AI Agent", "开源"]
 ---
 
 ## Freebuff 是什么

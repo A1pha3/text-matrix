@@ -8,7 +8,8 @@ aliases:
 date: "2026-04-01T01:20:00+08:00"
 lastmod: "2026-10-06T12:14:00+08:00"
 categories: ["技术笔记"]
-tags: ["微软", "AI智能体", "强化学习", "RL", "PyTorch", "Python"]
+topics: ["ai-agent"]
+tags: ["微软", "AI Agent", "强化学习", "RL", "PyTorch"]
 description: "微软开源的 agentic RL 训练框架，v1.0 完全重构后仅约 3500 行代码：用 OpenAI 兼容代理把任意 agent harness 接入 verl 强化学习训练，Qwen3.5-9B 编码智能体 SWE-bench Verified 41.8%→56.4%，v1.0.2 的 MoE 示例再把 Qwen3.5-35B-A3B 从 47.8% 做到 61.6%。本文以 v1.0.2 为口径解读架构、配置与实战。"
 ---
 

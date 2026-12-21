@@ -6,6 +6,7 @@ summary: "哪些数学视角已经进入深度学习主线，哪些仍属于研�
 description: "把流形假设、连续深度视角、对称性、信息几何、陈类与规范场论放回各自应在的位置，避免把类比误写成定理。"
 draft: false
 categories: ["技术笔记"]
+topics: ["open-source-ai-tools"]
 tags: ["AGI", "深度学习"]
 ---
 

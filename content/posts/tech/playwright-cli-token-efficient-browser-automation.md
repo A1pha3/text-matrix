@@ -7,6 +7,7 @@ source_key: "gh:microsoft/playwright-cli"
 description: "Microsoft出品的Playwright CLI专为coding agents设计，主打Token高效。CLI模式相比MCP节省上下文窗口，83K Stars。核心功能：snapshot、click、type、storage管理、sessions隔离。"
 draft: false
 categories: ["技术笔记"]
+topics: ["coding-agent"]
 tags: ["Playwright", "浏览器自动化", "CLI", "Coding Agent", "TypeScript"]
 ---
 

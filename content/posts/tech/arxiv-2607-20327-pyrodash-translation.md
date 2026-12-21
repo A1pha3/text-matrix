@@ -2,7 +2,8 @@
 title: "PyroDash：让 4B 小模型在 token 级触发交接，把 49 美元的账单砍到 1.78"
 date: 2026-09-13T12:54:02+08:00
 categories: ["技术笔记"]
-tags: ["arxiv", "slm", "llm", "collaborative-inference", "grpo", "cost-efficient", "pyrodash"]
+topics: ["open-source-ai-tools"]
+tags: ["arxiv", "LLM", "GRPO"]
 github_repo: ""
 source_key: ""
 description: "PyroDash 提出 token 级单次交接的小-大模型协作推理框架，把「路由」训练进 SLM 自身，用三阶段 GRPO 对齐准确率与美元账单。在 5 个数学推理 benchmark 上，4B SLM + 冻结 LLM 用 1.78 美元完成 LLM-only 49.36 美元的工作，同时平均准确率反超 6.36 个百分点。本文是 arXiv 2607.20327 的中文翻译反写。"

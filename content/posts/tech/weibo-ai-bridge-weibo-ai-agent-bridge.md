@@ -7,6 +7,7 @@ date: "2026-04-22T20:57:00+08:00"
 lastmod: "2026-09-28"
 description: "weibo-ai-bridge 是用 Go 语言开发的微博私信与 AI Agent 桥接服务，通过 WebSocket 连接微博开放平台，把私信路由给 Claude Code、Codex、Hermes、Gemini 四种 CLI Agent，支持流式回复、交互式审批和原生会话续接。"
 categories: ["技术笔记"]
+topics: ["coding-agent"]
 tags: ["Go", "AI Agent", "WebSocket"]
 ---
 

@@ -5,7 +5,7 @@ slug: financial-morning-news-2026-08-18
 description: "2026年8月18日经济财经早报，汇总过去24小时美股回调、长端美债收益率创2007年以来新高、地缘风险推升油价与黄金、海外持仓减持美债等关键变化。"
 draft: false
 categories: ["行业快讯"]
-tags: ["财经", "美股", "美债", "黄金", "地缘风险"]
+tags: ["财经", "美股", "美债", "黄金"]
 hiddenFromHomePage: true
 ---
 

@@ -9,7 +9,8 @@ source_key: "gh:asciimoo/hister"
 author: "钳岳"
 canonical: "https://txtmix.com/posts/tech/asciimoo-hister-personal-fulltext-search-engine/"
 categories: ["技术笔记"]
-tags: ["Hister", "全文检索", "个人知识库", "MCP", "隐私", "Go"]
+topics: ["open-source-ai-tools"]
+tags: ["Hister", "MCP", "隐私", "Go"]
 description: "Searx 作者 Adam Tauber 的新作 Hister：一个跑在本地的私有全文搜索引擎，索引你访问过的网页和本地文件的全部内容，通过 Web、终端和 MCP 三种方式检索。本文拆解它的检索模型、查询语法、隐私边界与上手路径。"
 keywords: ["hister", "asciimoo", "Adam Tauber", "Searx", "全文检索", "个人搜索引擎", "MCP", "浏览器历史索引", "隐私优先", "语义检索"]
 ---

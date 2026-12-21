@@ -6,9 +6,11 @@ slug: rag-anything-hku-multimodal-rag
 github_repo: "HKUDS/RAG-Anything"
 source_key: "gh:HKUDS/RAG-Anything"
 description: "RAG-Anything 是港大数据智能实验室（HKUDS）开发的 All-in-One 多模态 RAG 框架，基于 LightRAG，一站式处理 PDF、Office 文档、图片、表格、数学公式及音视频，构建多模态知识图谱，实现跨模态检索。本文以 v1.4.1 为口径。"
-draft: false
+draft: true
 categories: ["技术笔记"]
+topics: ["ai-agent"]
 tags: ["RAG", "多模态", "知识图谱", "Python"]
+recommend: false
 ---
 
 # RAG-Anything：港大开源的全能多模态 RAG 框架，一站式处理文本/图片/表格/公式

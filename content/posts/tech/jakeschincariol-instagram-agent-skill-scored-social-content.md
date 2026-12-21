@@ -5,7 +5,8 @@ slug: "jakeschincariol-instagram-agent-skill-scored-social-content"
 description: "Instagram Agent Skill 是 13 个 Claude 技能组成的账号运营工具包，核心是两个真能跑起来的评分器：26 个 hook 公式的排序脚本与语速节拍表，外加一份五维 AI 味检测面板。本文拆解它的双 hook 设计、评分模型的短板联动机制与语料可编辑设计，并指出它的真实边界。"
 draft: false
 categories: ["技术笔记"]
-tags: ["社交媒体", "AI Agent", "Claude Skills", "内容创作", "文本检测"]
+topics: ["coding-agent"]
+tags: ["社交媒体", "AI Agent", "Claude Skills", "内容创作"]
 github_repo: "Jakeschincariol/instagram-agent-skill"
 source_key: "gh:Jakeschincariol/instagram-agent-skill"
 ---

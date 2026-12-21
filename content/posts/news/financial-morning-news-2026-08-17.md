@@ -5,7 +5,7 @@ slug: financial-morning-news-2026-08-17
 description: "2026年8月17日经济财经早报：周五美股回落、欧洲长债收益率创新高、中国7月金融数据偏弱、OpenAI动荡推迟上市、英伟达5000亿AI融资暗藏\"暗GPU\"过剩隐忧。"
 draft: false
 categories: ["行业快讯"]
-tags: ["财经", "早报", "美股", "AI融资", "中国金融数据"]
+tags: ["财经", "早报", "美股", "AI融资"]
 hiddenFromHomePage: true
 ---
 

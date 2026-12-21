@@ -5,7 +5,7 @@ slug: ai-morning-news-2026-11-09
 description: "2026年11月9日 AI 新闻早报：高盛正式从银行家和交易员手中撤下 Claude Code；Claude Code 的 Don-t Ask Again 功能被曝在 1122 个公开 GitHub 仓库泄露密码；开发者热帖 Goodbye Claude hello Pi 引发编码代理选择反思；Llama-modchip 在 64GB 内存无 GPU 环境跑 284B DeepSeek；Nvidia 董事会调查黄仁勋；Meta 发布 Spaces 与 Muse 协作。"
 draft: false
 categories: ["行业快讯"]
-tags: ["Claude Code", "高盛", "编码代理", "DeepSeek", "Nvidia"]
+tags: ["Claude Code", "高盛", "编码代理", "DeepSeek", "NVIDIA"]
 hiddenFromHomePage: true
 ---
 

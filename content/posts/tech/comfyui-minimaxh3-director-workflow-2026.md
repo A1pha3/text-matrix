@@ -3,7 +3,8 @@ title: "ComfyUI MiniMax H3 Director：把官方原子节点链收进一个多段
 date: 2026-08-04T10:45:00+08:00
 draft: false
 categories: ["技术笔记"]
-tags: ["ComfyUI", "MiniMax H3", "视频生成", "工作流", "视频编辑"]
+topics: ["open-source-ai-tools"]
+tags: ["ComfyUI", "MiniMax-H3", "视频生成", "工作流", "视频编辑"]
 description: "拆 AIMixer/ComfyUI_MiniMaxH3_Director 的导演台节点与 5 份配套工作流：官方 ComfyUI 对 MiniMax H3 只给了原子节点，导演台把它们打包成带时间轴、逐段调度、缓存与段间引导的单节点。T2V、FL2V、R2V、V2V、RV2V 五种模式本质是同一节点的不同参数组合。"
 slug: "comfyui-minimaxh3-director-workflow-2026"
 source_key: "gh:AIMixer/ComfyUI_MiniMaxH3_Director"

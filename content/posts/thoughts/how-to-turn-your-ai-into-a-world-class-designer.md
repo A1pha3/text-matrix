@@ -4,7 +4,7 @@ date: "2026-09-05T15:13:36+08:00"
 lastmod: "2026-09-29T18:00:00+08:00"
 draft: false
 categories: ["思考与随笔"]
-tags: ["AI 设计", "Anshu Chimala", "方法论", "essay", "Lenny's Newsletter"]
+tags: ["AI设计", "方法论"]
 description: "前 Apple 12 年工程与设计负责人 Anshu Chimala 在 Lenny's Newsletter 的客座长文：三阶段（Discover/Define/Deliver）七手法——把 AI 从「默认样貌」里拽出来，让它做出真正有性格的设计。"
 slug: "how-to-turn-your-ai-into-a-world-class-designer"
 band: "essay"

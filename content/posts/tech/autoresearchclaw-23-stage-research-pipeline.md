@@ -8,7 +8,8 @@ aliases:
 date: "2026-04-21T07:45:00+08:00"
 description: "全面解析 AutoResearchClaw：一个开源的全自动研究论文生成管道（v0.5.0），23 阶段闭环流程涵盖文献发现、实验设计、多领域执行代理、论文撰写全链路，支持多代理辩论、Human-in-the-Loop 协作、MetaClaw 跨运行学习、VerifiedRegistry 抗伪造与四层引用验证，以及 ARC-Bench 55 主题跨学科开放基准。"
 categories: ["技术笔记"]
-tags: ["LLM", "Multi-Agent", "OpenClaw", "ARC-Bench", "Self-Evolution", "HITL"]
+topics: ["ai-agent"]
+tags: ["LLM", "Multi-Agent", "OpenClaw"]
 ---
 
 # AutoResearchClaw：全自动 23 阶段研究论文生成管道，从想法到论文的完整实践

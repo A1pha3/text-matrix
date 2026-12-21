@@ -5,7 +5,7 @@ slug: ai-morning-news-2026-10-13
 description: "2026年10月13日 AI 新闻早报，精选过去 24 小时内值得关注的模型、产品、融资与行业动态。"
 draft: false
 categories: ["行业快讯"]
-tags: ["AI", "模型发布", "融资", "机器人", "Agent"]
+tags: ["模型发布", "融资", "机器人", "AI Agent"]
 hiddenFromHomePage: true
 ---
 

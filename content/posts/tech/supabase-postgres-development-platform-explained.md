@@ -8,7 +8,8 @@ source_key: "gh:supabase/supabase"
 description: "Supabase 是 11 万 Star 的开源 Postgres 开发平台，围绕数据库组装认证、自动 API、实时订阅、边缘函数与向量工具链。本文拆解其组合开源工具的架构策略、模块化客户端设计与自托管路径。"
 draft: false
 categories: ["技术笔记"]
-tags: ["Supabase", "PostgreSQL", "后端", "开源", "BaaS"]
+topics: ["open-source-ai-tools"]
+tags: ["Supabase", "PostgreSQL", "后端", "开源"]
 ---
 
 ## 核心判断

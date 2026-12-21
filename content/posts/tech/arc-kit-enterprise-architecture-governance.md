@@ -8,7 +8,8 @@ source_key: "gh:tractorjuice/arc-kit"
 description: "ArcKit 用固定的目录约定、Git 版本控制和 76 个斜杠命令，把散落在 Word 与 Confluence 里的企业架构治理搬进 AI 编程助手。本文拆解它的四层机制、Phase 0-16 工作流、UK 政府合规套件与 Wardley Mapping 集成，并给出按团队情况的采用顺序与裁剪建议。"
 draft: false
 categories: ["技术笔记"]
-tags: ["企业架构", "治理", "AI工具", "供应商管理"]
+topics: ["open-source-ai-tools"]
+tags: ["企业架构", "AI 工具"]
 ---
 
 # ArcKit：把企业架构治理搬进 Git 仓库和 AI 编程助手

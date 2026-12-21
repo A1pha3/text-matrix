@@ -13,6 +13,7 @@ aliases:
 description: "Free Claude Code 是一个本地代理，把 Claude Code / Codex / Pi 等编码代理的 Anthropic API 流量路由到 50+ 个提供商（NVIDIA NIM / OpenRouter / DeepSeek / 本地模型等），月均 13 亿+ 免费 token，让 Claude Code 零成本运行。"
 draft: false
 categories: ["技术笔记"]
+topics: ["coding-agent"]
 tags: ["Claude Code", "Anthropic", "API", "本地部署", "OpenRouter"]
 ---
 

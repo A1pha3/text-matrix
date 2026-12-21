@@ -10,6 +10,7 @@ aliases:
 description: "逐行拆解 helloianneo/ian-xiaohei-scenes 2.0 的 7 张母版、4 个不变量、1B 事实锚定、QA 18 必过项与 18 失败信号。给出标准模式与彩蛋长卷的完整任务流,以及 text-matrix 这类技术站接入视觉语言的迁移路径。"
 draft: false
 categories: ["技术笔记"]
+topics: ["coding-agent"]
 tags: ["Codex", "Claude Code", "AI Agent", "工具链"]
 hiddenFromHomePage: false
 ---

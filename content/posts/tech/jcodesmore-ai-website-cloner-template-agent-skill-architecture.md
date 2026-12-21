@@ -5,6 +5,7 @@ slug: "jcodesmore-ai-website-cloner-template-agent-skill-architecture"
 github_repo: "JCodesMore/ai-website-cloner-template"
 source_key: "gh:JCodesMore/ai-website-cloner-template"
 categories: ["技术笔记"]
+topics: ["coding-agent"]
 tags: ["AI Agent", "Claude Code", "Next.js", "Agent Skills", "架构分析"]
 description: "JCodesMore/ai-website-cloner-template 是一个让 Claude Code 等 AI 编码代理一键克隆任意网站到 Next.js 16 代码库的模板仓库,核心架构是 5 阶段管道 + Spec 文件作为契约 + Git Worktree 并行 Builder,3 个月拿到 17k+ stars。"
 ---

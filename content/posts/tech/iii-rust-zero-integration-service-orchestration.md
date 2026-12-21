@@ -9,6 +9,7 @@ aliases:
 description: "iii 是一个以 Rust 实现的实时服务编排运行时，通过 Worker、Function、Trigger 三大原语将服务发现、调用、编排压缩到共享运行时刻，无需任何集成配置。"
 draft: false
 categories: ["技术笔记"]
+topics: ["ai-agent"]
 tags: ["Rust", "AI Agent", "微服务"]
 ---
 

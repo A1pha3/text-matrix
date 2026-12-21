@@ -7,6 +7,7 @@ github_repo: "autoclaw-cc/xiaohongshu-mcp-skills"
 source_key: "gh:autoclaw-cc/xiaohongshu-mcp-skills"
 description: "解读 autoclaw-cc/xiaohongshu-mcp-skills：8 个 Agent Skills 把 xiaohongshu-mcp 的 13 个 MCP 工具编排成登录、发布、搜索、互动、策划的操作规程，兼容 OpenClaw 与 Claude Code。"
 categories: ["技术笔记"]
+topics: ["coding-agent"]
 tags: ["小红书", "MCP", "Agent Skills", "OpenClaw"]
 draft: false
 ---

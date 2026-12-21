@@ -8,7 +8,8 @@ source_key: "gh:Yeachan-Heo/oh-my-codex"
 description: "OmX (oh-my-codex) 是套在 OpenAI Codex CLI 外面的工作流层：$deep-interview 澄清需求、$ralplan 审规划、$ultragoal 持久执行、$team 多智能体并行，外加 hooks、HUD 与 tmux 编排。本文以 v0.21.6 为口径介绍其真实机制与适用边界。"
 draft: false
 categories: ["技术笔记"]
-tags: ["OpenAI Codex", "AI 编程", "TypeScript", "多智能体"]
+topics: ["coding-agent"]
+tags: ["OpenAI Codex", "AI 编程", "TypeScript", "Multi-Agent"]
 ---
 
 # OmX (oh-my-codex)：给 OpenAI Codex CLI 加上工作流、多智能体与 HUD 的运行时层

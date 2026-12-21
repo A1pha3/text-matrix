@@ -7,6 +7,7 @@ github_repo: "oblien/openship"
 source_key: "gh:oblien/openship"
 description: "Openship 是一个开源、可自托管的部署平台，内置 CI/CD。指向一个仓库，它自动构建、发布、路由并完成 TLS 终结，同时管理数据库、域名、SSL、CDN、邮件与备份，支持桌面应用、Web 仪表盘与 CLI 三种入口。"
 categories: ["技术笔记"]
+topics: ["open-source-ai-tools"]
 tags: ["部署", "DevOps", "自托管", "CI/CD", "开源"]
 ---
 

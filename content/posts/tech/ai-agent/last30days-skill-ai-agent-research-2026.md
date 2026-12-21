@@ -10,6 +10,7 @@ aliases:
 description: "深度解析 last30days-skill：62.6k stars 的 AI Agent 研究助手，横跨 Reddit/X/YouTube/TikTok/Polymarket 等 20 个数据源，详解 v3 流水线（搜索前情报解析、LLM 重排、跨源聚类）、doctor 健康检查、完整安装配置与趋势监控指南。"
 draft: false
 categories: ["技术笔记"]
+topics: ["ai-agent"]
 tags: ["AI Agent", "Reddit", "Polymarket"]
 ---
 

@@ -7,7 +7,8 @@ source_key: "gh:UditAkhourii/adhd"
 description: "ADHD 是一个面向编码 Agent 的 skill，用并行隔离的发散思考加独立批判机制修复自回归推理的过早收敛问题，在创意与跨学科任务上对比单次提问显著提升方案广度与陷阱识别能力。"
 draft: false
 categories: ["技术笔记"]
-tags: ["AI Agent", "推理", "Claude Code", "开源"]
+topics: ["coding-agent"]
+tags: ["AI Agent", "Claude Code", "开源"]
 ---
 
 # ADHD：用并行发散思考修复 AI 编码代理的过早收敛

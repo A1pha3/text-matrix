@@ -7,7 +7,8 @@ source_key: "gh:xai-org/x-algorithm"
 description: "xai-org/x-algorithm 是 X 平台 For You 推荐信息流的核心代码，用 Rust 实现，覆盖候选检索、多动作预测打分、可见性过滤与混排全链路。本文按请求路径与标注路径双主线拆解其系统架构，解释打分权重、过滤规则与五个关键设计决策。"
 draft: false
 categories: ["技术笔记"]
-tags: ["推荐系统", "Rust", "信息流", "机器学习", "X"]
+topics: ["open-source-ai-tools"]
+tags: ["推荐系统", "Rust", "机器学习"]
 ---
 
 ## 核心判断

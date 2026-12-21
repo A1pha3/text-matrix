@@ -6,6 +6,7 @@ draft: false
 slug: "elastic-elasticsearch-search-engine-today-trending-guide"
 description: "ES 9.x 主线判断：BBQ 成为默认量化、ES|QL 补全检索能力、Lucene 10 底座、2026 年全列式 metrics 引擎，以及该不该上 ES 的边界。版本线已按 Elastic 官方发布记录校正。"
 categories: ["技术笔记"]
+topics: ["open-source-ai-tools"]
 tags: ["向量搜索"]
 author: "text-matrix"
 ---

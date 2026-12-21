@@ -8,6 +8,7 @@ aliases:
 description: "系统讲解 Claude API 的提示词工程技巧：提示词的基本原则、系统提示词、Few-shot 学习、链式思考与扩展思考、温度与采样参数（含新模型的参数弃用边界）、提示词评估与迭代、常见反模式与排查。"
 draft: false
 categories: ["技术笔记"]
+topics: ["open-source-ai-tools"]
 tags: ["Claude", "提示词", "Python"]
 ---
 

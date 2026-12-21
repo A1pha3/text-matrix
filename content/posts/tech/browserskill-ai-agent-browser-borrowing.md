@@ -3,6 +3,7 @@ title: "BrowserSkill：让 AI Agent 借用你已登录的浏览器，而不是�
 date: 2026-09-21T04:00:00+08:00
 draft: false
 categories: ["技术笔记"]
+topics: ["ai-agent"]
 tags: ["BrowserSkill", "AI Agent", "浏览器自动化", "Tencent"]
 description: "腾讯开源的 BrowserSkill 用 Rust CLI 守护进程加 MV3 浏览器扩展，让任意 shell 型 AI Agent 复用真实登录态操作浏览器：显式借还标签页、独立 Agent Window、扩展侧确认开关、网站调试取证与远程配对。本文拆解它的三层架构、一次工具调用的完整链路、隐私模型与适用边界。"
 github_repo: "Tencent/BrowserSkill"

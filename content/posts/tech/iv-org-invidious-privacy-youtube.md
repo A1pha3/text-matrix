@@ -7,7 +7,9 @@ source_key: "gh:iv-org/invidious"
 description: "Invidious（iv-org/invidious）是 AGPL-3.0 许可的 YouTube 替代前端，用 Crystal 编写，不使用官方 API，无广告、无追踪、订阅独立于 Google。本文梳理它七年与 YouTube 对抗的脉络、一次播放请求的完整流转、生产环境的自托管步骤，以及它与 FreeTube、Piped 的真实关系。"
 draft: false
 categories: ["技术笔记"]
-tags: ["隐私", "YouTube", "自托管", "AGPL", "Crystal"]
+topics: ["open-source-ai-tools"]
+tags: ["隐私", "YouTube", "自托管", "AGPL"]
+relatedPosts: ["/posts/tech/invidious-open-source-youtube-alternative/"]
 ---
 
 [Invidious](https://github.com/iv-org/invidious) 是用 Crystal 写成的 YouTube 替代前端，AGPL-3.0 许可，约 24.5k stars（2026 年 9 月）。它不抓视频、不破解 DRM，自己渲染页面和播放器，把广告、追踪和推荐算法挡在外面。理解它的关键在于一点：这不是一个"装完就完事"的工具，而是一场从 2018 年持续至今的对抗性工程——YouTube 每收紧一次接口，项目就要找到新的绕行办法。2023 年 6 月 YouTube 发出限期七天的律师函，开发者选择无视，项目活了下来，但"能正常播放"从此需要持续投入来维持。

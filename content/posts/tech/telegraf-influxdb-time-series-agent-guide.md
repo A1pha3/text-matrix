@@ -11,6 +11,7 @@ aliases:
 description: "Telegraf 是 InfluxDB 官方开源的指标采集 Agent，支持 300+ 输入/输出插件，覆盖系统监控、云服务、消息队列等场景。本文从核心架构、插件生态、快速配置到生产部署进行完整解读，助你搭建现代化可观测性基础设施。"
 draft: false
 categories: ["技术笔记"]
+topics: ["open-source-ai-tools"]
 tags: ["DevOps", "可观测性", "Golang", "插件系统"]
 ---
 

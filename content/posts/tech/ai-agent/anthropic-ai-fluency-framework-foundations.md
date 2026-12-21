@@ -8,7 +8,8 @@ aliases:
 description: "基于 Anthropic 官方课程整理的 AI 通识指南：4D 框架（委托、描述、判断、审慎）与三种协作模式，配合 8 万人访谈研究数据，帮你在与 AI 协作的每个环节建立可复用的判断力。"
 draft: false
 categories: ["技术笔记"]
-tags: ["Claude", "提示词", "Anthropic", "AI Fluency"]
+topics: ["open-source-ai-tools"]
+tags: ["Claude", "提示词", "Anthropic"]
 ---
 
 # Anthropic AI 通识课：4D 框架——与 AI 协作的核心能力

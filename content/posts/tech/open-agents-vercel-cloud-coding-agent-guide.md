@@ -7,7 +7,9 @@ source_key: "gh:vercel-labs/open-agents"
 description: "Open Agents 是 Vercel 开源的云端 AI 编码智能体参考模板，基于 Web -> Agent Workflow -> Sandbox VM 三层架构设计。本文详细解析其核心架构、代码执行隔离机制、GitHub 集成方式和快速部署方法。"
 draft: false
 categories: ["技术笔记"]
+topics: ["coding-agent"]
 tags: ["AI Agent", "Vercel"]
+relatedPosts: ["/posts/tech/vercel-open-agents-cloud-agent-template/"]
 ---
 
 ## 本文覆盖内容

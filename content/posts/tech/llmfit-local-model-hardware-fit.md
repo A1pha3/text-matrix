@@ -7,6 +7,7 @@ source_key: "gh:AlexsJones/llmfit"
 
 description: "llmfit 是一个 Rust 编写的终端工具，自动检测本地 RAM、CPU、GPU，为数百个模型计算内存适配度、速度与质量评分，帮你用一条命令选出能在这台机器上顺畅运行的 LLM。"
 categories: ["技术笔记"]
+topics: ["open-source-ai-tools"]
 tags: ["LLM", "Rust", "本地模型", "命令行工具"]
 ---
 

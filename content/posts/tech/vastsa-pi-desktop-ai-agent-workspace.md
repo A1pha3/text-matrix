@@ -8,7 +8,8 @@ source_key: "gh:vastsa/PI-Desktop"
 description: "PI-Desktop 是一个本地优先、模型无关的 AI Agent 桌面工作台：Electron 壳、Node 无头 host 进程、Rust host-core 三栈分工，Session 是持久资产而非一次性聊天，Subagent 与 Worker Session 两级委派解决单上下文窗口不够用的问题。本文拆解其架构分工、插件能力模型与工程纪律。"
 draft: false
 categories: ["技术笔记"]
-tags: ["AI Agent", "桌面应用", "Electron", "Rust", "插件系统", "MCP", "开源项目"]
+topics: ["ai-agent"]
+tags: ["AI Agent", "桌面应用", "Electron", "Rust", "插件系统"]
 ---
 
 ## 核心判断

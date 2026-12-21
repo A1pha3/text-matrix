@@ -8,6 +8,7 @@ source_key: "gh:RyanCodrai/turbovec"
 description: "对着 1.0.0 的 main 分支拆解 turbovec：TurboQuant 六步编码为什么不需要训练，旋转如何从稠密 QR 换成确定性的 block-Hadamard，TQ+ 的锚点为什么必须来自码本而不是固定的 5%/95%，四维 benchmark 的测法与口径，v7 文件格式、sync() 增量落盘与那次位翻转实验，以及 1M-10M 文档、要删要过滤的本地 RAG 该不该换。"
 tags: ["向量检索", "量化", "SIMD", "Rust"]
 categories: ["技术笔记"]
+topics: ["ai-agent"]
 author: 钳岳星君
 ---
 

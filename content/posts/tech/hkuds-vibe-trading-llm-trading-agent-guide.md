@@ -7,7 +7,9 @@ source_key: "gh:HKUDS/Vibe-Trading"
 description: "HKUDS/Vibe-Trading 是港大数据智能实验室的 LLM 个人交易 Agent，本文聚焦多智能体交易架构与信号/风控/执行分层，并与 QuantConnect 做横向对比与适用边界。"
 draft: false
 categories: ["技术笔记"]
-tags: ["量化交易", "多智能体"]
+topics: ["ai-agent"]
+tags: ["量化交易", "Multi-Agent"]
+relatedPosts: ["/posts/tech/vibe-trading-hkuds-personal-trading-agent-guide/"]
 ---
 
 # Vibe-Trading 架构解析：HKUDS 把 LLM Agent 拆成「信号—风控—执行」三层的工程实践

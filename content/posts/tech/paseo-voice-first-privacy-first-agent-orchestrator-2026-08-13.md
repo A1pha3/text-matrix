@@ -2,8 +2,9 @@
 title: "Paseo 深度解读：voice-first + privacy-first + mobile-first 的 agent 编排器，它跟 Orca 的差异不在功能列表，在产品哲学"
 date: 2026-08-13T00:25:00+08:00
 draft: false
-tags: ["AI Agent", "开源项目深拆", "Mobile", "Voice", "Privacy", "Self-hosted", "Expo", "Coding Agent"]
+tags: ["AI Agent", "开源", "Mobile", "Privacy", "Self-Hosted"]
 categories: ["技术笔记"]
+topics: ["coding-agent"]
 description: "getpaseo/paseo（paseo.sh）是 2026 年 8 月 GitHub 新上的 agent 编排器，跟 Orca 同赛道但产品哲学完全不同——零 telemetry / 零 tracking / 零 forced login / AGPL-3.0 / E2E encrypted relay / voice control / TypeScript SDK / Skills（handoff/advisor/committee）。它不实现 agent，它把 Claude Code / Codex / Copilot / OpenCode / Pi 五个 agent 装进同一个 daemon，从手机 / 桌面 / CLI / web 四端操控。本文拆它的架构（daemon + WebSocket + relay + provider adapter）、它的 agent lifecycle 状态机、它的 Skills 系统，以及它在 Orca / oh-my-pi / pi-mono 赛道里的差异化定位。"
 slug: "paseo-voice-first-privacy-first-agent-orchestrator"
 band: "review"

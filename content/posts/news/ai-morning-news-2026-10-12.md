@@ -5,7 +5,7 @@ slug: ai-morning-news-2026-10-12
 description: "2026年10月12日 AI 新闻早报，精选过去 24 小时内值得关注的模型、产品、融资与行业动态。"
 draft: false
 categories: ["行业快讯"]
-tags: ["AI", "OpenAI", "Claude", "机器人", "开源项目"]
+tags: ["OpenAI", "Claude", "机器人", "开源"]
 hiddenFromHomePage: true
 ---
 

@@ -6,6 +6,7 @@ date: 2026-05-17
 draft: false
 tags: ["自托管", "Go"]
 categories: ["技术笔记"]
+topics: ["open-source-ai-tools"]
 description: "listmonk 是 Go 编写的开源自托管 Newsletter 与邮件列表平台。拆解单二进制 + PostgreSQL + SMTP 中继的分工、Campaign 状态机与模板、bounce 处理、REST API，并给出部署流程与选型成本对照。"
 slug: listmonk-self-hosted-email-newsletter-platform-guide
 ---

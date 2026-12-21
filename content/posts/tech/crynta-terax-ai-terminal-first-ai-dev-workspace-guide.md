@@ -7,6 +7,7 @@ source_key: "gh:crynta/terax-ai"
 description: "crynta/terax-ai 是终端优先的 AI 原生开发工作台（ADE），基于 Tauri 2 + Rust + React 19 + xterm.js + CodeMirror 6 构建，集成原生 PTY 后端、WebGL 终端渲染、agentic AI 侧栏、多 provider 支持。安装包约 7-8 MB。"
 draft: false
 categories: ["技术笔记"]
+topics: ["ai-agent"]
 tags: ["Tauri", "Rust", "AI Agent", "终端"]
 ---
 

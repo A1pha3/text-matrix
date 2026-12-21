@@ -7,6 +7,7 @@ source_key: "gh:google-ai-edge/gallery-ios"
 description: "Google AI Edge Gallery 是 Google 推出的本地 ML/GenAI 展示与应用平台，支持在浏览器和移动设备上运行 AI 模型。"
 draft: false
 categories: ["技术笔记"]
+topics: ["open-source-ai-tools"]
 tags: ["本地部署", "GenAI", "Kotlin"]
 ---
 

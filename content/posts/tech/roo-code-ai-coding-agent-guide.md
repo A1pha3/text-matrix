@@ -8,7 +8,8 @@ source_key: "gh:RooCodeInc/Roo-Code"
 description: "Roo Code 这款装机量超 200 万的 VS Code 多模式 AI 编程扩展已于 2026 年 5 月 15 日关停。本文梳理它从 Cline 分叉到关停的全过程、五大模式的设计遗产，以及存量用户现在可走的三条路：Zoo Code、Cline、Roomote。"
 draft: false
 categories: ["技术笔记"]
-tags: ["VS Code", "AI Agent", "编程助手", "MCP", "ZooCode", "Roomote"]
+topics: ["coding-agent"]
+tags: ["VS Code", "AI Agent", "编程助手", "MCP"]
 hiddenFromHomePage: false
 ---
 

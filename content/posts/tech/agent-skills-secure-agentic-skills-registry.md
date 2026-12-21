@@ -5,8 +5,10 @@ slug: agent-skills-secure-agentic-skills-registry
 github_repo: "tech-leads-club/agent-skills"
 source_key: "gh:tech-leads-club/agent-skills"
 categories: ["技术笔记"]
+topics: ["coding-agent"]
 description: "Snyk 2026 年报告扫描 3,984 个技能：13.4% 含 critical 级安全问题。Agent Skills 用五层发布审查加 CLI 纵深防御把安全审查前置到发布流程。"
 tags: ["AI Agent", "安全", "Claude Code", "Cursor"]
+relatedPosts: ["/posts/tech/agent-skills-secure-validated-skill-registry/"]
 ---
 
 # Agent Skills：安全验证的 AI 编码智能体技能注册表

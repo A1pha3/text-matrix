@@ -8,7 +8,8 @@ source_key: "gh:erikjuhani/basalt"
 description: "从源码与官方文档拆解 erikjuhani/basalt：三个 crate 的分工与双许可证、Elm 单向数据流在 ratatui 上的落地、全量解析与有意收缩的渲染子集，以及一个更容易被忽略的问题——README 跟随 main，而 cargo install 装到的是 0.12.7，两者的能力清单并不重合。"
 draft: false
 categories: ["技术笔记"]
-tags: ["Rust", "TUI", "Obsidian", "Markdown", "终端", "ratatui"]
+topics: ["open-source-ai-tools"]
+tags: ["Rust", "TUI", "Obsidian", "Markdown", "终端"]
 hiddenFromHomePage: true
 ---
 

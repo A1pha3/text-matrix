@@ -5,10 +5,12 @@ lastmod: 2026-09-30T12:00:00+08:00
 draft: false
 tags: ["Claude", "Anthropic", "教程"]
 categories: ["技术笔记"]
+topics: ["open-source-ai-tools"]
 slug: "claude-cookbooks-anthropic-official-recipes-guide"
 github_repo: "anthropics/claude-cookbooks"
 source_key: "gh:anthropics/claude-cookbooks"
 description: "Claude Cookbooks 是 Anthropic 官方维护的 Claude 应用食谱库，53.1k 星、641 次提交，覆盖基础能力、工具调用、多模态、Agent SDK、成本优化等领域的实战代码，帮助开发者快速掌握 Claude API 集成。"
+relatedPosts: ["/posts/tech/ai-application-technology-learning-path-guide/"]
 ---
 
 # Claude Cookbooks：Anthropic 官方 Claude 应用食谱库

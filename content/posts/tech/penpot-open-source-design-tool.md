@@ -8,7 +8,9 @@ source_key: "gh:penpot/penpot"
 description: "Penpot 是西班牙公司 Kaleidos 开源的设计协作平台，以 SVG/CSS/HTML/JSON 开放标准为核心，前后端均以 Clojure 构建，渲染热点交给 Rust。本文梳理其架构、实时协作机制、2.0 到 2.18 的特性演进与自托管实践。"
 draft: false
 categories: ["技术笔记"]
+topics: ["open-source-ai-tools"]
 tags: ["设计工具", "开源", "设计系统"]
+relatedPosts: ["/posts/tech/penpot-penpot-open-source-design-platform-guide/"]
 ---
 
 多数「Figma 开源替代品」的介绍把 Penpot 讲成一个价格故事：免费、开源、可自托管。这些都属实，但不是它的技术个性。Penpot 真正的不同在于两点：设计资产从头到尾活在开放标准（SVG/CSS/HTML/JSON）里，不依赖私有文件格式；整个平台用 Clojure 写成，前后端共享同一套代码与数据结构，性能热点则交给 Rust 编写的渲染引擎。

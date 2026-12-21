@@ -8,6 +8,7 @@ source_key: "gh:EveryInc/compound-engineering-plugin"
 description: "Every 的 Compound Engineering 插件四个月从 v3.9 走到 v3.30：51 个自定义 Agent 整体退役、核心环路从 5 步变 6 步、安装进入原生插件时代。本文以 2026-05-30 发文时点和 10-04 核查读数双时点拆解它的复利机制。"
 draft: false
 categories: ["技术笔记"]
+topics: ["coding-agent"]
 tags: ["AI Agent", "Claude Code", "Cursor", "Codex", "工作流"]
 ---
 

@@ -8,7 +8,8 @@ source_key: "gh:garrytan/gbrain"
 description: "GBrain（garrytan/gbrain）不是又一个 Agent 框架，而是给现有 agent 补上记忆层：显式事实带出处、可更正可撤回、跨 agent 共享，靠 PGLite/Postgres + 混合检索 + 夜间富化循环运转。本文拆解其架构、协议与成本，并给出采用建议。"
 draft: false
 categories: ["技术笔记"]
-tags: ["AI Agent", "记忆系统", "MCP", "开源", "Garry Tan"]
+topics: ["ai-agent"]
+tags: ["AI Agent", "记忆系统", "MCP", "开源"]
 ---
 
 Y Combinator 总裁兼 CEO Garry Tan 开源的 [garrytan/gbrain](https://github.com/garrytan/gbrain)，名字容易被误读成又一个 Agent 框架。它解决的是另一件事：**让已经在用的 AI agent 拥有一个自己掌控、能积累、能查询的记忆层**。Garry Tan 用它做自己 OpenClaw 和 Hermes 部署的生产记忆库，README 自述规模已到 155,795 页、24,589 个联系人、5,340 家公司，由 66 个 cron 任务自动维护。

@@ -5,7 +5,7 @@ slug: ai-morning-news-2026-10-03
 description: "2026年10月3日 AI 新闻早报，汇总过去 24 小时内 arXiv 投稿新规、Anthropic 1 亿美元工程师培训计划、openJiuwen X-Router、丘成桐论文致谢 GPT 与 Claude、AstaBrief 开源等关键动态。"
 draft: false
 categories: ["行业快讯"]
-tags: ["AI", "arXiv", "Anthropic", "开源模型"]
+tags: ["arxiv", "Anthropic", "开源模型"]
 hiddenFromHomePage: true
 ---
 

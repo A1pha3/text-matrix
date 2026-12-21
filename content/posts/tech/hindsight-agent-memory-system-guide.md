@@ -7,6 +7,7 @@ source_key: "gh:vectorize-io/hindsight"
 description: "Hindsight 是 Vectorize 开源的 Agent 记忆系统（v0.10.2，45k stars，MIT），在 LongMemEval 基准上达到 SOTA。本文拆解它的四类记忆存储（World/Experience/Observation/Mental Model）、Retain/Recall/Reflect 三个操作与内部四条主线、五种部署方式，以及 LongMemEval 分数能说明和不能说明的问题。"
 draft: false
 categories: ["技术笔记"]
+topics: ["ai-agent"]
 tags: ["AI Agent", "记忆系统", "RAG", "PostgreSQL"]
 ---
 

@@ -8,7 +8,8 @@ source_key: "gh:openai/codex"
 description: "对着 openai/codex 仓库与官方文档逐条核查后的项目解读：四种产品形态、脚本化安装与三条认证路径、approval 与 sandbox 双轴安全模型、50 余个 slash 命令、codex exec 自动化要点（--full-auto 已废弃），以及从 155 个 workspace 成员看模块划分。"
 draft: false
 categories: ["技术笔记"]
-tags: ["OpenAI", "Codex", "AI 编程", "智能体", "终端工具"]
+topics: ["coding-agent"]
+tags: ["OpenAI", "Codex", "AI 编程", "AI Agent", "终端工具"]
 ---
 
 # OpenAI Codex 拆解：终端编程智能体的能力、配置与安全边界

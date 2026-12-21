@@ -8,7 +8,8 @@ source_key: "gh:waylandzhang/ai-quant-book"
 description: "导读 waylandzhang/ai-quant-book：8 个 Agent 角色、22 课课程地图与学习路径，从 Regime Detection 到 Risk Agent、Execution Agent 的适用范围，以及从模块化单体到分布式的落地路径。"
 draft: false
 categories: ["技术笔记"]
-tags: ["量化交易", "多智能体", "AI Agent", "量化", "Python"]
+topics: ["ai-agent"]
+tags: ["量化交易", "Multi-Agent", "AI Agent", "量化", "Python"]
 ---
 
 量化交易的坑，往往不在策略本身。回测跑出来的漂亮曲线，一到实盘就被滑点、跳空、风控缺位撕得粉碎。大部分教程教你怎么"玩"量化，[waylandzhang/ai-quant-book](https://github.com/waylandzhang/ai-quant-book) 想教你怎么"做"量化——用多智能体架构搭一套能扛住生产环境的交易系统。

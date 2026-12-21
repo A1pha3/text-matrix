@@ -7,6 +7,7 @@ github_repo: "saadeghi/daisyui"
 source_key: "gh:saadeghi/daisyui"
 tags: ["Tailwind CSS", "组件库", "设计系统", "前端", "Svelte"]
 categories: ["技术笔记"]
+topics: ["open-source-ai-tools"]
 description: "梳理 daisyUI 5 这款 Tailwind 生态的纯 CSS 组件库——4.2 万 stars、68 个组件、35 套 OKLCH 主题、零依赖、与任意前端框架无关的设计取舍。"
 ---
 

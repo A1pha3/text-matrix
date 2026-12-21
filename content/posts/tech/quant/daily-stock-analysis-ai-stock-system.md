@@ -7,8 +7,10 @@ source_key: "gh:ZhuLinsen/daily_stock_analysis"
 aliases:
   - /posts/tech/daily-stock-analysis-ai-quantitative-investment/
 categories: ["技术笔记"]
+topics: ["open-source-ai-tools"]
 tags: ["量化投资", "Python", "GitHub Actions"]
 description: "详解 daily_stock_analysis：一个基于 AI 大模型的 A股/港股/美股智能分析系统，支持多渠道推送、内置交易策略、零成本 GitHub Actions 运行。"
+relatedPosts: ["/posts/tech/daily-stock-analysis-llm-stock-trading-guide/"]
 ---
 
 > **目标读者**：想了解如何用 AI 构建量化投资系统的开发者、个人投资者

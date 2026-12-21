@@ -4,7 +4,8 @@ description: "Cloudflare OS 是 Cloudflare 内部日常使用后开源的 AI 生
 date: 2026-10-06T03:25:00+08:00
 draft: false
 categories: ["技术笔记"]
-tags: ["Cloudflare OS", "Cloudflare Workers", "AI Agent", "能力安全", "架构"]
+topics: ["ai-agent"]
+tags: ["Cloudflare OS", "Cloudflare Workers", "AI Agent", "架构"]
 github_repo: "cloudflare/cloudflare-os"
 source_key: "gh:cloudflare/cloudflare-os"
 slug : cloudflare-os-gadget-capability-security

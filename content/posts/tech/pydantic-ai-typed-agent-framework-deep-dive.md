@@ -7,7 +7,8 @@ date: 2026-09-03T10:45:00+08:00
 lastmod: 2026-09-18T23:43:00+08:00
 draft: false
 categories: ["技术笔记"]
-tags: ["Pydantic AI", "AI Agent", "类型安全", "LLM 框架", "Python"]
+topics: ["ai-agent"]
+tags: ["Pydantic AI", "AI Agent", "Python"]
 description: "Pydantic AI 是 Pydantic 团队推出的类型安全 Agent 框架：用 Pydantic Model 定义输出、用函数签名定义工具、用 Capability 组装一切，同一个 Agent 能跑在终端、语音通话和 Temporal 工作流里。本文从源码拆解它的三大抽象与工程取舍。"
 ---
 

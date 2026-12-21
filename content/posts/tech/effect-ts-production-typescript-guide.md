@@ -8,7 +8,8 @@ source_key: "gh:Effect-TS/effect"
 description: "Effect 是构建生产级 TypeScript 应用的函数式库，用一套统一的类型系统解决错误处理、依赖注入、结构化并发、调度、可观测性与 Schema 校验。本文拆解其核心机制、包生态与采用边界。"
 draft: false
 categories: ["技术笔记"]
-tags: ["TypeScript", "Effect", "函数式编程", "错误处理", "开源"]
+topics: ["open-source-ai-tools"]
+tags: ["TypeScript", "开源"]
 ---
 
 # Effect：把 TypeScript 从「能跑」带到「能交付」的类型安全运行时

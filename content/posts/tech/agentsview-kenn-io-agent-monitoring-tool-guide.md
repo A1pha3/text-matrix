@@ -7,6 +7,7 @@ source_key: "gh:kenn-io/agentsview"
 description: "kenn-io/agentsview 是 Go 写的本地优先 Agent 监控工具，自动索引各编程 Agent 会话到 SQLite，提供 Web UI 与 CLI 成本统计。"
 draft: false
 categories: ["技术笔记"]
+topics: ["ai-agent"]
 tags: ["AI Agent", "Go", "Svelte", "SQLite", "本地优先"]
 ---
 

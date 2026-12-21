@@ -7,6 +7,7 @@ source_key: "gh:miuuyy/codex-chatgpt-web"
 description: "codex-chatgpt-web 是一个非官方桥接工具，让 Codex 原生调用 ChatGPT 网页版模型（含 Pro），走网页版独立用量、不耗 Codex 配额，支持上下文、流式、图片与 MCP 全工具模式。本文拆解其三种模式边界、Full harness 链路与安全模型。"
 draft: false
 categories: ["技术笔记"]
+topics: ["coding-agent"]
 tags: ["Codex", "ChatGPT", "浏览器自动化", "MCP"]
 ---
 

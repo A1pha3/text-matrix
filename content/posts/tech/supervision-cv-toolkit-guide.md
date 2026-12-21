@@ -8,7 +8,9 @@ source_key: "gh:roboflow/supervision"
 description: "Supervision 是 Roboflow 推出的模块化计算机视觉 Python 工具库，用统一的 sv.Detections 承接十几家模型的推理输出，覆盖标注、区域计数、目标追踪、大图切片推理和数据集格式互转。本文基于 0.30.6（2026 年 9 月）核查其 API 与版本演进。"
 draft: false
 categories: ["技术笔记"]
-tags: ["计算机视觉", "Python", "开源工具"]
+topics: ["open-source-ai-tools"]
+tags: ["计算机视觉", "Python", "开源"]
+relatedPosts: ["/posts/tech/supervision-computer-vision-toolbox/"]
 ---
 
 # Supervision：把「模型输出之后」的脏活收敛进一个 sv.Detections

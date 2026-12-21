@@ -2,8 +2,9 @@
 title: "LLM-as-a-Verifier：当打分从离散分类升级成概率分布，agent 验证发生了什么"
 date: 2026-08-27T11:42:00+08:00
 draft: false
-tags: ["LLM-as-a-Judge", "Logprob", "Bradley-Terry", "Probabilistic Pivot Tournament", "Test-Time Scaling", "Agent Verification", "Stanford"]
+tags: ["LLM-as-a-Judge", "Bradley-Terry", "Test-Time Scaling", "Stanford"]
 categories: ["技术笔记"]
+topics: ["open-source-ai-tools"]
 description: "Stanford 系（Kwok / Li / Atreya / Liu / Jiang / Finn / Pavone / Stoica / Mirhoseini，2026-07-07 arXiv 2607.05391）的 LLM-as-a-Verifier 框架：把 LLM 打分从「给一个离散标签」改成「读打分 token 的 logprob 期望」，再用 O(Nk) 的概率化 pivot tournament 选最优轨迹——Terminal-Bench 86.5% / SWE-Bench Verified 78.2% / RoboRewardBench 87.4% / MedAgentBench 73.3%，且不需要额外训练。"
 slug: llm-as-a-verifier-framework
 github_repo: "llm-as-a-verifier/llm-as-a-verifier"

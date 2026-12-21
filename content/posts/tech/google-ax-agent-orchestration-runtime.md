@@ -7,7 +7,8 @@ source_key: "gh:google/ax"
 description: "Google 开源的 agentic 编排运行时 ax（约 1.52 万 Stars，Go，Apache-2.0），用 Task/Workspace/Model/Gateway 四个声明式原语在 Kubernetes 集群上运行沙箱化智能体任务；v0.4.0 起以 Postgres 持久化状态与分布式锁，提供 suspend/resume 检查点与 ax ssh 观测能力。本文基于 2026-12-11 的一手资料拆解其架构、概念模型与上手路径。"
 draft: false
 categories: ["技术笔记"]
-tags: ["Google", "智能体", "Kubernetes", "Go", "开源", "编排"]
+topics: ["ai-agent"]
+tags: ["Google", "AI Agent", "Kubernetes", "Go", "开源"]
 ---
 
 # google/ax：把自治智能体当成一种工作负载来编排

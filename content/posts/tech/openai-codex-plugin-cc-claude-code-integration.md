@@ -4,7 +4,8 @@ date: 2026-07-17T02:57:12+08:00
 lastmod: 2026-09-20T00:00:00+08:00
 draft: false
 categories: ["技术笔记"]
-tags: ["OpenAI Codex", "Claude Code", "Plugin", "Code Review", "AI Agent", "Codex app server", "Anthropic"]
+topics: ["coding-agent"]
+tags: ["OpenAI Codex", "Claude Code", "Plugin", "Code Review", "AI Agent"]
 description: "codex-plugin-cc 把本机的 Codex 接进 Claude Code，v1.0.6 有 8 个 slash command。按源码核读拆开三件事：只读的 review 如何在 inline-diff 与自取证据之间切换、rescue 为什么会带上 workspace-write 写权限、/codex:transfer 的方向其实是 Claude Code 交给 Codex。再加上后台任务状态机与 Stop 钩子里那道会拦停 Claude 的 review gate。"
 slug: "openai-codex-plugin-cc-claude-code-integration"
 github_repo: "openai/codex-plugin-cc"

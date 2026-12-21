@@ -7,7 +7,8 @@ source_key: "gh:ruffle-rs/ruffle"
 description: "Ruffle 是一个用 Rust 编写的 Adobe Flash Player 模拟器，2026 年 12 月已有 1.9 万 Star、1217 Fork，支持桌面端与基于 WebAssembly 的网页端。本文拆解它的多渲染后端架构、AVM2 字节码验证与优化流水线、SWF 解析器设计，以及七个年头仍未完工这一事实对采用决策的实际含义。"
 draft: false
 categories: ["技术笔记"]
-tags: ["Rust", "Flash", "模拟器", "WebAssembly", "逆向工程"]
+topics: ["open-source-ai-tools"]
+tags: ["Rust", "模拟器", "逆向工程"]
 ---
 
 ## 先给判断

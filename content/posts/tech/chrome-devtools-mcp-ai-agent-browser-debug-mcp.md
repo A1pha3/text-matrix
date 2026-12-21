@@ -7,7 +7,9 @@ source_key: "gh:ChromeDevTools/chrome-devtools-mcp"
 description: "chrome-devtools-mcp 是 Chrome DevTools 团队官方出的 MCP server 与 CLI，把 Performance、Network、Memory、PWA 等真实 DevTools 能力暴露给 Claude/Cursor/Copilot 等 Coding Agent。本文拆解 58 个工具（11 组，部分分组需开参数）、性能 trace 流程、一个修性能问题的任务流案例，以及它与 Playwright MCP 的选型取舍。"
 draft: false
 categories: ["技术笔记"]
+topics: ["coding-agent"]
 tags: ["MCP", "Chrome DevTools", "AI Agent"]
+relatedPosts: ["/posts/tech/chrome-devtools-mcp-ai-coding-agents-guide/"]
 ---
 
 # chrome-devtools-mcp：把 Chrome DevTools 完整能力切给 Coding Agent

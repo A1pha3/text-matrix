@@ -2,7 +2,8 @@
 title: "别再堆 agent 了：Google 这篇论文算清楚了多智能体系统的代价"
 date: 2026-09-12T21:46:57+08:00
 categories: ["技术笔记"]
-tags: ["arxiv", "agent", "multi-agent", "scaling", "llm", "google-research"]
+topics: ["ai-agent"]
+tags: ["arxiv", "AI Agent", "Multi-Agent", "scaling", "LLM"]
 github_repo: "ybkim95/agent-scaling"
 source_key: "gh:ybkim95/agent-scaling"
 description: "Google Research 联合 MIT 用 260 组对照实验拆解多智能体系统的代价。结论是：MAS 不是越多越好，而是要在「能力上限」「工具税」「错误放大」三条边界里找位置。本文是 arXiv 2512.08296 的中文翻译反写，带第一性原理点评。"

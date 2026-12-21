@@ -8,7 +8,8 @@ source_key: "gh:Comfy-Org/ComfyUI"
 description: "ComfyUI 是一个基于节点图界面的 AI 内容创作引擎，支持图像、视频、3D、音频等多种模态的模型编排。本文解析其节点图架构设计、模型支持范围与本地运行能力。"
 draft: false
 categories: ["技术笔记"]
-tags: ["ComfyUI", "AI图像生成", "节点图", "扩散模型", "开源"]
+topics: ["open-source-ai-tools"]
+tags: ["ComfyUI", "扩散模型", "开源"]
 ---
 
 ## 先看结论

@@ -6,6 +6,7 @@ description: "深度拆解 Claude Code 在大型代码库中的导航机制、Ha
 summary: "在数百万行代码的单体仓库、数十年历史的遗留系统中，Claude Code 的表现更多取决于代码库结构设计和 Harness 配置，而非模型本身。本文拆解导航机制（为什么不用 RAG）、七层 Harness 扩展体系、三种生产验证过的配置模式，以及从试点到全公司推广的组织策略。"
 draft: false
 categories: ["技术笔记"]
+topics: ["coding-agent"]
 tags: ["Claude Code", "AI Agent", "Harness", "上下文工程"]
 ---
 

@@ -5,7 +5,7 @@ slug: ai-morning-news-2026-08-21
 description: "2026年8月21日AI新闻早报，精选过去24小时内DeepSeek Harness多模态更新、宇树上市、Kimi K3自主科研逼近Opus 5、Stripe收购OpenRouter等关键动态。"
 draft: false
 categories: ["行业快讯"]
-tags: ["DeepSeek", "Agent", "人形机器人", "开源模型"]
+tags: ["DeepSeek", "AI Agent", "人形机器人", "开源模型"]
 hiddenFromHomePage: true
 ---
 

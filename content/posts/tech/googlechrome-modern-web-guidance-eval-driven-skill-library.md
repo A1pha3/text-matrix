@@ -5,7 +5,8 @@ slug: "googlechrome-modern-web-guidance-eval-driven-skill-library"
 description: "Modern Web Guidance 是 Chrome、Edge、Firefox 与 MDN 团队共同维护的 Web 平台技能库，覆盖 262 个现代 Web 特性，用 Playwright grader 做闭环校准并自动淘汰模型已掌握的内容。本文拆解它的评测管线、uplift 指标口径、gd dev 五步流水线和 token 效率取舍。"
 draft: false
 categories: ["技术笔记"]
-tags: ["Web 平台", "AI Agent", "评测体系", "Chrome", "性能优化"]
+topics: ["ai-agent"]
+tags: ["Web 平台", "AI Agent", "性能优化"]
 github_repo: "GoogleChrome/modern-web-guidance-src"
 source_key: "gh:GoogleChrome/modern-web-guidance-src"
 ---

@@ -7,6 +7,7 @@ source_key: "gh:microsoft/presidio"
 description: "Presidio 把 PII 识别 + 编辑 + 反向识别做成可插拔框架，5 个模块（Analyzer / Anonymizer / Image Redactor / Structured / CLI）覆盖文本、图像、DICOM 与结构化数据。它不只是脱敏工具，是企业 AI 数据处理流水线的合规基础设施。本文拆开双层架构、103 个内置 recognizer、8+2 个 operator、DICOM 医学影像脱敏、与 LLM 协作时替身回路的真实工程约束，并给出 4 类团队的采用顺序。"
 draft: false
 categories: ["技术笔记"]
+topics: ["open-source-ai-tools"]
 tags: ["Microsoft", "Hugging Face"]
 hiddenFromHomePage: false
 ---

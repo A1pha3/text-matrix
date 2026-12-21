@@ -3,8 +3,9 @@ title: "CrewAI：Crews × Flows 双层抽象把 Multi-Agent 从「能跑」推�
 slug: crewai-crews-flows-multi-agent-orchestration
 date: 2026-09-02T19:10:00+08:00
 draft: true
-tags: ["CrewAI", "Multi-Agent", "Crews", "Flows", "Python", "Pydantic", "A2A", "MCP", "Open Source", "Agent Orchestration"]
+tags: ["CrewAI", "Multi-Agent", "Python", "Pydantic", "MCP"]
 categories: ["技术笔记"]
+topics: ["coding-agent"]
 description: "深度解读 github.com/crewAIInc/crewAI：10 万认证开发者的 Multi-Agent 编排框架，靠 Crews（自治协作）+ Flows（事件驱动）把 Agent 从 demo 推到生产。四层抽象 LLM/Agent/Crew/Flow，Python ≥ 3.10 < 3.14，Flow 引擎三模块拆分，execution_uuid contextvars 透传，SQLite 可插拔持久化，7 个构造期校验器。"
 github_repo: crewAIInc/crewAI
 source_key: gh:crewAIInc/crewAI

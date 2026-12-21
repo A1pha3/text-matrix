@@ -8,6 +8,7 @@ source_key: "gh:mksglu/context-mode"
 description: "25.4k Stars 的 Context Mode 用沙箱执行把 315KB 工具输出压到 5.4KB（节省 98%），用 SQLite FTS5 知识库在对话压缩后恢复工作状态，并通过钩子在 17 个平台强制路由。累计安装量 64 万+。"
 draft: false
 categories: ["技术笔记"]
+topics: ["coding-agent"]
 tags: ["MCP", "Claude Code", "AI Agent", "知识库"]
 ---
 

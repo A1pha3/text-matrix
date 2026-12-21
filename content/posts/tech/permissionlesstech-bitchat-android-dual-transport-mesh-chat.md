@@ -7,7 +7,8 @@ source_key: "gh:permissionlesstech/bitchat-android"
 description: "bitchat-android 是 permissionlesstech/bitchat 的 Android 客户端，采用蓝牙 LE Mesh 和 Nostr 双传输架构实现去中心化 P2P 聊天。无需账号、无需手机号、无中心服务器，支持端到端加密、多跳中继和地理位置频道。"
 draft: false
 categories: ["技术笔记"]
-tags: ["Android", "去中心化", "Bluetooth Mesh", "Nostr", "端到端加密"]
+topics: ["open-source-ai-tools"]
+tags: ["Android", "去中心化", "Nostr", "端到端加密"]
 ---
 
 ## 核心判断

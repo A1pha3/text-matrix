@@ -8,7 +8,9 @@ source_key: "gh:odoo/odoo"
 description: "Odoo 把 CRM、销售、库存、财务、制造等业务应用做在同一套数据模型上，按需拼装成完整 ERP。本文基于 2026-10 的仓库读数与官方文档，拆解它的模块化架构、社区版与企业版的真实边界、版本维护策略，并沿一张销售订单走一遍跨模块流转，帮助评估中的团队做出采用判断。"
 draft: false
 categories: ["技术笔记"]
+topics: ["open-source-ai-tools"]
 tags: ["Python", "ERP", "开源"]
+relatedPosts: ["/posts/tech/odoo-open-source-erp-crm-business-management/"]
 ---
 
 评估开源 ERP 的团队，大多在两件事上纠结：功能够不够用，以及用久了会不会被厂商锁死。Odoo 对第二个问题的回答比较直接——核心框架以 LGPL-3.0 发布在 GitHub 上，任何人可以自托管、修改、二次分发；对第一个问题，它的答案是另一个形态：不是把 ERP 当成一个整体产品，而是把 CRM、销售、采购、库存、制造、财务、人力资源各自做成独立应用，装在同一个数据底座上，需要哪个装哪个。

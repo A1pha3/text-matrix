@@ -7,6 +7,7 @@ source_key: "gh:nexu-io/open-design"
 description: "Open Design 是一个本地优先的开源设计系统，可作为 Claude Design 的开源替代方案。它支持将现有代码助手（Claude Code、Codex、Cursor Agent 等）作为设计引擎，内置 19 个 Skills 和 71 套品牌级设计系统。"
 draft: false
 categories: ["技术笔记"]
+topics: ["coding-agent"]
 tags: ["Claude Code", "Design System", "Local-First", "开源"]
 ---
 

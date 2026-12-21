@@ -7,6 +7,7 @@ source_key: "gh:altic-dev/FluidVoice"
 description: "FluidVoice 是 altic-dev 开源的 macOS 15+ 离线听写应用，集成 Nemotron / Parakeet / Cohere / Apple Speech / Whisper 等 8 个 ASR 后端，搭配命令模式、书写模式与本地 Fluid Intelligence 润色层。本文梳理它的快速上手、模型选择路径与适用边界。"
 draft: false
 categories: ["技术笔记"]
+topics: ["open-source-ai-tools"]
 tags: ["macOS", "Swift", "Parakeet", "Whisper"]
 ---
 

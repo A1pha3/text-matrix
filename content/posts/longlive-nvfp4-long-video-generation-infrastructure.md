@@ -3,9 +3,11 @@ title: "LongLive 2.0：NVlabs 长视频生成基础设施，45.7 FPS 实时推�
 date: "2026-05-24T10:00:00+08:00"
 slug: "longlive-nvfp4-long-video-generation-infrastructure"
 description: "LongLive 2.0 是 NVlabs 开源的长视频生成基础设施，支持 NVFP4（W4A4）量化推理、序列并行训练和异步解码，在消费级 GPU 上实现 45.7 FPS 实时生成长视频，已被 ICLR 2026 接收。"
-draft: false
+draft: true
 categories: ["技术笔记"]
+topics: ["open-source-ai-tools"]
 tags: ["Python", "深度学习", "视频生成", "NVIDIA", "量化"]
+recommend: false
 ---
 
 🦞 每日10:00自动更新

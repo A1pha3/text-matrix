@@ -3,6 +3,7 @@ title: "Outlines：在生成时就把 LLM 输出锁进结构里，而不是事�
 date: 2026-07-23T02:55:00+08:00
 draft: false
 categories: ["技术笔记"]
+topics: ["open-source-ai-tools"]
 tags: ["LLM", "结构化输出", "Pydantic"]
 description: "Outlines 是一个 LLM 结构化生成库，在 token 生成阶段直接约束输出，保证 JSON、类型或语法永远合法。它开创的生成时掩码方法，是 XGrammar、llguidance 等结构化引擎承接的第一代方案。"
 github_repo: "dottxt-ai/outlines"

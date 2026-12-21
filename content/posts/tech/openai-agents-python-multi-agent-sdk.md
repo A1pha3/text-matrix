@@ -8,7 +8,8 @@ source_key: "gh:openai/openai-agents-python"
 description: "OpenAI 官方推出的轻量多智能体 SDK（截至 2026-09 已超 2.9 万 Star）。用少量原语——Agent、Tools、Handoffs、Guardrails、Sessions、Tracing——把多个 LLM 调用组织成可交接、可校验、可观测的工作流。Python 3.10+，内置 OpenAI Responses 与 Chat Completions 支持，其他模型经 any-llm 或 LiteLLM 适配器接入。"
 draft: false
 categories: ["技术笔记"]
-tags: ["OpenAI", "多智能体", "AI Agent", "Python", "工作流", "MCP"]
+topics: ["ai-agent"]
+tags: ["OpenAI", "Multi-Agent", "AI Agent", "Python", "工作流"]
 ---
 
 # OpenAI Agents SDK：官方多智能体工作流框架

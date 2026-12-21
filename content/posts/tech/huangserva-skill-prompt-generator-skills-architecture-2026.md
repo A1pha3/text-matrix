@@ -9,7 +9,8 @@ source_key: "gh:huangserva/skill-prompt-generator"
 aliases: ["/posts/skill-prompt-generator-12-skills-architecture-2026/", "/posts/video/skill-prompt-generator-skills-architecture-reverse-write-2026/"]
 author: text-matrix
 categories: ["技术笔记"]
-tags: ["Skills 系统", "Claude Code", "Codex CLI", "SQLite", "提示词工程", "AI Agent", "YAML"]
+topics: ["coding-agent"]
+tags: ["Skills 系统", "Claude Code", "Codex CLI", "SQLite", "Prompt Engineering"]
 description: "huangserva/skill-prompt-generator 用 12 个技能目录、1,246 个元素的 SQLite 库和八个 Python 引擎模块拼出一套提示词生成系统。本文把说明文档里的每个数字回到库与代码上重算一遍：跨域可用的 995 个元素实际可达 286 个，默认拼接模式会丢掉 53.8% 的元素已经写好的模板，而 YAML 推导出的眼型在查询层注定取空。"
 keywords: ["提示词生成", "技能架构", "元素库", "跨域查询", "声明式规则", "数据漂移", "SQLite 外键"]
 ---

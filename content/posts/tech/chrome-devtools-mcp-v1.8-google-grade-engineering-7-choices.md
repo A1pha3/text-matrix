@@ -7,8 +7,10 @@ date: 2026-09-01T18:20:00+08:00
 lastmod: 2026-09-30T00:00:00+08:00
 draft: false
 categories: ["技术笔记"]
-tags: ["MCP", "Chrome DevTools", "AI Agent", "浏览器自动化", "性能分析", "内存泄漏"]
+topics: ["ai-agent"]
+tags: ["MCP", "Chrome DevTools", "AI Agent", "浏览器自动化", "性能分析"]
 description: "chrome-devtools-mcp 是 Chrome DevTools 团队官方出的 MCP 服务器（52.8k stars），把真实 DevTools 能力以 59 个工具切给 AI 编程助手。本文以 v1.10.1 为准，拆解它把浏览器自动化做成 Google 级工程的 7 个设计选择与 7 个内置 skill。"
+relatedPosts: ["/posts/tech/chrome-devtools-mcp-ai-coding-agents-guide/"]
 ---
 
 # chrome-devtools-mcp：Chrome 团队把「浏览器自动化」做成 Google 级工程的 7 个选择

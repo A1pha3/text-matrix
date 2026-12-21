@@ -7,7 +7,9 @@ source_key: "gh:coreyhaines31/marketingskills"
 description: "Marketing Skills 收录了 40+ 营销技能，是一个 AI Agent 营销助手，提供转化优化、SEO、内容创作等多种营销功能。"
 draft: false
 categories: ["技术笔记"]
+topics: ["ai-agent"]
 tags: ["SEO", "内容创作", "AI Agent"]
+relatedPosts: ["/posts/tech/coreyhaines31-marketingskills-marketing-skill-library/"]
 ---
 
 # Marketing Skills：21.8K Stars AI Agent 营销技能库

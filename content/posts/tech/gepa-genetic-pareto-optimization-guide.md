@@ -8,7 +8,8 @@ source_key: "gh:gepa-ai/gepa"
 description: "GEPA（Genetic-Pareto）用 LLM 阅读执行轨迹来诊断失败原因，替代 RL 的标量奖励：rollout 预算最多省 35 倍，Databricks 用开源模型加 GEPA 以 1/90 成本击败 Claude Opus 4.1。本文拆解其引擎循环、适配器契约与生产案例，并给出采用顺序。"
 draft: false
 categories: ["技术笔记"]
-tags: ["提示词工程", "机器学习"]
+topics: ["open-source-ai-tools"]
+tags: ["Prompt Engineering", "机器学习"]
 ---
 
 # GEPA：把「为什么失败」喂回优化循环的反射式进化框架

@@ -6,7 +6,8 @@ source_key: "gh:elebumm/RedditVideoMakerBot"
 date: "2026-04-08T16:20:00+08:00"
 lastmod: 2026-04-08T16:20:00+08:00
 categories: ["技术笔记"]
-tags: ["Python", "Reddit", "视频生成", "Playwright", "自动化", "TTS"]
+topics: ["open-source-ai-tools"]
+tags: ["Python", "Reddit", "视频生成", "Playwright", "自动化"]
 description: "RedditVideoMakerBot 是一个开源的 Reddit 视频生成工具，仅需一条命令即可将 Reddit 帖子自动转换为带语音和背景音乐的视频。技术栈包括 Python 3.10、Playwright 浏览器自动化、Reddit API 等。"
 draft: false
 ---

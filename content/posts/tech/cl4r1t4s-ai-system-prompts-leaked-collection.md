@@ -8,7 +8,8 @@ source_key: "gh:elder-plinius/CL4R1T4S"
 description: "CL4R1T4S 是 elder-plinius 维护的系统提示词档案库，收录 26 个 AI 产品与编码工具目录，5 万+ stars。本文从仓库证据出发，说明它的价值、一个完整的分析案例，以及使用时必须守住的四条边界。"
 draft: false
 categories: ["技术笔记"]
-tags: ["LLM", "提示词工程", "AI 安全", "开源项目"]
+topics: ["open-source-ai-tools"]
+tags: ["LLM", "Prompt Engineering", "AI 安全", "开源"]
 ---
 
 市面上谈"系统提示词"的内容，大多是转述与截图：某家 AI 被挖出了什么指令，配一段戏剧化的引文，看完就散了。[CL4R1T4S](https://github.com/elder-plinius/CL4R1T4S) 做的事不太一样——它把这些一手的提示词文本按产品归档、带版本标记地沉淀下来，让"系统提示词"从传闻变成可以 diff、可以归档、可以交叉验证的研究材料。截至 2026 年 10 月 2 日，这个仓库有 50,841 stars、10,419 forks，是同类项目中规模最大的一个。

@@ -7,6 +7,7 @@ source_key: "gh:anomalyco/opencode"
 description: "OpenCode 是目前星标数最高的开源 AI 编程助手，用 TypeScript 构建，模型提供商可换，内置 LSP 诊断、TUI 终端界面和客户端/服务器架构。本文从核心设计、架构、安装配置、实战演示到二次开发逐层拆解。"
 draft: false
 categories: ["技术笔记"]
+topics: ["coding-agent"]
 tags: ["Coding Agent", "TypeScript", "LSP", "TUI", "OpenCode"]
 ---
 

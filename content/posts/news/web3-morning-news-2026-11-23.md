@@ -5,7 +5,7 @@ slug: web3-morning-news-2026-11-23
 description: "2026年11月23日 Web3 早报：比特币 60747 美元（+1.07%）、以太坊 1710.72 美元（+1.89%）；Chainflip 协议披露被盗 122.9 BTC，损失从 486 万美元升至 1200 万美元；特朗普今晚举办第二场 memecoin 晚宴，TRUMP 代币较峰值跌 99%；Kalshi 就纽约州关停令面临周一听证；美国参议院推进死亡赌注法案；加密监管与被盗资金洗白仍是本周主线。"
 draft: false
 categories: ["行业快讯"]
-tags: ["Web3", "比特币", "DeFi", "memecoin", "监管"]
+tags: ["Web3", "比特币", "DeFi", "监管"]
 hiddenFromHomePage: true
 ---
 

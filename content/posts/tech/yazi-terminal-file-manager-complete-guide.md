@@ -7,7 +7,8 @@ source_key: "gh:sxyazi/yazi"
 description: "Yazi 把异步 I/O、内置图片预览和 Lua 插件三者结合，让终端文件管理器第一次做到不依赖外部工具就能预览图片。本文拆解它的架构取舍与适用边界。"
 draft: false
 categories: ["技术笔记"]
-tags: ["Rust", "终端", "TUI", "Lua"]
+topics: ["open-source-ai-tools"]
+tags: ["Rust", "终端", "TUI"]
 ---
 
 # Yazi：异步 I/O、内置图片预览与 Lua 插件同处一个终端

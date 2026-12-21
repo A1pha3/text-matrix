@@ -7,7 +7,8 @@ source_key: "gh:spotify/portal-ai-plugins"
 description: "Spotify 官方把 Portal 开发门户接进 Claude Code、Codex 与 Cursor 的插件集：skills 单一来源封装鉴权、搜索与动作调用，shunt 用钩子-脚本-技能三层把大文件读取与代码生成委托给 AiKA 低成本模式，可省 82%-94% token。"
 draft: false
 categories: ["技术笔记"]
-tags: ["AI Agent", "开发门户", "Claude Code", "插件", "Backstage"]
+topics: ["coding-agent"]
+tags: ["AI Agent", "Claude Code", "插件"]
 ---
 
 # Spotify Portal AI Plugins：把开发门户装进编码代理，以及一个省 token 的三层委托机制

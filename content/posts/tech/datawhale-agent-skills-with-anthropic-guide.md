@@ -7,7 +7,8 @@ description: "解读 DeepLearning.AI × Anthropic 的 agent-skills-with-anthropi
 date: "2026-04-10T21:15:00+08:00"
 lastmod: "2026-10-05T00:00:00+08:00"
 categories: ["技术笔记"]
-tags: ["AI Agent", "Skills", "Claude", "MCP", "Datawhale"]
+topics: ["coding-agent"]
+tags: ["AI Agent", "Agent Skills", "Claude", "MCP", "Datawhale"]
 ---
 
 # Agent Skills 的最小可学样本：一门两小时课程和它背后的三个仓库

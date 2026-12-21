@@ -3,8 +3,9 @@ title: "30 篇论文 + 30 个 Jupyter = 深度学习 90% 的家底：拆解 Suts
 slug: pageman-sutskever-30-implementations-deep-learning-reading-list
 date: 2026-08-18T16:55:00+08:00
 draft: false
-tags: ["Sutskever", "Ilya Sutskever", "深度学习", "NumPy", "Jupyter", "RNN", "LSTM", "Transformer", "Attention", "ResNet", "VAE", "GNN", "NTM", "AIXI", "Kolmogorov Complexity", "MDL", "Scaling Laws", "RAG", "AlexNet", "Bahdanau", "Pointer Networks", "GPipe", "论文复刻", "教学实现", "30篇论文清单"]
+tags: ["Sutskever", "深度学习", "Jupyter", "Transformer", "RAG"]
 categories: ["技术笔记"]
+topics: ["ai-agent"]
 description: "深度解读 github.com/pageman/sutskever-30-implementations。一个 Sutskever 当年给 John Carmack 开的「30 篇论文阅读清单」的 NumPy-only 完整 Jupyter notebook 复刻集合：覆盖 1997-2024 年深度学习奠基论文，30/30 100% 完成（2025-12 一口气补完 21 篇），分 7 个主题——Foundational Concepts / Architectures & Mechanisms / Advanced Topics / Theory & Meta-Learning + 4 阶 Learning Path（Beginner / Intermediate / Advanced / Theory & Fundamentals）。每一篇都用纯 NumPy 实现 + 合成数据 + Jupyter 可交互运行，零深度学习框架依赖。本文基于 README 542 行全文 + 30 个 ipynb 文件清单 + Featured Implementations 28 篇深度点评 + Latest Additions（2025-12 一次补 21 篇）+ Quick Reference（按所需时长分三档）整合而成。"
 author: 钳岳
 github_repo: pageman/sutskever-30-implementations

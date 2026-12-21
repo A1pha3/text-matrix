@@ -6,7 +6,8 @@ slug: echo-ai-prediction-future
 description: "基于 UniPat AI 公开博客原文与 Echo Leaderboard 页面的核验分析：Echo 把预测拆成评测、训练、交付三层工程问题，本文拆解其三源数据、对齐 Elo、Train-on-Future 机制，并划清哪些结论现在仍不能下。"
 draft: false
 categories: ["技术笔记"]
-tags: ["Echo", "UniPat AI", "预测市场", "LLM", "benchmark"]
+topics: ["open-source-ai-tools"]
+tags: ["Echo", "预测市场", "LLM", "Benchmark"]
 ---
 
 "AI 能不能预测未来"是一个容易变成口水仗的问题。Echo 值得认真对待的原因，不在于它对这个大问题给出了肯定答案——它没有——而在于它把"预测"这件事拆成了三个可以分别动工的工程问题：怎么测（评测层）、怎么练（训练层）、怎么用（产品层）。官方那句口号 "We make prediction general, evaluable, trainable, and profitable" 里的四个词——通用（General）、可评测（Evaluable）、可训练（Trainable）、可变现（Profitable）——对应的正是这条路径。

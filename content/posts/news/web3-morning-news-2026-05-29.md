@@ -5,7 +5,7 @@ slug: web3-morning-news-2026-05-29
 description: "2026年5月29日 Web3 早报，汇总过去 24 小时内主流币价格、机构布局与链上动态。"
 draft: false
 categories: ["行业快讯"]
-tags: ["Web3", "BTC", "ETH", "IPO", "DeFi", "稳定币"]
+tags: ["Web3", "BTC", "ETH", "IPO", "DeFi"]
 hiddenFromHomePage: true
 ---
 

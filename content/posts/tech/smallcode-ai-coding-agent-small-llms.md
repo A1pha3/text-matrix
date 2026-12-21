@@ -8,6 +8,7 @@ source_key: "gh:Doorman11991/smallcode"
 description: "SmallCode 是专为 8B-35B 本地小模型设计的终端编码 Agent：MarrowScript 认知层、两阶段工具路由、patch-first 编辑、契约验收，在消费级硬件上把小模型的不可靠一处处补齐。本文按 master 快照与源码逐项核实。"
 draft: false
 categories: ["技术笔记"]
+topics: ["coding-agent"]
 tags: ["Coding Agent", "本地模型", "JavaScript", "Node.js"]
 ---
 

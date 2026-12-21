@@ -4,6 +4,7 @@ date: "2026-07-02T21:02:26+08:00"
 lastmod: "2026-10-06T00:00:00+08:00"
 draft: false
 categories: ["技术笔记"]
+topics: ["open-source-ai-tools"]
 tags: ["JavaScript", "工程实践", "代码质量"]
 description: "Ryan McDermott 把《Clean Code》原则落到 JavaScript 的开源笔记，94.7k Star，12 章节 46 条规则，每条配一组反例/正例。仓库 2024 年 7 月后停更，内容仍然稳定可用。"
 author: text-matrix

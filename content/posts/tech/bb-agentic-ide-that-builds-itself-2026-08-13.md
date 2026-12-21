@@ -2,8 +2,9 @@
 title: "bb 深度解读：那个能 build 自己的 agentic IDE——它用 Server/Daemon 双进程 + Thread 模型 + experimental_ Plugin SDK，把「agent 编排自己」做成了产品"
 date: 2026-08-13T00:32:00+08:00
 draft: false
-tags: ["AI Agent", "开源项目深拆", "Self-host", "Electron", "Plugin SDK", "Coding Agent", "Architecture"]
+tags: ["AI Agent", "开源", "Electron", "Coding Agent", "architecture"]
 categories: ["技术笔记"]
+topics: ["coding-agent"]
 description: "get-bb/bb 是 2025-2026 年的 agentic IDE——能 control / customize / automate 自己，为用户的「software factory」铺路。它跟 Paseo / Orca 同赛道但设计不同：四个 first-class surface（App / CLI / Desktop / HTTP API）+ Server / Host Daemon 双进程物理隔离 + Thread 模型（standard / manager / child delegation）+ experimental_ 前缀的 Plugin SDK。本文拆 bb 的「builds itself」理念、Server/Daemon 双进程 + 双 contract 的工程含义、Thread 模型 + manager 委托链、Plugin SDK 的显式稳定化流程，以及它在 2026 年 agent 编排器赛道的位置。"
 slug: "bb-agentic-ide-that-builds-itself"
 band: "review"

@@ -6,6 +6,7 @@ draft: false
 slug: "ai-agents-clearly-explained-jeff-su-4m-views"
 description: "基于 Jeff Su 的热门视频与配套文章，拆解 AI Agent 的三层进化路径：LLM、AI Workflow、True Agent，并补充 ReAct、RAG、记忆系统、工具调用与生产实践边界。"
 categories: ["视频精读"]
+topics: ["ai-agent"]
 tags: ["AI Agent", "LLM", "RAG", "工作流"]
 ---
 

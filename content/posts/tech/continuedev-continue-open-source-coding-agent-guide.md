@@ -6,6 +6,7 @@ slug: "continuedev-continue-open-source-coding-agent-guide"
 description: "continuedev/continue 以一句 README 斜体宣告终结：Final 2.0.0 三端收尾、移除遥测、剥离认证。但仓库既未归档，main 分支在声明之后又维护了六周余。本文核对声明与仓库实况的差距，并拆解它留下的两层安全模型与 CLI 架构。"
 draft: false
 categories: ["技术笔记"]
+topics: ["coding-agent"]
 tags: ["Coding Agent", "TypeScript", "VS Code", "CLI"]
 ---
 

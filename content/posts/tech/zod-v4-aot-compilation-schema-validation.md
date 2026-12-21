@@ -7,7 +7,8 @@ source_key: "gh:colinhacks/zod"
 description: "Zod 是 TypeScript 生态最流行的运行时模式校验库，4.5 引入 z.compile() 预先编译（AOT）快路径，官方报告对象、数组、联合等容器类型解析提速约 3-8 倍。本文解析其用法、编译机制与代价边界。"
 draft: false
 categories: ["技术笔记"]
-tags: ["TypeScript", "校验", "Zod", "AOT 编译"]
+topics: ["open-source-ai-tools"]
+tags: ["TypeScript"]
 ---
 
 # Zod 4.5：TypeScript 模式校验库的 AOT 编译快路径

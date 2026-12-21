@@ -5,6 +5,7 @@ source_key: "bv:BV1xnDaBdEns"
 date: "2026-04-07T16:55:00+08:00"
 lastmod: "2026-09-20T10:00:00+08:00"
 categories: ["视频精读"]
+topics: ["open-source-ai-tools"]
 tags: ["抖音", "B站", "AIGC"]
 description: "拆解抖音 B 站 AI 科普视频爆火现象，分析内容创作公式与算法推荐逻辑，并从 BiliSummary 这类视频摘要工具视角，看视频知识管理的技术实现。"
 draft: false

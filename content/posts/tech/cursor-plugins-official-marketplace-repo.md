@@ -8,7 +8,8 @@ source_key: "gh:cursor/plugins"
 description: "cursor/plugins 是 Cursor 插件体系的规范与官方市场仓库：仓库根的 marketplace.json 登记全部插件，每个插件目录用 plugin.json 声明 skills、rules、agents、commands、hooks 与 MCP 集成。本文解析两级清单、schema 约束、CI 校验与插件创建的完整流程。"
 draft: false
 categories: ["技术笔记"]
-tags: ["Cursor", "插件", "MCP", "AI 编程", "Agent"]
+topics: ["coding-agent"]
+tags: ["Cursor", "插件", "MCP", "AI 编程", "AI Agent"]
 ---
 
 # Cursor 官方插件仓库：两级清单如何撑起一个 96 插件的市场

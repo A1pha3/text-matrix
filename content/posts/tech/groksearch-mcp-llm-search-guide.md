@@ -8,6 +8,7 @@ source_key: "gh:GuDaStudio/GrokSearch"
 description: "按 main 分支源码逐行拆解 GuDaStudio/GrokSearch：实际注册 13 个 MCP 工具而 README 写八个、信源剥离与进程内 LRU 缓存的半径、写进 permissions.deny 的确切权限名、TAVILY_ENABLED 为什么不起作用、extra_sources 全给 Firecrawl 的那行算术，以及 README 对比截图能证明什么、不能证明什么。"
 draft: false
 categories: ["技术笔记"]
+topics: ["coding-agent"]
 tags: ["MCP", "Claude Code", "Grok", "AI Agent", "Python"]
 hiddenFromHomePage: true
 ---

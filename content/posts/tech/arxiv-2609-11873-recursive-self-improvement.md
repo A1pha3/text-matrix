@@ -5,7 +5,8 @@ date: 2026-09-14T19:18:00+08:00
 lastmod: 2026-09-22T14:30:00+08:00
 draft: false
 categories: ["技术笔记"]
-tags: ["RSI", "Recursive Self-Improvement", "LLM", "Agent", "Meta-Learning", "AutoML", "Self-Play", "arXiv 2609.11873", "Theseus", "Gödel Agent", "Anthropic", "OpenAI", "DeepSeek", "Tencent Hunyuan", "ByteDance Seed", "Alibaba", "Kimi", "GLM"]
+topics: ["ai-agent"]
+tags: ["RSI", "RecursiveSelfImprovement", "LLM", "AI Agent", "AutoML"]
 description: "深度解读 arXiv 2609.11873《The Last AI Built by Humans: Toward Genuine Recursive Self-Improvement》。35 位作者、横跨上海交大 / 清华 / 字节 / ModelBest / 小红书 / 腾讯 / Agent-Native / 上海 AI Lab 等机构的工业级 RSI 综述。提出 Headroom-Closed Index（HCI）衡量现有 LLM 真实能力分布，把递归自我改进拆成一条基线 B0 加五级自主性骨架（L1–L5），按四个反馈机制迥异的应用域（科学发现 / 具身智能 / 软件工程 / 医疗）盘点代表系统，并用 8 套工业系统（Theseus、Lark、小红书、Humanlaya、面壁、腾讯混元、Agent-Native、Frontis.AI）区分结构性递归与有效性递归。本文为深度解读 + 路线图。"
 author: 钳岳
 arxiv_id: "2609.11873"

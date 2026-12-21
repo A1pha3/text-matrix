@@ -7,7 +7,8 @@ date: 2026-07-12T02:58:14+08:00
 lastmod: 2026-10-03T00:00:00+08:00
 draft: false
 categories: ["技术笔记"]
-tags: ["Next.js", "LLM", "draw.io", "MCP", "Electron"]
+topics: ["coding-agent"]
+tags: ["Next.js", "LLM", "MCP", "Electron"]
 description: "36K stars 的 Next AI Draw.io 靠两个决定立足：让模型走 tool calling 输出 draw.io 原生 mxCell XML，生成结果直接可编辑；再用 MCP 把画图能力开放给 Claude Desktop 等外部 Agent。本文对照源码拆解其输出契约、多 Provider 配置与部署路径。"
 ---
 

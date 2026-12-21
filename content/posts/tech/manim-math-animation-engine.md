@@ -8,7 +8,8 @@ source_key: "gh:3b1b/manim"
 description: "Manim 是 Grant Sanderson（3Blue1Brown）开发的开源数学动画引擎，用精确的程序化动画制作数学讲解视频。本文聚焦作者原版 ManimGL：讲清它和 Manim Community 版的区别、安装、第一个场景怎么写、动画如何渲染成片、交互式开发与项目配置，并给出选型判断。"
 draft: false
 categories: ["技术笔记"]
-tags: ["Manim", "动画", "数学", "Python", "3Blue1Brown"]
+topics: ["open-source-ai-tools"]
+tags: ["Manim", "动画", "数学", "Python", "3blue1brown"]
 ---
 
 # ManimGL：用代码精确编排数学动画的引擎

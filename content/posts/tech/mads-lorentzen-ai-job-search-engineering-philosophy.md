@@ -9,7 +9,8 @@ source_key: "gh:MadsLorentzen/ai-job-search"
 author: "钳岳"
 canonical: "https://txtmix.com/posts/tech/mads-lorentzen-ai-job-search-engineering-philosophy/"
 categories: ["技术笔记"]
-tags: ["AI Agent", "Claude Code", "求职工程", "CI", "ATS", "drafter-reviewer", "软件工程哲学", "thin-pointer", "供应链安全"]
+topics: ["coding-agent"]
+tags: ["AI Agent", "Claude Code", "CI", "供应链安全"]
 description: "MadsLorentzen/ai-job-search 不是『AI 帮你写求职信』——它是一个用软件工程方法论把求职重写为可演进的工程系统的开源框架。本文拆解其七层工程哲学（thin-pointer / drafter-reviewer / PDF 视觉循环 / ATS 验证 / 重要性加权削减 / 模块化 portal / 缓存边界）、一条防御哲学（loud-not-impossible）、一条演进哲学（CHANGELOG 即工程文化标本），所有引用锚定 v1.7.0 tag。"
 keywords: ["ai-job-search", "Mads Lorentzen", "Claude Code", "AI Agent", "求职操作系统", "drafter-reviewer", "ATS", "现代简历 LaTeX", "软件工程哲学", "thin-pointer", "fail-first CI", "shai-hulud worm", "engineering culture"]
 ---

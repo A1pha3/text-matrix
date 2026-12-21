@@ -8,6 +8,7 @@ source_key: "gh:sickn33/agentic-awesome-skills"
 description: "sickn33/agentic-awesome-skills 的 2026-09-30 快照：从 1 月的 179 个技能到 9 月的 2,488 个，7 月改名并转向 AAS Core——本地 MCP 只做目录发现、结构校验和计划预览，把「选哪个技能」留给 agent 自己。附安装命令、分类与 risk 分布实统、一次完整任务流和采用边界。"
 draft: false
 categories: ["技术笔记"]
+topics: ["coding-agent"]
 tags: ["Agent Skills", "Claude Code", "Codex", "MCP", "AI 工具"]
 toc: true
 ---

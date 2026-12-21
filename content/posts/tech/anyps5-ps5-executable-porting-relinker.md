@@ -7,7 +7,8 @@ source_key: "gh:boykopovar/AnyPS5"
 description: "AnyPS5 是一个将 PS5 可执行文件自动移植到 Linux 与 Windows 的工具，核心是一个重链接器（relinker），把目标系统原生格式的 ELF 转为对应可执行文件，并提供系统 PRX 库实现，不依赖模拟器。"
 draft: false
 categories: ["技术笔记"]
-tags: ["逆向工程", "二进制移植", "C++", "开源"]
+topics: ["open-source-ai-tools"]
+tags: ["逆向工程", "C++", "开源"]
 ---
 
 ## 核心判断

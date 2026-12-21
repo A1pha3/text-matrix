@@ -8,7 +8,9 @@ source_key: "gh:PrimeIntellect-ai/prime-agent"
 description: "按 2026-10-01 的 main 分支实物拆解 Prime Agent：自研 CPython REPL 与 rlm.spawn 递归子代理、Continual Harness 的四类状态与 refine 的精确时机、TypeScript 到 Rust 的重写现状，以及 RLM 消融数据能说明和不能说明什么。"
 draft: false
 categories: ["技术笔记"]
-tags: ["AI Agent", "RLM", "递归语言模型", "Prime Intellect", "Rust"]
+topics: ["ai-agent"]
+tags: ["AI Agent", "RLM", "Prime Intellect", "Rust"]
+relatedPosts: ["/posts/tech/primeintellect-prime-agent-rlm-continual-harness/"]
 ---
 
 # Prime Agent 拆解：上下文当变量、改进进状态，RLM 编程模型的落地样本

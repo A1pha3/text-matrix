@@ -3,7 +3,7 @@ title: "AI副业早报：2026年4月10日"
 date: "2026-04-10T08:00:00+08:00"
 lastmod: 2026-04-10T08:00:00+08:00
 draft: false
-tags: ["AI副业早报", "V2EX", "远程工作", "AI工程师", "外包", "求职"]
+tags: ["AI副业早报", "V2EX", "远程工作", "AI工程师", "外包"]
 categories: ["行业快讯"]
 hiddenFromHomePage: true
 slug: "ai-side-hustle-morning-2026-04-10"

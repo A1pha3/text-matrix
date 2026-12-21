@@ -5,7 +5,7 @@ slug: ai-side-hustle-morning-news-2026-09-20
 description: "2026年9月20日 AI 副业早报，精选过去 24 小时内 Web 安全招聘、AI Agent 记忆 SDK、Awwwards MCP 设计检索、开源 AI 视频剪辑与 Product Hunt AI 食谱新发布。"
 draft: false
 categories: ["行业快讯"]
-tags: ["AI副业", "V2EX", "Reddit", "ProductHunt", "MCP"]
+tags: ["AI副业", "V2EX", "Reddit", "Product Hunt", "MCP"]
 hiddenFromHomePage: true
 ---
 

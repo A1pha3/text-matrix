@@ -7,6 +7,7 @@ source_key: "gh:huacnlee/autocorrect"
 description: "Starmel/OpenSuperWhisper 是 macOS 原生 Swift 应用，基于 Whisper.cpp + Parakeet 双引擎，提供全局快捷键听写、麦克风切换、亚洲语种自动校正等功能。Homebrew 一键安装，仅支持 Apple Silicon。"
 draft: false
 categories: ["技术笔记"]
+topics: ["open-source-ai-tools"]
 tags: ["Whisper", "Parakeet", "macOS", "Swift"]
 ---
 

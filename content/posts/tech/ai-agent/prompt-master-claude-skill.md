@@ -10,7 +10,8 @@ aliases:
 description: "Prompt Master 是一个 Claude Skill，把模糊需求变成可复制的提示词：八步管道、37 个工具档案、5 大安全技术、37 种浪费模式与记忆块。本文拆解它解决的是哪一类浪费、如何对抗模型迭代与注意力衰减，并给出该不该用的边界判断。数据口径 v1.8.0（2026-09-23 复核）。"
 draft: false
 categories: ["技术笔记"]
-tags: ["提示词工程", "Claude", "AI 工具"]
+topics: ["coding-agent"]
+tags: ["Prompt Engineering", "Claude", "AI 工具"]
 ---
 
 ## 它解决的是哪一类浪费

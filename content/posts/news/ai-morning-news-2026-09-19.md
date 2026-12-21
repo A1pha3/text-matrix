@@ -5,7 +5,7 @@ slug: ai-morning-news-2026-09-19
 description: "2026年9月19日AI新闻早报，汇总过去24小时Claude Code多Agent重构、Gemini 4 Pro盲测曝光、Manus估值翻倍、达摩院通用影像AI登上Science等关键动态。"
 draft: false
 categories: ["行业快讯"]
-tags: ["AI", "Claude Code", "Gemini", "机器人", "医疗AI"]
+tags: ["Claude Code", "Gemini", "机器人"]
 hiddenFromHomePage: true
 ---
 

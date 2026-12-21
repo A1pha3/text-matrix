@@ -8,7 +8,8 @@ source_key: "gh:NationalSecurityAgency/ghidra"
 description: "Ghidra 是 NSA 研究部门开源的软件逆向工程框架，覆盖反汇编、反编译、脚本化分析与批量处理。本文从安装讲起，走过 GUI 首次分析、headless 批处理，最后落在一个可运行的 PyGhidra 脚本上，并交代它的适用边界。"
 draft: false
 categories: ["技术笔记"]
-tags: ["逆向工程", "Ghidra", "安全分析", "开源"]
+topics: ["open-source-ai-tools"]
+tags: ["逆向工程", "开源"]
 ---
 
 # Ghidra：NSA 开源的软件逆向工程框架，从安装到脚本扩展

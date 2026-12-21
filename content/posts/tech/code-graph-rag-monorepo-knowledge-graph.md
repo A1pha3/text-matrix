@@ -8,7 +8,8 @@ source_key: "gh:vitali87/code-graph-rag"
 description: "Code-Graph-RAG 用 Tree-sitter 解析多语言代码库，把函数、类、模块及其调用关系写入 Memgraph 知识图谱，支持自然语言生成 Cypher 查询、确定性图查询、死代码检测和 AST 级代码编辑。本文按 v0.1.38 拆解它的机制、查询路径和采用建议。"
 draft: false
 categories: ["技术笔记"]
-tags: ["RAG", "知识图谱", "代码分析", "Tree-sitter", "Memgraph"]
+topics: ["ai-agent"]
+tags: ["RAG", "知识图谱", "tree-sitter"]
 ---
 
 # Code-Graph-RAG：把 monorepo 的结构关系建成知识图谱，再让 AI 沿着图查代码

@@ -3,12 +3,13 @@ title: "wigolo：把 AI Agent 的 Web 层搬回本地磁盘，无 API Key 跑 MC
 date: 2026-07-20T03:02:36+08:00
 lastmod: 2026-10-01
 categories: ["技术笔记"]
+topics: ["ai-agent"]
 tags: ["MCP", "Local-First", "AI Agent", "RAG"]
 description: "wigolo 是一个本地优先的 AI Agent Web 智能层：10 个工具（搜索、抓取、爬取、提取、缓存、find_similar、research、agent、diff、watch）通过 MCP、REST、SDK 暴露，18 个直连搜索引擎本地融合重排，零云、零 API key、零按次计费，AGPL-3.0 开源，public beta。"
 slug: knockoutez-wigolo-local-first-web-agent
 github_repo: "KnockOutEZ/wigolo"
 source_key: "gh:KnockOutEZ/wigolo"
-
+relatedPosts: ["/posts/tech/knockoutez-wigolo-local-first-web-intelligence-mcp-2026/"]
 ---
 
 # wigolo：把 AI Agent 的 Web 层搬回本地磁盘，无 API Key 跑 MCP

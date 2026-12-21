@@ -7,7 +7,8 @@ source_key: "gh:z-lab/dflash"
 description: "DFlash 用一次前向并行吐出一整块草稿 token，把投机解码的草稿阶段从自回归换成块扩散，质量仍由目标模型验证兜底。本文按 commit 07ebd93 的源码和 arXiv:2602.06036v2 逐条核对它的 KV 注入、一步去噪、无损验证规则与真实加速数字，并写清 2026-08 打包改版后 CLI、依赖与支持范围的变化，以及 DFlash 2 多出来的那一个 token 从哪来。"
 draft: false
 categories: ["技术笔记"]
-tags: ["LLM", "推理加速", "扩散模型", "投机解码", "vLLM", "SGLang"]
+topics: ["open-source-ai-tools"]
+tags: ["LLM", "推理加速", "扩散模型", "投机解码", "vLLM"]
 lastmod: "2026-09-27T00:00:00+08:00"
 ---
 

@@ -4,7 +4,8 @@ date: "2026-07-02T21:08:42+08:00"
 lastmod: "2026-07-02T21:08:42+08:00"
 draft: false
 categories: ["技术笔记"]
-tags: ["Claude Code", "AI Agent", "MCP", "提示词工程", "开源工具"]
+topics: ["coding-agent"]
+tags: ["Claude Code", "AI Agent", "MCP", "Prompt Engineering", "开源"]
 description: "caveman 让 Claude Code 等 30+ 编程代理以洞穴人体回复，输出 token 削减 65-75%，技术准确性不变。本文拆解多档强度、钩子持久化与 Auto-Clarity 边界。"
 author: text-matrix
 slug: juliusbrussee-caveman-claude-code-token-saver-guide

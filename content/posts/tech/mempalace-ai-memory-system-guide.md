@@ -6,6 +6,7 @@ github_repo: "MemPalace/mempalace"
 source_key: "gh:MemPalace/mempalace"
 description: "深度解析 MemPalace：基于记忆宫殿原理的 AI 记忆系统，采用 Wings/Halls/Rooms 结构组织记忆，原始对话逐字存储。默认 ChromaDB 检索、可插拔后端、SQLite 知识图谱，96.6% LongMemEval R@5，零 API 调用，完全本地运行。"
 categories: ["技术笔记"]
+topics: ["ai-agent"]
 tags: ["AI记忆", "知识图谱", "MCP"]
 draft: false
 ---

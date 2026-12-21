@@ -3,6 +3,7 @@ title: "把 /goal 当开关用是错的：Fable 5 与 GPT-5.6 Sol 在一个 NP-H
 date: 2026-07-19T19:00:00+08:00
 tags: ["Claude Code", "Benchmark", "Fable5"]
 categories: ["技术笔记"]
+topics: ["coding-agent"]
 slug: fable-5-gpt-5-6-sol-goal
 github_repo: "charles-azam/CLIArena"
 source_key: "gh:charles-azam/CLIArena"

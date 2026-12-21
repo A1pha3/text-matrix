@@ -10,6 +10,7 @@ aliases:
 description: "awesome-free-apps 是一个按平台和场景分类的免费软件精选清单，覆盖 Windows、macOS、Linux 三大桌面平台和 Android、iOS 两大移动端。本文拆解它的过滤视图机制、index.js 维护脚本与贡献规则，并给出新装机、跨平台、开源偏好三类读者的使用路径。"
 draft: false
 categories: ["技术笔记"]
+topics: ["open-source-ai-tools"]
 tags: ["Windows", "macOS", "Linux", "开源"]
 ---
 

@@ -5,7 +5,7 @@ slug: web3-morning-news-2026-09-10
 description: "Consensys 拆分为 MetaMask 与新 Consensys；Tether 联手 Fasanara 推 4 亿美元稳定币信贷基金；德国拟 2028 年起对加密收益征 25% 税；Aave V4 存款逼近 10 亿美元。"
 draft: false
 categories: ["行业快讯"]
-tags: ["Consensys", "MetaMask", "Tether", "稳定币", "加密监管", "Aave"]
+tags: ["Consensys", "Tether", "稳定币", "加密监管"]
 hiddenFromHomePage: true
 ---
 

@@ -2,8 +2,9 @@
 title: "不透明循环，以及其他你该懂的 AI 术语"
 date: 2026-09-08T09:55:00+08:00
 draft: false
-tags: ["AI", "术语表", "LLM", "技术翻译"]
+tags: ["术语表", "LLM"]
 categories: ["技术笔记"]
+topics: ["open-source-ai-tools"]
 description: "TechCrunch 的 AI 术语表一直在更新，2026 年 9 月版新收了「不透明循环」和「神经语」——两个让安全研究者睡不好觉的词。本文按概念分层重排全部三十余个词条，补足中文语境下的理解线索。"
 source: https://techcrunch.com/2026/09/07/artificial-intelligence-definition-glossary-hallucinations-guide-to-common-ai-terms/
 authors: ["钳岳"]

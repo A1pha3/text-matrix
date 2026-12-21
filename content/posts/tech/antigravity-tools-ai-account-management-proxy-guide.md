@@ -8,6 +8,7 @@ source_key: "gh:lbjlaq/Antigravity-Manager"
 description: "31.8k+ Stars 的本地 AI 网关：把 Google/Anthropic 的 Web Session 转成标准 API，提供 OpenAI/Anthropic/Gemini 三协议互转、多账号轮换与模型路由。本文覆盖安装部署、客户端接入与合规边界。"
 draft: false
 categories: ["技术笔记"]
+topics: ["coding-agent"]
 tags: ["API代理", "Claude Code", "Tauri", "Rust"]
 ---
 

@@ -8,7 +8,9 @@ source_key: "gh:earthtojake/text-to-cad"
 description: "Text to CAD 是一个面向 AI 代理的 CAD/CAE/CAM 技能库，13 个技能覆盖建模、2D 图纸、工程图、机器人描述文件、可制造性审查与 G-code 切片，让 AI 代理直接生成并验证工程文件。"
 draft: false
 categories: ["技术笔记"]
-tags: ["CAD", "3D建模", "AI代理", "Agent Skills", "开源", "机器人", "DFM", "工程图"]
+topics: ["open-source-ai-tools"]
+tags: ["CAD", "3D 建模", "AI代理", "Agent Skills", "开源"]
+relatedPosts: ["/posts/tech/earthtojake-text-to-cad-cad-skills/"]
 ---
 
 ## 先给结论

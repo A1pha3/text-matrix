@@ -5,7 +5,7 @@ slug: financial-morning-news-2026-08-03
 description: "2026年8月3日经济财经早报：特朗普叫停对伊打击致美油开盘暴跌超8%，黄金冲上4065美元；美日韩联合干预汇率；央行部署下半年八大重点；A股调整或近尾声。"
 draft: false
 categories: ["行业快讯"]
-tags: ["财经", "早报", "原油", "黄金", "央行", "A股"]
+tags: ["财经", "早报", "原油", "黄金", "央行"]
 hiddenFromHomePage: true
 ---
 

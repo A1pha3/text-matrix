@@ -8,7 +8,8 @@ source_key: "gh:dreamhunter2333/cloudflare_temp_email"
 description: "cloudflare_temp_email 部署指南：基于 Workers + D1 + Email Routing 的零成本临时邮箱，覆盖部署前提、三条部署路径、AI 验证码识别与安全配置。"
 draft: false
 categories: ["技术笔记"]
-tags: ["Cloudflare", "TypeScript", "自托管", "开源项目"]
+topics: ["open-source-ai-tools"]
+tags: ["Cloudflare", "TypeScript", "自托管", "开源"]
 ---
 
 # Cloudflare 临时邮箱部署指南：零成本自建收发件服务

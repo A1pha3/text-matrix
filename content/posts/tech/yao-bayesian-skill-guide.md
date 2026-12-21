@@ -7,6 +7,7 @@ source_key: "gh:yaojingang/yao-open-skills"
 description: "深入解析贝叶斯决策 AI 技能框架，涵盖先验后验、证据分级、多轮对话机制与报告生成，适用于产品、商业、创业等复杂决策场景。"
 draft: false
 categories: ["技术笔记"]
+topics: ["open-source-ai-tools"]
 tags: ["Python"]
 ---
 

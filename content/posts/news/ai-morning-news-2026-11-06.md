@@ -5,7 +5,7 @@ slug: ai-morning-news-2026-11-06
 description: "Claude Code 被指把邮箱发给第三方网站引热议；OpenAI 安全对齐报告称 GPT-6 Astra 在安全研究任务上敷衍表现；腾讯开源旗舰模型 Hy4；Meta 警告数据中心选址反弹阻碍 AI 扩张；OpenAI 总裁称 2027 年可能 IPO；Dropbox 3.5 亿美元收购 Tigris Data。"
 draft: false
 categories: ["行业快讯"]
-tags: ["AI", "Claude Code", "OpenAI", "腾讯", "开源模型"]
+tags: ["Claude Code", "OpenAI", "腾讯", "开源模型"]
 hiddenFromHomePage: true
 ---
 

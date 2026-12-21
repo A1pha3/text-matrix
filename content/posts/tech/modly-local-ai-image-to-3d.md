@@ -2,8 +2,9 @@
 title: "Modly：一张照片变 3D 模型，全程跑在你自己的 GPU 上"
 date: 2026-08-18T03:22:27+08:00
 description: "开源桌面应用 Modly 把图像转 3D 网格这件事搬到了本地：开源模型、本地推理、节点式工作流，还有一套给 Agent 用的 CLI 与 MCP 服务。本文拆解它的架构、模型生态与上手路径。"
-tags: ["AI", "3D 生成", "开源工具", "桌面应用", "AI 工具"]
+tags: ["3D 生成", "开源", "桌面应用", "AI 工具"]
 categories: ["技术笔记"]
+topics: ["open-source-ai-tools"]
 
 github_repo: "lightningpixel/modly"
 source_key: "gh:lightningpixel/modly"

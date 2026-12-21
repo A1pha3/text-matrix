@@ -8,7 +8,8 @@ source_key: "gh:HKUDS/CLI-Anything"
 description: "CLI-Anything 操作指南：用 cli-hub 包管理器安装现成 CLI，或在 Claude Code 等智能体里用 /cli-anything 命令为任意软件生成完整的命令行接口——七阶段流水线约 10-15 分钟，含测试、文档与 PyPI 发布。"
 draft: false
 categories: ["技术笔记"]
-tags: ["AI Agent", "CLI", "Claude Code", "Python", "开源项目"]
+topics: ["coding-agent"]
+tags: ["AI Agent", "CLI", "Claude Code", "Python", "开源"]
 ---
 
 # CLI-Anything 上手指南：安装、生成、使用一条龙

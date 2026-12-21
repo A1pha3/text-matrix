@@ -5,7 +5,7 @@ slug: financial-morning-news-2026-10-13
 description: "2026年10月13日经济财经早报，汇总过去24小时内美股/中东地缘/存储芯片行情/美联储票委鹰派表态/美国20年国债/英伟达思科光模块/抵押贷款利率与楼市等关键变化。"
 draft: false
 categories: ["行业快讯"]
-tags: ["财经", "早报", "美股", "中东", "存储芯片", "美联储"]
+tags: ["财经", "早报", "美股", "中东", "存储芯片"]
 hiddenFromHomePage: true
 ---
 

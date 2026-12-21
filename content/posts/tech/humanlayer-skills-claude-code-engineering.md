@@ -7,7 +7,8 @@ source_key: "gh:humanlayer/skills"
 description: "HumanLayer 出品的 Claude Code skills 合集，六个技能各自瞄准真实工程痛点：CLAUDE.md 指令遵循、React prop 类型收敛、迭代式 agent 工作流、控制回路设计、PR 可视化描述与视觉解释。"
 draft: false
 categories: ["技术笔记"]
-tags: ["Claude Code", "AI 工程化", "开源"]
+topics: ["coding-agent"]
+tags: ["Claude Code", "开源"]
 ---
 
 # 当 skills 合集开始做减法

@@ -8,7 +8,8 @@ aliases:
 date: "2026-09-01T01:16:00+08:00"
 lastmod: "2026-09-29"
 categories: ["技术笔记"]
-tags: ["字节跳动", "软件工程", "Claude", "GPT", "Docker", "OpenAI", "Anthropic", "Python", "CLI"]
+topics: ["coding-agent"]
+tags: ["字节跳动", "软件工程", "Claude", "GPT", "Docker"]
 description: "Trae Agent（12,119 Stars，2026-09-29 读数）是字节跳动开源的研究导向 LLM 智能体，配套论文验证了生成-剪枝-选择式集成推理。本文按源码拆解它的 agent 循环、Lakeview 步骤摘要、六工具生态与 Docker 沙箱，并给出采用建议。"
 ---
 

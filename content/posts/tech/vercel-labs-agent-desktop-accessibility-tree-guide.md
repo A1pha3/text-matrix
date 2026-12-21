@@ -5,7 +5,8 @@ slug: "vercel-labs-agent-desktop-accessibility-tree-guide"
 description: "vercel-labs/agent-desktop 用 Rust 读取 macOS/Windows/Linux 的无障碍树，把桌面 GUI 变成带 ref 的 JSON，供 agent 做观察—动作—验证循环。本文拆解 PlatformAdapter 分层、ref 身份契约、delivery 与 retry 语义、无头动作与交互租约，并给出接入建议与风险清单。"
 draft: false
 categories: ["技术笔记"]
-tags: ["Rust", "无障碍", "Computer Use", "Vercel", "CLI"]
+topics: ["open-source-ai-tools"]
+tags: ["Rust", "Computer Use", "Vercel", "CLI"]
 github_repo: "vercel-labs/agent-desktop"
 source_key: "gh:vercel-labs/agent-desktop"
 ---

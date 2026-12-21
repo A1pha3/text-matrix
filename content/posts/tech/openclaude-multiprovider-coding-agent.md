@@ -7,6 +7,7 @@ source_key: "gh:Gitlawb/openclaude"
 description: "OpenClaude 是开源的编程智能体 CLI，把 OpenAI 兼容 API、Gemini、Ollama、Codex 等十余类模型后端统一进一个终端工作流，内置 bash、文件、MCP、子智能体与 slash 命令，还带一个会射箭的像素伙伴。本文拆解其定位、支持的后端矩阵与快速上手路径。"
 draft: false
 categories: ["技术笔记"]
+topics: ["coding-agent"]
 tags: ["AI Agent", "CLI", "LLM", "MCP", "开源"]
 ---
 

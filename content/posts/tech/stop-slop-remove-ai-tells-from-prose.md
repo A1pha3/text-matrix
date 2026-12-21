@@ -7,6 +7,7 @@ source_key: "gh:hardikpandya/stop-slop"
 description: "stop-slop 是 Hardik Pandya 开源的写作 skill，它把 AI 常见套话、模板句和假动作拆成可执行规则，适合清理英文技术写作里的 AI 味。"
 draft: false
 categories: ["技术笔记"]
+topics: ["coding-agent"]
 tags: ["Claude Code", "Prompt Engineering", "Agent Skills"]
 ---
 

@@ -5,7 +5,8 @@ slug: "google-labs-code-stitch-skills-agent-skill-plugins"
 description: "Stitch Skills 是 Google Labs 为 Stitch MCP 写的 16 个 Agent 技能，分成 design、build、utilities 三个插件。本文拆解它的三插件分层、技能标准目录结构、code-to-design 的三段编排，以及用 .stitch/next-prompt.md 传接力的自主建站循环，并给出跨 harness 安装的兼容清单。"
 draft: false
 categories: ["技术笔记"]
-tags: ["AI Agent", "设计系统", "Google Stitch", "Agent Skills", "前端"]
+topics: ["ai-agent"]
+tags: ["AI Agent", "设计系统", "Agent Skills", "前端"]
 github_repo: "google-labs-code/stitch-skills"
 source_key: "gh:google-labs-code/stitch-skills"
 ---

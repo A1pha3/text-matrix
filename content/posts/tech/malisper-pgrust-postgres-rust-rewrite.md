@@ -7,6 +7,7 @@ date: 2026-07-13T03:03:14+08:00
 lastmod: 2026-10-02T00:00:00+08:00
 draft: false
 categories: ["技术笔记"]
+topics: ["open-source-ai-tools"]
 tags: ["Rust", "PostgreSQL", "数据库"]
 description: "按 2026-10-02 复核的 main（v0.3 快照）与三条归档分支拆解 pgrust：回归 oracle 的实际计数口径、Kani 双执行证明找出的 12 处分歧、四次重写路线的死因、benchmark 套件里三个口径不一致的 ClickHouse 领先幅度，以及一份对得上仓库现实的上手与排查路径。"
 ---

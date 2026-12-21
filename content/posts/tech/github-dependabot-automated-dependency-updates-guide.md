@@ -7,6 +7,7 @@ title = 'GitHub Dependabot：自动化依赖更新'
 slug = 'github-dependabot-automated-dependency-updates-guide'
 description = 'Dependabot 实操指南：两条更新链路的分工、dependabot.yml 配置、安全更新定制、auto-merge 与 CI 集成，以及 PR 过多时的收敛办法。'
 categories = ['技术笔记']
+topics = ["open-source-ai-tools"]
 tags = ['GitHub', 'DevOps', '教程', '依赖管理']
 +++
 

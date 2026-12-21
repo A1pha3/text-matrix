@@ -2,7 +2,8 @@
 title: "从 Prompt 到图：Graph Engineering 如何重写 AI 编程的规则"
 date: "2026-08-01T22:40:00+08:00"
 categories: ["视频精读"]
-tags: ["Graph Engineering", "AI Agent", "Claude", "Anthropic", "MCP", "智能体", "AI编程", "Boris Cherny"]
+topics: ["coding-agent"]
+tags: ["Graph Engineering", "AI Agent", "Claude", "Anthropic", "MCP"]
 slug: graph-engineering-rewriting-rules-of-ai-coding
 description: "Anthropic Claude Code 负责人 Boris Cherny 说：别再写代码了，去构建一个能自我编写的图。本文沿 Agent、Agentic Loop、Graph 三级台阶，拆解 Graph Engineering 如何改写 AI 编程的规则。"
 hiddenFromHomePage: false

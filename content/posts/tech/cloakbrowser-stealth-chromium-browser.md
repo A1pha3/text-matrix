@@ -10,6 +10,7 @@ aliases:
 description: "CloakBrowser 是一款经过源码级改写的 Chromium 分发版，在 C++ 层面修改浏览器指纹，使反爬虫系统将其识别为正常浏览器。不同于 Patch 配置或 JS 注入方案，它是一个真正、原生的 Chromium 二进制，可直接作为 Playwright/Puppeteer 的零成本替代品。"
 draft: false
 categories: ["技术笔记"]
+topics: ["open-source-ai-tools"]
 tags: ["爬虫", "隐私", "自动化"]
 ---
 

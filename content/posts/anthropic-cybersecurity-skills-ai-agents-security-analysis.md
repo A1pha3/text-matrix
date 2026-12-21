@@ -3,10 +3,12 @@ title: "Anthropic Cybersecurity Skills 深度解析：754 个结构化技能如�
 date: "2026-05-23T20:00:00+08:00"
 slug: "anthropic-cybersecurity-skills-ai-agents-security-analysis"
 description: "从 Skill 的渐进式加载机制、五框架映射的设计意图、26 个安全领域的覆盖策略到 agentskills.io 标准的实操约束，逐层拆解这个 6.9K Stars 的网络安全技能库——它为什么比散落的 playbook 更适合 AI，以及如何在 Claude Code 中落地一次真实的 DFIR 分析。"
-draft: false
+draft: true
 categories: ["技术笔记"]
-tags: ["Python", "AI Agent", "网络安全", "MITRE ATT&CK", "自动化", "开源项目深拆"]
+topics: ["coding-agent"]
+tags: ["Python", "AI Agent", "网络安全", "MITRE ATT&CK", "自动化"]
 toc: true
+recommend: false
 ---
 
 一个初级安全分析师知道怎么用 Volatility3 分析可疑内存 dump，知道哪条 Sigma 规则能检测 Kerberoasting，知道怎么跨云服务商做入侵范围评估。**大多数 AI 智能体不知道——除非你把这些技能给它。**

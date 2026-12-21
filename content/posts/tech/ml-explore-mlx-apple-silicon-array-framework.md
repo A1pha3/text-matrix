@@ -8,7 +8,8 @@ lastmod: "2026-10-05T00:00:00+08:00"
 description: "MLX 是 Apple 机器学习研究团队开源的数组框架。本文按 main 分支源码拆解它的统一内存模型、惰性求值与 eval tape、compile 的重编译边界、Metal/CPU/CUDA 三套后端，以及 ring/MPI/NCCL/JACCL 四套分布式后端。"
 draft: false
 categories: ["技术笔记"]
-tags: ["MLX", "Apple Silicon", "数组框架", "Metal", "分布式训练"]
+topics: ["open-source-ai-tools"]
+tags: ["MLX", "Apple Silicon", "Metal", "分布式训练"]
 ---
 
 MLX 常被介绍成「Apple Silicon 版的 NumPy + PyTorch」，这个说法把重点放错了。API（应用程序接口）形状像 NumPy 是结果，不是设计动机；真正决定 MLX 其余全部设计的是一个小改动：**数组（array）这个类型上没有「我住在哪个设备上」这个字段**。

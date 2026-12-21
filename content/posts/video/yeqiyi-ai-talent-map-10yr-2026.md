@@ -4,7 +4,8 @@ date: 2026-07-28
 lastmod: 2026-09-23
 slug: "yeqiyi-ai-talent-map-10yr-2026"
 categories: ["视频精读"]
-tags: ["月之暗面", "美团龙珠", "Kimi K3", "AI 投资"]
+topics: ["open-source-ai-tools"]
+tags: ["月之暗面", "Kimi K3", "AI 投资"]
 draft: false
 description: "硅谷101 对话叶奇意（Kiwi）：从亲历美团龙珠押注月之暗面 A1 轮，到拆解 Kimi K3 的技术分量、两代「AI 四小龙」之间的人才迁徙，以及算力受限下中国 AI 的出路讨论。技术数据已对照 Kimi-K3 官方仓库核实。"
 source_key: "bv:BV1wK3i6NEdQ"

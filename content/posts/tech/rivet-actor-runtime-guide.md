@@ -8,7 +8,8 @@ source_key: "gh:rivet-dev/actors"
 description: "Rivet 6.1k Stars · 为 AI Agent 和协作应用而生的 Actor 持久化运行时。三种状态层（Durable/Ephemeral/SQLite）、Durable Workflows、Queues、Cron，加 agentOS 为每个 agent 提供独立计算机。TypeScript/Rust/Python/Effect/Swift SDK。"
 draft: false
 categories: ["技术笔记"]
-tags: ["AI Agent", "Actor Model", "Rust", "TypeScript"]
+topics: ["ai-agent"]
+tags: ["AI Agent", "Rust", "TypeScript"]
 ---
 
 # Rivet Actor：有状态工作负载的原始抽象——从 Actors 到 agentOS 完全指南

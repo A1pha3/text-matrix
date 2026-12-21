@@ -7,6 +7,7 @@ source_key: "gh:ResearAI/DeepScientist"
 description: "DeepScientist 是本地优先的 AI 科研工作室（ICLR 2026 论文），通过论文复现、实验自动化、结果整理和写作辅助，将研究员的重复性工作转化为可积累、可进化的 AI 工作流。支持 Web/TUI/微信/QQ/飞书等多端协作。"
 draft: false
 categories: ["技术笔记"]
+topics: ["ai-agent"]
 tags: ["AI Agent", "本地优先"]
 ---
 

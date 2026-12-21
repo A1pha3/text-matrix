@@ -5,6 +5,7 @@ lastmod: 2026-10-05T00:00:00+08:00
 slug: claude-model-and-effort-level-in-claude-code
 description: "翻译自 Anthropic 官方博客。深度解读 Claude Code 的模型设置与努力度（effort level）两个旋钮的真正区别，以及在什么时候该调哪一个——而不是凭直觉去加大模型。2026-10 复核：Fable 已公开为正式产品线，effort 已从两档对比长成 low 到 max 五档。"
 categories: ["技术笔记"]
+topics: ["coding-agent"]
 tags: ["Claude", "Claude Code", "Anthropic", "LLM", "工程实践"]
 author: "原文 Lydia Hallie / 翻译 text-matrix"
 ---

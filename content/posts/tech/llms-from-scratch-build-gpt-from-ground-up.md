@@ -8,7 +8,8 @@ source_key: "gh:rasbt/LLMs-from-scratch"
 description: "LLMs-from-scratch（rasbt/LLMs-from-scratch，约 10.6 万 Star）是 Sebastian Raschka 所著《Build a Large Language Model (From Scratch)》的官方配套代码仓库，按 7 章主代码加 5 个附录组织，另带大量跟进前沿的 bonus 材料。本文梳理其章节结构、环境搭建、可运行的代码路径与学习方式。"
 draft: false
 categories: ["技术笔记"]
-tags: ["LLM", "GPT", "深度学习", "Python", "PyTorch", "Transformer"]
+topics: ["open-source-ai-tools"]
+tags: ["LLM", "GPT", "深度学习", "Python", "PyTorch"]
 ---
 
 ## 学习目标

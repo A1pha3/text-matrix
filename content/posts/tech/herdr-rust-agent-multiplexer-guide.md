@@ -8,6 +8,7 @@ source_key: "gh:herdrdev/herdr"
 description: "Herdr 把持久化 pane、agent 状态感知和本地编排接口放进同一个 Rust TUI。真正值得看的，不是它像 tmux，而是它让多 Agent 终端工作流第一次有了统一的状态层。本文基于 v0.7.0（2026-06），文末附 2026-10 更新：仓库迁至 herdrdev/herdr，v0.8.0 起许可证从 AGPL-3.0 改为 Apache-2.0。"
 tags: ["AI Agent", "Rust", "TUI"]
 categories: ["技术笔记"]
+topics: ["ai-agent"]
 author: 钳岳星君
 ---
 

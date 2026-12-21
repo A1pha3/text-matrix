@@ -6,7 +6,8 @@ slug: "claude-mythos-preview-security-vulnerabilities-analysis"
 description: "Anthropic 发布 Claude Mythos Preview 与 Project Glasswing：模型在 OpenBSD 里挖出藏了 27 年的漏洞，自主完成 FreeBSD NFS 提权利用，Firefox 147 评估中 181 次写出可用 exploit。权重不公开，只向 12 家防御方机构受限开放。"
 draft: false
 categories: ["视频精读"]
-tags: ["Anthropic", "Claude", "安全研究", "AI 安全", "Project Glasswing"]
+topics: ["open-source-ai-tools"]
+tags: ["Anthropic", "Claude", "安全研究", "AI 安全"]
 ---
 
 2026 年 4 月 7 日，Anthropic 发布通用模型 Claude Mythos Preview，同时公开一份 245 页的系统卡和一份前沿红队报告。红队报告的主线只有一条：这个模型能自主找到并利用真实软件里的零日漏洞——其中最老的一个，在 OpenBSD 里藏了 27 年。

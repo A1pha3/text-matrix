@@ -8,7 +8,8 @@ source_key: "gh:NVIDIA-NeMo/Switchyard"
 description: "Switchyard 是 NVIDIA 开源的 Rust 路由层，帮 AI 智能体决定每个请求交给哪个模型：高效模型跑机械轮次，强模型处理探索与纠错，同时在 OpenAI 与 Anthropic API 之间做协议翻译。本文按 v0.3.0 拆解其路由算法、三种接入方式与成熟度边界。"
 draft: false
 categories: ["技术笔记"]
-tags: ["LLM", "路由", "Rust", "OpenAI API", "Anthropic API", "NVIDIA"]
+topics: ["ai-agent"]
+tags: ["LLM", "Rust", "NVIDIA"]
 ---
 
 # Switchyard：让编码智能体无缝对接开源模型的 LLM 路由代理

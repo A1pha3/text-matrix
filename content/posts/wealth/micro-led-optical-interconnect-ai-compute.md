@@ -4,7 +4,7 @@ date: "2026-05-24T16:20:00+08:00"
 lastmod: 2026-09-18T10:30:00+08:00
 slug: "micro-led-optical-interconnect-ai-compute"
 description: "AI 算力扩张卡在互联：铜缆丢距离，可插拔光学耗电高。微软 MOSAIC 方案用数百个 2 Gbps Micro LED 并行通道替代少数高速通道，50 米传输、单端功耗降 56%-68%；台积电为 Avicena 的 microLED 路线制造光电探测器，联发科、Credo、Marvell 相继入场。本文拆解技术原理、原型数据、海外格局与国内供应链六大环节的卡位。"
-tags: ["AI算力", "光互连", "Micro LED", "投资机会"]
+tags: ["AI 算力", "投资机会"]
 categories: ["财富自由"]
 hiddenFromHomePage: true
 draft: false

@@ -8,6 +8,7 @@ source_key: "gh:commaai/openpilot"
 description: "openpilot 是 comma.ai 开源的 L2 ADAS，覆盖 335 款车。本文从 cereal 消息总线、modeld/locationd/controlsd 架构、panda 安全固件到适用边界，逐层拆解这套开源 L2 系统的真实能力与局限。"
 draft: false
 categories: ["技术笔记"]
+topics: ["open-source-ai-tools"]
 tags: ["自动驾驶", "Python"]
 ---
 

@@ -5,7 +5,7 @@ slug: ai-morning-news-2026-11-07
 description: "Google 发布 Gemini Omni 1.2 Flash（原生 15 秒视频、降价三成）；Claude Code 邮箱隐私争议 HN 热度升至 1542 分；Anthropic IPO 投资者预期估值低至 1.1 万亿美元；Meta 推出 Spaces 与 Muse agent 协作；数百个 Artex AI 黑客工具暴露公网。"
 draft: false
 categories: ["行业快讯"]
-tags: ["AI", "Gemini", "Anthropic", "Claude Code", "开源模型"]
+tags: ["Gemini", "Anthropic", "Claude Code", "开源模型"]
 hiddenFromHomePage: true
 ---
 

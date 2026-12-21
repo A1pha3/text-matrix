@@ -9,7 +9,8 @@ aliases:
   - /posts/video/demis-hassabis-rsa-albert-medal/
 draft: false
 categories: ["视频精读"]
-tags: ["Demis Hassabis", "AGI", "DeepMind", "AlphaFold", "RSA", "Albert Medal", "创造力", "Hannah Fry"]
+topics: ["open-source-ai-tools"]
+tags: ["Demis Hassabis", "AGI", "DeepMind", "AlphaFold"]
 hiddenFromHomePage: false
 description: "1982 年英国音乐家工会投票禁止合成器；2026 年 RSA 大厅，Demis Hassabis 接受 Albert Medal，与 Hannah Fry 谈 AI、创造力、教育与人类最后的工艺。本文把 62 分钟访谈拆成六条贯穿一生的暗线，追问的不是“AI 何时到达”，而是“它到的那天，我们还在乎什么”。约 8000 字。"
 summary: "Demis Hassabis 在 RSA Albert Medal 颁奖典礼上，用 62 分钟讲了六件串成一条暗线的事：游戏业是 AI 研究的特洛伊木马，AlphaFold 免费送出 2.62 亿蛋白质结构是新一代 Rowland Hill 的“一便士邮资”，AGI 的影响将是工业革命的 10 倍但只花 10 年，AI slop 必须被识别为对艺术家和观众的双重腐蚀，而人类最后的锚点是 craft——一种无法靠“下了多少功夫”来衡量的东西。"

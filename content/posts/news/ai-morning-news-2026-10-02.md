@@ -5,7 +5,7 @@ slug: ai-morning-news-2026-10-02
 description: "2026年10月2日 AI 新闻早报，汇总过去 24 小时内 Gemini 4 发布、何恺明团队 ARC 新研究、OpenAI DevDay、Cloudflare 开源决策模型等关键动态。"
 draft: false
 categories: ["行业快讯"]
-tags: ["AI", "Gemini", "开源模型", "决策模型"]
+tags: ["Gemini", "开源模型", "决策模型"]
 hiddenFromHomePage: true
 ---
 

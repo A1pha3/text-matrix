@@ -4,7 +4,8 @@ slug: "dream-rsi-recursive-self-improvement-through-evolving-worlds"
 date: 2026-09-17T09:30:00+08:00
 draft: false
 categories: ["技术笔记"]
-tags: ["agent", "self-improvement", "exploration-policy", "replay-simulator", "world-model", "arxiv", "论文翻译"]
+topics: ["ai-agent"]
+tags: ["AI Agent", "arxiv"]
 description: "Google/DeepMind 论文 Dream-RSI 的中文解读。把已完成发现历史重新概念化为 replay simulator，让 agent 在历史 discovery tree 上低成本评估替代探索策略；Lasso 节省约 162× agent 调用，GPU kernel 在 VGG16 上以 2.43× 更少生成达到同等性能。"
 ---
 

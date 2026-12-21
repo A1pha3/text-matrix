@@ -9,6 +9,7 @@ aliases:
 description: "GitHub Copilot SDK 是 GitHub 官方出品的多平台 Agent SDK，覆盖 Python/Node.js/Go/.NET/Java/Rust，通过 JSON-RPC 调 Copilot CLI，支持 BYOK 自带模型 key，零代码迁移把 Agent 能力塞进任意应用。"
 draft: false
 categories: ["技术笔记"]
+topics: ["coding-agent"]
 tags: ["GitHub Copilot", "多语言", "编程助手"]
 ---
 

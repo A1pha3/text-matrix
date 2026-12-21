@@ -4,7 +4,8 @@ date: 2026-09-07T03:23:17+08:00
 draft: false
 description: 129k stars 的 DietrichGebert/ponytail 用一条 YAGNI 决策阶梯让 Claude Code 等 20 种代理少写约 54% 的代码、省 20% 成本且不牺牲安全性。本文拆解它的规则设计、基准方法论与适用边界。
 categories: ["技术笔记"]
-tags: ["ai-agent", "claude-code", "prompt-engineering", "yagni"]
+topics: ["coding-agent"]
+tags: ["AI Agent", "Claude Code", "Prompt Engineering"]
 github_repo: "DietrichGebert/ponytail"
 source_key: "gh:DietrichGebert/ponytail"
 slug: ponytail-lazy-senior-dev-decision-ladder

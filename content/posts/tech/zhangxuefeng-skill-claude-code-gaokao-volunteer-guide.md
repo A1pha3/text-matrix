@@ -7,7 +7,9 @@ source_key: "gh:alchaincyf/zhangxuefeng-skill"
 description: "alchaincyf/zhangxuefeng-skill 把张雪峰的高考志愿思维蒸馏成 SKILL.md，5 心智模型 + 8 决策启发式，50+ runtime 一行安装。"
 draft: false
 categories: ["技术笔记"]
+topics: ["coding-agent"]
 tags: ["Agent Skills", "Claude Code", "Prompt Engineering"]
+relatedPosts: ["/posts/tech/alchaincyf-zhangxuefeng-skill-agent-perspective-guide/"]
 ---
 
 # 张雪峰.skill：把一位高考志愿名师的认知框架打包成 Agent Skill

@@ -4,7 +4,8 @@ date: "2026-09-05T15:55:00+08:00"
 lastmod: "2026-09-15T10:30:00+08:00"
 draft: false
 categories: ["技术笔记"]
-tags: ["temporal", "durable-execution", "workflow", "cadence", "go", "分布式系统", "事件溯源", "项目解读"]
+topics: ["open-source-ai-tools"]
+tags: ["temporal", "workflow", "Go", "分布式系统", "项目解读"]
 description: "Uber Cadence fork 的 Temporal，23k stars 的 Go 项目。它不只是 'workflow orchestration'，是 durable execution 的工业级实现。本文拆 5 个架构决策：Event Sourcing 双轨、History Shard 固定分片、CHASM 把 Workflow 抽象成通用 ASM 框架、Speculative Workflow Task 让 Update 拒绝不写 history、Outbound Queue 按目的地隔离 circuit breaker。每个决策都对应 GitHub 代码入口或架构文档的具体路径。"
 slug: "temporalio-temporal-durable-execution-architecture"
 band: "review"

@@ -9,7 +9,8 @@ aliases:
 description: "BitChat 用蓝牙 mesh 做离线本地组网，用 Nostr relay 做全球可达，两层之间靠智能路由切换。本文拆解这套双传输层架构如何在一个 Swift 应用里把两个完全异构的网络协议缝合成一条消息路径，以及它的 geohash 频道、Noise XX 握手、私有 envelope 与适用边界。"
 draft: false
 categories: ["技术笔记"]
-tags: ["Nostr", "蓝牙mesh", "去中心化", "隐私通讯", "开源"]
+topics: ["open-source-ai-tools"]
+tags: ["Nostr", "去中心化", "开源"]
 ---
 
 # BitChat：蓝牙 mesh + Nostr 双传输层，让消息在没有信号时也能离开本地

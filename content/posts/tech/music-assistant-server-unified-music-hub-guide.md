@@ -8,6 +8,7 @@ lastmod: "2026-09-19T00:00:00+08:00"
 description: "Music Assistant 把多来源曲库、多协议音箱和跨源播放队列收进一个 Python 服务端。本文按源码拆解五类 Provider、13 个核心控制器、SQLite 存储与流式管线的真实边界，并给出该不该上的判断依据。"
 draft: false
 categories: ["技术笔记"]
+topics: ["open-source-ai-tools"]
 tags: ["自托管", "Python", "Home Assistant", "开源项目解读"]
 ---
 

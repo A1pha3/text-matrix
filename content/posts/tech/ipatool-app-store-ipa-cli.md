@@ -8,6 +8,7 @@ source_key: "gh:majd/ipatool"
 description: "ipatool 是一个用 Go 编写的命令行工具，支持在 iOS、iPadOS、tvOS、visionOS 与 macOS 上搜索并下载 App Store 应用包（.ipa / .pkg），覆盖认证、搜索、购买、列出版本与下载等完整链路。本文拆解其 SAP 认证机制、命令矩阵、凭据存储与典型用法。"
 draft: false
 categories: ["技术笔记"]
+topics: ["open-source-ai-tools"]
 tags: ["iOS", "CLI", "Go", "App Store", "逆向"]
 ---
 

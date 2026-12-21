@@ -7,6 +7,7 @@ source_key: "gh:skypilot-org/skypilot"
 description: "SkyPilot 是伯克利 Sky Computing Lab 开源的 AI 编排框架，统一管理 25+ 云、Kubernetes 与 Slurm，支持 Spot 实例自动恢复与 SkyServe 模型服务，可节省约 70% 的 GPU 成本。"
 draft: false
 categories: ["技术笔记"]
+topics: ["open-source-ai-tools"]
 tags: ["LLM", "GPU", "成本优化", "Kubernetes"]
 ---
 

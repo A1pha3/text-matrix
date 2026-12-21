@@ -7,7 +7,8 @@ source_key: "gh:pollen-robotics/microduck_rl"
 description: "Microduck RL 是 Pollen Robotics 为 800 克双足机器人 Microduck 开发的强化学习训练环境，基于 mjlab 与 PPO，涵盖 BAM 执行器物理、域随机化与齿隙仿真，策略经 ONNX 导出部署到真机，是开源界少见的完整 sim2real 配方。"
 draft: false
 categories: ["技术笔记"]
-tags: ["机器人", "强化学习", "sim2real", "MuJoCo"]
+topics: ["open-source-ai-tools"]
+tags: ["机器人", "强化学习"]
 ---
 
 # Microduck RL：800 克双足机器人的完整 sim2real 配方

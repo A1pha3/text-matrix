@@ -10,7 +10,8 @@ aliases:
 description: "Onyx 是开源可自托管的 AI 平台，支持任意 LLM、Agentic RAG、50+ 连接器、MCP 双向集成与代码执行沙箱。本文基于 v4.7.8 讲解原理、架构、部署与扩展。"
 draft: false
 categories: ["技术笔记"]
-tags: ["RAG", "AI Agent", "MCP", "自托管", "企业搜索"]
+topics: ["ai-agent"]
+tags: ["RAG", "AI Agent", "MCP", "自托管"]
 ---
 
 # Onyx 中文指南：自托管 AI 平台的入门到精通

@@ -7,6 +7,7 @@ source_key: "gh:VectifyAI/PageIndex"
 description: "PageIndex 是一种无向量、基于推理的 RAG 引擎，不建向量索引、不做文档分块，而是先把长文档组织成层级树索引，再让 LLM 通过树搜索推理找到最相关的段落。本文解析其核心原理、SDK 用法、MCP 接入与适用边界。"
 draft: false
 categories: ["技术笔记"]
+topics: ["ai-agent"]
 tags: ["RAG", "LLM", "向量数据库"]
 ---
 

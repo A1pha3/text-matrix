@@ -5,6 +5,7 @@ slug: "deepmind-topological-trouble-with-transformers-cn"
 description: "DeepMind 2026 年的论文证明：Transformer 的纯前馈架构天然不擅长追踪状态，CoT 只是给结构性缺陷打补丁。真正的出路在循环架构。"
 draft: false
 categories: ["技术笔记"]
+topics: ["open-source-ai-tools"]
 tags: ["Transformer", "DeepMind"]
 ---
 

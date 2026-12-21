@@ -8,6 +8,7 @@ description: "TimesFM 是 Google Research 的 decoder-only 时间序列基础模
 lastmod: "2026-09-19T09:20:00+08:00"
 draft: false
 categories: ["技术笔记"]
+topics: ["open-source-ai-tools"]
 tags: ["基础模型", "Transformer", "时间序列"]
 toc: true
 ---

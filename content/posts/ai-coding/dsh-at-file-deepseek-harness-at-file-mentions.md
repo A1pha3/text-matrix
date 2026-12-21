@@ -4,7 +4,8 @@ date: "2026-08-14T21:55:00+08:00"
 slug: "dsh-at-file-deepseek-harness-at-file-mentions"
 description: "从 cordis 双半架构、Typert 严格清单的双协议分裂、故意只索引不读取的引用哲学，到路径评分算法与 ArrowRight 目录导航，拆解 omdsh-dev/dsh-at-file 如何把 Codex 的 @file 抄过来又故意改掉核心机制。"
 categories: ["技术笔记"]
-tags: ["AI Agent", "开源项目深拆", "TypeScript", "Cordis", "DeepSeek", "Typert Protocol"]
+topics: ["coding-agent"]
+tags: ["AI Agent", "开源", "TypeScript", "Cordis", "DeepSeek"]
 toc: true
 band: review
 gates: ["事实性", "去AI味", "观点依据"]

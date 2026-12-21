@@ -8,6 +8,7 @@ source_key: "gh:open-webui/open-webui"
 description: "Open WebUI 把 Ollama、OpenAI 兼容 API 与 Claude 等模型来源收进同一个自托管界面。本文拆解它的架构与 RAG 流水线，给出 Docker、pip、uv 三条安装路径和 Tools、Pipelines 两种扩展写法，并覆盖升级迁移与离线部署的注意事项。"
 draft: false
 categories: ["技术笔记"]
+topics: ["ai-agent"]
 tags: ["Ollama", "RAG", "Docker", "LLM", "自托管"]
 ---
 

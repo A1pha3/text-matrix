@@ -3,7 +3,8 @@ title: "linkedin-skills：12 个先出草稿、等人批准的 Claude Code 技�
 date: 2026-09-23T04:30:00+08:00
 draft: false
 categories: ["技术笔记"]
-tags: ["Claude Code", "Agent Skills", "LinkedIn", "开源项目"]
+topics: ["coding-agent"]
+tags: ["Claude Code", "Agent Skills", "开源"]
 description: "sergebulaev/linkedin-skills 是一套 MIT 协议的 Claude Code / Codex 技能包：写帖、评帖、回复、去 AI 味、逆向爆款钩子、七日内容规划等 12 个技能，共享一条读写管道，全部走先草稿后审批的流程。本文拆解其技能映射、写作规范、读/写/图三层可选依赖与适用边界。"
 github_repo: "sergebulaev/linkedin-skills"
 source_key: "gh:sergebulaev/linkedin-skills"

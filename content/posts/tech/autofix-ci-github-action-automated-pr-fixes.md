@@ -7,6 +7,7 @@ source_key: "gh:autofix-ci/action"
 description: "autofix.ci 是 GitHub App + GitHub Action 组合，在 CI 末端自动修复 PR 中的格式问题。本文解析其原理、安全模型、接入方法与采用边界。"
 draft: false
 categories: ["技术笔记"]
+topics: ["open-source-ai-tools"]
 tags: ["GitHub Actions", "CI/CD", "代码格式化", "Pull Request"]
 ---
 

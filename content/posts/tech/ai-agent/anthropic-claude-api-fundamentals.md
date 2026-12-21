@@ -9,6 +9,7 @@ aliases:
 description: "Claude Messages API 的工程上手：API 密钥管理与 SDK 初始化、消息请求构建、响应结构解析、多轮会话管理、系统提示词与结构化输出。"
 draft: false
 categories: ["技术笔记"]
+topics: ["open-source-ai-tools"]
 tags: ["Claude", "API", "Python"]
 ---
 

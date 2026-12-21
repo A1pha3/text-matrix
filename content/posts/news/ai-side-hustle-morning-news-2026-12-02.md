@@ -5,7 +5,7 @@ slug: ai-side-hustle-morning-news-2026-12-02
 description: "2026年12月2日 AI 副业早报：一位独立开发者把 AI 商业案例库 MakerGain 接成只读 MCP，可在 Claude Code 里直接问『找几个 AI 语音工具，分别列出定价、最近一次公开收入和披露日期，附上案例链接』，用 claude mcp add makergain -- npx -y makergain-mcp 接入，Node.js 18+、本地 stdio、无需 API Key、MIT 开源——它解决的是产品调研里最耗时的一环：翻回原文核对某个数字是哪个月、哪种币种、是作者自己说的还是有公开记录；另一个纯浏览器本地工具 llmtxtkit.com 同时解决 llms.txt 规范校验与 Token 预算分析，以及 AI 爬虫 robots.txt 生成器，内置『仅允许搜索引用/全部允许/全部禁止』三档预设与 10 个常见 AI 爬虫单独开关，刻意区分训练爬虫（GPTBot、ClaudeBot、Google-Extended、Bytespider）与实时搜索引用爬虫（OAI-SearchBot、PerplexityBot）；韩语查词插件『韩镜 HanLens』针对中文母语者做成双击查词即显汉字词素、变形还原、⌘⇧2 截图框选本地 Tesseract.js OCR（截图不上传服务器）、一键 AI 拆解整句、本地单词本与 Anki/CSV 导出，词典数据用国立国语院 한국어기초사전 5.6 万词条 CC BY-SA 2.0 KR 自托管 Cloudflare D1，查一次约 0.1-0.3 秒。"
 draft: false
 categories: ["行业快讯"]
-tags: ["AI副业", "MCP", "独立开发", "开源工具", "插件"]
+tags: ["AI副业", "MCP", "独立开发", "开源", "插件"]
 hiddenFromHomePage: true
 ---
 

@@ -7,7 +7,9 @@ source_key: "gh:ayghri/i-have-adhd"
 description: "i-have-adhd 是一个让AI编程助手输出更简洁、更聚焦的技能。通过10条规则，让AI直接给出行动步骤而非长篇大论，适合追求效率的开发者。"
 draft: false
 categories: ["技术笔记"]
-tags: ["AI编程", "ADHD", "开发效率", "Claude Code", "Codex"]
+topics: ["coding-agent"]
+tags: ["AI 编程", "Claude Code", "Codex"]
+relatedPosts: ["/posts/tech/ayghri-i-have-adhd-agent-output-style/"]
 ---
 
 ## 项目概览

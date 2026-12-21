@@ -8,6 +8,7 @@ source_key: "gh:SimoneAvogadro/android-reverse-engineering-skill"
 description: "7.9K Stars的Android逆向工程Claude Code Skill。反编译APK/XAPK/JAR/AAR，提取Retrofit/OkHttp/Ktor/Apollo API端点、硬编码URL与认证模式，从Kotlin元数据恢复R8混淆前的类名，支持jadx/Vineflower双引擎对比与调用链追踪。"
 draft: false
 categories: ["技术笔记"]
+topics: ["coding-agent"]
 tags: ["Android", "Claude Code", "安全研究"]
 ---
 

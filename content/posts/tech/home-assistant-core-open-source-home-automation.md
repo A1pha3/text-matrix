@@ -8,6 +8,7 @@ source_key: "gh:home-assistant/core"
 description: "Home Assistant Core 是开源智能家居领域最活跃的项目之一，以本地控制与隐私优先为核心理念。本文解析其实体/状态模型、集成架构、自动化引擎与数据流设计，覆盖 1500+ 内置集成背后的统一数据模型。"
 draft: false
 categories: ["技术笔记"]
+topics: ["open-source-ai-tools"]
 tags: ["Home Assistant", "智能家居", "Python", "本地优先"]
 ---
 

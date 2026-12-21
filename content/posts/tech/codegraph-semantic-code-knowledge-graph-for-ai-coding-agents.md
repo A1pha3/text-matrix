@@ -11,6 +11,7 @@ aliases:
 description: "深入拆解 CodeGraph 如何把大型仓库的代码探索前置成可复用的本地知识图谱，并解释它的单一 MCP 工具、Rust 解析内核、增量同步、benchmark 与适用边界。"
 draft: false
 categories: ["技术笔记"]
+topics: ["coding-agent"]
 tags: ["AI Agent", "Claude Code", "MCP"]
 ---
 

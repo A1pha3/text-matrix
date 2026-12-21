@@ -7,7 +7,7 @@ description: "从电子布（玻纤布）的制造工艺、配方体系与性能
 draft: false
 categories: ["财富自由"]
 hiddenFromHomePage: true
-tags: ["国产替代", "AI算力"]
+tags: ["国产替代", "AI 算力"]
 ---
 
 ## 学习目标

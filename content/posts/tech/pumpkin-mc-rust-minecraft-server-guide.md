@@ -3,7 +3,8 @@ title: "Pumpkin：用 Rust 从零构建的 Minecraft 服务器"
 date: "2026-07-31T02:53:41+08:00"
 draft: false
 categories: ["技术笔记"]
-tags: ["Rust", "Minecraft", "游戏服务器", "性能优化", "开源"]
+topics: ["open-source-ai-tools"]
+tags: ["Rust", "Minecraft", "性能优化", "开源"]
 description: "Pumpkin 是一个完全用 Rust 编写的 Minecraft 服务器实现，以多线程性能、安全性和可扩展性为核心设计目标。"
 slug: pumpkin-mc-rust-minecraft-server-guide
 

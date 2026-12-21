@@ -5,7 +5,7 @@ slug: "ai-side-hustle-morning-2026-04-17"
 description: "汇总2026年4月17日AI副业、独立开发、远程工作相关机会与讨论，包括V2EX和Reddit上的热门话题。"
 draft: false
 categories: ["行业快讯"]
-tags: ["AI副业", "独立开发", "V2EX", "远程工作", "外包", "创业"]
+tags: ["AI副业", "独立开发", "V2EX", "远程工作", "外包"]
 hiddenFromHomePage: true
 ---
 

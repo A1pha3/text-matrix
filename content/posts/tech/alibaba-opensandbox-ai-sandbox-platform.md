@@ -7,7 +7,8 @@ source_key: "gh:opensandbox-group/OpenSandbox"
 description: "深度解读 OpenSandbox（阿里巴巴开源，现由 opensandbox-group 维护）：通用 AI 应用沙箱平台，多语言 SDK、Docker/Kubernetes 运行时，1.1.0 新增 Firecracker 微虚拟机池 Fast Sandbox，覆盖编程 Agent、GUI Agent、代码执行、强化学习训练等场景。"
 draft: false
 categories: ["技术笔记"]
-tags: ["沙箱", "Docker", "Kubernetes", "Firecracker"]
+topics: ["open-source-ai-tools"]
+tags: ["沙箱", "Docker", "Kubernetes"]
 ---
 
 > **目标读者**：构建 AI 应用（编程 Agent、GUI Agent、代码执行、RL 训练）的开发者

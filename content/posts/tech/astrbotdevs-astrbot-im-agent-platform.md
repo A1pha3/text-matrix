@@ -4,11 +4,13 @@ date: 2026-07-20T03:02:36+08:00
 lastmod: 2026-09-17T00:00:00+08:00
 draft: false
 categories: ["技术笔记"]
-tags: ["AI Agent", "Python", "IM 机器人", "MCP", "开源"]
+topics: ["ai-agent"]
+tags: ["AI Agent", "Python", "MCP", "开源"]
 description: "AstrBot 把 LLM、Agent 能力栈和 1000+ 插件生态接到 QQ、飞书、钉钉、Telegram 等十几种 IM 上。本文拆解它的桥接架构、九级消息流水线、Agent 沙箱和插件体系，并给出部署与采用建议，关键事实已对照仓库源码与官方文档核实。"
 slug: astrbotdevs-astrbot-im-agent-platform
 github_repo: "AstrBotDevs/AstrBot"
 source_key: "gh:AstrBotDevs/AstrBot"
+relatedPosts: ["/posts/tech/ai-agent/astrbot-open-source-ai-chatbot-platform-guide/"]
 ---
 
 # AstrBot：让 AI Agent 真正住进 QQ/飞书/钉钉的桥接层

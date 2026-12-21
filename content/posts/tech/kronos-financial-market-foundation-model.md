@@ -6,9 +6,11 @@ date: "2026-05-14T20:17:49+08:00"
 lastmod: 2026-10-03T09:30:00+08:00
 categories:
   - "技术笔记"
-tags: ["基础模型", "Transformer", "量化金融", "时间序列"]
+topics: ["open-source-ai-tools"]
+tags: ["基础模型", "Transformer", "时间序列"]
 description: "清华团队的 Kronos 是首个开源的金融 K 线基础模型：分层分词器把 OHLCV 量化为粗细两级 Token，自回归 Transformer 在 45 个交易所、120 亿条 K 线上预训练。本文拆解其分词机制、预训练数据构成、论文基准结果与上手路径。"
 slug: kronos-financial-market-foundation-model
+relatedPosts: ["/posts/tech/kronos-financial-ai-from-zero-to-expert/"]
 ---
 
 # Kronos：把 K 线当语言来做的基础模型

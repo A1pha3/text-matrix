@@ -7,6 +7,7 @@ source_key: "gh:ultraworkers/claw-code"
 description: "Claw Code（ultraworkers/claw-code）是 claw CLI agent harness 的公开 Rust 实现。项目自述是「博物馆展品」：代码由 AI Agent 打理，定位偏研究而非日常工具。本文讲清它的真实架构、能跑的 CLI、多模型接入方式，以及为什么生产环境应转向 LazyCodex 或 Gajae-Code。"
 draft: false
 categories: ["技术笔记"]
+topics: ["coding-agent"]
 tags: ["AI Agent", "Rust", "CLI工具"]
 ---
 

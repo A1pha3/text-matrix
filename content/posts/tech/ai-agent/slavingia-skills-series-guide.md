@@ -10,7 +10,9 @@ aliases:
 description: "一页看完 Minimalist Entrepreneur Skills 专题的阅读顺序：先理解方法论，再看真实案例，最后直接复制 Prompt 模板开始执行。"
 draft: false
 categories: ["技术笔记"]
-tags: ["Claude Code", "Skill", "创业", "Minimalist Entrepreneur"]
+topics: ["coding-agent"]
+tags: ["Claude Code", "Agent Skills", "创业", "Minimalist Entrepreneur"]
+relatedPosts: ["/posts/tech/ai-agent/slavingia-skills-minimalist-entrepreneur/"]
 ---
 
 # Minimalist Entrepreneur Skills 专题导读：原理、案例与 Prompt 模板一站看完

@@ -8,7 +8,8 @@ aliases:
 date: "2026-03-31T16:00:00+08:00"
 lastmod: "2026-09-22T12:00:00+08:00"
 categories: ["技术笔记"]
-tags: ["开源", "Discord", "飞书", "AI Agent", "MCP", "Skills"]
+topics: ["ai-agent"]
+tags: ["开源", "Discord", "飞书", "AI Agent", "MCP"]
 description: "AstrBot（40.8k Stars）：把同一套 Agent 能力接入 QQ/企业微信/飞书/Telegram 等 15+ IM 平台的开源平台，集成 OpenAI/Anthropic/Gemini/Ollama 等模型，1300+ 插件，内置 Agent Sandbox，支持 Anthropic Skills。"
 ---
 

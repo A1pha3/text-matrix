@@ -7,6 +7,7 @@ source_key: "gh:wjn1996/HeavySkill"
 description: "HeavySkill 通过并行推理 + 顺序深思两阶段架构，将复杂推理任务分解为 K 条独立推理轨迹与关键分析合成。GitHub 13 Stars，新型测试时 Scaling 技术，支持 Claude Code Skill 与 Python Pipeline 两种使用模式。"
 draft: false
 categories: ["技术笔记"]
+topics: ["coding-agent"]
 tags: ["LLM", "AI Agent", "Claude Code"]
 ---
 

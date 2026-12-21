@@ -7,7 +7,8 @@ source_key: "gh:openai/whisper"
 description: "实测约 10.9 万 Stars 的 OpenAI Whisper，讲清它如何用一个 seq2seq 模型同时做语音识别、语音翻译和语言识别，以及 6 档模型、faster-whisper 等落地选择。"
 draft: false
 categories: ["技术笔记"]
-tags: ["Whisper", "语音识别", "OpenAI", "ASR", "多语言", "Transformer", "Python"]
+topics: ["open-source-ai-tools"]
+tags: ["Whisper", "语音识别", "OpenAI", "ASR", "多语言"]
 ---
 
 ## 一句话判断

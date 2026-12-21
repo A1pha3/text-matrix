@@ -7,6 +7,7 @@ github_repo: "microsoft/onnxruntime"
 source_key: "gh:microsoft/onnxruntime"
 description: "ONNX Runtime 是微软开源的跨平台机器学习推理与训练加速器。它把 PyTorch、TensorFlow 等框架训练好的模型统一成 ONNX 格式，再通过图优化和十余个硬件执行后端，让同一份模型在云服务器、Windows、macOS、移动端和浏览器里都能跑。本文拆解它的 EP 机制、量化路径和适用边界。"
 categories: ["技术笔记"]
+topics: ["open-source-ai-tools"]
 tags: ["机器学习", "ONNX", "微软", "推理加速", "PyTorch"]
 ---
 

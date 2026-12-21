@@ -7,6 +7,7 @@ source_key: "gh:axios/axios"
 description: "Axios 是基于 Promise 的 HTTP 客户端，支持浏览器和 Node.js 环境。本文覆盖安装配置、基本使用、拦截器、错误处理、请求取消、数据序列化、推荐做法和常见问题。"
 draft: false
 categories: ["技术笔记"]
+topics: ["open-source-ai-tools"]
 tags: ["JavaScript", "HTTP", "Node.js"]
 ---
 

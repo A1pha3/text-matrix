@@ -8,6 +8,7 @@ source_key: "gh:koala73/worldmonitor"
 description: "World Monitor 是一个 87.7k Stars 的开源实时全球情报仪表盘，用 TypeScript 构建而非 Python：Railway 定时采集器把 ACLED、UCDP、GDELT 等 578+ 上游源归一化进 Redis，前端经 CII v8 国家不稳定指数和浏览器端 ONNX 模型呈现态势，并通过 MCP、REST API、CLI 和三语言 SDK 向智能体开放同一份数据。本文解析其数据管道、CII 评分机制、AI 分层降级链路，并给出上手路径与采用边界。"
 draft: false
 categories: ["技术笔记"]
+topics: ["ai-agent"]
 tags: ["OSINT", "地缘政治", "TypeScript", "MCP"]
 ---
 

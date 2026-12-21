@@ -8,7 +8,8 @@ aliases:
 description: "Claude 101 系列课程第一课，介绍 Claude 的核心能力、适用场景、常用入口与任务边界，帮助初学者建立与大语言模型协作的正确心智模型。"
 draft: false
 categories: ["技术笔记"]
-tags: ["Claude", "AI助手", "Anthropic", "大语言模型"]
+topics: ["open-source-ai-tools"]
+tags: ["Claude", "AI 助手", "Anthropic", "LLM"]
 ---
 
 # Claude 101 第一课：认识 Claude——它是谁，能做什么

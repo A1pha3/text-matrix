@@ -7,6 +7,7 @@ source_key: "gh:bwya77/vscode-dark-islands"
 description: "Islands Dark 是一款受 easemate IDE 和 JetBrains Islands 启发的 VSCode 深色主题，以悬浮玻璃面板、圆角元素和暖色语法高亮为核心视觉语言。本文详解其设计理念、安装方式、字体配置及适用场景。"
 draft: false
 categories: ["技术笔记"]
+topics: ["open-source-ai-tools"]
 tags: ["VS Code", "开源", "设计"]
 ---
 

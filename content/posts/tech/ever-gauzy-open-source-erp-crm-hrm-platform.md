@@ -6,6 +6,7 @@ draft: false
 description: "8.1k star 的开源商业管理平台 Ever Gauzy 深度解读：时间追踪/销售财务/组织管理三条业务主线，NestJS + Angular 单仓十四应用，从桌面单机到 K8s 的部署阶梯，MCP Server 接入 AI 助手，以及 Community/Small Business/Enterprise 三档许可的商用决策。"
 tags: ["开源", "ERP", "CRM", "自托管", "TypeScript"]
 categories: ["技术笔记"]
+topics: ["open-source-ai-tools"]
 github_repo: "ever-co/ever-gauzy"
 source_key: "gh:ever-co/ever-gauzy"
 slug : ever-gauzy-open-source-erp-crm-hrm-platform

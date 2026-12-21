@@ -9,7 +9,8 @@ aliases:
 description: "Dario Amodei 在 Bloomberg《The Circuit》70 分钟访谈中交代了八个工程取舍：离开 OpenAI 源于信任破裂，Mythos 因能自主走完网络杀伤链被锁定，入门白领岗位 1-5 年内受冲击过半，五角大楼取消军事红线的要求被拒。本文逐项核对数字与出处后逐一拆解。"
 draft: false
 categories: ["视频精读"]
-tags: ["视频精读", "Anthropic", "Dario Amodei", "Mythos", "AI 安全", "Claude", "OpenAI", "B站反写"]
+topics: ["open-source-ai-tools"]
+tags: ["视频精读", "Anthropic", "Dario Amodei", "Mythos", "AI 安全"]
 band: "video"
 gates: ["事实性", "去AI味", "转写保真"]
 hiddenFromHomePage: false

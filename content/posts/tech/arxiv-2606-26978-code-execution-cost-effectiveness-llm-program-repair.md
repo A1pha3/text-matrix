@@ -7,6 +7,7 @@ slug: "arxiv-2606-26978-code-execution-cost-effectiveness-llm-program-repair"
 github_repo: "opencode-io/opencode"
 source_key: "gh:opencode-io/opencode"
 categories: ["技术笔记"]
+topics: ["coding-agent"]
 tags: ["SWE-bench", "Claude Code", "Codex", "OpenCode"]
 description: "解读 ISSTA 2026 论文 To Run or Not to Run：7745 条 agent 轨迹加 3000 次受控修复实验，对比 Prohibited、Quota-Limited、Budget-Guided、Unrestricted 四类执行范式，发现执行权限对修复成功率影响不足 1.25 个百分点，成本却相差一半以上——执行应该按资源管理，而不是默认开启。"
 ---

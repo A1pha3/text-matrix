@@ -5,7 +5,8 @@ slug: "ag-ui-protocol-agent-user-interaction-protocol"
 description: "AG-UI 是 Agent 与前端之间的双向事件协议，用生命周期、文本消息、工具调用、状态同步、子智能体等事件类别统一各家框架的私有接线方式。本文拆解其事件分类、状态双轨同步、1.0 规范冻结与向后兼容边界，并指出它与 MCP、A2A 的分工关系。"
 draft: false
 categories: ["技术笔记"]
-tags: ["AG-UI", "AI Agent", "事件协议", "前端集成", "SSE"]
+topics: ["ai-agent"]
+tags: ["AG-UI", "AI Agent"]
 github_repo: "ag-ui-protocol/ag-ui"
 source_key: "gh:ag-ui-protocol/ag-ui"
 ---

@@ -7,6 +7,7 @@ source_key: "gh:penpot/penpot"
 description: "penpot/penpot 是为设计-代码协作而生的开源设计平台，2026-06 已经发布 2.16.1。本文拆解其 Clojure/ClojureScript 全栈架构、MCP Server 与设计令牌、与 Figma 的工程取舍差异、自托管路径。"
 draft: false
 categories: ["技术笔记"]
+topics: ["open-source-ai-tools"]
 tags: ["设计工具", "MCP"]
 ---
 

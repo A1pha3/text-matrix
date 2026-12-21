@@ -7,7 +7,8 @@ title = 'PPF Contact Solver：把「无穿透」做成数学保证的物理求�
 slug = 'ppf-contact-solver-physics-simulation-guide'
 description = 'PPF Contact Solver 是 ZOZO 开源的物理接触求解器，以连续碰撞检测加立方 barrier 从构造上保证求解成功即无穿透。本文覆盖其技术原理、真实 API 用法、性能数字的正确读法与采用建议。'
 categories = ['技术笔记']
-tags = ['物理仿真', 'Rust', 'Python', '开源', '计算机图形学']
+topics = ["open-source-ai-tools"]
+tags = ["物理仿真", "Rust", "Python", "开源"]
 +++
 
 # PPF Contact Solver：把「无穿透」做成数学保证的物理求解器

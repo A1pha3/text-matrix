@@ -8,6 +8,7 @@ source_key: "gh:AlephNullSK/dnsgen"
 description: "逐条核对 AlephNullSK/dnsgen：master 上的 2.0.3 与 PyPI 上的 1.0.4 是两套不同的变形器组合；八个变形器里只有一个读词表，-l 在 2.0 已不影响输出；拿顶级域当种子时产出的候选全部带非法标签。结论都附可重跑的命令与本机实跑输出。"
 draft: false
 categories: ["技术笔记"]
+topics: ["open-source-ai-tools"]
 tags: ["安全", "BugBounty", "DNS", "渗透测试"]
 ---
 

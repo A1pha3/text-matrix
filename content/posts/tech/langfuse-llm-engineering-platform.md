@@ -8,7 +8,8 @@ source_key: "gh:langfuse/langfuse"
 description: "把 Langfuse 写成「观测 + 提示词 + 评估 + 数据集四合一」不算错，但它解释不了 ClickHouse 为什么在 2026 年 1 月收购这个项目。本文按 2026-09-20 核实的仓库与官方文档，从 v4 的 observations-first 数据模型出发拆解它的架构，并纠正三处流传较广的误读：prompt 缓存被当成响应缓存、A/B 分流被当成平台自带能力、以及「Langfuse 是同类里唯一能自托管的开源选项」。"
 draft: false
 categories: ["技术笔记"]
-tags: ["可观测性", "Langfuse", "ClickHouse", "OpenTelemetry", "AI工程", "开源项目解读"]
+topics: ["open-source-ai-tools"]
+tags: ["可观测性", "Langfuse", "ClickHouse", "OpenTelemetry", "AI工程"]
 ---
 
 多数关于 Langfuse 的介绍停在同一句话上：观测、提示词管理、评估、数据集四合一。这句话不假，但它解释不了两件事——ClickHouse 为什么在 2026 年 1 月把这个项目收进公司，以及 v4 为什么要逼所有存量项目做一次迁移。

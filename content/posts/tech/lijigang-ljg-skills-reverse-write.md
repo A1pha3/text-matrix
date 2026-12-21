@@ -9,7 +9,8 @@ github_repo: "lijigang/ljg-skills"
 source_key: "gh:lijigang/ljg-skills"
 description: "21 个 SKILL.md、一份 Claude Code 插件清单、一条 skills CLI 安装路径——ljg-skills 把论文阅读、本质提炼、写作、圆桌讨论这些高阶思维拆成可机械检查的工序。本文核对它的仓库结构、SKILL.md 语法与推演后台，并追踪发文后两个月的形态变化：ljg-plain 退役，四个新技能入场。"
 categories: ["技术笔记"]
-tags: ["Claude Code", "SKILL.md", "Agent Skills", "Vercel skills", "ljg-skills", "AI 写作", "成文契约"]
+topics: ["coding-agent"]
+tags: ["Claude Code", "SKILL.md", "Agent Skills", "AI 写作"]
 keywords: ["ljg-skills", "lijigang", "Claude Code skills", "Agent Skills", "Vercel skills CLI", "SKILL.md", "markdown", "agentskills.io"]
 toc: true
 ---

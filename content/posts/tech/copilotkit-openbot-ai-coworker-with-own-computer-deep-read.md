@@ -3,8 +3,9 @@ title: "CopilotKit/OpenBot：当 AI agent 终于有了「自己的电脑」，�
 date: 2026-08-27T18:03:00+08:00
 lastmod: 2026-10-05T00:00:00+08:00
 draft: false
-tags: ["CopilotKit", "OpenBot", "AG-UI", "Agent Governance", "Browser Automation", "MCP", "CEL Policy", "Audit Trail", "AI Coworker"]
+tags: ["CopilotKit", "AG-UI", "Browser Automation", "MCP"]
 categories: ["技术笔记"]
+topics: ["coding-agent"]
 description: "CopilotKit 在 2026-08 上线 OpenBot——让 AI agent 各拿一台独立浏览器+工作区+登录态，用统一网关治理所有 tool call，把审计日志写进 PostgreSQL。本文按 2026-10-05 的 v0.1.0 复核：6k stars / MIT / 30 个子项目 / 12 个框架适配器。它真正解决的不是「让 agent 拿浏览器」，而是「agent 能拿到工具」与「agent 值得被信任使用工具」之间的工程鸿沟——用 target 解析 → CEL 策略 → 审计行三层填平。"
 slug: copilotkit-openbot-ai-coworker-with-own-computer-deep-read
 github_repo: "CopilotKit/OpenBot"

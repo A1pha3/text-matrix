@@ -7,7 +7,8 @@ source_key: "gh:AFK-surf/Comma"
 description: "Comma 把「会话是无状态的、任务是持久执行状态」这句话落到了运行时：每个 Agent 是 Erlang VM 上的独立进程，副作用动作先记账再执行，Elixir/OTP 负责故障恢复，Lean 4 负责被机器检查的不变量，TLA+ 负责分布式协议的模型检查。这篇文章拆它的三条主线，并说明它离可用的个人 Agent 还差多远。"
 draft: false
 categories: ["技术笔记"]
-tags: ["Elixir", "Lean 4", "TLA+", "形式化验证", "Agent 架构", "分布式系统"]
+topics: ["open-source-ai-tools"]
+tags: ["Elixir", "形式化验证", "Agent 架构", "分布式系统"]
 ---
 
 ## 先说判断

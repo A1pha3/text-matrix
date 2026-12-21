@@ -7,6 +7,7 @@ github_repo: "matthartman/ghost-pepper"
 source_key: "gh:matthartman/ghost-pepper"
 description: "深度解析 Ghost Pepper：macOS 本地语音转文字工具。WhisperKit 语音识别加 Qwen3.5 清理模型，按住 Control 录音，松开自动转文字并粘贴到任意文本框，v2.1 起还支持本地会议转录与说话人识别。核心功能完全本地运行。"
 categories: ["技术笔记"]
+topics: ["open-source-ai-tools"]
 tags: ["macOS", "语音识别", "Whisper", "本地AI", "Qwen"]
 draft: false
 ---

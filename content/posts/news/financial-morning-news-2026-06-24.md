@@ -5,7 +5,7 @@ slug: financial-morning-news-2026-06-24
 description: "2026年6月24日经济财经早报，覆盖昨夜今晨全球股市、汇市、商品与政策要闻，包含美股芯片股暴跌、美银转鹰预期年内加息3次、60天对伊石油制裁豁免、SpaceX发债、A股创业板跌3.84%、黄金白银大跌等关键数据。"
 draft: false
 categories: ["行业快讯"]
-tags: ["财经", "早报", "美股", "美联储", "黄金", "A股", "AI泡沫"]
+tags: ["财经", "早报", "美股", "美联储", "黄金"]
 hiddenFromHomePage: true
 ---
 

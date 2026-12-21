@@ -8,6 +8,7 @@ aliases:
 description: "Claude 101 官方课程第五至七课合并解读：Projects 沉淀长期上下文，Artifacts 把产出变成可持久化的成果，Skills 扩展 Claude 的能力边界，三者合起来把一次性问答变成长期协作。"
 draft: false
 categories: ["技术笔记"]
+topics: ["coding-agent"]
 tags: ["Claude", "工作流", "知识管理", "AI 工具"]
 ---
 

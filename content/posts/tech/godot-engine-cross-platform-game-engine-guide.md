@@ -7,7 +7,8 @@ source_key: "gh:godotengine/godot"
 description: "Godot Engine 是 MIT 协议的开源 2D/3D 跨平台游戏引擎。本文从架构设计、脚本系统、渲染管线、物理后端、跨平台导出、生态与商业授权六个维度系统解析，附完整任务流案例、自测练习与采用决策框架。"
 draft: false
 categories: ["技术笔记"]
-tags: ["Godot", "游戏引擎", "GDScript", "开源", "跨平台"]
+topics: ["open-source-ai-tools"]
+tags: ["Godot", "开源", "跨平台"]
 ---
 
 # Godot Engine：开源跨平台 2D/3D 游戏引擎完全指南

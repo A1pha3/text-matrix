@@ -10,6 +10,7 @@ aliases:
 description: "n8n-MCP 解决的问题不是「能不能调用 n8n API」，而是让 AI 助手理解 2,951 个节点的配置方式并在构建时少犯运行时错误。发文时节点库是 1,650 个、管理工具 13 个；五个月后节点库 2,951 个、管理工具 21 个，还接上了 n8n 实例自带的 MCP 服务器。本文按现行 2.91.0 拆解它的工具设计、验证策略和落地路径。"
 draft: false
 categories: ["技术笔记"]
+topics: ["coding-agent"]
 tags: ["n8n", "MCP", "Claude", "工作流自动化", "AI Agent"]
 ---
 

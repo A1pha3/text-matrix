@@ -8,7 +8,8 @@ source_key: "gh:bilawalsidhu/gods-eye-view"
 description: "God's Eye View 是一个浏览器里的开源情报模拟器：航班、船舶、卫星、地震、天气与公共摄像头实时铺在写实 3D 地球上，无密钥即可启动，还能通过 MCP 接入 Claude 与 Codex。本文基于 v0.2.1 介绍其图层结构、核心机制、数据真实边界与商用许可边界。"
 draft: false
 categories: ["技术笔记"]
-tags: ["OSINT", "WebGL", "地理空间", "3D 可视化", "MCP", "开源"]
+topics: ["coding-agent"]
+tags: ["OSINT", "MCP", "开源"]
 ---
 
 ## 一句判断

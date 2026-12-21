@@ -9,6 +9,7 @@ aliases:
 description: "CopilotKit 是面向 Agent 原生应用的全栈 SDK，覆盖 React/Angular/Vue/React Native 四个前端框架，Slack/Teams 渠道已正式支持，AG-UI 协议被 Google、LangChain、AWS、Microsoft、Mastra、PydanticAI 等采纳。本文对照 2026 年 9 月的仓库与 AG-UI 1.0 规范，拆解其事件模型、HITL 机制与 Intelligence 平台。"
 draft: false
 categories: ["技术笔记"]
+topics: ["coding-agent"]
 tags: ["AI Agent", "TypeScript"]
 ---
 

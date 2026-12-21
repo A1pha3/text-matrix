@@ -5,7 +5,7 @@ slug: ai-side-hustle-morning-news-2026-09-30
 description: "2026年9月30日 AI 副业早报，精选过去 24 小时内 V2EX 酷工作板上的数据运营、远程 UI/UX、React Native、医疗器械 C++/Qt、高级 PHP 等招聘机会，覆盖 AI 加持岗位与海外产品合作方向。"
 draft: false
 categories: ["行业快讯"]
-tags: ["AI副业", "招聘", "V2EX", "远程工作", "数据运营"]
+tags: ["AI副业", "招聘", "V2EX", "远程工作"]
 hiddenFromHomePage: true
 ---
 

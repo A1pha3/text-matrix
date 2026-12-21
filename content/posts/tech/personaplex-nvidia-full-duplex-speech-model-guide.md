@@ -8,6 +8,7 @@ source_key: "gh:NVIDIA/personaplex"
 description: "基于官方 README、论文 arXiv:2602.06053 与 Moshi 上游文档核实后，梳理 PersonaPlex 的全双工语音对话原理、Mimi 编解码与 Helium 骨干架构、18 个预置声音、文本角色 + 语音克隆的双重人设控制，以及从安装到离在线评估的完整命令。"
 draft: false
 categories: ["技术笔记"]
+topics: ["open-source-ai-tools"]
 tags: ["NVIDIA"]
 ---
 

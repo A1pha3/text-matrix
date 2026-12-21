@@ -6,6 +6,7 @@ github_repo: "JustVugg/colibri"
 source_key: "gh:JustVugg/colibri"
 description: "JustVugg/colibri 仓库深读——纯 C 推理引擎，在 12 核 + 25 GB RAM 的机器上跑 GLM-5.2（744B MoE）。6× RTX 5090 全驻留单请求解码 6.28-6.84 tok/s（2026-07-12 实测，比 vLLM-Moet TP4 快约 2.5×；叠加选择性 NUMA 后官方口径已到 9.0-9.2）。所有数字对照仓库 README、docs/benchmarks.md、docs/experiments 实验记录与 c/colibri.c 源码逐条核实，2026-10 复核更新。"
 categories: ["技术笔记"]
+topics: ["open-source-ai-tools"]
 tags: ["GLM-5.2", "MoE", "vLLM"]
 ---
 

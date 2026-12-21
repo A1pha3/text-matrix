@@ -8,6 +8,7 @@ source_key: "gh:dandavison/delta"
 description: "Delta 是 Rust 编写的语法高亮分页器，在 git、diff、grep、blame 的输出和终端之间插入一层可配置的渲染：语法高亮、词级标色、双栏对比、行号导航、超链接跳编辑器。本文讲清它的管线位置、各功能的真实边界与采用建议。"
 draft: false
 categories: ["技术笔记"]
+topics: ["open-source-ai-tools"]
 tags: ["Git", "Rust", "终端"]
 ---
 

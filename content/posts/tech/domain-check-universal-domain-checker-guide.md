@@ -8,6 +8,7 @@ source_key: "gh:saidutt46/domain-check"
 description: "Domain Check 是 Rust 编写的域名可用性检查引擎：RDAP 优先、WHOIS 自动回退，IANA bootstrap 开箱覆盖 1,200+ TLD。同一引擎提供 CLI、Rust 库与 MCP 服务器三种形态，本文拆解其双协议机制、11 个预设、配置体系与 v1.0.2 的准确性修复。"
 draft: false
 categories: ["技术笔记"]
+topics: ["open-source-ai-tools"]
 tags: ["工具", "CLI", "Rust", "MCP"]
 ---
 

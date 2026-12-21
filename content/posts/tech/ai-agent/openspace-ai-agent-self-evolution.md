@@ -11,7 +11,8 @@ aliases:
 description: "OpenSpace 把任务经验沉淀为可进化、可共享的技能资产：FIX/DERIVED/CAPTURED 三种模式驱动自我进化，GDPVal 50 个真实职业任务上收入做到基线 4.2 倍、token 少用约 46%；2026 年 7 月 v2 升级为技能管理层。本文机制与实验以 v1 开源时点为口径，并交代 v2 的变化。"
 draft: false
 categories: ["技术笔记"]
-tags: ["AI Agent", "Skill"]
+topics: ["ai-agent"]
+tags: ["AI Agent", "Agent Skills"]
 ---
 
 # OpenSpace：为什么 AI Agent 需要记忆，以及它如何实现自我进化

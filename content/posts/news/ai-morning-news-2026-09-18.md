@@ -5,7 +5,7 @@ slug: ai-morning-news-2026-09-18
 description: "2026年9月18日 AI 新闻早报：智谱公布RSI首个生产级案例、Anthropic合并Claude入口并上线原生办公套件、中国电信TeleAgent进入IDC测评前三、图形学学者童欣加盟Meshy。"
 draft: false
 categories: ["行业快讯"]
-tags: ["智谱", "Anthropic", "智能体", "AI基础设施"]
+tags: ["智谱", "Anthropic", "AI Agent", "AI基础设施"]
 hiddenFromHomePage: true
 ---
 

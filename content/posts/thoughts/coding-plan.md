@@ -6,7 +6,7 @@ slug: "china-coding-plan-comparison"
 description: "从九块九到上千元，月费上百倍的跨度，买错比买贵更常见。四套方案不在同一维度竞争，比价之前先统一口径，再用一次跨文件重构推演各家算法，最后拿一周数据决策。"
 draft: false
 categories: ["思考与随笔"]
-tags: ["Coding Plan", "MiniMax", "GLM", "MiMo", "方舟", "TRAE"]
+tags: ["Coding Plan", "MiniMax", "GLM", "MiMo"]
 ---
 
 <!-- markdownlint-disable-file MD003 MD041 -->

@@ -3,8 +3,9 @@ title: "LiveKit Agents 全景拆解：13k Stars 的实时多模态 Agent 框架,
 date: 2026-08-05T09:20:00+08:00
 draft: false
 summary: "LiveKit 把开源 WebRTC 服务端沉淀成了实时多模态 Agent 框架。13k stars、70+ 个官方插件、Apache-2.0,覆盖 STT/LLM/TTS/Realtime/MCP/Telephony/Avatar/Turn Detection 全栈。本文拆开它的 Agent/AgentSession/AgentActivity 三层模型、turn detection 与 endpointing 流式管线、Toolset/ToolContext 函数工具体系、一个餐厅订位 Agent 从 handoff 到 MCP 到 EoT 的完整走读、以及 LiveKit Inference 统一网关的算账对比。"
-tags: ["LiveKit", "Agents", "WebRTC", "Realtime AI", "语音 Agent", "MCP", "Telephony", "开源"]
+tags: ["LiveKit", "AI Agent", "语音 Agent", "MCP", "开源"]
 categories: ["技术笔记"]
+topics: ["ai-agent"]
 authors: ["钳岳"]
 github_repo: "livekit/agents"
 source_key: "gh:livekit/agents"

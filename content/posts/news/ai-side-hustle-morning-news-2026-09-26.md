@@ -5,7 +5,7 @@ slug: ai-side-hustle-morning-news-2026-09-26
 description: "2026年9月26日 AI 副业早报，精选过去 24 小时内 V2EX 酷工作中前端全栈求职、订阅制内容平台用户增长运营机会，以及量子位报道的觅蜂派具身数据众包副业模式。"
 draft: false
 categories: ["行业快讯"]
-tags: ["AI副业", "招聘", "V2EX", "数据众包", "觅蜂派"]
+tags: ["AI副业", "招聘", "V2EX"]
 hiddenFromHomePage: true
 ---
 

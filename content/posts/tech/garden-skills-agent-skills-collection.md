@@ -7,6 +7,7 @@ source_key: "gh:ConardLi/garden-skills"
 description: "ConardLi 的 garden-skills 是一套面向 Claude Code、Cursor、Codex 等编程智能体的生产级 Agent Skills 合集，含网页演示、设计工程、图像生成、知识检索与成文五个技能。本文拆解五个技能各自的定位与机制，并给出安装与选型建议。"
 draft: false
 categories: ["技术笔记"]
+topics: ["coding-agent"]
 tags: ["Agent Skills", "Claude Code", "开源", "AI 编程"]
 ---
 

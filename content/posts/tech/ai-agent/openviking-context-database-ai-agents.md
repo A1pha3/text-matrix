@@ -10,7 +10,8 @@ aliases:
 description: "深度解读字节跳动开源的 OpenViking：38.5k Stars 的 AI Agent 上下文数据库，用虚拟文件系统统一管理记忆、资源和技能，L0/L1/L2 分层按需加载。"
 draft: false
 categories: ["技术笔记"]
-tags: ["AI Agent", "RAG", "记忆管理"]
+topics: ["ai-agent"]
+tags: ["AI Agent", "RAG"]
 ---
 
 # OpenViking：字节跳动开源的 38.5k Stars AI Agent 上下文数据库

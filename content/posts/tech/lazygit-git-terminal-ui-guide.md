@@ -7,6 +7,7 @@ source_key: "gh:jesseduffield/lazygit"
 description: "LazyGit 是 Go 编写的 Git 终端 UI，用面板把暂存、提交、分支、变基、冲突解决等操作可视化。本文从安装配置讲起，按面板介绍常用快捷键，一步步走通提交、变基和冲突解决的完整流程。"
 draft: false
 categories: ["技术笔记"]
+topics: ["open-source-ai-tools"]
 tags: ["Git", "Go", "终端", "TUI"]
 ---
 

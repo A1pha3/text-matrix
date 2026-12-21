@@ -7,8 +7,10 @@ date: 2026-06-29T21:02:57+08:00
 lastmod: 2026-10-03T16:50:00+08:00
 draft: false
 categories: ["技术笔记"]
-tags: ["GitHub", "AI Agent", "Claude Code", "Cursor", "Prompt Engineering", "开源"]
+topics: ["coding-agent"]
+tags: ["GitHub", "AI Agent", "Claude Code", "Cursor", "Prompt Engineering"]
 description: "msitarzewski/agency-agents 把 267 个 AI 角色定义写成带 frontmatter 的 Markdown，用 divisions.json/tools.json 两份清单和一对 Shell 脚本把它们装进 17 种编码工具，再用一个 Tauri 桌面应用补上 AI 工具缺失的包数据库。本文拆解它的三层结构与真实边界。"
+relatedPosts: ["/posts/tech/agency-agents-ai-specialist-team-guide/"]
 ---
 
 ## 这个仓库真正在维护什么

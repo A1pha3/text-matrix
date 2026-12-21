@@ -8,6 +8,7 @@ description: "2026 年 5 月，三大 AI 巨头同步押注同一件事：把 AI
 
 draft: false
 categories: ["视频精读"]
+topics: ["open-source-ai-tools"]
 tags: ["OpenAI", "Anthropic", "Palantir", "FDE", "硅谷101"]
 hiddenFromHomePage: false
 ---

@@ -4,6 +4,7 @@ date: 2026-07-13T03:01:47+08:00
 lastmod: 2026-09-21T12:40:00+08:00
 draft: false
 categories: ["技术笔记"]
+topics: ["coding-agent"]
 tags: ["Rust", "AI Agent", "Claude Code", "安全", "CLI工具"]
 description: "把 Dicklesworthstone/destructive_command_guard v0.14.4 的官方二进制装上实跑一遍，再读 main 分支：默认只有 3 个包在评估，1,114 条破坏性模式按四档严重度决定是拦还是只警告，explain 输出里的 decision 不是最终处置，超时与不可判定也不再一律放行。文末给出一张可复算的实测表，以及 README 的说法与二进制行为对不上的四处。"
 slug: dicklesworthstone-destructive-command-guard-claude-code-safety

@@ -5,7 +5,7 @@ slug: web3-morning-news-2026-10-05
 description: "BTC 站上 8.6 万美元；CoinDesk 盘点大选月加密政策格局，Clarity Act 受挫未阻并购潮，OpenPayd 冲刺纳斯达克，韩国公布代币化证券规则，9 月加密招聘翻三倍。"
 draft: false
 categories: ["行业快讯"]
-tags: ["比特币", "加密监管", "Clarity Act", "代币化证券", "TOKEN2049"]
+tags: ["比特币", "加密监管", "Clarity Act", "代币化证券"]
 hiddenFromHomePage: true
 ---
 

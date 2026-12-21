@@ -7,8 +7,10 @@ source_key: "gh:TryGhost/Ghost"
 aliases:
   - /posts/tech/ghost-headless-cms-expert-guide/
 categories: ["技术笔记"]
-tags: ["Node.js", "CMS", "Headless"]
+topics: ["open-source-ai-tools"]
+tags: ["Node.js"]
 description: "Ghost 是专注专业出版的开源 Headless CMS。本文从架构、编辑器、会员与邮件订阅讲起，覆盖主题开发、Content/Admin API 接入、自托管部署与误用边界。"
+relatedPosts: ["/posts/tech/ghostcms-open-source-publishing-platform-guide/"]
 ---
 
 # Ghost：开源 Headless CMS 技术指南

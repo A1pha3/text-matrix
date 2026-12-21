@@ -7,7 +7,8 @@ source_key: "gh:unclebob/swarm-forge"
 description: "SwarmForge 是 Robert C. Martin 团队维护的多智能体协作框架，用 tmux + git worktree + handoff 守护进程把多个 AI Agent 编入一条纪律严明的工程流水线。本文拆解它的角色拓扑、handoff 协议与构文章典机制。"
 draft: false
 categories: ["技术笔记"]
-tags: ["AI Agent", "多智能体协作", "tmux", "TDD", "Uncle Bob", "工程实践"]
+topics: ["ai-agent"]
+tags: ["AI Agent", "Multi-Agent", "tmux", "TDD", "工程实践"]
 ---
 
 > **先给判断**：SwarmForge 不是又一套"Agent 调度框架"。它的核心是一套写在 `constitution.prompt` 里的工程纪律（测试驱动、重构、突变测试、验收测试），靠 tmux 和 git worktree 把它落到物理隔离的执行单元上，再用 `handoffd.bb` 守护进程把 Agent 之间的"对话"变成有签收的回执。要理解 SwarmForge，先把它当成"分布式 TDD 团队"而不是"AI Agent 编排器"。

@@ -7,6 +7,7 @@ source_key: "gh:interviewstreet/hiring-agent"
 description: "Hiring Agent 是 InterviewStreet 开源的简历智能评估 Agent：用 pymupdf_rag 把 PDF 转 Markdown，按 section 用 LLM 抽 JSON，再用 GitHub 信号补强，最后跑严格约束下的多维评分。Ollama 本地或 Gemini 云端双后端，本文拆解其架构、Pydantic 数据模型与公平性约束。"
 draft: false
 categories: ["技术笔记"]
+topics: ["ai-agent"]
 tags: ["AI Agent", "Python", "Pydantic", "Ollama", "Gemini"]
 ---
 

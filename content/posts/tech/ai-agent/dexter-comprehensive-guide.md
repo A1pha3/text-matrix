@@ -14,6 +14,7 @@ description: "系统学习 Dexter 项目全部中文文档，涵盖：多模型�
 keywords: ["Dexter", "AI Agent", "金融研究", "virattt", "LangChain", "Claude Code", "WhatsApp 网关", "持久记忆", "定时任务"]
 draft: false
 categories: ["技术笔记"]
+topics: ["ai-agent"]
 tags: ["AI Agent", "自动化"]
 ---
 

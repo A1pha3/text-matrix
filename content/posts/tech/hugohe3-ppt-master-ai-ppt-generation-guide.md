@@ -7,6 +7,7 @@ source_key: "gh:hugohe3/ppt-master"
 description: "深度拆解 ppt-master 的 SVG→DrawingML 转换、双角色流水线与 spec_lock 反漂移机制,理解 AI 生成可编辑 PPT 的工程取舍。"
 draft: false
 categories: ["技术笔记"]
+topics: ["coding-agent"]
 tags: ["AI Agent", "Claude Code"]
 ---
 

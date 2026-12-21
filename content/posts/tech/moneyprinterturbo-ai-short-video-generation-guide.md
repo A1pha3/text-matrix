@@ -8,7 +8,9 @@ source_key: "gh:harry0703/MoneyPrinterTurbo"
 description: "MoneyPrinterTurbo 把写稿、配音、字幕、配乐、合成连成一条流水线，输入主题即可产出高清短视频。本文拆解它的真实生成顺序、素材与字幕机制、四种使用入口和三种部署方式，数据与命令核对至 v1.3.8。"
 draft: false
 categories: ["技术笔记"]
-tags: ["AI视频", "Python", "LLM"]
+topics: ["open-source-ai-tools"]
+tags: ["AI 视频", "Python", "LLM"]
+relatedPosts: ["/posts/tech/harry0703-moneyprinterturbo-short-video-automation-guide-2026/"]
 ---
 
 ## 学习目标

@@ -5,7 +5,7 @@ slug: ai-side-hustle-morning-news-2026-09-29
 description: "2026年9月29日 AI 副业早报（精简版），24h 窗口源冷场，仅保留 3 条高置信条目。"
 draft: false
 categories: ["行业快讯"]
-tags: ["AI副业", "V2EX", "招聘", "远程工作", "个人项目"]
+tags: ["AI副业", "V2EX", "招聘", "远程工作"]
 hiddenFromHomePage: true
 ---
 

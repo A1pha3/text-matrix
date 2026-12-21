@@ -4,7 +4,8 @@ slug: palmier-pro-ai-video-editor-swift-mcp-architecture
 date: 2026-06-20T14:58:00+08:00
 draft: false
 categories: ["技术笔记"]
-tags: ["视频编辑器", "MCP", "Swift", "AI视频", "开源项目"]
+topics: ["coding-agent"]
+tags: ["视频编辑器", "MCP", "Swift", "AI 视频", "开源"]
 description: "Palmier Pro 是 YC S24 团队 Palmier 推出的 macOS 原生 AI 视频编辑器（Swift 6.2 + macOS 26 Tahoe），把 MCP server 内嵌进 app（127.0.0.1:19789），让 Claude Code/Codex/Cursor 直接读写时间轴。本文从架构反转、21 个模块切片、ToolExecutor 工具集、mcpb 一键安装四个层面拆解。"
 ---
 

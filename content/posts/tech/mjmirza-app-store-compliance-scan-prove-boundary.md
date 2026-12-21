@@ -7,7 +7,8 @@ source_key: "gh:mjmirza/app-store-compliance"
 description: "这份开源手册把 App Store 与 Google Play 的驳回原因拆成 126 条带检测信号与修复方案的规则，由一个 2280 行的 Bash 门禁在上传前执行。它的真正价值不是提高通过率，而是把「扫描能证明什么、不能证明什么」划成一条清楚的边界。"
 draft: true
 categories: ["技术笔记"]
-tags: ["移动开发", "合规", "静态检查", "开源项目", "CLI"]
+topics: ["open-source-ai-tools"]
+tags: ["移动开发", "合规", "开源", "CLI"]
 ---
 
 ## 先说判断

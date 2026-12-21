@@ -8,7 +8,8 @@ source_key: "gh:Tencent/WeKnora"
 description: "腾讯开源的 LLM 知识平台 WeKnora，以 RAG 问答、ReAct Agent 和自动维护的 Wiki 三层能力，把散落文档变成可检索、可推理、持续演进的知识资产。本文拆解其架构分层、一次任务如何流过三层，以及企业选型该先验证什么。"
 draft: false
 categories: ["技术笔记"]
-tags: ["RAG", "知识库", "Agent", "开源", "腾讯"]
+topics: ["ai-agent"]
+tags: ["RAG", "知识库", "AI Agent", "开源", "腾讯"]
 ---
 
 # WeKnora：把文档变成"活知识"的三层引擎

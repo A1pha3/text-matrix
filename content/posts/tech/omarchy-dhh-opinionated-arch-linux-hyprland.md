@@ -4,8 +4,9 @@ date: 2026-08-30T03:33:00+08:00
 lastmod: 2026-10-04
 draft: false
 description: "DHH 主导的 Omarchy 把 Arch、Hyprland、Quickshell 和一套精心挑选的应用打包成「有主见」的 Linux 发行版，一个月内又把官方定位语从 opinionated 改成了 fun & agentic。本文从安装体验、快捷键体系、omarchy CLI、AI 编程代理集成到快照回滚，拆解它凭什么拿下 4.4 万 star。"
-tags: ["Linux", "Arch", "Hyprland", "AI Agent", "开源"]
+tags: ["Linux", "Hyprland", "AI Agent", "开源"]
 categories: ["技术笔记"]
+topics: ["ai-agent"]
 github_repo: "omacom/omarchy"
 source_key: "gh:omacom/omarchy"
 slug: omarchy-dhh-opinionated-arch-linux-hyprland

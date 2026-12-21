@@ -5,7 +5,7 @@ slug: ai-morning-news-2026-10-10
 description: "2026年10月10日 AI 新闻早报，精选过去 24 小时内模型研究、具身智能、企业级开源与海外融资动态，含清华具身模型登顶 RoboDojo、字节 Seed 揭示 DeepSeek 波动原因等。"
 draft: false
 categories: ["行业快讯"]
-tags: ["AI", "具身智能", "代码智能体", "融资"]
+tags: ["具身智能", "融资"]
 hiddenFromHomePage: true
 ---
 

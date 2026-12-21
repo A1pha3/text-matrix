@@ -8,7 +8,9 @@ title = 'cmux：一台可编程的 macOS 终端，让并行的 AI Agent 各归�
 slug = 'cmux-ghostty-terminal-ai-coding'
 description = 'cmux 是 manaflow-ai 出品的 Ghostty 内核 macOS 原生终端。它不规定你该怎么用 Agent，而是给出一组可编程原语——通知、侧边栏、内建浏览器、SSH 工作区和会话恢复——让并行跑的多个 Agent 各归其位。'
 categories = ['技术笔记']
+topics = ["ai-agent"]
 tags = ['终端', 'macOS', 'AI 编程', '开发工具']
+relatedPosts = ["/posts/tech/ai-agent/cmux-ai-terminal-multiplexer/"]
 +++
 
 # cmux：一台可编程的 macOS 终端，让并行的 AI Agent 各归其位

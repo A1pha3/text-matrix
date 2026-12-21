@@ -5,6 +5,7 @@ slug: "smicallef-spiderfoot-osint-automation-guide"
 github_repo: "smicallef/spiderfoot"
 source_key: "gh:smicallef/spiderfoot"
 categories: ["技术笔记"]
+topics: ["open-source-ai-tools"]
 tags: ["OSINT", "安全工具", "架构分析", "Python"]
 description: "SpiderFoot 是一个开源 OSINT 自动化工具,核心架构是 200+ 模块通过 publisher/subscriber 模型解耦的爬虫网络,加上 v4.0 引入的 YAML 关联规则引擎把碎片组合成画像。"
 ---

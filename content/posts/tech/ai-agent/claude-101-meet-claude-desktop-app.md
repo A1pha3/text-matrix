@@ -8,6 +8,7 @@ aliases:
 description: "基于公开官方资料梳理 Claude 桌面应用中的 Chat、Cowork 和 Code 三类工作方式，帮助你理解各自定位、能力边界与适用场景。Cowork 与 Code 的能力口径以 2026 年 9 月官方文档为准。"
 draft: false
 categories: ["技术笔记"]
+topics: ["open-source-ai-tools"]
 tags: ["Claude", "桌面应用", "开发工具", "AI 工具"]
 ---
 

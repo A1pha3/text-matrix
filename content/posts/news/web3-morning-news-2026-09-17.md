@@ -5,7 +5,7 @@ slug: web3-morning-news-2026-09-17
 description: "美联储 9 月加息 25 基点并释放鹰派点阵图，比特币短线震荡；Circle Arc 主网上线，原生 USDC 支付 Gas；美众院委员会通过加密税法案；德意志银行拟推机构加密托管。"
 draft: false
 categories: ["行业快讯"]
-tags: ["美联储", "Circle Arc", "加密税法案", "Hyperliquid", "Deutsche Bank"]
+tags: ["美联储", "Hyperliquid"]
 hiddenFromHomePage: true
 ---
 

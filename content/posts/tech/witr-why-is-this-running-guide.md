@@ -9,7 +9,8 @@ description: "witr 是一个跨平台进程归因工具。给它进程名、PID�
 draft: false
 aliases: ["/posts/tech/witr-agentic-task-runner/"]
 categories: ["技术笔记"]
-tags: ["Go", "TUI", "CLI", "故障排查", "运维"]
+topics: ["open-source-ai-tools"]
+tags: ["Go", "TUI", "CLI", "运维"]
 ---
 
 端口被占了，你能查到是谁占的；难的是下一步——它是谁拉起来的、现在归谁管、能不能停。`ps`、`top`、`lsof`、`ss`、`systemctl`、`docker ps` 各自能摊开一段状态，但因果链得读者自己在脑子里拼。

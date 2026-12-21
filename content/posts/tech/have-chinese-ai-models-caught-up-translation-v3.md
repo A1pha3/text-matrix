@@ -5,6 +5,7 @@ slug: "have-chinese-ai-models-caught-up-translation"
 description: "scaling01 长文翻译：Kimi-K3 2.8T 开源模型 benchmark 接近美国 frontier，但 ECI 视角下中美差距仍有 4.37-5.29 个月。"
 draft: false
 categories: ["技术笔记"]
+topics: ["open-source-ai-tools"]
 tags: ["开源模型"]
 ---
 

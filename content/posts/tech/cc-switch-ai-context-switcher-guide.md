@@ -7,7 +7,8 @@ source_key: "gh:farion1231/cc-switch"
 description: "CC Switch 是一款基于 Tauri 2 的开源跨平台桌面应用，统一管理 Claude Code、Codex、Gemini CLI、Grok Build、OpenCode、OpenClaw 等 10 个 AI 编程工具的提供商切换、MCP、Skills、会话与本地路由。"
 draft: false
 categories: ["技术笔记"]
-tags: ["AI 编程", "Claude Code", "Codex", "OpenClaw", "MCP", "Tauri"]
+topics: ["coding-agent"]
+tags: ["AI 编程", "Claude Code", "Codex", "OpenClaw", "MCP"]
 ---
 
 ## 学习目标

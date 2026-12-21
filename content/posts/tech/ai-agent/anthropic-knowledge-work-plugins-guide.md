@@ -10,7 +10,9 @@ aliases:
 description: "解读 Anthropic 官方开源的 11 款 Knowledge Work Plugins：为 Claude Cowork 与 Claude Code 提供岗位级 skills、连接器与命令，覆盖销售、客服、产品、法务、财务等 11 类职能。"
 draft: false
 categories: ["技术笔记"]
-tags: ["Claude", "Cowork", "MCP", "工作流", "AI 工具"]
+topics: ["coding-agent"]
+tags: ["Claude", "MCP", "工作流", "AI 工具"]
+relatedPosts: ["/posts/tech/anthropic-knowledge-work-plugins/"]
 ---
 
 # Anthropic Knowledge Work Plugins：把 Claude 变成岗位专家的完整指南

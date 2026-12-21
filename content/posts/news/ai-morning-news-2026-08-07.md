@@ -5,7 +5,7 @@ slug: ai-morning-news-2026-08-07
 description: "2026年8月7日 AI 新闻早报，覆盖过去 24 小时内阿里 Qwen3.8 智能体能力登顶 Artificial Analysis、Jeff Dean 离开谷歌、Anthropic 公开自研芯片团队、美国 AI 安全新规出炉、宇树 IPO 发行市值约 600 亿、具身大脑赛道一天吸金 5 亿等关键变化。"
 draft: false
 categories: ["行业快讯"]
-tags: ["AI", "智能体", "具身智能", "AI监管", "模型开源"]
+tags: ["AI Agent", "具身智能", "AI监管", "模型开源"]
 hiddenFromHomePage: true
 ---
 

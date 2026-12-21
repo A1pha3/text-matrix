@@ -7,7 +7,8 @@ source_key: "gh:d2l-ai/d2l-zh"
 description: "D2L-ZH（动手学深度学习）是李沐团队编写的开源深度学习教材，中英文版被 70 多个国家的 500 多所大学采用，提供 PyTorch、TensorFlow、MXNet、PaddlePaddle 四种框架实现。本文从定位、章节、配套资源、框架选择、环境配置到学习路径做完整解读。"
 draft: false
 categories: ["技术笔记"]
-tags: ["深度学习", "PyTorch", "TensorFlow", "MXNet", "PaddlePaddle"]
+topics: ["open-source-ai-tools"]
+tags: ["深度学习", "PyTorch", "TensorFlow"]
 ---
 
 《动手学深度学习》（Dive into Deep Learning，简称 D2L）解决的不是"看懂深度学习"，而是"把它跑起来"。书里每个概念都配了可运行的代码，改一个参数、看一次输出，公式和实现之间不再有断层。中文版仓库 d2l-zh 由李沐团队维护，截至 2026 年 8 月 GitHub 星标约 79.7k，中英文版被 70 多个国家的 500 多所大学用作教材或参考书。同一套章节内容，提供 PyTorch、TensorFlow、MXNet、PaddlePaddle 四种框架实现。

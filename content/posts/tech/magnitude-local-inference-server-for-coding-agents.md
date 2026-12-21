@@ -7,7 +7,8 @@ source_key: "gh:magnitudedev/magnitude"
 description: "Magnitude 是开源本地推理引擎：先评估你的硬件再推荐适配模型，下载后在本机调优内核与投机解码，一键接入现有编码智能体。本文解析其硬件画像思路、上手路径，以及 2026 年 9 月底从 CLI 服务器转向桌面应用的版本变化。"
 draft: false
 categories: ["技术笔记"]
-tags: ["本地推理", "LLM", "编码智能体", "开源工具"]
+topics: ["coding-agent"]
+tags: ["本地推理", "LLM", "开源"]
 ---
 
 # Magnitude：给编码智能体接上本地模型的开源推理引擎

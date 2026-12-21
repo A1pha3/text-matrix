@@ -7,7 +7,9 @@ source_key: "gh:Tencent/AI-Infra-Guard"
 description: "腾讯朱雀实验室开源的 AI 红队平台 A.I.G，集成 AI 基础设施漏洞扫描、MCP Server 与 Agent Skill 审计、越狱评估与多智能体扫描，覆盖 2000+ CVE 规则与 9 类 Skill 风险。本文拆解其能力矩阵与上手路径。"
 draft: false
 categories: ["技术笔记"]
-tags: ["AI安全", "红队测试", "漏洞扫描", "开源"]
+topics: ["ai-agent"]
+tags: ["AI 安全", "开源"]
+relatedPosts: ["/posts/ai-tech/tencent-ai-infra-guard-ai-red-teaming-platform/"]
 ---
 
 AI 应用安全的检查面正在从"模型本身"扩散到整条基础设施链：跑在局域网里的 Ollama、暴露端口的 vLLM、随手安装的 MCP Server、别人写好的 Agent Skill——每一环都可能成为攻击入口。腾讯朱雀实验室开源的 [AI-Infra-Guard](https://github.com/Tencent/AI-Infra-Guard)（简称 A.I.G）瞄准的就是这个全景：一个自托管的 AI 红队平台（AI Red Teaming Platform），把 AI 基础设施漏洞扫描、MCP/Skill 审计、Agent 工作流扫描和越狱评估装进同一个 Web 界面。

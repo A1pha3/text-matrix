@@ -5,7 +5,7 @@ slug: ai-side-hustle-morning-news-2026-08-30
 description: "2026年8月30日 AI 副业早报，精选过去 24 小时内 AI 测试工程师招聘、V2EX AI 工具讨论与独立开发项目机会。"
 draft: false
 categories: ["行业快讯"]
-tags: ["AI副业", "AI测试", "V2EX", "独立开发"]
+tags: ["AI副业", "V2EX", "独立开发"]
 hiddenFromHomePage: true
 ---
 

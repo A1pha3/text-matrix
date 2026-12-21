@@ -7,7 +7,9 @@ source_key: "gh:bradautomates/claude-video"
 description: "一个开源技能，把「看视频」拆成下载、抽帧、转录三步，让 Claude 基于画面和字幕回答问题。"
 draft: false
 categories: ["技术笔记"]
-tags: ["Claude", "AI视频分析", "开源", "技能", "自动化"]
+topics: ["coding-agent"]
+tags: ["Claude", "开源", "自动化"]
+relatedPosts: ["/posts/tech/bradautomates-claude-video-watch-skill-guide/"]
 ---
 
 Claude 能读网页、跑脚本、浏览代码库，唯独开箱看不了视频。你丢给它一个 YouTube 链接，它要么猜标题，要么拉一段丢了九成画面信息的字幕。问题不在模型不聪明，而在输入通道——Claude 只认文本和图片，而视频是"连续画面 + 音频"。Claude Video 的切入点很朴素：把"看视频"这个问题翻译成 Claude 能处理的输入——帧（图片）加字幕（文本），再让模型通读，这层转换才是它真正解决的事。

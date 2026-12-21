@@ -7,6 +7,7 @@ source_key: "gh:ByteByteGoHq/system-design-101"
 description: "ByteByteGo 系统设计图解的开源合集：15 个主题、400 篇图文 guide，正文文字在仓库内、配图托管在 CDN，README 由脚本生成目录。本文拆解仓库的数据驱动生成机制与演进时间线，给出按主题组织学习路径的方法，并标注这份资源的适用边界与 CC BY-NC-ND 许可限制。"
 draft: false
 categories: ["技术笔记"]
+topics: ["open-source-ai-tools"]
 tags: ["面试", "技术写作", "系统设计"]
 ---
 

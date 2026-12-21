@@ -7,7 +7,9 @@ source_key: "gh:Shubhamsaboo/awesome-llm-apps"
 description: "Shubhamsaboo/awesome-llm-apps 是一个 100+ 可直接运行的 LLM 应用精选集，覆盖 AI Agent、MCP、Voice、RAG、Memory、Multi-Agent 等 15 类能力，按能力轴拆解其项目结构与适用人群。"
 draft: false
 categories: ["技术笔记"]
+topics: ["ai-agent"]
 tags: ["LLM", "AI Agent", "RAG", "MCP", "Multi-Agent"]
+relatedPosts: ["/posts/tech/awesome-llm-apps-curated-llm-application-projects-guide/"]
 ---
 
 ## 核心判断

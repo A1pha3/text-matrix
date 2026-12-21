@@ -10,7 +10,8 @@ aliases:
 description: "深度解读 LangChain 开源的 open-swe：10.7k Stars 的开源软件工厂，基于 Deep Agents 构建，支持 Slack/Linear/GitHub/Dashboard 触发，覆盖编码、PR 审查与 CI 监控。"
 draft: false
 categories: ["技术笔记"]
-tags: ["open-swe", "LangChain", "编程Agent", "企业内部AI", "Deep Agents"]
+topics: ["coding-agent"]
+tags: ["open-swe", "LangChain"]
 ---
 
 # open-swe：LangChain 开源的企业编程 Agent 框架

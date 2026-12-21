@@ -7,7 +7,8 @@ source_key: "gh:cathrynlavery/diagram-design"
 description: "diagram-design 是一个面向 Claude Code、Codex、Copilot 等 Agent 宿主的图表技能：41 种编辑级图表类型，自包含 HTML+SVG 输出，60 秒抓取网站品牌色，还能把旧 draw.io/Mermaid 图重绘成编辑风。本文梳理其设计取舍与安装方式。"
 draft: false
 categories: ["技术笔记"]
-tags: ["Claude Code", "图表", "Agent Skill", "可视化", "开源"]
+topics: ["coding-agent"]
+tags: ["Claude Code", "Agent Skills", "开源"]
 ---
 
 让 AI 画一张架构图，大概率会得到一堆圆角矩形加阴影的"Mermaid 风"产物——能用，但放在正经的技术文章里一眼廉价。cathrynlavery/diagram-design（42.7k stars，2.7k forks，MIT）就是为了解决这个问题而生的 Agent 技能（skill）：41 种编辑级（editorial）图表类型，输出自包含的 HTML + SVG，无阴影、无渐变堆砌、无"Mermaid-slop"。项目创建于 2026 年 4 月，半年间类型数已扩到 41 种，支持宿主也从 Claude Code 扩到 Codex、GitHub Copilot、Factory Droid、Pi 等。

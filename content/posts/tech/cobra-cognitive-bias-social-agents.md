@@ -7,6 +7,7 @@ source_key: "gh:AISmithLab/CoBRA"
 description: 深入解析CHI 2026最佳论文CoBRA——首个通过经典社会心理学实验实现LLM Agent认知偏差精确量化控制的工具箱
 draft: false
 categories: ["技术笔记"]
+topics: ["ai-agent"]
 tags: ["AI Agent"]
 ---
 

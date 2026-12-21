@@ -10,7 +10,9 @@ canonical: "https://txtmix.com/posts/tech/twenty-open-source-crm-sdk-agent-guide
 description: "Twenty 是开源 CRM，以「代码优先」为设计主轴——Object 定义、工作流配置和 AI Agent 全部用 TypeScript 代码描述，走 Git 工作流发布。本文拆解它的 App 平台、AI 能力、许可证结构与适用边界，数据核实至 2026 年 9 月底。"
 draft: false
 categories: ["技术笔记"]
-tags: ["CRM", "开源", "TypeScript", "AI Agent", "NestJS", "PostgreSQL"]
+topics: ["ai-agent"]
+tags: ["CRM", "开源", "TypeScript", "AI Agent", "NestJS"]
+relatedPosts: ["/posts/tech/tools/twenty-open-source-crm-guide/"]
 ---
 
 # Twenty：把 CRM 变成可发布代码的开源平台

@@ -7,6 +7,7 @@ source_key: "gh:punitarani/fli"
 description: "Fli 是一个 Google Flights MCP 服务器和 Python 库，提供航班搜索和预订功能。"
 draft: false
 categories: ["技术笔记"]
+topics: ["open-source-ai-tools"]
 tags: ["MCP", "Python", "API"]
 ---
 

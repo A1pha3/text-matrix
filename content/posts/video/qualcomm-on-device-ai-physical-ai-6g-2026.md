@@ -7,7 +7,8 @@ source_key: "bv:BV1fuVZ6bEAD"
 description: "硅谷 101《对话高通：智能体爆发、6G 与 Physical AI 背后的大赢家》精读：以「智能体元年」这个判断为骨架，叠加 3GPP 冻结时间表、骁龙 NPU 公开规格与高通 2025 财年营收，拆端侧 AI 的算力、连接、调度三层就绪，Physical AI 押注的工程逻辑，以及四个可跟踪的观察维度。"
 draft: false
 categories: ["视频精读"]
-tags: ["端侧AI", "Physical AI", "智能体", "硅谷101"]
+topics: ["ai-agent"]
+tags: ["端侧AI", "Physical AI", "AI Agent", "硅谷101"]
 hiddenFromHomePage: false
 ---
 

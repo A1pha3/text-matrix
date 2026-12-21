@@ -8,6 +8,7 @@ source_key: "gh:Kocoro-lab/Kocoro"
 aliases:
   - /posts/tech/shanclaw-ai-agent-cli-guide/
 categories: ["技术笔记"]
+topics: ["ai-agent"]
 tags: ["AI Agent", "macOS", "CLI", "Shannon", "MCP"]
 description: "ShanClaw（现名 Kocoro）是 Kocoro-lab 开源的 macOS 原生 AI Agent CLI，基于 Shannon Gateway 提供推理，支持命名 Agent、本地工具、MCP 扩展、消息通道（Telegram/Slack/LINE）、launchd 定时任务与心跳巡逻。本文以 2026-04-01 仓库快照为口径。"
 ---

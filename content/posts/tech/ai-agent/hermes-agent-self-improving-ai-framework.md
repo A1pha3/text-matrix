@@ -15,7 +15,9 @@ aliases:
 description: "深度解析 Nous Research 的 Hermes Agent：内置学习循环（skill_manage、持久记忆、会话搜索、Curator）、21+ 平台消息网关、Skills 系统与模型无关架构，详解原理、安装、使用与二次开发。"
 draft: false
 categories: ["技术笔记"]
+topics: ["ai-agent"]
 tags: ["AI Agent", "Nous Research"]
+relatedPosts: ["/posts/tech/hermes-agent-nousresearch-self-improving-agent-guide/"]
 ---
 
 # Hermes Agent：自改进 AI Agent 框架

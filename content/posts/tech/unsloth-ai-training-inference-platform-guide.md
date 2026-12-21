@@ -7,6 +7,7 @@ source_key: "gh:unslothai/unsloth"
 description: "Unsloth 是本地 AI 训练与推理平台，通过自研 Triton 内核和 4-bit QLoRA 量化实现官方宣称的 2 倍训练加速与 70% 显存节省，支持 500+ 开源模型。本文介绍 Desktop / Studio / Core 三条入口、完整微调流程与硬件选型。"
 draft: false
 categories: ["技术笔记"]
+topics: ["open-source-ai-tools"]
 tags: ["GPU", "深度学习", "LLM"]
 ---
 

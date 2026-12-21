@@ -8,7 +8,8 @@ source_key: "gh:superradcompany/microsandbox"
 
 description: "microsandbox 是一个 Rust 编写的本地优先 microVM 运行时，用 OCI 标准镜像在 100 毫秒内启动隔离虚拟机，支持 AI Agent、用户代码、CI 等不可信负载，提供 Rust、Python、TypeScript、Go、Ruby 多语言 SDK，支持沙箱分支与快照。"
 categories: ["技术笔记"]
-tags: ["microVM", "Rust", "容器", "隔离", "AI Agent"]
+topics: ["ai-agent"]
+tags: ["microVM", "Rust", "AI Agent"]
 ---
 
 # microsandbox：100 毫秒内启动的本地微型虚拟机

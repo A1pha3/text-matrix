@@ -5,11 +5,13 @@ lastmod: 2026-10-02T00:00:00+08:00
 draft: false
 tags: ["语音AI", "微软", "ASR", "TTS", "开源"]
 categories: ["技术笔记"]
+topics: ["open-source-ai-tools"]
 description: "VibeVoice 是微软开源的语音模型家族：ASR 单次转写 60 分钟长音频、支持 50+ 语言与热词，2026 年扩展出流式识别与 CPU 端 BitNet 推理；Realtime-0.5B 提供实时 TTS。本文拆解其架构、用法与适用边界。"
 slug: vibevoice-microsoft-voice-ai
 github_repo: "microsoft/VibeVoice"
 source_key: "gh:microsoft/VibeVoice"
 author: ""
+relatedPosts: ["/posts/tech/vibevoice-microsoft-open-source-voice-ai/"]
 ---
 
 # VibeVoice：微软开源语音模型家族，把 60 分钟长音频带进 ASR

@@ -9,7 +9,8 @@ aliases:
   - /posts/tech/claude-howto-master-guide/
   - /posts/tech/ai-agent/claude-howto-master-claude-code-guide/
 categories: ["技术笔记"]
-tags: ["Claude Code", "AI 编程", "Skills", "Hooks", "MCP"]
+topics: ["coding-agent"]
+tags: ["Claude Code", "AI 编程", "Agent Skills", "Hooks", "MCP"]
 description: "Claude How To 是 4.1 万 Stars 的 Claude Code 学习指南，按 10 个模块、11-13 小时路径带你在周末入门到进阶。本文以 v2.1.278 为口径拆解其模块结构、可复制的生产级模板与组合工作流，全部示例对照仓库源文件核实。"
 ---
 

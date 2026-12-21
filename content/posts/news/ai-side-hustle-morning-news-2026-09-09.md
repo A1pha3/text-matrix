@@ -5,7 +5,7 @@ slug: ai-side-hustle-morning-news-2026-09-09
 description: "2026年9月9日 AI 副业早报，精选过去 24 小时内 V2EX 上的 AI 产品经理、核心区块链工程、直播后端、视频测试与 Python/MLOps 等远程招聘机会。"
 draft: false
 categories: ["行业快讯"]
-tags: ["AI副业", "招聘", "V2EX", "远程工作", "AI产品经理"]
+tags: ["AI副业", "招聘", "V2EX", "远程工作"]
 hiddenFromHomePage: true
 ---
 

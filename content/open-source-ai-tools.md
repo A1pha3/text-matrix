@@ -117,7 +117,7 @@ note = "把工具判断延伸到上下文、记忆和长期可维护性。"
 很多工具「第一次很好用，后来越来越乱」，原因通常不在模型，而在上下文、记忆、外部能力的接入方式。
 
 1. [Cognee：AI Agent 记忆与知识引擎完整指南](/posts/tech/cognee-ai-agent-memory-knowledge-engine/)
-2. [AgentMemory：持久化记忆如何改变 AI Coding Agent](/posts/tech/agentmemory-persistent-memory-ai-coding-agent/)
+2. [agentmemory：为 AI Agent 打造可搜索的持久化记忆系统](/posts/tech/agentmemory-persistent-memory-agents-guide/)
 3. [CodeGraph：把 AI Coding Agent 的代码探索变成图查询](/posts/tech/codegraph-semantic-code-knowledge-graph-for-ai-coding-agents/)
 4. [Context Mode MCP：上下文优化指南](/posts/tech/context-mode-mcp-context-optimization-guide/)
 
@@ -129,6 +129,13 @@ note = "把工具判断延伸到上下文、记忆和长期可维护性。"
 2. [Browserbase Skills：让 Claude Code 拥有浏览器自动化能力](/posts/tech/browserbase-skills-claude-code-browser-automation-guide/)
 3. [Playwright CLI：高 token 效率浏览器自动化](/posts/tech/playwright-cli-token-efficient-browser-automation/)
 4. [GrokSearch MCP：LLM 搜索工具指南](/posts/tech/groksearch-mcp-llm-realtime-search/)
+
+## 最近值得补的几篇
+
+1. [OpenUI Lang：把生成式 UI 写成一行一语句的小程序，省下的 token 换来流式渲染](/posts/tech/thesysdev-openui-generative-ui-lang/)
+2. [magpie：把 90 个 AI agent 客户端的模型配置，收进一个本地网关](/posts/tech/yetone-magpie-local-gateway-agent-model-routing/)
+3. [formal-math：把论文的证明交给机器检查之后，剩下的是一份偏差清单](/posts/tech/anthropics-formal-math-lean-verified-papers/)
+4. [Ruffle：用 Rust 重写 Flash 播放器的七年，AVM2 验证器与优化器是关键](/posts/tech/ruffle-rs-ruffle-flash-player-emulator-rust/)
 
 ## 如果你只想先看 6 篇
 

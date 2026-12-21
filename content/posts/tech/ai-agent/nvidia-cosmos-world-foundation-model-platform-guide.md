@@ -10,6 +10,7 @@ aliases:
 description: "NVIDIA Cosmos 是 NVIDIA 的开源世界模型平台（约 11.9K stars），Cosmos 3 用统一 MoT 架构联合处理与生成语言、图像、视频、音频和动作序列，提供 Super 64B / Nano 16B / Edge 4B 三档规格，覆盖机器人、自动驾驶、智慧城市等 Physical AI 场景。"
 draft: false
 categories: ["技术笔记"]
+topics: ["open-source-ai-tools"]
 tags: ["NVIDIA", "世界模型", "Physical AI", "VLM", "机器人"]
 ---
 

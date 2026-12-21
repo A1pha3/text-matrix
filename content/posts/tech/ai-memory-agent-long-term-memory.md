@@ -7,7 +7,8 @@ source_key: "gh:akitaonrails/ai-memory"
 description: "ai-memory 用 Rust 实现一个基于 MCP 的长期记忆服务器，把 AI 编码 Agent 的会话观察编译成 git 版本化的 Markdown 知识库，为 20 多种 harness（Claude Code、Codex、Cursor 等）提供跨工具交接。本文解析其架构、2.0 的格式迁移与检索质量数据。"
 draft: false
 categories: ["技术笔记"]
-tags: ["AI Agent", "MCP", "长期记忆", "Rust"]
+topics: ["coding-agent"]
+tags: ["AI Agent", "MCP", "Rust"]
 ---
 # ai-memory：给 AI 编码 Agent 的跨会话长期记忆
 

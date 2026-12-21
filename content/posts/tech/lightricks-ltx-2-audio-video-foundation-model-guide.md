@@ -8,6 +8,7 @@ source_key: "gh:Lightricks/LTX-2"
 description: "Lightricks/LTX-2 用 14B 视频流加 5B 音频流的非对称双流 DiT，一次前向同时生成画面与同步声音。本文拆解其架构、DFR 生产管线、量化与解码优化、社区许可边界与训练工具链，并梳理 LTX-2.3 到 LTX-2.5 的升级路径。"
 draft: false
 categories: ["技术笔记"]
+topics: ["open-source-ai-tools"]
 tags: ["DiT", "多模态", "扩散模型", "视频生成"]
 ---
 

@@ -9,6 +9,7 @@ summary: "本文基于官方 README 与 CLI 帮助信息，讲清 Agent Browser 
 description: "基于 vercel-labs/agent-browser README 与公开 CLI 帮助信息整理的中文指南，聚焦安装、snapshot+ref 工作流、会话与认证、安全控制、调试观测、云浏览器 provider 与 AI Agent 集成。"
 draft: false
 categories: ["技术笔记"]
+topics: ["ai-agent"]
 tags: ["AI Agent", "浏览器自动化", "CLI", "Rust", "Vercel"]
 ---
 

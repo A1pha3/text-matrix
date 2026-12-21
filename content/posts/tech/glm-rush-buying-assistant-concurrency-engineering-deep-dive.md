@@ -7,7 +7,8 @@ slug: "glm-rush-buying-assistant-concurrency-engineering-deep-dive"
 github_repo: "qtaxm/glm-rush"
 source_key: "gh:qtaxm/glm-rush"
 categories: ["技术笔记"]
-tags: ["并发编程", "JavaScript", "前端工程", "浏览器脚本"]
+topics: ["open-source-ai-tools"]
+tags: ["并发编程", "JavaScript", "前端工程"]
 description: 逐行读 qtaxm/glm-rush v4.6：1081 行入口脚本只有一条设计主线——把页面读到的东西和自己读到的东西分开。据此讲清 JSON.parse 覆写、fetch/XHR 回喂、自建 winner 并发引擎、Vue 组件兜底、四层支付恢复与服务器校时定时，并标出 README 与代码不一致的四处。
 ---
 

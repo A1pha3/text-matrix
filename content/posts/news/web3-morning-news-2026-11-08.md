@@ -5,7 +5,7 @@ slug: web3-morning-news-2026-11-08
 description: "2026年11月8日 Web3 早报：比特币现货 ETF 全年资金流由正转负，单周流出 12.8 亿美元创 6 月以来最差；美国财政部撤回加密货币 travel rule 监管提案；SEC 与 CFTC 的加密管辖权之争公开化；Keplr 钱包因未授权交易报告暂停 Google 与 Apple 登录；前 FBI 特工承认窃取 247 万美元加密资产；Starknet 代币 STRK 四周暴跌 57%。"
 draft: false
 categories: ["行业快讯"]
-tags: ["比特币", "ETF", "SEC", "监管", "钱包安全"]
+tags: ["比特币", "ETF", "SEC", "监管"]
 hiddenFromHomePage: true
 ---
 

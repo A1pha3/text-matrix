@@ -8,7 +8,8 @@ source_key: "gh:ruvnet/ruflo"
 description: "Ruflo（原 Claude Flow）是包裹 Claude Code 与 Codex 的 agent 元脚手架，提供 100+ 专职 agent、群体协同、自学习记忆与跨机联邦通信。本文拆解其 harness 定位、双安装路径、联邦机制，以及那套对不齐的官方数字。"
 draft: false
 categories: ["技术笔记"]
-tags: ["Claude Code", "多智能体", "Agent", "开源"]
+topics: ["coding-agent"]
+tags: ["Claude Code", "Multi-Agent", "AI Agent", "开源"]
 ---
 
 # Ruflo：Agent = Model + Harness

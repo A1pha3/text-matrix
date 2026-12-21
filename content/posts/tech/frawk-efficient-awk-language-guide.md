@@ -8,7 +8,8 @@ description: "带着仓库源码和一台 Apple Silicon 机器实测 ezrosent/fr
 draft: false
 lastmod: "2026-09-21T06:00:00+08:00"
 categories: ["技术笔记"]
-tags: ["Rust", "编译器", "AWK", "CSV", "性能分析"]
+topics: ["open-source-ai-tools"]
+tags: ["Rust", "编译器", "性能分析"]
 hiddenFromHomePage: true
 ---
 

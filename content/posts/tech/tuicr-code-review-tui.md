@@ -3,6 +3,7 @@ title: "tuicr：终端里的代码审查，一套 Vim 快捷键推 GitHub / GitL
 date: 2026-08-07T03:24:02+08:00
 draft: true
 categories: ["技术笔记"]
+topics: ["open-source-ai-tools"]
 tags: ["Rust", "代码审查", "TUI", "开发工具"]
 description: "tuicr 是一个用 Rust 编写的终端代码审查工具，支持 Vim 快捷键、GitHub/GitLab/Gitea/Bitbucket 四平台推送、git/jj/hg 三种 VCS（版本控制系统），以及跨 session 的审查状态持久化。"
 slug: tuicr-code-review-tui

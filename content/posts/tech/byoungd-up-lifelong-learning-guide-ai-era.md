@@ -7,7 +7,8 @@ source_key: "gh:byoungd/up"
 description: "byoungd/up 是一份持续更新的中英双语终身学习指南，从英语学习出发扩展到 AI 协作、真实项目与成长证据，以『发现问题-主动学习-AI协作-完成真实任务-保存证据-复盘迁移』为循环，并区分研究结论、个人经验与待验证假设。"
 draft: false
 categories: ["技术笔记"]
-tags: ["终身学习", "AI 协作", "开源教育", "英语学习"]
+topics: ["open-source-ai-tools"]
+tags: ["终身学习"]
 ---
 
 ## 核心判断

@@ -5,7 +5,8 @@ slug: "waline-comment-system-storage-adapter-deep-dive"
 description: "walinejs/waline 深度解析：一个把评论系统拆成「客户端—服务端—存储适配器」三层的开源项目。从 storage/base.js 的五个抽象方法讲到八种存储实现（SQLite/MySQL/PostgreSQL/MongoDB/TiDB/LeanCloud/CloudBase/GitHub），从一条评论落库前要过的五道反垃圾闸讲到通知矩阵，最后给出按场景选后端的决策建议。"
 draft: false
 categories: ["技术笔记"]
-tags: ["Waline", "评论系统", "静态博客", "ThinkJS", "存储适配器", "Serverless", "开源项目", "Valine", "XSS", "反垃圾"]
+topics: ["ai-agent"]
+tags: ["Waline", "开源"]
 github_repo: "walinejs/waline"
 source_key: "gh:walinejs/waline"
 ---

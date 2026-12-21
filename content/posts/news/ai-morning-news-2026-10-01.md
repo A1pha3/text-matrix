@@ -5,7 +5,7 @@ slug: ai-morning-news-2026-10-01
 description: "2026年10月1日 AI 新闻早报，汇总过去 24 小时内 Gemini 4 Argon 发布、DeepSeek 开源昇腾组件与 DSec 基础设施披露、Manus 2.0 回归、GPT-6 控制机器人等关键动态。"
 draft: false
 categories: ["行业快讯"]
-tags: ["Gemini 4", "DeepSeek", "AI Agent", "机器人", "开源生态"]
+tags: ["Gemini 4", "DeepSeek", "AI Agent", "机器人"]
 hiddenFromHomePage: true
 ---
 

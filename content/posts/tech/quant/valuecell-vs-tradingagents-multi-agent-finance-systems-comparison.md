@@ -5,7 +5,8 @@ slug: "valuecell-vs-tradingagents-multi-agent-finance-systems-comparison"
 aliases: ["/posts/tech/valuecell-vs-tradingagents-multi-agent-finance-systems-comparison/"]
 description: "从设计哲学、核心架构、功能边界、技术栈、扩展生态、适用场景六个维度，对比 ValueCell 与 TradingAgents 两大多智能体金融平台。"
 categories: ["技术笔记"]
-tags: ["多智能体", "量化交易"]
+topics: ["ai-agent"]
+tags: ["Multi-Agent", "量化交易"]
 
 github_repo: "ValueCell-ai/valuecell"
 source_key: "gh:ValueCell-ai/valuecell"

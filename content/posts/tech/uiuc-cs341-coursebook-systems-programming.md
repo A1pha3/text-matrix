@@ -7,7 +7,8 @@ source_key: "gh:cs341-illinois/coursebook"
 description: "Coursebook 是 UIUC CS 341 系统编程课程的开源教科书，用 LaTeX 重写经典 wikibook，自动构建 PDF/HTML/EPUB 多格式产物。本文介绍其定位、内容边界与对中文系统编程学习者的参考价值。"
 draft: false
 categories: ["技术笔记"]
-tags: ["系统编程", "开源教材", "C 语言", "LaTeX"]
+topics: ["open-source-ai-tools"]
+tags: ["系统编程", "C语言"]
 ---
 
 # UIUC Coursebook：伊利诺伊系统编程教科书的开源重写实验

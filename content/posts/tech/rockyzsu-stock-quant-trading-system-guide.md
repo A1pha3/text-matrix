@@ -8,7 +8,8 @@ source_key: "gh:Rockyzsu/stock"
 description: "以 2026-09-30 的 master 分支核对 Rockyzsu/stock：集思录采集、转债监控、easytrader 实盘下单、PTrade 逆回购串成一条个人量化流水线。README 的文件清单已随重构漂移，本文按真实目录拆解工程细节、可复用的部分与上手顺序。"
 draft: false
 categories: ["技术笔记"]
-tags: ["量化交易", "Python", "A股", "可转债", "开源项目"]
+topics: ["open-source-ai-tools"]
+tags: ["量化交易", "Python", "A股", "开源"]
 ---
 
 # Rockyzsu/stock：10 年实盘攒出的 Python 量化交易工作台

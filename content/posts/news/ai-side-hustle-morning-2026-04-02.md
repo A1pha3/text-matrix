@@ -5,7 +5,7 @@ slug: ai-side-hustle-morning-2026-04-02
 description: "2026年4月2日AI副业早报，精选V2EX等来源的AI相关求职、招聘和副业机会"
 draft: false
 categories: ["行业快讯"]
-tags: ["AI副业", "V2EX", "AI Agent", "Skills", "远程工作"]
+tags: ["AI副业", "V2EX", "AI Agent", "Agent Skills", "远程工作"]
 hiddenFromHomePage: true
 ---
 

@@ -8,7 +8,8 @@ source_key: "gh:fosrl/pangolin"
 description: "Pangolin 基于 WireGuard 做零信任远程访问：站点连接器免开端口、浏览器反代加客户端隧道两套入口，1.22 起又多了身份感知 AI 网关。本文核实其半年八个版本的演进与自托管部署的真实路径。"
 draft: false
 categories: ["技术笔记"]
-tags: ["WireGuard", "网络安全", "零信任", "自托管"]
+topics: ["open-source-ai-tools"]
+tags: ["WireGuard", "网络安全", "自托管"]
 ---
 
 # Pangolin：半年八个版本，从 WireGuard 远程访问平台长成开源 SASE

@@ -5,7 +5,7 @@ slug: ai-side-hustle-morning-news-2026-09-14
 description: "2026年9月14日 AI 副业早报，精选过去 24 小时内独立开发者 side project、Product Hunt 工具发布与远程副业机会。"
 draft: false
 categories: ["行业快讯"]
-tags: ["AI副业", "独立开发", "ProductHunt", "招聘"]
+tags: ["AI副业", "独立开发", "Product Hunt", "招聘"]
 hiddenFromHomePage: true
 ---
 

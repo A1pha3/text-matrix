@@ -10,6 +10,7 @@ aliases:
 description: "对照 hexo-ai/sia 仓库（sia-agent 0.6.0，commit 7fd04d0）与论文 arXiv:2605.27276 v2，拆解 SIA 的三 Agent 循环、--focus 的 harness/weights 两条通道、LawBench 与 TriMul 与 scRNA-seq 去噪的三套分数口径、Profile/Provider 配置层和 evaluate.py 契约。"
 draft: false
 categories: ["技术笔记"]
+topics: ["ai-agent"]
 tags: ["AI Agent", "Harness Engineering", "Benchmark"]
 ---
 

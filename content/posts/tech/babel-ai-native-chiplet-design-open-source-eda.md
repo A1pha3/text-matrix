@@ -8,7 +8,8 @@ source_key: "gh:amoslee2026/Babel"
 description: "Babel 是基于开源 EDA 工具链（Yosys/OpenSTA/Magic/Netgen）和 5-agent 流水线的 AI 原生 Chiplet 设计流程，通过 Claude Code 和 labeled issue 从 PRD 驱动到 GDSII，并用三层 Spec-Code 追溯体系和 Claude Code hooks 强制需求、代码、断言、约束保持一致。本文基于 2026-10-04 的 GitHub 数据与仓库源码。"
 draft: false
 categories: ["技术笔记"]
-tags: ["AI Agent", "EDA", "芯片设计"]
+topics: ["coding-agent"]
+tags: ["AI Agent", "芯片设计"]
 ---
 
 # Babel：开源 EDA 工具链驱动的 AI 原生 Chiplet 设计流程

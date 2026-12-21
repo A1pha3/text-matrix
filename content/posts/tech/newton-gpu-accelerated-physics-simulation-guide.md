@@ -8,6 +8,7 @@ source_key: "gh:newton-physics/newton"
 description: "对着 newton-physics/newton 的 main 分支、docs/solvers 能力对比表与 114 个示例逐条核查后拆解它：Newton 统一的不是物理算法而是 Model/State/Control/Contacts 这套数组约定，八个求解器各自放弃了什么，可微分为何在能力表里只有两格写着 basic，仓库里唯一的性能口径 real_time_factor 为什么不能当加速比读，以及哪些仿真任务该直接换工具。"
 draft: false
 categories: ["技术笔记"]
+topics: ["open-source-ai-tools"]
 tags: ["GPU加速", "物理仿真", "机器人", "CUDA", "开源项目解读"]
 ---
 

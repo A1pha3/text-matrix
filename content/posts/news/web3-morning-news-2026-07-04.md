@@ -5,7 +5,7 @@ slug: web3-morning-news-2026-07-04
 description: "2026年7月4日 Web3 早报，BTC 9 日新高 6.28 万美元、ESMA 预警预测市场合约、MiCA 进入执法期、Bitwise 评 Strategy 影响力下行、Zcash Ironwood 升级或延期、Fidelity 领衔 ETF 流入 2.2 亿美元。"
 draft: false
 categories: ["行业快讯"]
-tags: ["Web3", "BTC", "ETH", "SOL", "MiCA", "Zcash", "ETF"]
+tags: ["Web3", "BTC", "ETH", "SOL", "MiCA"]
 hiddenFromHomePage: true
 ---
 

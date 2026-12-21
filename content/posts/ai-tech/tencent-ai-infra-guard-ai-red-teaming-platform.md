@@ -3,8 +3,9 @@ title: "AI-Infra-Guard：把 AI 红队测试从手工渗透变成一台可运维
 slug: tencent-ai-infra-guard-ai-red-teaming-platform
 date: 2026-09-29T09:25:00+08:00
 
-tags: ["AI-Infra-Guard", "Tencent", "AI Security", "Red Teaming", "MCP", "Agent Security", "Skill Scan", "Jailbreak", "SARIF", "OWASP ASI", "朱雀实验室", "Vulnerability", "LLM Security"]
+tags: ["AI-Infra-Guard", "Tencent", "MCP"]
 categories: ["技术笔记"]
+topics: ["open-source-ai-tools"]
 description: "深度解读 github.com/Tencent/AI-Infra-Guard。腾讯朱雀实验室的全栈 AI 红队平台：五条检测线（Infra 指纹+CVE 规则、MCP 静态+LLM 三段审计、Skill T01–T09、Agent 动态黑盒、越狱评估）+ Go 调度核心 + YAML 版本化规则库（146 组件 2000+ CVE）。全文基于仓库 README、目录结构与 GitHub API 实查核实。"
 author: 钳岳
 github_repo: Tencent/AI-Infra-Guard

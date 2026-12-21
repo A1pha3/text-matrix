@@ -2,7 +2,8 @@
 title: "NVIDIA SkillSpector：让 26% 不安全的 Agent skill 无处藏身"
 date: 2026-06-26T20:36:00+08:00
 categories: ["技术笔记"]
-tags: ["AI 安全", "NVIDIA", "开源项目"]
+topics: ["ai-agent"]
+tags: ["AI 安全", "NVIDIA", "开源"]
 slug: nvidia-skillspector-agent-skill-security-scanner
 github_repo: "NVIDIA/SkillSpector"
 source_key: "gh:NVIDIA/SkillSpector"

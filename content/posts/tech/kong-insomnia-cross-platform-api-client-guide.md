@@ -7,6 +7,7 @@ source_key: "gh:Kong/insomnia"
 description: "Kong/insomnia 是成熟的开源跨平台 API 客户端，覆盖 REST、GraphQL、gRPC、WebSocket、SSE 等协议，仓库采用 monorepo 架构，把桌面端、inso CLI、共享 API/数据层、脚本执行环境与测试包分离。本文拆解其 monorepo 布局、存储后端选择（Scratch Pad / Local Vault / Git Sync / Cloud Sync）、inso CLI 子命令与 CI 集成方式，并给出采用建议。"
 draft: false
 categories: ["技术笔记"]
+topics: ["open-source-ai-tools"]
 tags: ["GraphQL", "gRPC", "Electron"]
 ---
 

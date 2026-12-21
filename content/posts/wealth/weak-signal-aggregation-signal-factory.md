@@ -6,7 +6,7 @@ draft: false
 band: "review"
 gates: ["事实性", "去AI味", "观点依据"]
 categories: ["财富自由"]
-tags: ["量化交易", "弱信号聚合", "正交化", "因子剥离", "信号工厂", "风险管理"]
+tags: ["量化交易", "弱信号聚合", "正交化", "因子剥离", "风险管理"]
 slug: quant-weak-signal-aggregation-and-signal-factory
 description: "30 个夏普 0.4 的弱信号能拼出 2.2 的组合夏普——前提是它们互相独立。本文拆解平方根定律的数学原理、三道验证关卡如何保住独立性，以及为什么顶级量化机构的护城河不是秘密配方，而是一条叫'工厂'的流水线。"
 hiddenFromHomePage: false

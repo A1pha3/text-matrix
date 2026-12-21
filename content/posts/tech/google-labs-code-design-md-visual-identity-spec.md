@@ -8,6 +8,7 @@ source_key: "gh:google-labs-code/design.md"
 description: "对照 google-labs-code/design.md 的 main 分支、npm @google/design.md 0.4.0 与实跑输出读 DESIGN.md：PHILOSOPHY.md 的四条主张各自落在哪一层、11 条校验规则的真实严重级别与退出码、五种导出格式为什么丢掉了组件、文档与实现不一致的四处现场，以及动效令牌写进 front matter 之后会发生什么。"
 draft: false
 categories: ["技术笔记"]
+topics: ["coding-agent"]
 tags: ["设计系统", "AI Agent"]
 ---
 

@@ -5,7 +5,7 @@ slug: ai-side-hustle-morning-news-2026-09-24
 description: "2026年9月24日 AI 副业早报，精选过去 24 小时内 V2EX 招聘板块 5 条已逐条核验的 AI 相关岗位，覆盖 Agent 基础设施、Agentic Harness、AI Native 全栈与具身大模型方向。"
 draft: false
 categories: ["行业快讯"]
-tags: ["AI副业", "招聘", "V2EX", "Agent"]
+tags: ["AI副业", "招聘", "V2EX", "AI Agent"]
 hiddenFromHomePage: true
 ---
 

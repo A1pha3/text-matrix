@@ -7,6 +7,7 @@ source_key: "gh:pytest-dev/pytest"
 description: "pytest 是 14.5k stars 的 Python 测试框架事实标准。从 assert 反射讲起，系统拆解 fixture、parametrize、conftest、插件生态等机制与反模式。"
 draft: false
 categories: ["技术笔记"]
+topics: ["open-source-ai-tools"]
 tags: ["Python", "测试框架"]
 ---
 

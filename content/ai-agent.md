@@ -99,7 +99,7 @@ note = "把注意力提前拉到长期可用的系统问题上。"
 1. [OpenAI Agents Python SDK：多 Agent 开发入门](/posts/tech/openai-agents-python-multi-agent-sdk/)
 2. [LangGraph：面向状态的 Agent 框架指南](/posts/tech/langgraph-stateful-agents-framework/)
 3. [Cognee：AI Agent 记忆与知识引擎完整指南](/posts/tech/cognee-ai-agent-memory-knowledge-engine/)
-4. [AgentMemory：持久化记忆如何改变 AI Coding Agent](/posts/tech/agentmemory-persistent-memory-ai-coding-agent/)
+4. [agentmemory：为 AI Agent 打造可搜索的持久化记忆系统](/posts/tech/agentmemory-persistent-memory-agents-guide/)
 
 ### 3. 进入真实工具与工作流
 
@@ -117,7 +117,7 @@ note = "把注意力提前拉到长期可用的系统问题上。"
 1. [Agency Agents：AI Specialist Team 协作模型指南](/posts/tech/agency-agents-ai-specialist-team-guide/)
 2. [LobeHub：多 Agent 协作平台解读](/posts/tech/lobehub-multi-agent-collaboration-platform/)
 3. [Shannon Keygraph：多 Agent 编排框架指南](/posts/tech/shannon-keygraph-multi-agent-framework-guide/)
-4. [TradingAgents：多 Agent LLM 交易框架](/posts/tech/tradingagents-multi-agent-llm-trading-framework/)
+4. [TradingAgents 全面指南：多 Agent 大模型金融交易框架从入门到精通](/posts/tech/tradingagents-multi-agent-crypto-trading-framework-guide/)
 
 ### 5. 最后看生产化问题
 
@@ -127,6 +127,15 @@ note = "把注意力提前拉到长期可用的系统问题上。"
 2. [Treat Coding Agents Like Developers：如何管理 Agent 协作质量](/posts/tech/treat-coding-agents-like-developers/)
 3. [Cua：Computer Use Agent 基础设施指南](/posts/tech/cua-computer-use-agent-infrastructure-guide/)
 4. [AI Agent Harness：长运行应用设计指南](/posts/tech/ai-agent/ai-agent-harness-design-long-running-applications/)
+
+## 最近值得补的几篇
+
+学习路径之外，这几篇更接近当前 Agent 工程里反复出现的问题：
+
+1. [Elephant-Goldfish Model：让 AI 评审自己的设计，靠的是清空上下文](/posts/tech/google-elephant-goldfish-model-review-protocol/)
+2. [Agent Vault：把密钥留在代理进程之外，让 prompt 注入无凭据可偷](/posts/tech/infisical-agent-vault-credential-broker/)
+3. [QM：把「一个人一个 Agent」换成「一个 scope 一个 Agent」的团队级 harness](/posts/tech/yc-software-qm-multiplayer-agent-harness/)
+4. [Nod：把「该不该动手」的判断从模型手里拿回来，放进服务器](/posts/tech/n8n-io-nod-personal-agent-server-side-trust-check/)
 
 ## 如果你只想先看 5 篇
 

@@ -6,6 +6,7 @@ slug: "ai-agents-clearly-explained-jeff-su"
 
 description: "从 Agent 的核心架构出发，拆解 ReAct 循环、规划-执行分离、工具调用模式与记忆系统，并梳理 2026 年主流框架的选型思路。"
 categories: ["视频精读"]
+topics: ["ai-agent"]
 tags: ["AI Agent", "LLM", "工程实践"]
 ---
 

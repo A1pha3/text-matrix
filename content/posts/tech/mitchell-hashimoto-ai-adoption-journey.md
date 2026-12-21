@@ -5,6 +5,7 @@ slug: "mitchell-hashimoto-ai-adoption-journey"
 description: "HashiCorp 联合创始人 Mitchell Hashimoto 自述从 AI 怀疑论者到深度依赖的完整路径：放弃聊天、强制用 Agent 复现工作、尾盘 Agent、委托高确定性任务、工程化 Harness、始终保留一个 Agent 在跑。文章以一手工程经验为主，不提供口号式结论。"
 draft: false
 categories: ["技术笔记"]
+topics: ["coding-agent"]
 tags: ["AI Agent", "Claude Code"]
 ---
 

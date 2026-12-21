@@ -7,6 +7,7 @@ github_repo: "tw93/Pake"
 source_key: "gh:tw93/Pake"
 description: "对照 tw93/Pake 的 main 分支、npm pake-cli@3.17.3 与 V3.17.3 的 64 个发布产物拆解 Pake：一条命令背后命令行工具如何生成 .pake 配置并经 include_str! 编译进二进制，release profile 与系统 WebView 如何决定 3.4-13.6 MB 的包体，capabilities 与精确来源授予划出的真实权限边界，以及 GPL-3.0 加产物例外对采用的影响。"
 categories: ["技术笔记"]
+topics: ["open-source-ai-tools"]
 tags: ["Tauri", "Rust", "桌面应用", "跨平台"]
 draft: false
 ---

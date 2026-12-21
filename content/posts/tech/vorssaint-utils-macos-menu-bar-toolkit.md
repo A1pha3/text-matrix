@@ -6,7 +6,8 @@ source_key: "gh:vorssaint/vorssaint-utils"
 date: 2026-09-06T03:22:55+08:00
 draft: false
 categories: ["技术笔记"]
-tags: ["macOS", "SwiftUI", "menu-bar", "open-source"]
+topics: ["open-source-ai-tools"]
+tags: ["macOS", "开源"]
 description: "Vorssaint 是一个 GPL-3.0 开源的 macOS 菜单栏工具箱：音量混合、窗口管理、剪贴板历史、截屏录制、应用卸载等常见付费小工具被整合进单应用，且整个功能可装卸、本地运行、无遥测。本文拆解其功能架构与可装卸设计，并给出与单功能付费工具的取舍。"
 ---
 

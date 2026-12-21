@@ -7,7 +7,8 @@ source_key: "gh:fmtlib/fmt"
 description: "fmt（{fmt}）是 C++ 最广泛使用的开源格式化库，快速、安全、可扩展，是 C++20 std::format 与 C++23 std::print 的蓝本。本文讲解其格式语法与格式规格、编译期格式串检查、运行时格式串、一次格式化调用的完整路径、编译时间与代码膨胀数据，以及为什么它比 iostreams 和 printf 都更值得选。"
 draft: false
 categories: ["技术笔记"]
-tags: ["C++", "格式化", "开源库", "性能"]
+topics: ["open-source-ai-tools"]
+tags: ["C++"]
 ---
 
 ## 核心判断

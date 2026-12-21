@@ -7,6 +7,7 @@ source_key: "gh:immich-app/immich"
 description: "全面介绍约 11.4 万 Stars（2026 年 9 月）的 Immich 自托管照片和视频管理方案，涵盖 Docker 部署、多端架构、人脸识别、CLIP 搜索、OIDC、API 集成等核心功能，以及开发指南和常见问题解决方案。"
 draft: false
 categories: ["技术笔记"]
+topics: ["open-source-ai-tools"]
 tags: ["自托管", "Flutter", "NestJS"]
 ---
 

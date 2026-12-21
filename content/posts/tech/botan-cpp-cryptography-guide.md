@@ -8,6 +8,7 @@ source_key: "gh:randombit/botan"
 description: "全面解析 Botan：C++ 密码学库（约 3.3k Stars，BSD-2 许可证）。覆盖 TLSv1.3、X.509、AEAD、后量子密码学（ML-KEM、ML-DSA）等完整功能体系。包含架构分析、原理讲解、C++/Python/C API 使用说明和推荐做法。"
 draft: false
 categories: ["技术笔记"]
+topics: ["open-source-ai-tools"]
 tags: ["密码学", "C++", "加密"]
 ---
 

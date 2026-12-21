@@ -7,6 +7,7 @@ source_key: "gh:frappe/erpnext"
 description: "ERPNext 是基于 Frappe 框架的开源 ERP 系统，采用 GPL-3.0 许可证，覆盖会计、库存、制造、销售、采购、项目、资产等业务模块。本文从产品定位、功能模块、技术架构到 Docker 部署实践进行系统解读，并给出适用边界判断与二次开发路径。"
 draft: false
 categories: ["技术笔记"]
+topics: ["open-source-ai-tools"]
 tags: ["开源", "ERP", "Python", "企业管理"]
 ---
 

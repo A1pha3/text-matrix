@@ -8,7 +8,9 @@ source_key: "gh:modelcontextprotocol/servers"
 description: "一份面向工程师的 AI 先进技术学习笔记：从大语言模型的核心原理（Transformer、RLHF、MoE）出发，过一遍 AI Agent（ReAct、工具调用、MCP）、RAG 完整技术栈与多模态进展，附对齐入门、学习路线、练习与自测题。"
 draft: false
 categories: ["技术笔记"]
+topics: ["ai-agent"]
 tags: ["LLM", "RAG", "多模态", "AI Agent", "AI 安全"]
+relatedPosts: ["/posts/tech/ai-agent/claude-api-mcp-model-context-protocol/"]
 ---
 
 # AI 先进技术学习笔记

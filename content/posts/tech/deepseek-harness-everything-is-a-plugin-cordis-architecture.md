@@ -4,7 +4,8 @@ date: "2026-08-15T01:05:00+08:00"
 slug: "deepseek-harness-everything-is-a-plugin-cordis-architecture"
 description: "从 Cordis「everything is a plugin」哲学、append-only session log 的「Model-visible means logged」不变式、turn 主链上 9 种进 log 的 session 事件与 7 种协调事件，到 capability seam 三角色与 18 行「想加 X 去哪挂」映射表，拆解 deepseek-ai/deepseek-harness v0.x 如何把整个 AI agent 平台做成可插拔。"
 categories: ["技术笔记"]
-tags: ["AI Agent", "开源项目深拆", "TypeScript", "Cordis", "DeepSeek", "Plugin Architecture", "Platform Engineering"]
+topics: ["ai-agent"]
+tags: ["AI Agent", "开源", "TypeScript", "Cordis", "DeepSeek"]
 toc: true
 band: review
 gates: ["事实性", "去AI味", "观点依据"]

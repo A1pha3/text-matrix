@@ -8,7 +8,9 @@ source_key: "gh:obra/superpowers"
 description: "Superpowers 是 Jesse Vincent 与 Prime Radiant 维护的技能框架加软件开发方法论，以插件形式装进 Claude Code、Codex、Cursor 等 16 种 Coding Agent：7 步工作流、15 个自动触发的技能，让 Agent 写代码前先问需求、拆小步、写可验证的测试。本文对照 2026-10-06 的 GitHub API 读数与仓库 README 逐条核查。"
 draft: false
 categories: ["技术笔记"]
+topics: ["coding-agent"]
 tags: ["AI Coding Agent", "Superpowers", "TDD", "Claude Code"]
+relatedPosts: ["/posts/tech/superpowers-agentic-skills-framework/"]
 ---
 
 # Superpowers：把工程纪律编译进 Coding Agent 决策链的技能框架

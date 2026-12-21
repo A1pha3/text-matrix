@@ -6,6 +6,7 @@ slug: "ai-security-technical-learning-notes"
 description: "一份面向工程师的 AI 安全学习笔记：从对齐问题出发，过一遍对齐技术（RLHF、Constitutional AI、DPO）、评估与红队、隐私保护与对抗鲁棒性，落到 NIST AI RMF、OWASP LLM Top 10 与欧盟、美国、中国的监管差异，附练习与自测题。"
 draft: false
 categories: ["技术笔记"]
+topics: ["open-source-ai-tools"]
 tags: ["AI 安全", "隐私保护"]
 ---
 

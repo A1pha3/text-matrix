@@ -8,8 +8,10 @@ source_key: "gh:PaddlePaddle/PaddleOCR"
 description: "2026-06-07 GitHub Trending 当日榜 #17（81,072 stars / 单日 +433）。四个月后回看：2026 年上半年连发 3.4/3.5/3.6/3.7 四个大版本——PaddleOCR-VL-1.6（0.9B）在 OmniDocBench v1.6 拿到 96.33%，PP-OCRv6 以 34.5M 参数刷新场景 OCR，HPD-Parsing 主打高吞吐，被 Dify、RAGFlow、Cherry Studio 当作底座。截至 2026-09-29，stars 已到 90.4k。"
 draft: false
 categories: ["技术笔记"]
-tags: ["OCR", "VLM", "RAG", "开源项目深拆"]
+topics: ["ai-agent"]
+tags: ["OCR", "VLM", "RAG", "开源"]
 toc: true
+relatedPosts: ["/posts/tech/tools/paddleocr-ocr-document-ai-engine-guide/"]
 ---
 
 ## 这篇文章在回答什么

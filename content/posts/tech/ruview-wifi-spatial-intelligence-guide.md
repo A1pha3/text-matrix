@@ -11,6 +11,7 @@ aliases:
 description: "RuView 是一个基于 WiFi CSI（信道状态信息）的空间智能平台，无需摄像头即可实现人体存在检测、呼吸心率监测、姿态估计和穿墙感知。本文深入解析其技术原理、架构设计、安装配置与主要应用场景。"
 draft: false
 categories: ["技术笔记"]
+topics: ["open-source-ai-tools"]
 tags: ["Rust"]
 ---
 

@@ -5,7 +5,7 @@ slug: web3-morning-news-2026-10-11
 description: "2026年10月11日 Web3 早报：Ledger 供应链攻击确认硬件植入物、10月10日成加密行业历史最大清算日一周年、SEC 起诉 Linqto 创始人、保加利亚银行整合加密投资服务。"
 draft: false
 categories: ["行业快讯"]
-tags: ["Web3", "Ledger", "SEC", "清算", "银行加密服务"]
+tags: ["Web3", "Ledger", "SEC", "清算"]
 hiddenFromHomePage: true
 ---
 

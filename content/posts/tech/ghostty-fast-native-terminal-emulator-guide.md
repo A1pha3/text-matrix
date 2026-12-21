@@ -7,6 +7,7 @@ source_key: "gh:ghostty-org/ghostty"
 description: "解析 Ghostty 终端模拟器：Zig 共享核心加 SwiftUI/GTK4 原生界面、三线程架构、SIMD 加速解析、libghostty 嵌入式库，以及 1.3.x 版本的安装、配置、性能与采用建议。"
 draft: false
 categories: ["技术笔记"]
+topics: ["open-source-ai-tools"]
 tags: ["Zig", "Swift", "终端", "跨平台"]
 ---
 

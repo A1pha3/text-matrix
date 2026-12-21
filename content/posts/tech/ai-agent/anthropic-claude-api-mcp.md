@@ -10,6 +10,7 @@ aliases:
 description: "MCP（Model Context Protocol）协议的设计思想、架构组成与工作流程，2025-11-25 握手协议与 2026-07-28 无握手协议的对照，如何用官方 Python SDK 构建服务器与客户端，以及 MCP 与传统工具调用的区别与适用场景。"
 draft: false
 categories: ["技术笔记"]
+topics: ["coding-agent"]
 tags: ["Claude", "MCP", "Python"]
 ---
 

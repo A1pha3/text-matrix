@@ -4,13 +4,14 @@ date: "2026-07-02T21:02:26+08:00"
 lastmod: "2026-09-21T20:30:00+08:00"
 draft: false
 categories: ["技术笔记"]
+topics: ["ai-agent"]
 tags: ["AI Agent", "LLM", "Prompt Engineering"]
 description: "拆解 Agent Skills 开放规范的核心设计：SKILL.md frontmatter 字段语义、渐进披露三阶段、客户端生态、参考实现 skills-ref 的取舍。"
 author: text-matrix
 slug: agentskills-agentskills-agent-skills-open-spec-guide
 github_repo: "agentskills/agentskills"
 source_key: "gh:agentskills/agentskills"
-
+relatedPosts: ["/posts/tech/agent-skills-ai-agent-open-specification-guide/"]
 ---
 
 # agentskills/agentskills 原理拆解：Agent Skills 开放规范是怎么设计的

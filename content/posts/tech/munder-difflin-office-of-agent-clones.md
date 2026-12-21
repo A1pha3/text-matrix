@@ -7,7 +7,8 @@ source_key: "gh:chaitanyagiri/munder-difflin"
 description: "Munder Difflin 是一个本地多智能体 harness，把 Claude Code、Codex、Grok 等终端 Agent CLI 包装成有记忆、有邮箱、有工位的克隆员工，由一个 GOD 编排者调度。本文拆解它的 hive 协作层设计与消息协议。"
 draft: false
 categories: ["技术笔记"]
-tags: ["AI Agent", "多智能体协作", "Harness", "Claude Code", "本地部署"]
+topics: ["coding-agent"]
+tags: ["AI Agent", "Multi-Agent", "Harness", "Claude Code", "本地部署"]
 ---
 
 > **先给判断**：Munder Difflin 不是又一个新的 Agent 框架——它一个字节都不替换你已有的 Agent 运行时。它的全部工作是在 `claude`、`codex`、`grok` 这些终端 CLI 外面包一层"办公室"：每个 CLI 进程是一个有长期记忆和邮箱的员工，一个叫 Michael 的 GOD 编排者负责分活、仲裁、升级上报，而你只跟 Michael 说话。理解它的钥匙是仓库里的 `HIVE.md`：一份把经典多智能体模式（黑板、信息素、actor 邮箱、supervisor）钉在"纯文件 + 单提交者 git"上的设计契约。

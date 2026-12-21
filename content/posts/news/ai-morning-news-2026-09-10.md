@@ -5,7 +5,7 @@ slug: ai-morning-news-2026-09-10
 description: "2026年9月10日 AI 新闻早报，汇总过去 24 小时内苹果折叠屏发布、讯飞星火X2.5上线、蚂蚁百灵开源金融模型、具身机器人进门店及海外模型动态。"
 draft: false
 categories: ["行业快讯"]
-tags: ["AI", "模型发布", "具身智能", "开源模型"]
+tags: ["模型发布", "具身智能", "开源模型"]
 hiddenFromHomePage: true
 ---
 

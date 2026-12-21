@@ -8,7 +8,11 @@ source_key: "gh:NVlabs/LongLive"
 description: "LongLive 2.0 是 NVlabs 开源的长视频生成基础设施：Balanced 序列并行 + NVFP4 量化贯穿训练与推理，NVFP4-2Step 模型推理 45.7 FPS，论文实测训练最高提速 2.15 倍、推理 1.84 倍。本文拆解其并行训练、量化推理、多 shot 一致性机制与部署边界。"
 draft: false
 categories: ["技术笔记"]
+topics: ["open-source-ai-tools"]
 tags: ["视频生成", "推理优化", "NVFP4", "量化"]
+aliases:
+  - "/posts/longlive-nvfp4-long-video-generation-infrastructure/"
+  - "/posts/longlive-nvfp4-long-video-generation-infrastructure"
 ---
 
 # LongLive 2.0：给长视频生成补上 NVFP4 并行基础设施

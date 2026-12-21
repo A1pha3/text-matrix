@@ -8,6 +8,7 @@ aliases:
 date: "2026-04-22T07:25:00+08:00"
 description: "Claude-Mem 是给 Claude Code 用的持久记忆系统：会话中自动捕获工具调用，压缩成摘要，下一次会话再注入回去。本地 SQLite 存结构化数据、Chroma 做向量检索，靠 mem-search 三层协议按需取回。开源协议 Apache-2.0，截至 2026 年 10 月 95K Stars。"
 categories: ["技术笔记"]
+topics: ["coding-agent"]
 tags: ["AI记忆", "Claude Code", "向量数据库", "TypeScript", "MCP"]
 ---
 

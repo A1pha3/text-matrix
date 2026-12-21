@@ -8,7 +8,8 @@ source_key: "gh:bytedance/UI-TARS-desktop"
 description: "拆解 bytedance/UI-TARS-desktop：MCP 内核、DOM/视觉/混合三种浏览器控制模式的模型适配边界，免费远程操控从 2025 年 6 月上线到 8 月停服的完整时间线，以及 2026 年这套栈还剩什么、该怎么用。"
 draft: false
 categories: ["技术笔记"]
-tags: ["AI Agent", "多模态", "MCP", "浏览器自动化", "字节跳动", "TypeScript"]
+topics: ["ai-agent"]
+tags: ["AI Agent", "多模态", "MCP", "浏览器自动化", "字节跳动"]
 hiddenFromHomePage: true
 ---
 

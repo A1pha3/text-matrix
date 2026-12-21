@@ -6,7 +6,8 @@ slug: "ai-agents-full-course-2026-nick-saraev-200k-views"
 description: "Nick Saraev《AI Agents Full Course 2026》（YouTube EsTrWCV0Ph4，2026 年 9 月已有 78.8 万观看）据字幕重建：这是一门明确的无代码课——不写 Python，而是教你用 Codex / Claude Code / Antigravity 三大 agent 平台。核心是 Observe→Think→Act 的智能体循环与'完成的定义'、会自改的 agents.md、多智能体 MCP 编排与子智能体互审。开场用一群各带 Chrome 浏览器的 agent 跑真实获客 demo。"
 draft: false
 categories: ["视频精读"]
-tags: ["AI Agent", "Claude Code", "Codex", "Antigravity", "MCP", "Agent Skills", "无代码"]
+topics: ["coding-agent"]
+tags: ["AI Agent", "Claude Code", "Codex", "Antigravity", "MCP"]
 ---
 
 Nick Saraev 是家 AI 增长机构的创始人，客户名单里有 MrBeast、Anthropic、OpenAI，名下及参与的业务一年合计营收超过 1000 万美元。他的《AI Agents Full Course 2026》2026 年 3 月 7 日上线 YouTube，到 9 月已有 78.8 万观看，时长两小时十一分半——但这不是你想象的那种课。

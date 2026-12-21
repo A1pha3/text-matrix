@@ -7,7 +7,9 @@ title = 'Shannon：开源 AI 渗透测试引擎'
 slug = 'keygraphhq-shannon-graph-ai-agent'
 description = 'Shannon 是 KeygraphHQ 开源的自主白盒 AI 渗透测试工具，坚持 No Exploit No Report：只有打出可复现 PoC 的漏洞才进报告。本文按 v3.3.0 解析其双线六阶段架构、Doyensec 对比数据与 CI/CD 集成。'
 categories = ['技术笔记']
+topics = ["ai-agent"]
 tags = ['安全', '渗透测试', 'AI Agent', '开源']
+relatedPosts = ["/posts/tech/shannon-keygraph-multi-agent-framework-guide/"]
 +++
 
 # Shannon：开源 AI 渗透测试引擎

@@ -8,8 +8,10 @@ source_key: "gh:supermemoryai/supermemory"
 aliases:
   - /posts/tech/supermemory-ai-memory-context-engine/
 categories: ["技术笔记"]
-tags: ["AI记忆", "RAG", "智能体", "向量数据库"]
+topics: ["ai-agent"]
+tags: ["AI记忆", "RAG", "AI Agent", "向量数据库"]
 description: "Supermemory 称在 LongMemEval / LoCoMo / ConvoMem 三大 AI 记忆基准上均排第一。它把记忆和 RAG 拆成两条通路：RAG 检索文档块，记忆追踪用户事实，再合并成一次查询。本文拆它的 Memory Engine、User Profiles、Hybrid Search 和自托管方案。"
+relatedPosts: ["/posts/tech/supermemory-ai-memory-context-engine-guide/"]
 ---
 
 # Supermemory：AI 记忆不是 RAG，是一条独立的上下文通路

@@ -8,7 +8,8 @@ source_key: "gh:krahets/hello-algo"
 description: "Hello 算法（krahets/hello-algo）靠两条朴素纪律拿下约 13 万 Star：动画不用自动播放的 GIF，而是手工拆成可逐步查看的 PNG 帧；代码不依赖任何脚手架，每个文件只用标准库、自带测试入口。本文按 2026-10 快照拆解其动画实现、一键运行机制、16 章学习路径、五语言站点组织与贡献方式。"
 draft: false
 categories: ["技术笔记"]
-tags: ["算法", "数据结构", "开源项目", "Python", "Java"]
+topics: ["open-source-ai-tools"]
+tags: ["算法", "开源", "Python", "Java"]
 ---
 
 # Hello 算法拆解：13 万 Star 的动画图解教程，动画是手工拆帧，一键运行全靠标准库

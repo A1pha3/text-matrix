@@ -6,7 +6,8 @@ source_key: "gh:microsoft/markitdown"
 description: "深入解析 Microsoft MarkItDown——GitHub 18 万 Star 的文档转换工具，将 PDF/Word/Excel/PowerPoint 等格式统一转换为 Markdown，专为 LLM 和 RAG 场景优化。"
 date: "2026-04-10T23:50:00+08:00"
 categories: ["技术笔记"]
-tags: ["Python", "Markdown", "RAG", "LLM", "PDF", "Microsoft"]
+topics: ["ai-agent"]
+tags: ["Python", "Markdown", "RAG", "LLM", "PDF"]
 ---
 
 # MarkItDown 指南：微软开源的文档转 Markdown 工具

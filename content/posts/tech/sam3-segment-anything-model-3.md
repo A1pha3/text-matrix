@@ -8,7 +8,8 @@ source_key: "gh:facebookresearch/sam3"
 description: "SAM 3 把分割从“圈出一个物体”推进到“分割一个开放词汇概念的全部实例”：一句文本或几张示例图，就能穷尽分割出所有匹配实例，并逐帧跟踪。"
 draft: false
 categories: ["技术笔记"]
-tags: ["计算机视觉", "Meta", "开源", "图像分割", "SAM"]
+topics: ["open-source-ai-tools"]
+tags: ["计算机视觉", "Meta", "开源"]
 ---
 
 # SAM 3：从分割单个物体到分割一个概念

@@ -8,7 +8,8 @@ aliases:
 date: "2026-04-01T01:08:00+08:00"
 lastmod: "2026-09-22T09:00:00+08:00"
 categories: ["技术笔记"]
-tags: ["Claude Code", "AI 编程", "Claude", "智能体", "Python", "自动化"]
+topics: ["coding-agent"]
+tags: ["Claude Code", "AI 编程", "Claude", "AI Agent", "Python"]
 description: "深度解析 Claude Code Telegram Bot（2.8k Stars，v1.7.0）：通过 Telegram 远程访问 Claude Code，支持智能体模式和经典终端模式，提供自然语言代码交互、会话持久化、Webhook 自动化、多层安全防护等 23 项功能特性，并给出部署建议与安全边界。"
 ---
 

@@ -4,7 +4,8 @@ date: "2026-07-02T21:02:26+08:00"
 lastmod: "2026-09-28T10:30:00+08:00"
 draft: false
 categories: ["技术笔记"]
-tags: ["AI工程", "ML Systems", "TinyTorch", "MIT Press"]
+topics: ["open-source-ai-tools"]
+tags: ["AI工程"]
 description: "harvard-edge/cs249r_book 是 MIT Press AI 工程教科书配套仓库，已扩展为 Volume I–IV 四卷系列，配套 TinyTorch 手搓框架、MLSys·im 基础设施模拟器、硬件套件与 StaffML 面试题库。"
 slug: "harvard-edge-cs249r-book-ml-systems-guide"
 author: text-matrix

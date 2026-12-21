@@ -4,7 +4,8 @@ date: "2026-06-18T15:08:00+08:00"
 slug: "makeplane-plane-open-source-project-management-guide"
 description: "makeplane/plane 是开源项目管理平台，定位为 Jira / Linear / Monday / ClickUp 的开源替代。本文基于仓库源码拆解其 React + Django + Hocuspocus 分层架构、God Mode 自托管治理与 Monorepo 工程体系。"
 categories: ["技术笔记"]
-tags: ["React", "Django", "PostgreSQL"]
+topics: ["open-source-ai-tools"]
+tags: ["React", "PostgreSQL"]
 
 github_repo: "makeplane/plane"
 source_key: "gh:makeplane/plane"

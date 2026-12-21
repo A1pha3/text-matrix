@@ -8,7 +8,8 @@ source_key: "gh:opentoonz/opentoonz"
 description: "OpenToonz 是基于 Toonz Studio Ghibli Version 开源而来的 2D 动画软件（7774 Stars / 879 Forks，2026-09-30 核实），最新正式版 v1.8.0 发布于 2026-06。本文从源码结构、历史沿革、功能锚点与同类软件对比出发，给出采用建议。"
 draft: false
 categories: ["技术笔记"]
-tags: ["动画", "2D", "开源软件", "创意工具"]
+topics: ["open-source-ai-tools"]
+tags: ["动画", "开源软件"]
 ---
 
 # OpenToonz：开源工业级 2D 动画制作软件完全指南

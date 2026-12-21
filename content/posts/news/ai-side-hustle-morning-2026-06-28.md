@@ -5,7 +5,7 @@ slug: ai-side-hustle-morning-2026-06-28
 description: "2026年6月28日 AI 副业早报，覆盖 V2EX 招聘：远程 Golang/PHP 26K-46K 优先 AI Agent 经验、远程 Chromium 内核工程师 30K-50K、iOS 工程师每月 500USD AI Token、广西南宁 K8s 高级运维含 GPU 推理训练、私活 APP/iOS/Android 接单用 Cursor 月包；Reddit r/SideProject：Softlaunch free real-time feature flagging coding agent 友好、Crysa LLM 安全引擎抓逻辑漏洞、chess69.com Stockfish+Gemini 3 解释走棋、零基础 vibe coding 系列教程；Reddit r/LocalLLaMA：mailcue + MCP 邮件服务。"
 draft: false
 categories: ["行业快讯"]
-tags: ["AI副业", "V2EX", "Reddit", "AI招聘", "独立开发", "本地AI"]
+tags: ["AI副业", "V2EX", "Reddit", "AI 招聘", "独立开发"]
 hiddenFromHomePage: true
 ---
 

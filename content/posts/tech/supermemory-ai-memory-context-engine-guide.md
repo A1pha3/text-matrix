@@ -8,6 +8,7 @@ source_key: "gh:supermemoryai/supermemory"
 description: "Supermemory是面向AI的记忆与上下文引擎，官方研究页声称在LongMemEval、LoCoMo、ConvoMem三大AI记忆基准上均列第一。本文解析其记忆引擎、用户画像、混合搜索、Connectors、多模态提取，以及2026年7月起新增的本地自托管方案Supermemory local。"
 draft: false
 categories: ["技术笔记"]
+topics: ["ai-agent"]
 tags: ["AI记忆", "RAG", "MCP", "自托管"]
 ---
 

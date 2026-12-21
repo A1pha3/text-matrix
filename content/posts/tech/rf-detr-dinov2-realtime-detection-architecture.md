@@ -7,7 +7,8 @@ source_key: "gh:roboflow/rf-detr"
 description: "RF-DETR 是 Roboflow 开源的实时目标检测与实例分割架构，以 DINOv2 视觉 Transformer 为骨干，在 COCO 与 RF100-VL 上刷新同延迟档精度纪录，专为微调而非刷榜设计。本文拆解其架构取舍、模型族谱与基准边界。"
 draft: false
 categories: ["技术笔记"]
-tags: ["目标检测", "深度学习", "RF-DETR", "计算机视觉"]
+topics: ["open-source-ai-tools"]
+tags: ["目标检测", "深度学习", "计算机视觉"]
 ---
 
 # RF-DETR：在 DINOv2 骨干上重写实时检测的精度-延迟曲线

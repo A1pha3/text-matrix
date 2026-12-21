@@ -5,7 +5,7 @@ slug: ai-morning-news-2026-09-03
 description: "2026年9月3日 AI 新闻早报，汇总过去 24 小时内模型发布、世界模型、企业级代理与具身智能的关键动态。"
 draft: false
 categories: ["行业快讯"]
-tags: ["AI", "模型发布", "世界模型", "企业级Agent"]
+tags: ["模型发布", "世界模型"]
 hiddenFromHomePage: true
 ---
 

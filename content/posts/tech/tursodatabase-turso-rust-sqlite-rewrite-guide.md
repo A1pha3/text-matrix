@@ -6,6 +6,7 @@ source_key: "gh:tursodatabase/turso"
 date: "2026-06-20T20:58:00+08:00"
 draft: false
 categories: ["技术笔记"]
+topics: ["open-source-ai-tools"]
 tags: ["SQLite", "Rust", "MCP"]
 description: "Turso Database 是 tursodatabase 团队用 Rust 重写 SQLite 的 in-process SQL 引擎，24K+ stars，v0.7.2（2026-07-30）。它把 SQLite 演进成一个可编译多种 SQL 方言的虚拟机（官方借 LLVM 的比喻）：SQLite 是主前端，Postgres 前端（实验）已能通过自己的方言和 wire 协议接入。原生支持 MVCC BEGIN CONCURRENT、io_uring 异步 I/O、CDC、向量搜索和 9 个工具的 MCP server，已在生产环境运行但未到 1.0。"
 ---

@@ -8,6 +8,7 @@ aliases:
 description: "讲解 Claude API 的工具调用机制：客户端工具与服务器工具的区别、工具定义与描述写法、tool_use 与 tool_result 的往返格式、多轮与并行调用，以及 tool_choice 与 strict 对工具选择的控制。"
 draft: false
 categories: ["技术笔记"]
+topics: ["coding-agent"]
 tags: ["Claude", "工具调用", "MCP", "Python"]
 ---
 

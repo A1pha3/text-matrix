@@ -8,6 +8,7 @@ source_key: "gh:jwasham/coding-interview-university"
 description: "Coding Interview University 是 jwasham 维护的软件工程师面试自学清单，36 万 Stars。它把数据结构、算法、系统设计、求职准备整理成一份可勾选的学习计划，并配套抽认卡、白板练习和刷题节奏，供非科班出身的人按顺序补齐面试所需知识。"
 draft: false
 categories: ["技术笔记"]
+topics: ["open-source-ai-tools"]
 tags: ["算法", "面试"]
 ---
 

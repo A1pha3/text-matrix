@@ -10,6 +10,7 @@ aliases:
     - "/posts/tech/agentmemory-persistent-memory-ai-coding-agents/"
 description: "基于 agentmemory 官方 README、benchmark 与 main 分支源码，解析其四层记忆模型、54 个 MCP 工具与 130 个 REST 端点、iii 运行时、按现象排查清单与采用边界。"
 categories: ["技术笔记"]
+topics: ["coding-agent"]
 tags: ["AI Agent", "MCP", "Claude Code", "Cursor"]
 ---
 

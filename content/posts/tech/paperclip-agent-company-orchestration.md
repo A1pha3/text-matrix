@@ -7,7 +7,8 @@ source_key: "gh:paperclipai/paperclip"
 description: "Paperclip 是开源的多智能体编排控制平面：把 Claude Code、Codex、OpenClaw 等代理纳入组织架构，用任务、心跳、预算与审批管理一支代理团队。本文拆解其十二个子系统与关键执行机制。"
 draft: false
 categories: ["技术笔记"]
-tags: ["AI Agent", "多智能体", "开源", "编排"]
+topics: ["coding-agent"]
+tags: ["AI Agent", "Multi-Agent", "开源", "编排"]
 ---
 
 # Paperclip：把一群 AI 代理当公司来运营的开源控制平面

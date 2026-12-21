@@ -5,7 +5,7 @@ slug: ai-side-hustle-morning-news-2026-09-21
 description: "2026年9月21日 AI 副业早报，精选过去 24 小时内顶级 VC 系 AI 独角兽的多岗招聘、阶跃星辰内推、协作型 Agent 操作系统与把摄像头交通流变成乐器的新型独立项目。"
 draft: false
 categories: ["行业快讯"]
-tags: ["AI副业", "招聘", "Agent", "V2EX", "独立开发"]
+tags: ["AI副业", "招聘", "AI Agent", "V2EX", "独立开发"]
 hiddenFromHomePage: true
 ---
 

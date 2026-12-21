@@ -7,6 +7,7 @@ source_key: "gh:anthropics/claude-plugins-official"
 description: "拆解 anthropics/claude-plugins-official：Anthropic 官方维护的 Claude Code 插件目录。从 marketplace.json 清单、插件条目解析、plugin.json 扩展点、命名空间与不可变名称、skill-bundle 五个机制入手，串起一个第三方插件从提交审核到安装升级的完整生命周期，并给出安全信任边界与采用建议。"
 draft: false
 categories: ["技术笔记"]
+topics: ["coding-agent"]
 tags: ["Claude Code", "Anthropic", "插件系统", "MCP", "AI 工具"]
 ---
 

@@ -7,7 +7,8 @@ source_key: "gh:DuarteSantos8/openGym"
 description: "openGym 是一个自托管的健身房与自重训练追踪器，支持计划编排、引导式训练、肌肉疲劳热力图与 FitNotes/Strong/Hevy 数据导入，数据存放在自己服务器上，配合 Passkey 登录与多端同步。"
 draft: false
 categories: ["技术笔记"]
-tags: ["自托管", "健身", "PWA", "开源"]
+topics: ["open-source-ai-tools"]
+tags: ["自托管", "健身", "开源"]
 ---
 
 ## 为什么值得关注 openGym

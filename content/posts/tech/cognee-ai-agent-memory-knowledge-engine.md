@@ -9,7 +9,7 @@ description: "3 万+ Star（截至 2026-09）的开源 AI 记忆平台。围绕 
 draft: false
 categories: ["技术笔记"]
 topics: ["open-source-ai-tools"]
-tags: ["AI Agent", "记忆系统", "知识图谱", "向量搜索", "LLM", "Python", "RAG"]
+tags: ["AI Agent", "记忆系统", "知识图谱", "向量搜索", "LLM"]
 ---
 
 # Cognee：给 Agent 一张会自我修正的记忆

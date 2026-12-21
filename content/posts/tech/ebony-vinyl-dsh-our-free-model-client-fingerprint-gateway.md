@@ -5,6 +5,7 @@ slug: "ebony-vinyl-dsh-our-free-model-client-fingerprint-gateway"
 description: "dsh-our-free-model 是 DeepSeek Harness 的插件，用免登录通道提供前沿模型，并把免费车道的客户端指纹逆向到逐字节级别。本文拆解它的指纹门控、额度断路器、降级链与 RTK 压缩。"
 draft: false
 categories: ["技术笔记"]
+topics: ["ai-agent"]
 tags: ["AI Agent", "LLM 网关", "逆向工程", "JavaScript"]
 github_repo: "Ebony-Vinyl/dsh-our-free-model"
 source_key: "gh:Ebony-Vinyl/dsh-our-free-model"

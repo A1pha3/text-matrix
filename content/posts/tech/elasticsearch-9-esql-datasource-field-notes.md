@@ -7,7 +7,8 @@ source_key: "gh:elastic/elasticsearch"
 description: "Elasticsearch 是老牌分布式搜索与分析引擎，9.x 版本正在向向量检索与 RAG 场景纵深演进。本文基于 2026 年 9 月的 master 分支提交证据，观察 ES|QL 数据源扩展与工作流可查询化两条改造主线，梳理版本节奏与升级观察点。"
 draft: false
 categories: ["技术笔记"]
-tags: ["Elasticsearch", "搜索", "ES|QL", "向量检索"]
+topics: ["ai-agent"]
+tags: ["Elasticsearch", "向量检索"]
 ---
 
 # Elasticsearch 9.x：老牌搜索引擎的 AI 时代改造现场

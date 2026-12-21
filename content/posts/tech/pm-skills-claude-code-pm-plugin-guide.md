@@ -10,7 +10,9 @@ aliases:
 description: "pm-skills 是 Paweł Huryn 维护的 Claude Code 插件市场：9 个插件、69 个 skill、42 条命令，把 OST、假设测试、9 种优先级框架、红队评审和 AI 代码审计做成可直接执行的产品工作流。"
 draft: false
 categories: ["技术笔记"]
+topics: ["coding-agent"]
 tags: ["Claude Code", "产品经理"]
+relatedPosts: ["/posts/tech/phuryn-pm-skills-product-management-agent-skills-guide/"]
 ---
 
 # pm-skills：把 Teresa Torres / Marty Cagan / Alberto Savoia 的 PM 框架做成 AI 工作流，69 个 skill + 42 条命令

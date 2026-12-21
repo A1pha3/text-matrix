@@ -5,7 +5,7 @@ slug: financial-morning-news-2026-09-11
 description: "2026年9月11日经济财经早报，汇总过去24小时股债双杀、油价破百、甲骨文Adobe财报超预期、微软AI基建加倍及特朗普5000美元红包争议。"
 draft: false
 categories: ["行业快讯"]
-tags: ["财经", "早报", "美股", "通胀", "AI基建"]
+tags: ["财经", "早报", "美股", "AI基建"]
 hiddenFromHomePage: true
 ---
 

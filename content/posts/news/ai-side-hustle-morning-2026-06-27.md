@@ -5,7 +5,7 @@ slug: ai-side-hustle-morning-2026-06-27
 description: "2026年6月27日 AI 副业早报，覆盖 V2EX 招聘：东京 Rakuten 招 CCoE 云平台运维工程师、新加坡 AI 社交出海招 Vue3+Java 全栈、香港/远程 SUI 链 DEX ve3,3 招智能合约工程师、「白嫖」agent 副业合作帖；Reddit 副业项目：Nasca 给 AI 创始人做 10 行代码付费化集成、$25k ARR AI 健身 app 转让、Owelet 多平台创作者收入 dashboard；Reddit 本地 AI 工程：4B Gemma on-device memory assistant 蒸馏 pipeline、本地 Nano 模型 Chrome 扩展。"
 draft: false
 categories: ["行业快讯"]
-tags: ["AI副业", "V2EX", "Reddit", "AI招聘", "独立开发", "本地AI"]
+tags: ["AI副业", "V2EX", "Reddit", "AI 招聘", "独立开发"]
 hiddenFromHomePage: true
 ---
 

@@ -8,6 +8,7 @@ title = 'honcho：把「AI 对人的理解」做成可查询的记忆基础设�
 slug = 'honcho-memory-library-stateful-agents'
 description = 'honcho 是 Plastic Labs 开源的推理型记忆基础设施：消息入库后由后台 deriver 持续提炼每个 peer 的表征，再经 chat、representation、context、混合搜索四条路径查询。本文基于 2026-09-30 核实的 v3.2.1 代码库，拆解 peer 模型、异步推理管线、三种部署形态与选型边界。'
 categories = ['技术笔记']
+topics = ["ai-agent"]
 tags = ['AI Agent', '开源']
 +++
 

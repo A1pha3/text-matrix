@@ -5,7 +5,8 @@ slug: "kajisho5-ffmpeg-skill-verification-driven-video-editing"
 description: "ffmpeg-skill 用 42 个本地 FFmpeg 工具、运行时派生的机器可读契约与逐操作验证，把编码 Agent 剪视频这件事从猜参数变成可测量闭环。本文拆解 SPEC 契约派生机制、十条设计铁律、probe-cut-check 工作流与能力探测的三态逻辑，并指出它不做决策的边界。"
 draft: false
 categories: ["技术笔记"]
-tags: ["FFmpeg", "AI Agent", "视频处理", "MCP", "工具契约"]
+topics: ["ai-agent"]
+tags: ["FFmpeg", "AI Agent", "MCP"]
 github_repo: "kajisho5/ffmpeg-skill"
 source_key: "gh:kajisho5/ffmpeg-skill"
 ---

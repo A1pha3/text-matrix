@@ -6,6 +6,7 @@ github_repo: "huxingyi/autoremesher"
 source_key: "gh:huxingyi/autoremesher"
 tags: ["C++"]
 categories: ["技术笔记"]
+topics: ["open-source-ai-tools"]
 description: "梳理 huxingyi/autoremesher 的核心目标、依赖、构建链路与典型用例——一款基于 Geogram、libigl、isotropicremesher 的跨平台自动四边形网格重建工具。"
 ---
 

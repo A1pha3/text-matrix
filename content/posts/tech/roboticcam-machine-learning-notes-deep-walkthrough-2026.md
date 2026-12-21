@@ -3,8 +3,9 @@ title: "徐亦达 8 年 ML 讲义拆解：roboticcam 凭什么成为 GitHub 10k+
 date: 2026-08-05T14:10:00+08:00
 draft: false
 summary: "roboticcam/machine-learning-notes 是香港浸会大学(HKBU)数学系教授徐亦达(Richard Yi Da Xu)2018 年至今 8 年不间断维护的 ML 讲义仓库,以 70+ 份 PDF 讲义为主,2000+ 页,GitHub 10.3k stars / 1.8k forks。本文拆开它的 7 个递进层次:学习理论 → 基础数学 → 中级数学 → 概率模型 → 深度学习研究 → 优化方法 → 应用领域,以及它和现有大学课程的关键差异——它把学习理论(Concentration Inequality/Rademacher 复杂度/PAC-Bayes/NTK/JL lemma)、贝叶斯非参(Dirichlet Process/HDP-HMM/IBP/DPP)、State Space Model(Kalman/HMM)这些通常散落在研究生课程的硬骨头,搬进了同一本讲义。"
-tags: ["机器学习", "深度学习", "概率模型", "徐亦达", "roboticcam", "教学仓库", "DPP", "贝叶斯非参", "MCMC", "GitHub 10k"]
+tags: ["机器学习", "深度学习"]
 categories: ["技术笔记"]
+topics: ["open-source-ai-tools"]
 authors: ["钳岳"]
 github_repo: "roboticcam/machine-learning-notes"
 source_key: "gh:roboticcam/machine-learning-notes"

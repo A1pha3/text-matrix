@@ -7,6 +7,7 @@ source_key: "gh:rustdesk/rustdesk"
 description: "全面解析 RustDesk：Rust 语言编写的开源远程桌面解决方案，GitHub 12 万+ Stars 的热门项目。详解架构设计决策背后的原因、P2P 连接与端到端加密原理、中继服务器部署、自托管方案与开发扩展。"
 draft: false
 categories: ["技术笔记"]
+topics: ["open-source-ai-tools"]
 tags: ["Rust", "P2P", "开源", "自托管"]
 ---
 

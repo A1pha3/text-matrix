@@ -11,7 +11,8 @@ aliases:
 description: "对照归档仓库 main 分支与 PyPI 1.3.1 wheel 源码拆解 Supertonic：99M 参数、31 种语言、四个 ONNX 模块组成的合成管线，以及 2026-07-23 官方归档、Voice Builder 关闭之后它还剩下什么、语言清单里为什么没有中文、现在还能不能上生产。"
 draft: false
 categories: ["技术笔记"]
-tags: ["TTS", "ONNX", "语音合成", "端侧推理", "架构分析"]
+topics: ["open-source-ai-tools"]
+tags: ["TTS", "ONNX", "语音合成", "架构分析"]
 ---
 
 Supertonic 用一条激进的体积路线回答端侧 TTS 问题：把模型压到约 99M 参数，全部导出 ONNX，不要求 GPU，在树莓派和电子阅读器上实时出声。这条路走通了——2026 年 4 月发布的 Supertonic 3 支持 31 种语言、44.1kHz 16-bit WAV 输出、10 个行内表达标签，朗读准确率在与更大模型的对比中不掉队。

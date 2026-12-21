@@ -5,7 +5,7 @@ slug: financial-morning-news-2026-08-07
 description: "2026年8月7日经济财经早报，覆盖前7个月外贸30.13万亿元同比增长17.3%、国际油价6日上涨、日本二季度3次干预外汇11.73万亿日元、人民币兑美元中间价6.7904等过去24小时关键变化。"
 draft: false
 categories: ["行业快讯"]
-tags: ["财经", "早报", "外贸", "原油", "外汇"]
+tags: ["财经", "早报", "原油", "外汇"]
 hiddenFromHomePage: true
 ---
 

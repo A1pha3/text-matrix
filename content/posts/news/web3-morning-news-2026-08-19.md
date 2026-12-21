@@ -5,7 +5,7 @@ slug: web3-morning-news-2026-08-19
 description: "Metaplanet 以 2100 枚 BTC 收购 Super League 95% 股权打造美国比特币财库；Arthur Hayes 复出领导 Flop Labs；Glassnode 警告比特币交易量创 2019 年以来新低。"
 draft: false
 categories: ["行业快讯"]
-tags: ["Metaplanet", "比特币财库", "Arthur Hayes", "Polymarket", "RWA"]
+tags: ["Metaplanet", "Polymarket", "RWA"]
 hiddenFromHomePage: true
 ---
 

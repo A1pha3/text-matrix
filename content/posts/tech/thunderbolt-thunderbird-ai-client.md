@@ -8,7 +8,9 @@ source_key: "gh:thunderbird/thunderbolt"
 description: "Thunderbolt 是 MZLA（Thunderbird 同一主体）开源的跨平台 AI 客户端：本地 SQLite 为源头、PowerSync 同步、可选端到端加密、自托管后端五件套，外加一个同名终端编码智能体。本文对照 2026-04 发布时点与 10 月 HEAD 逐项核实其真实进度。"
 draft: false
 categories: ["技术笔记"]
+topics: ["ai-agent"]
 tags: ["Tauri", "MCP", "端到端加密", "自托管"]
+relatedPosts: ["/posts/tech/thunderbird-thunderbolt-open-source-ai-client/"]
 ---
 
 # Thunderbolt：Mozilla 系开源 AI 客户端，发布半年后的真实进度与采用边界

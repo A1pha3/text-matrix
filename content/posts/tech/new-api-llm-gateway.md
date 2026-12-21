@@ -7,6 +7,7 @@ source_key: "gh:QuantumNous/new-api"
 description: "new-api 是一个统一 OpenAI 兼容入口背后的 LLM 网关，做了三件事：把各厂模型互转成 OpenAI/Claude/Gemini 兼容格式、按渠道和模型做加权分发与重试降级、用额度系统做用户计费。本文拆开这三条线，跟一个真实请求走完整流程，最后给出该用和不该用的判断。"
 draft: false
 categories: ["技术笔记"]
+topics: ["open-source-ai-tools"]
 tags: ["LLM", "API网关", "Claude", "OpenAI", "GPT"]
 ---
 

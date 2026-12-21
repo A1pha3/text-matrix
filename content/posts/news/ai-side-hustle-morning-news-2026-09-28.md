@@ -5,7 +5,7 @@ slug: ai-side-hustle-morning-news-2026-09-28
 description: "2026年9月28日 AI 副业早报（精简版），覆盖过去 24 小时内 GitHub 开源 Agent 工具、AI 求职 skill 开源与开源副业栈动态。"
 draft: false
 categories: ["行业快讯"]
-tags: ["AI副业", "GitHub", "开源", "求职", "Agent"]
+tags: ["AI副业", "GitHub", "开源", "求职", "AI Agent"]
 hiddenFromHomePage: true
 ---
 

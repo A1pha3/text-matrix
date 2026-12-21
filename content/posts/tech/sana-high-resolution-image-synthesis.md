@@ -6,7 +6,9 @@ github_repo: "NVlabs/Sana"
 source_key: "gh:NVlabs/Sana"
 description: "SANA 是 NVIDIA 实验室开源的高效扩散模型体系，靠线性注意力与 32× 深度压缩自编码器，在 0.6B 参数下做到与 FLUX-12B 可比的质量，把 4K 文生图从多卡集群压回一片消费级 GPU。文本编码器用 decoder-only 的 Gemma 替换 T5，配 Flow-DPM-Solver 压步数。论文被 ICLR 2025/2026 等多次接收为 Oral。"
 categories: ["技术笔记"]
-tags: ["扩散模型", "图像生成", "DiT", "线性注意力"]
+topics: ["open-source-ai-tools"]
+tags: ["扩散模型", "图像生成", "DiT"]
+relatedPosts: ["/posts/tech/nvlab-sana-efficient-image-video-generation/"]
 ---
 
 # SANA：线性扩散 Transformer 如何把 4K 生成拉回笔记本 GPU

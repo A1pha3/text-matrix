@@ -5,7 +5,7 @@ slug: ai-morning-news-2026-09-04
 description: "2026年9月4日 AI 新闻早报，精选过去 24 小时内模型发布、融资与行业动态，涵盖 OpenAI GPT-6 Astra、Meta Muse Spark 1.3、智谱天猫开店等热点。"
 draft: false
 categories: ["行业快讯"]
-tags: ["AI", "大模型", "OpenAI", "产品发布"]
+tags: ["LLM", "OpenAI"]
 hiddenFromHomePage: true
 ---
 

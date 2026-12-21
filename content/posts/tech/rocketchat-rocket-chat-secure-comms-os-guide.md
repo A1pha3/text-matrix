@@ -7,6 +7,7 @@ source_key: "gh:RocketChat/Rocket.Chat"
 description: "Rocket.Chat 是面向任务关键型组织的开源通信平台，用 Yarn 4 workspaces + Turborepo 组织 80 多个 TS 包，并通过 moleculer 事件总线拆微服务。"
 draft: false
 categories: ["技术笔记"]
+topics: ["open-source-ai-tools"]
 tags: ["TypeScript", "Monorepo", "微服务"]
 ---
 

@@ -10,7 +10,9 @@ aliases:
 description: "trycua/cua 把「给 Agent 一台能用的电脑」拆成可独立采用的工程件:Cua Driver 在 macOS、Windows、Linux 上后台操控原生应用与浏览器,cua 沙箱与 Spaces 提供隔离执行环境,Cua Bench 负责评估与训练数据导出。本文基于 2026-10-04 的仓库状态逐项核对。"
 draft: false
 categories: ["技术笔记"]
-tags: ["AI Agent", "Computer Use", "沙箱", "Benchmark", "macOS", "Rust"]
+topics: ["ai-agent"]
+tags: ["AI Agent", "Computer Use", "沙箱", "Benchmark", "macOS"]
+relatedPosts: ["/posts/tech/trycua-cua-open-source-computer-use-agents/"]
 ---
 
 # Cua:给 AI Agent 一台能用的电脑——操控、沙箱与基准的开源基础设施

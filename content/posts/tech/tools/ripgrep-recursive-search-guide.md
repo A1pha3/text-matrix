@@ -7,7 +7,8 @@ aliases:
   - /posts/tech/ripgrep-recursive-search-guide/
 date: "2026-03-31T23:14:00+08:00"
 categories: ["技术笔记"]
-tags: ["Rust", "ripgrep", "命令行工具"]
+topics: ["open-source-ai-tools"]
+tags: ["Rust", "命令行工具"]
 description: "基于 Ripgrep 官方 README、GUIDE、FAQ、CHANGELOG 与 15.1.0 帮助信息整理，系统讲解 rg 的默认行为、性能原理、工程架构、扩展方式与常见误区。"
 ---
 

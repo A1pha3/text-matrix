@@ -6,6 +6,7 @@ draft: false
 slug: demis-hassabis-framework-for-frontier-ai
 description: "Demis Hassabis 2026-07-14 X 长文《A Framework for Frontier AI and the Dawning of a New Age》全文翻译 + 框架拆解。把 FINRA 模式搬进 AGI 监管，是这次提案最值得工程化思考的部分。"
 categories : ["技术笔记"]
+topics: ["open-source-ai-tools"]
 tags: ["AGI", "cn-doc-writer"]
 ---
 

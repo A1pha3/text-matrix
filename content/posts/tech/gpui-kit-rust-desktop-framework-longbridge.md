@@ -7,7 +7,8 @@ source_key: "gh:longbridge/gpui-kit"
 description: "Rust 桌面开发长期缺一套生产级组件库。Longbridge 开源的 GPUI Kit 用三层架构（base/component/shell）补位：75+ 组件、20 万行代码编辑器、AccessKit 无障碍、UI 集成测试，全部从真实交易客户端里打磨出来。本文拆解它的分层设计与 Web 生态的对位关系。"
 draft: false
 categories: ["技术笔记"]
-tags: ["Rust", "GPUI", "桌面开发", "GUI", "开源框架"]
+topics: ["open-source-ai-tools"]
+tags: ["Rust", "GPUI", "GUI"]
 ---
 
 ## 目录

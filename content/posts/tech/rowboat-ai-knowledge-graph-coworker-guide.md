@@ -6,7 +6,8 @@ source_key: "gh:rowboatlabs/rowboat"
 description: "深入解析 Rowboat——Apache-2.0 开源、本地优先的 AI 同事：把邮件、会议、Slack 沉淀为带背链的 Markdown 知识图谱，数据留在本机，可自行接入任意模型。"
 date: "2026-04-11T00:00:00+08:00"
 categories: ["技术笔记"]
-tags: ["知识图谱", "Obsidian", "LLM", "Claude", "MCP", "本地优先", "rowboat"]
+topics: ["coding-agent"]
+tags: ["知识图谱", "Obsidian", "LLM", "Claude", "MCP"]
 ---
 
 # Rowboat：将工作沉淀为知识图谱的本地优先 AI 同事

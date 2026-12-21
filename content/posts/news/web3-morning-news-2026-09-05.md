@@ -5,7 +5,7 @@ slug: web3-morning-news-2026-09-05
 description: "2026年9月5日 Web3 早报：8月非农引爆市场，BTC 跌破 8 万美元、全网爆仓 7.68 亿；Zcash 首次站上 1000 美元；Robinhood Chain 数据中断 14 分钟；Trezor 物流商泄露扩大。"
 draft: false
 categories: ["行业快讯"]
-tags: ["Web3", "比特币", "非农数据", "Zcash", "Robinhood Chain"]
+tags: ["Web3", "比特币", "非农数据", "Zcash"]
 hiddenFromHomePage: true
 ---
 

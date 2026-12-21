@@ -8,8 +8,10 @@ source_key: "gh:yikart/AiToEarn"
 description: "yikart/AiToEarn 源码级解析：从一段中文创意到 14 平台自动发布+商单撮合的端到端架构。覆盖 MCP 双端点 35 个工具、OpenClaw 插件、Monetize/Publish/Engage/Create 四 Agent 拆解、Docker 自部署。"
 draft: false
 categories: ["技术笔记"]
+topics: ["ai-agent"]
 tags: ["MCP", "OpenClaw", "AI Agent"]
 hiddenFromHomePage: true
+relatedPosts: ["/posts/tech/aitoearn-ai-content-marketing-platform-guide/"]
 ---
 
 ## 目录

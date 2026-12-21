@@ -4,8 +4,9 @@ date: 2026-08-05T09:40:00+08:00
 lastmod: 2026-10-04
 draft: false
 summary: "ryanzhou 用 SHA-256 锁死的 vLLM ROCm nightly 加逐字节 overlay,把 DeepSeek V4 Flash(304B MoE)塞进单张 AMD MI300X。文章发表时栈上有 10 个 overlay,单流 168.6 tok/s、64 流 830 tok/s;十一天后一轮 tuning 大换血,overlay 涨到 17 个再加自写 HIP kernel,64 流推到 1,278 tok/s、prefill 翻 2.19 倍、上下文验证到 384K。本文按两个时点拆开这套栈:FP8 格式错配、MXFP4 路由 padding、投机解码因果验证、expert-activation clamp、CPU KV 双向同步。"
-tags: ["DeepSeek", "V4 Flash", "MI300X", "vLLM", "ROCm", "AITER", "FP8", "DSpark", "MXFP4", "MoE"]
+tags: ["DeepSeek", "vLLM", "MoE"]
 categories: ["技术笔记"]
+topics: ["open-source-ai-tools"]
 authors: ["钳岳"]
 github_repo: "ryanzhou/deepseek-v4-flash-mi300x"
 description: "DeepSeek V4 Flash 单卡 MI300X 生产部署双时点复盘:发表时 10 个 overlay、单流 168.6 tok/s、64 流 830;十一天后 17 个 overlay 加自写 HIP kernel,64 流 1,278 tok/s、prefill 11.69K tok/s、384K 上下文。拆 FNUZ FP8/MXFP4 路由/DSpark 因果 verify/expert-activation clamp/CPU KV 双向 fence。"

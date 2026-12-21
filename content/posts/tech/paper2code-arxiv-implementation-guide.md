@@ -8,7 +8,8 @@ source_key: "gh:PrathamLearnsToCode/paper2code"
 description: "逐行核查 PrathamLearnsToCode/paper2code：五个阶段的流水线、39 项模糊审计清单、六个出处标签如何在代码里锚定论文；实测两个范例输出的可运行性，并复算出三处论文引文与出处标签的错误。"
 draft: false
 categories: ["技术笔记"]
-tags: ["AI Agent", "Claude Code", "机器学习", "代码生成", "论文复现"]
+topics: ["coding-agent"]
+tags: ["AI Agent", "Claude Code", "机器学习", "代码生成"]
 hiddenFromHomePage: true
 ---
 

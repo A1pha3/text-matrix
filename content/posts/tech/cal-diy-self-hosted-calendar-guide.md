@@ -8,6 +8,7 @@ source_key: "gh:calcom/cal.diy"
 description: "Cal.diy 是 Cal.com 剥离全部企业代码后的 MIT 社区版。本文对照 2026-09-28 的仓库现状与 README，梳理它与 Cal.com 的差别、monorepo 结构、本地开发与 Docker 部署全流程、经核实的集成清单与适用边界。"
 draft: false
 categories: ["技术笔记"]
+topics: ["open-source-ai-tools"]
 tags: ["自托管", "Next.js"]
 ---
 

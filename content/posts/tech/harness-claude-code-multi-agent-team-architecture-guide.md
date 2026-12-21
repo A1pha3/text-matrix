@@ -7,6 +7,7 @@ source_key: "gh:affaan-m/everything-claude-code"
 description: "Harness 是一个 Claude Code 插件，输入一句「为此项目构建 Harness」，输出一套完整的多 Agent 团队架构——6 种协作模式、自动生成的 Agent 定义和 Skill 文件、可测量的质量提升（作者 A/B 实测 +60%，15/15 胜率）。"
 draft: false
 categories: ["技术笔记"]
+topics: ["coding-agent"]
 tags: ["Claude Code", "AI Agent", "Multi-Agent", "工作流自动化"]
 ---
 

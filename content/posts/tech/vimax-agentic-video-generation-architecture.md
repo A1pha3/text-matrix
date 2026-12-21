@@ -8,7 +8,9 @@ source_key: "gh:HKUDS/ViMax"
 description: "ViMax 是香港大学 HKUDS 实验室的开源智能视频生成框架，用多智能体流水线串联故事扩写、角色管理、分镜设计与视频组装。本文基于仓库源码与 arXiv 论文，拆解四条工作流、一次 Idea2Video 任务的完整流转、一致性机制的真实落地方式，以及上手成本与采用建议。"
 draft: false
 categories: ["技术笔记"]
-tags: ["视频生成", "AI Agent", "多智能体", "AIGC", "开源项目"]
+topics: ["ai-agent"]
+tags: ["视频生成", "AI Agent", "Multi-Agent", "AIGC", "开源"]
+relatedPosts: ["/posts/tech/vimax-agentic-video-generation-hku/"]
 ---
 
 过去一年，AI 视频模型把"几秒钟的片段"越做越好，但把一个故事讲完整这件事没有跟进：角色跨镜头变脸、场景前后跳变、没有剧本结构，问题依旧。ViMax 的切入点很明确——它不训练任何视频模型，而是把生成画质之外的部分做成一条多智能体流水线：故事怎么扩写、角色怎么锁住、分镜怎么拆、镜头怎么接、素材怎么组装。

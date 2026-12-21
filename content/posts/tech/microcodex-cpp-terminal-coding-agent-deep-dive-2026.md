@@ -7,8 +7,9 @@ slug: "microcodex-cpp-terminal-coding-agent-deep-dive-2026"
 github_repo: "paoloanzn/microcodex"
 source_key: "gh:paoloanzn/microcodex"
 author: text-matrix
-tags: ["cpp", "cpp23", "agent", "terminal", "open-source", "architecture", "libcurl", "termbox2", "md4c", "microcodex"]
+tags: ["cpp", "AI Agent", "Terminal", "开源", "architecture"]
 categories: ["技术笔记"]
+topics: ["coding-agent"]
 description: "paoloanzn/microcodex 用 C++23 手写了一个终端编程智能体：49 个源文件、9,745 行、808 KiB 单文件产物，运行时只链接 libcurl。本文以 main 分支 e511d45 为基准，在本机编译并跑通它自带的 44 个黑盒用例，逐条核对工具契约、上下文压缩粒度、失败语义、黑名单边界与打包链路。"
 keywords: ["microcodex", "C++23", "终端智能体", "Responses API", "上下文压缩", "termbox2", "MD4C", "PKCE", "黑名单", "glibc 基线"]
 ---

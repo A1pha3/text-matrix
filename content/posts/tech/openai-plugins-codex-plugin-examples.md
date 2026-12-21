@@ -7,8 +7,10 @@ source_key: "gh:openai/plugins"
 description: "openai/plugins 是 Codex 插件的官方范例仓库。它展示了如何把 Skills、Apps 和 MCP 配置打包成可安装的工作流，而不只是给 Codex 加一个外部服务入口。"
 draft: false
 categories: ["技术笔记"]
-tags: ["OpenAI", "Codex", "Plugin", "MCP", "AI Agent", "开源项目深拆"]
+topics: ["coding-agent"]
+tags: ["OpenAI", "Codex", "Plugin", "MCP", "AI Agent"]
 toc: true
+relatedPosts: ["/posts/tech/openai-codex-plugins-curated-collection/"]
 ---
 
 ## 判断

@@ -8,7 +8,8 @@ aliases:
 date: "2026-04-01T01:09:00+08:00"
 lastmod: "2026-09-23T10:30:00+08:00"
 categories: ["技术笔记"]
-tags: ["Claude", "Codex", "Kimi", "agent", "编排"]
+topics: ["coding-agent"]
+tags: ["Claude", "Codex", "Kimi", "AI Agent", "编排"]
 description: "用 DAG + 管道符把 codex、claude、kimi、pi 等编程 agent 编排成依赖图，支持并行扇出、迭代循环、Docker/SSH/EC2/ECS 执行与模型路由。"
 ---
 

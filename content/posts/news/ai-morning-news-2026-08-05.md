@@ -5,7 +5,7 @@ slug: ai-morning-news-2026-08-05
 description: "2026年8月5日 AI 新闻早报，汇总过去 24 小时内模型发布、开源项目、产品上线与行业动态。"
 draft: false
 categories: ["行业快讯"]
-tags: ["AI", "语音识别", "开源工具", "编码代理", "DeepSeek"]
+tags: ["语音识别", "开源", "编码代理", "DeepSeek"]
 hiddenFromHomePage: true
 ---
 

@@ -8,6 +8,7 @@ title = 'pg_durable 解析：把 durable execution 直接搬进 PostgreSQL，Mic
 slug = 'pg-durable-postgres-durable-execution-guide'
 description = '微软开源的 PostgreSQL 扩展 pg_durable，把 durable execution 模式从 Temporal / Airflow / Step Functions 收回到 SQL 内：顺序、并行、循环、审批全用 ~> & |=> 这类操作符表达，状态和检查点落在数据库自己的表里。本文对照官方 README 与 User Guide 梳理原理、DSL、监控与生产注意事项。'
 categories = ['技术笔记']
+topics = ["open-source-ai-tools"]
 tags = ['PostgreSQL', '数据库', '工作流', 'Microsoft']
 +++
 

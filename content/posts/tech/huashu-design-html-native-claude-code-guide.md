@@ -7,6 +7,7 @@ source_key: "gh:alchaincyf/huashu-design"
 description: "深入解析 alchaincyf/huashu-design（10,251 stars）—— 一款 Agent-agnostic 的 HTML 原生设计 Skill。涵盖 20 种设计哲学、5 维评审体系、MP4/GIF 导出、交互原型、幻灯片、动画引擎的全套技术架构与实战指南。"
 draft: false
 categories: ["技术笔记"]
+topics: ["coding-agent"]
 tags: ["Claude Code", "设计系统"]
 ---
 

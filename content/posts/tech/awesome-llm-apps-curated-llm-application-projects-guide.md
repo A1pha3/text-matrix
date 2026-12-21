@@ -7,7 +7,8 @@ source_key: "gh:Shubhamsaboo/awesome-llm-apps"
 description: "awesome-llm-apps 收录 100+ 个可独立运行的 AI Agent、Agent Skills 与 RAG 应用模板，覆盖 Agent、RAG、MCP、语音、记忆、生成式 UI 等方向，附带 Google ADK 与 OpenAI Agents SDK 两套框架速成课程。本文基于 2026-09-29 的仓库状态与源码整理。"
 draft: false
 categories: ["技术笔记"]
-tags: ["LLM", "AI Agent", "RAG", "MCP", "Multi-Agent", "Google ADK", "Agent Skills"]
+topics: ["ai-agent"]
+tags: ["LLM", "AI Agent", "RAG", "MCP", "Multi-Agent"]
 ---
 
 想看一个 RAG Agent、一个多 Agent 团队、一个语音问答应用分别长什么样，翻框架官方文档只能拿到抽象描述，翻这个仓库能直接拿到 100 多个可运行的完整实现。**awesome-llm-apps 把 LLM 应用的常见形态拆成一个个独立目录，每个目录是单文件或少数几个文件的最小模板，配 requirements.txt，填一个 API key 就能跑。** Apache-2.0 协议，README 原话是 "Fork it, ship it, sell it"——拿来改造成自己的产品在协议上没有障碍。

@@ -7,6 +7,7 @@ source_key: "gh:aattaran/deepclaude"
 description: "把 aattaran/deepclaude 的 10 个文件读尽、拿假上游实跑之后：proxy 里那层兼容处理确实写得细，remote 路径却断在 deepclaude.sh 的一次 head -1 上，而且代理启动后默认还站在 Anthropic 那一边。"
 draft: false
 categories: ["技术笔记"]
+topics: ["coding-agent"]
 tags: ["Claude Code", "DeepSeek", "AI Agent", "OpenRouter", "API代理"]
 lastmod: "2026-09-21T09:26:58+08:00"
 ---

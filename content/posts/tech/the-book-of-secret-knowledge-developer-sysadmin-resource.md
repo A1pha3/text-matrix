@@ -8,7 +8,10 @@ source_key: "gh:trimstray/the-book-of-secret-knowledge"
 description: "GitHub 24.6 万 stars 的技术知识锦集，一份 4400 多行的巨型 README 收录约 900 个外部资源——手册、速查表、博客、技巧、单行命令、命令行工具和 Web 工具，涵盖 Linux、DevOps、网络安全等领域。"
 tags: ["Awesome List", "DevOps", "Security", "Linux"]
 categories: ["技术笔记"]
+topics: ["open-source-ai-tools"]
 author: 钳岳星君
+draft: true
+recommend: false
 ---
 
 [trimstray/the-book-of-secret-knowledge](https://github.com/trimstray/the-book-of-secret-knowledge) 真正特别的地方，不是 24.6 万颗星，而是形态：整个仓库就是一份 4400 多行的 README，把系统管理员、运维、渗透测试人员日常工作里"需要但记不住"的知识——手册、速查表、单行命令、工具清单——收进了一个可以 `grep` 的文本文件里。作者从 2018 年开始维护，最后一次提交停在 2024 年 11 月，但收录的对象大多是 lsof、nmap、tcpdump 这类几十年稳定的老牌 Unix 工具，今天翻开仍然可用。

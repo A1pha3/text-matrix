@@ -3,8 +3,9 @@ title: "Warp 如何在 Claude 上造出会自我改进的智能体：一个由 S
 slug: warp-self-improving-agents-claude-skills-framework
 date: 2026-08-29T16:28:00+08:00
 draft: false
-tags: ["Warp", "Claude", "Claude Platform", "Skills", "Agent Skills", "自我改进", "self-improving", "Skills API", "Files API", "computer use", "Anthropic", "Agent", "Agent Skills", "PR Review", "Issue Triage", "Oz", "Zach Lloyd", "翻译"]
+tags: ["Warp", "Claude", "Agent Skills", "自我改进", "Self-Improving"]
 categories: ["技术笔记"]
+topics: ["coding-agent"]
 description: "翻译 + 深度解读 Anthropic 官方博客《How Warp builds self-improving agents on Claude》（2026-08-26，Michael Segner 撰，5 分钟阅读）。原文核心：在 Claude Platform 上，Warp 用 Skills 构建了一个「内部 base skill + 外部 improver skill + 人类反馈」的两层反馈环，把对话结束后就消失的人类反馈变成可持续改进的「技能文件」。本文不只是逐句翻译，还串起 4 篇 arXiv 第一手研究（Harnessing Agent Skills / Trajectory-Informed Memory / SkillHone / SkillAudit）和 Anthropic 2026-08-20 的 computer use + Skills API + Files API 三件套，把「self-improving agent」从工程范式、产业意义、安全边界三个维度拆开讲透。"
 author: 钳岳
 ---

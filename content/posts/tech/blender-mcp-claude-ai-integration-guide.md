@@ -8,6 +8,7 @@ title = 'BlenderMCP：通过 MCP 协议用 Claude 控制 Blender 3D 建模'
 slug = 'blender-mcp-claude-ai-3d-modeling-guide'
 description = 'BlenderMCP（现已更名为 MCP for Blender）通过 Model Context Protocol 把 Blender 接给 Claude 等 LLM，用自然语言控制 3D 建模、场景创建和对象操作，支持 Poly Haven 资产、Sketchfab、Poly Pizza 检索下载与 Hyper3D Rodin、Hunyuan3D、Tripo 模型生成。'
 categories = ['技术笔记']
+topics = ["coding-agent"]
 tags = ['Claude', 'MCP', 'Blender']
 +++
 

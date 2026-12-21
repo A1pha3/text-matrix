@@ -7,8 +7,10 @@ date: 2026-07-12T02:58:14+08:00
 lastmod: 2026-09-24T00:00:00+08:00
 draft: false
 categories: ["技术笔记"]
+topics: ["ai-agent"]
 tags: ["Claude", "Anthropic", "Prompt Engineering", "RAG"]
 description: "Claude Cookbooks 是 Anthropic 官方维护的实战代码库，全仓 101 个 notebook。本文按当前目录结构拆解 RAG、Tool Use、Prompt Caching、Agent 编排四条主线，并解释为什么它的工程价值集中在少数几个文件上。"
+relatedPosts: ["/posts/tech/ai-application-technology-learning-path-guide/"]
 ---
 
 # Claude Cookbooks 深度拆解：Anthropic 官方的 53K stars 实战模式库

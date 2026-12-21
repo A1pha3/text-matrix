@@ -11,6 +11,7 @@ aliases:
 description: "React Doctor 用 800 多条确定性规则扫描 AI 智能体生成的 React 代码，给出 0-100 健康分和修复建议，并通过 agent 技能、pre-commit 钩子和 GitHub Actions 把质检嵌进写码、提交、评审三个环节，另有运行时性能追踪补静态分析的盲区。"
 draft: false
 categories: ["技术笔记"]
+topics: ["ai-agent"]
 tags: ["React", "AI Agent", "TypeScript", "自动化"]
 ---
 

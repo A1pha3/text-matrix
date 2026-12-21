@@ -8,8 +8,10 @@ aliases:
 date: "2026-03-31T12:35:00+08:00"
 lastmod: "2026-09-26T12:00:00+08:00"
 categories: ["技术笔记"]
-tags: ["Claude Code", "AI 编程", "Skills", "OpenClaw", "Cursor"]
+topics: ["coding-agent"]
+tags: ["Claude Code", "AI 编程", "Agent Skills", "OpenClaw", "Cursor"]
 description: "解析 alirezarezvani/claude-skills：388 个技能、20 个领域、支持 13 个 AI 编码工具的技能库。从技能包结构、Skills/Agents/Personas 分层、Orchestration 编排到安装引入顺序。"
+relatedPosts: ["/posts/tech/alirezarezvani-claude-skills-agent-skills-library-guide/"]
 ---
 
 # Claude Code Skills & Plugins：AI 编程智能体技能库完全指南

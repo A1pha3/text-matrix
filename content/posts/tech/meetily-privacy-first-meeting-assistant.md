@@ -7,7 +7,9 @@ source_key: "gh:Zackriya-Solutions/meetily"
 description: "Meetily 是一款开源的隐私优先AI会议助手，基于 Rust 构建，支持实时转录、说话人识别和AI总结，所有数据本地处理无需云服务。"
 draft: false
 categories: ["技术笔记"]
-tags: ["会议助手", "隐私", "Rust", "AI转录", "开源"]
+topics: ["open-source-ai-tools"]
+tags: ["会议助手", "隐私", "Rust", "开源"]
+relatedPosts: ["/posts/tech/zackriya-solutions-meetily-privacy-first-meeting-assistant-guide/"]
 ---
 
 ## 项目概览

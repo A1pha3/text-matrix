@@ -8,7 +8,8 @@ source_key: "gh:rustfs/rustfs"
 description: "RustFS 是 Rust 编写的 S3 兼容分布式对象存储，以 Reed-Solomon 纠删码保数据持久性，主打 Apache 2.0 许可与 MinIO 生态兼容。本文基于 2026-10-05 对仓库的核查，梳理其真实架构、一年版本演进与部署要点。"
 draft: false
 categories: ["技术笔记"]
-tags: ["Rust", "对象存储", "S3", "MinIO"]
+topics: ["open-source-ai-tools"]
+tags: ["Rust"]
 ---
 
 # RustFS：用纠删码而不是 Raft 的 S3 对象存储，MinIO 的 Apache 2.0 替代

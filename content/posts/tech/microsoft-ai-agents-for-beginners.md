@@ -10,7 +10,9 @@ aliases:
 description: "微软开源 18 课 AI Agent 入门课的工程解读：从 gpt-5-mini 切版、MAF 稳定 API、Foundry 生态收口，到 HandoffBuilder/WorkflowBuilder 真实代码骨架，看清 Microsoft 押注的工业范式 Agent 路线。"
 draft: false
 categories: ["技术笔记"]
-tags: ["AI Agent", "Microsoft", "MAF", "Microsoft Foundry"]
+topics: ["ai-agent"]
+tags: ["AI Agent", "Microsoft"]
+relatedPosts: ["/posts/tech/ai-agents-for-beginners-microsoft-complete-guide/"]
 ---
 
 # Microsoft AI Agents for Beginners：一份被低估的工业范式 Agent 课

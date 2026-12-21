@@ -5,7 +5,7 @@ slug: web3-morning-news-2026-11-09
 description: "2026年11月9日 Web3 早报：Binance 在创纪录黑客事件 9 天后 CFO 离任、Justin Yek 接任；OKX 提醒 MEXC 用户 FinCEN 切断令生效前的存款冻结风险；Elliptic 称 Binance 黑客已将窃取代币换成 1.24 亿美元比特币；Tornado Cash 资金来源钱包建仓 2600 万美元 BTC-ETH；Sky TVL 一周跌 15%；欧洲首家比特币实体店月底关门。行情：BTC 74254 美元、ETH 单日跌 4.95%。"
 draft: false
 categories: ["行业快讯"]
-tags: ["Binance", "MEXC", "行情", "监管", "DeFi"]
+tags: ["Binance", "行情", "监管", "DeFi"]
 hiddenFromHomePage: true
 ---
 

@@ -7,7 +7,14 @@ source_key: "gh:janestreet/magic-trace"
 description: "magic-trace 是 Jane Street 开源的低开销程序追踪工具，基于 Intel Processor Trace（Intel PT）实现纳秒级精度的全函数调用记录。本文从原理到实操完整解析其使用方式与适用场景。"
 draft: false
 categories: ["技术笔记"]
+topics: ["open-source-ai-tools"]
 tags: ["调试工具", "性能分析", "OCaml"]
+aliases:
+  - "/posts/tech/magic-trace-janestreet-high-resolution-tracing/"
+  - "/posts/tech/magic-trace-janestreet-high-resolution-tracing"
+  - "/posts/magic-trace-janestreet-high-resolution-tracing/"
+  - "/posts/magic-trace-janestreet-high-resolution-tracing"
+
 ---
 
 # magic-trace：Jane Street 开源的高分辨率程序追踪工具

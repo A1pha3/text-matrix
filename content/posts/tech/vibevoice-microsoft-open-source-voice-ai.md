@@ -8,6 +8,7 @@ source_key: "gh:microsoft/VibeVoice"
 description: "深度解析微软 VibeVoice 开源语音 AI 模型家族：7.5 Hz 连续语音 tokenizer 与 next-token diffusion 架构，TTS 线的 90 分钟长语音与 300 ms 实时合成，ASR 线的 60 分钟长音频转写与 CPU 边缘部署，以及使用路径与合规边界。"
 draft: false
 categories: ["技术笔记"]
+topics: ["open-source-ai-tools"]
 tags: ["语音AI", "微软", "开源", "TTS", "ASR"]
 ---
 

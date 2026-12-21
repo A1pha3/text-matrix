@@ -7,6 +7,7 @@ source_key: "gh:datawhalechina/so-large-lm"
 description: "so-large-lm 以斯坦福 CS324 和李宏毅生成式 AI 课为蓝本，把 LLM 原理系统中文化，并与 llm-universe、self-llm 构成理论→开发→实战三段路径。本文核对仓库读数与章节原文，解读分词与架构两块核心内容，也指出教程原例中的两处笔误。"
 draft: false
 categories: ["技术笔记"]
+topics: ["open-source-ai-tools"]
 tags: ["LLM", "Datawhale", "教程", "Transformer"]
 ---
 

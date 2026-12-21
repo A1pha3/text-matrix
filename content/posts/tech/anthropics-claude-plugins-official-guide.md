@@ -7,7 +7,9 @@ source_key: "gh:anthropics/claude-plugins-official"
 description: "claude-plugins-official 是 Anthropic 官方维护的 Claude Code 插件市场与开发工具包，含 39 个官方插件与 310 个市场条目，覆盖开发、数据库、安全、监控等场景。本文详解其架构、核心组件与开发工作流。"
 draft: false
 categories: ["技术笔记"]
+topics: ["coding-agent"]
 tags: ["Claude Code", "MCP", "AI工作流", "Anthropic"]
+relatedPosts: ["/posts/tech/claude-plugins-official-anthropic-plugin-directory/"]
 ---
 
 # Claude Code Plugins 官方插件生态完全指南

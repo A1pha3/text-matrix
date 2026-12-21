@@ -8,7 +8,8 @@ title: "9arm-skills：让 AI 编程助手按流程干活的合约式 Skills"
 slug: "9arm-skills-claude-code-agent-skills-guide"
 description: "9arm-skills 是一组可执行的合约式 Skills，把调试、复盘、审查、向上沟通写成 AI 必须遵守的触发时机、执行顺序与退出条件，让编程助手在证据不足时停下来而不是硬凑答案"
 categories: ["技术笔记"]
-tags: ["Claude", "Skills", "开发工具"]
+topics: ["coding-agent"]
+tags: ["Claude", "Agent Skills", "开发工具"]
 ---
 
 # 9arm-skills：让 AI 编程助手按流程干活的合约式 Skills

@@ -9,7 +9,8 @@ aliases:
 description: "Vite 8 用 Rolldown 同时取代了 esbuild 和 Rollup，是自 Vite 2 以来最大的一次架构变更。本文梳理 Vite 8.0 到 8.3 的关键变化、官方性能数据的读法、与 Rspack/Turbopack/Bun 的定位差异，以及从 Vite 7 迁移的稳妥路径。"
 draft: false
 categories: ["技术笔记"]
-tags: ["JavaScript", "TypeScript", "Rolldown", "构建工具"]
+topics: ["open-source-ai-tools"]
+tags: ["JavaScript", "TypeScript"]
 ---
 
 # Vite 8：前端构建工具之王 2026 年的演化方向

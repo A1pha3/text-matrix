@@ -6,8 +6,10 @@ source_key: "gh:OpenCut-app/opencut-classic"
 date: 2026-09-18T10:00:00+08:00
 draft: false
 categories: ["技术笔记"]
-tags: ["视频编辑器", "Cloudflare", "开源项目", "Rust"]
+topics: ["open-source-ai-tools"]
+tags: ["视频编辑器", "Cloudflare", "开源", "Rust"]
 description: "OpenCut 是定位为「开源 CapCut 替代品」的跨端视频编辑器，2025-06 立项一年多累计 89,302 Star / 8,819 Fork。正在从 Web 单体重写为 TanStack Start + Elysia + Rust Core（GPUI 桌面端）的插件优先架构，路线图明确 Editor API、MCP server、Headless 模式、内置脚本 Tab 与桌面/移动端。本文基于 2026-09 仓库实况，从立项节奏、技术栈、重写进展、当前可用状态四层拆解。"
+relatedPosts: ["/posts/tech/opencut-app-opencut-opensource-video-editor-guide/"]
 ---
 
 ## 核心判断

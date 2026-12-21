@@ -6,7 +6,8 @@ source_key: "gh:xintaofei/codeg"
 date: 2026-07-12T12:10:00+08:00
 lastmod: 2026-09-19T20:30:00+08:00
 categories: ["技术笔记"]
-tags: ["AI 编程", "Multi-Agent", "Tauri", "Rust", "开源工具"]
+topics: ["coding-agent"]
+tags: ["AI 编程", "Multi-Agent", "Tauri", "Rust", "开源"]
 author: "钳岳星君"
 draft: false
 summary: "读 xintaofei/codeg v0.30.10 的源码：15 个内置 Agent 各自的会话存放方式与解析器、Claude Code 与 Codex 的 ACP 适配器关系、codeg-mcp 的十一个工具与异步委托语义、To-dos 的 git worktree 与两阶段合并、skill × agent 矩阵的符号链接实现、--supervise 下的升级回滚。"

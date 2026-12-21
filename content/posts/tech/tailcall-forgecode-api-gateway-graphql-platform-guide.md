@@ -8,6 +8,7 @@ source_key: "gh:tailcallhq/forgecode"
 description: "Tailcall GraphQL 网关已停更：npm 停在 2026-01-22，GitHub 主仓库被删除，官网重定向到 forgecode.dev。同一团队接棒的项目是 ForgeCode——Rust 写的终端 coding agent，靠 ZSH `:` 前缀命令系统把 AI 缝进 shell。本文基于 2026-10-03 的仓库与官网读数。"
 draft: false
 categories: ["技术笔记"]
+topics: ["coding-agent"]
 tags: ["Coding Agent", "AI 编程", "Rust", "CLI", "终端工具"]
 ---
 

@@ -4,6 +4,7 @@ date: 2026-06-19T19:30:00+08:00
 slug: deli-auto-research-framework-deep-dive
 description: "长时自主任务（数天到数周）反复出现三类失败模式，根因不是模型能力不足，而是工程脚手架缺失。这个框架给出了完整的解决方案。"
 categories: ["技术笔记"]
+topics: ["ai-agent"]
 tags: ["AI Agent"]
 ---
 

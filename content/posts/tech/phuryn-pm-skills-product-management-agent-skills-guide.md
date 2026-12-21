@@ -8,6 +8,7 @@ source_key: "gh:phuryn/pm-skills"
 description: "phuryn/pm-skills 把产品经理方法论拆成 9 个插件里的 69 份技能与 42 条命令，一行运行时代码都没有。本文以 main 分支 8607e3b 为基准，跑通它的校验器与测试、把 9 个插件装进隔离配置的 Claude Code 2.1.278，量出常驻开销、口径漂移与跨工具的真实边界。"
 draft: false
 categories: ["技术笔记"]
+topics: ["coding-agent"]
 tags: ["Claude Code", "Agent Skills", "产品经理", "工作流", "开源项目解读"]
 keywords: ["pm-skills", "Claude Code 插件", "技能与命令", "上下文常驻成本", "文档一致性测试", "Codex 兼容", "Product Compass"]
 ---

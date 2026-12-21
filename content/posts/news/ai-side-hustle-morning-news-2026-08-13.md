@@ -5,7 +5,7 @@ slug: ai-side-hustle-morning-news-2026-08-13
 description: "2026年8月13日 AI 副业早报，精选过去 24 小时内 V2EX 酷工作区招聘与项目机会，覆盖大模型基础设施校招、AI Agent 实习、海外账号运维、AI Native 后端与 AI 教育产品客户端。"
 draft: false
 categories: ["行业快讯"]
-tags: ["AI副业", "招聘", "V2EX", "Agent", "大模型"]
+tags: ["AI副业", "招聘", "V2EX", "AI Agent", "LLM"]
 hiddenFromHomePage: true
 ---
 

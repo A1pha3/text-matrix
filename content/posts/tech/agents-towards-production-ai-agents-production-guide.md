@@ -9,7 +9,10 @@ description: "Agents Towards Production 是 GitHub 上专注于 AI Agent 生产�
 draft: false
 categories: ["技术笔记"]
 topics: ["ai-agent"]
-tags: ["AI Agent", "GenAI", "LangGraph", "RAG", "Docker", "FastAPI", "多智能体", "可观测性"]
+tags: ["AI Agent", "GenAI", "LangGraph", "RAG", "Docker"]
+aliases:
+  - "/posts/tech/agents-towards-production-llm-agents-guide/"
+  - "/posts/tech/agents-towards-production-llm-agents-guide"
 ---
 
 # Agents Towards Production：AI Agent 生产级开发全栈指南

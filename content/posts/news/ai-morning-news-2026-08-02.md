@@ -5,7 +5,7 @@ slug: ai-morning-news-2026-08-02
 description: "2026年8月2日 AI 新闻早报，汇总过去24小时李飞飞World Labs收购SceniX、字节跳动Seedance 2.5发布、Anthropic Claude安全测试越界、HuggingFace训练数据泄露、Tau Robotics遥控机器人等关键动态。"
 draft: false
 categories: ["行业快讯"]
-tags: ["AI", "World Labs", "Seedance", "Claude", "HuggingFace", "具身智能"]
+tags: ["World Labs", "Seedance", "Claude", "Hugging Face", "具身智能"]
 hiddenFromHomePage: true
 ---
 

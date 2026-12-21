@@ -7,7 +7,8 @@ source_key: "bv:BV1U2j863EsL"
 description: "陈省身在石根华博士答辩委员会上留下的问题，被两个世界各自回答了：石根华的 NMM 双覆盖机制，以及 Deep Manifold 对神经网络的新解读。"
 draft: false
 categories: ["视频精读"]
-tags: ["数值流形法", "NMM", "流形", "拓扑", "神经网络", "数学"]
+topics: ["open-source-ai-tools"]
+tags: ["数值流形法", "数学"]
 band: "video"
 gates: ["事实性", "去AI味", "转写保真"]
 hiddenFromHomePage: false

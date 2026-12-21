@@ -8,6 +8,7 @@ source_key: "gh:DeusData/codebase-memory-mcp"
 description: "以 v0.11.0 为准拆解 codebase-memory-mcp：162 个 vendored tree-sitter grammar、自研 Hybrid LSP、RAM-first 索引管道、SQLite 图存储与 openCypher 读子集，并核对 README、论文 arXiv:2603.27277 与源码三处口径的差异。"
 draft: false
 categories: ["技术笔记"]
+topics: ["open-source-ai-tools"]
 tags: ["MCP", "tree-sitter", "知识图谱", "AI 编程"]
 ---
 

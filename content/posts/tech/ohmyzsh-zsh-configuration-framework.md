@@ -7,7 +7,8 @@ source_key: "gh:ohmyzsh/ohmyzsh"
 description: "Oh My Zsh 是一个开源、社区驱动的 Zsh 配置管理框架，内置 300 多个插件和 140 多个主题，支持一键安装、别名补全、Git 增强等功能。本文详细解析其核心架构、插件系统、主题机制及进阶配置。"
 draft: false
 categories: ["技术笔记"]
-tags: ["开源工具", "插件系统"]
+topics: ["open-source-ai-tools"]
+tags: ["开源", "插件系统"]
 ---
 
 ## 目录

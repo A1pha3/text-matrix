@@ -7,6 +7,7 @@ source_key: "gh:mikeroyal/Self-Hosting-Guide"
 description: "mikeroyal/Self-Hosting-Guide 是 20.6k Stars 的自托管资源合集，覆盖 Docker、WireGuard、Home Assistant、Nextcloud 等 34 个主题的中文导读。"
 draft: false
 categories: ["技术笔记"]
+topics: ["open-source-ai-tools"]
 tags: ["自托管", "Docker", "WireGuard", "Awesome List"]
 ---
 

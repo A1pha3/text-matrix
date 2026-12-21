@@ -8,7 +8,9 @@ source_key: "gh:sherlock-project/sherlock"
 description: "Sherlock 用一个用户名并发排查 400+ 社交网络的账户存在性。本文基于 v0.16.2 源码与官方文档核实全部命令、判定机制与站点清单，覆盖安装、用法、代理与误报处理。"
 draft: false
 categories: ["技术笔记"]
-tags: ["OSINT", "网络安全", "开源工具", "社交媒体", "信息收集"]
+topics: ["open-source-ai-tools"]
+tags: ["OSINT", "网络安全", "开源", "社交媒体", "信息收集"]
+relatedPosts: ["/posts/tech/tools/sherlock-social-media-osint-tool/"]
 ---
 
 # Sherlock：一个用户名，排查 400+ 社交网络账户

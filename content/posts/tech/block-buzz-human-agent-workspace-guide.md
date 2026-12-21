@@ -4,7 +4,8 @@ date: 2026-08-01T02:54:21+08:00
 lastmod: 2026-09-28T18:13:00+08:00
 draft: false
 categories: ["技术笔记"]
-tags: ["Buzz", "Block", "Nostr", "AI Agent", "Rust", "人机协作"]
+topics: ["ai-agent"]
+tags: ["Buzz", "Nostr", "AI Agent", "Rust"]
 description: "Buzz 是 Block 开源的自托管工作空间，把消息、补丁、工作流、审批全部落成同一种签名的 Nostr 事件。本文对照 README、ARCHITECTURE.md 与源码，拆解它的 relay 架构、kind 事件系统、agent 接入方式、安全模型与官方自报的实现缺口，数据截至 2026-09-28。"
 slug: block-buzz-human-agent-workspace-guide
 github_repo: "block/buzz"

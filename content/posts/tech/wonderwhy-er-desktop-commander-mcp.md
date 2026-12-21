@@ -7,6 +7,7 @@ github_repo: "wonderwhy-er/DesktopCommanderMCP"
 source_key: "gh:wonderwhy-er/DesktopCommanderMCP"
 tags: ["MCP", "Claude", "AI Agent", "TypeScript", "Terminal"]
 categories: ["技术笔记"]
+topics: ["coding-agent"]
 description: "拆解 wonderwhy-er/DesktopCommanderMCP——让 Claude Desktop / Cursor / ChatGPT 通过 MCP 接管本地终端、进程会话、文件搜索与 diff 编辑、Excel / PDF / DOCX 操作的 MCP 服务器，含 26 个工具全表、安装方式、安全模型与采用建议。本文按 2026-09-29 的 v0.2.52 核实。"
 ---
 

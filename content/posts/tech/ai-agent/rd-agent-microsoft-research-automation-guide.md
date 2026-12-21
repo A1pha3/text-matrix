@@ -8,6 +8,7 @@ source_key: "gh:microsoft/RD-Agent"
 aliases:
   - /posts/tech/rd-agent-microsoft-research-automation-guide/
 categories: ["技术笔记"]
+topics: ["ai-agent"]
 tags: ["Microsoft", "AI Agent", "量化交易"]
 description: "微软开源的自动化研发智能体框架 RD-Agent 完全指南：RD 循环机制、MLE-Bench 榜首成绩、RD-Agent(Q) 量化交易、安装配置与场景命令详解。"
 ---

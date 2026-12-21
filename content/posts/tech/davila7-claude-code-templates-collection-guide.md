@@ -4,7 +4,8 @@ date: 2026-07-17T02:57:12+08:00
 lastmod: 2026-10-05T00:00:00+08:00
 draft: false
 categories: ["技术笔记"]
-tags: ["Claude Code", "MCP", "AI Agent", "Skills"]
+topics: ["coding-agent"]
+tags: ["Claude Code", "MCP", "AI Agent", "Agent Skills"]
 description: "Claude Code Templates 是 davila7 维护的 Claude Code 组件集合：九类组件（agents / commands / mcps / settings / hooks / skills / loops / mods / sandbox）加 14 个项目模板，官方索引 components.json 收录 1,907 条，配套 npm CLI + Astro 仪表盘 + 五个 Cloudflare Workers。本文拆解三件套架构、README 与索引的三层口径差、CLI 的三十多个 flag、以及 cli-rust 重写与 K-Dense 上游改名这些 README 没写的部分。"
 slug: "davila7-claude-code-templates-collection-guide"
 github_repo: "davila7/claude-code-templates"

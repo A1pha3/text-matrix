@@ -8,7 +8,8 @@ source_key: "gh:IceWhaleTech/CasaOS"
 description: "IceWhaleTech/CasaOS 是面向家庭场景的开源个人云系统，由九个组件拼成，一行命令装在裸 Linux 上。本文基于 2026-10 的仓库读数与源码核查，拆解它的组件地图、应用管理链路与运行机制，并给出主仓停更一年后的采用判断：什么人今天还适合装它，什么人应该转向 ZimaOS。"
 draft: false
 categories: ["技术笔记"]
-tags: ["Go", "Docker", "NAS", "ZimaOS"]
+topics: ["open-source-ai-tools"]
+tags: ["Go", "Docker"]
 ---
 
 # CasaOS 项目导读：一行命令装出个人云，主仓停更一年后还值得装吗

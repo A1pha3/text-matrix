@@ -7,6 +7,7 @@ source_key: "gh:teodevgroup/teo"
 description: "TEO 0.4 是 teodevgroup/teo 的方向性重写：把多语言 schema 驱动 Web 框架收敛为纯 Rust ORM。MySQL、PostgreSQL、SQLite、MongoDB 共用一套 API。项目标注 WIP，最新发布 0.4.0-alpha.0，本文基于官方仓库核实并给出诚实的使用建议。"
 draft: false
 categories: ["技术笔记"]
+topics: ["open-source-ai-tools"]
 tags: ["Rust", "数据库", "PostgreSQL", "ORM"]
 hiddenFromHomePage: true
 ---

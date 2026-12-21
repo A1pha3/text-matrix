@@ -6,6 +6,7 @@ slug: "stirling-pdf-open-source-pdf-platform-architecture"
 github_repo: "Stirling-Tools/Stirling-PDF"
 source_key: "gh:Stirling-Tools/Stirling-PDF"
 categories: ["技术笔记"]
+topics: ["open-source-ai-tools"]
 tags: ["PDF", "Java", "FastAPI", "Monorepo", "架构分析"]
 description: "对照 Stirling-Tools/Stirling-PDF main 分支提交 d6784b3 拆解这个 9.3 万星的 PDF 平台：开源与商业的分界线画在 Gradle flavor 和前端源码分层里，而不只是 LICENSE 文件里；Python AI Document Engine 走的是需要订阅的 User License；三种语言的类型由 Java 的一份 OpenAPI 规范生成，并有 CI 检查挡住漂移。"
 draft: false

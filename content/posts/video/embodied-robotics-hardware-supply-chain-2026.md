@@ -7,6 +7,7 @@ source_key: "bv:BV1hjV96MEUE"
 description: "硅谷101《空翻之后，它还要学会接住一片落叶？》拆机器人「肉身」一文写清：北京亦庄第二届人形机器人半马上「闪电」以 48 分 19 秒夺冠、智元累计下线 1000 台、Optimus 在弗里蒙特工厂分拣电池、Figure 02 进入宝马试点，人形机器人每天承受接近车祸级别的冲击仍要站稳。本文按电机/减速器/丝杠/力矩传感器四条供应链主线拆，说清为什么机器人过去两年进化这么快，以及为什么系统整合能力正在取代单点技术成为分水岭。"
 draft: false
 categories: ["视频精读"]
+topics: ["open-source-ai-tools"]
 tags: ["机器人", "具身智能", "硅谷101"]
 hiddenFromHomePage: false
 ---

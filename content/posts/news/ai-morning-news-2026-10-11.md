@@ -5,7 +5,7 @@ slug: ai-morning-news-2026-10-11
 description: "2026年10月11日 AI 新闻早报，精选过去 24 小时内模型发布、融资动态与行业变化，含 Google 生图模型 Nano Banana 2.1、特斯拉 FSD 欧洲更名、TypeSafe AI 8.7 亿美元融资等。"
 draft: false
 categories: ["行业快讯"]
-tags: ["AI", "融资", "生图模型", "自动驾驶", "行业动态"]
+tags: ["融资", "生图模型", "自动驾驶", "行业动态"]
 hiddenFromHomePage: true
 ---
 

@@ -8,6 +8,7 @@ source_key: "gh:palmier-io/palmier-pro"
 description: "Palmier Pro 用本地 MCP 服务器把视频时间线暴露成 Claude、Codex、Cursor 可直接操作的对象，50 个工具覆盖导入、剪辑、生成、导出全流程。它曾以 GPLv3 开源，v0.7.6 之后转为专有——本文拆解它的 MCP 设计、订阅边界，以及这次开源退场值得注意的方式。"
 draft: false
 categories: ["技术笔记"]
+topics: ["coding-agent"]
 tags: ["视频编辑", "macOS", "MCP", "AI Agent", "Swift"]
 ---
 

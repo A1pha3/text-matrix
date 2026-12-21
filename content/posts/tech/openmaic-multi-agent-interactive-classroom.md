@@ -8,7 +8,8 @@ source_key: "gh:THU-MAIC/OpenMAIC"
 description: "OpenMAIC 是清华大学开源的多智能体交互式课堂平台，一句话把任意主题或文档变成含幻灯片、测验、仿真与 PBL 的课程，AI 老师与 AI 同学可讲可画可讨论。本文以 v1.1.2 为口径，覆盖 Agent 工作台、持久会话与课堂聊天迁移到 agent loop 的最新变化。"
 draft: false
 categories: ["技术笔记"]
-tags: ["AI 教育", "多智能体", "开源", "LangGraph"]
+topics: ["ai-agent"]
+tags: ["AI教育", "Multi-Agent", "开源", "LangGraph"]
 ---
 
 # OpenMAIC：清华大学开源的多智能体交互课堂，一句话生成一整门课

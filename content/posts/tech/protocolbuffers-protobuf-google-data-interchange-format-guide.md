@@ -7,6 +7,7 @@ date: 2026-07-13T03:05:00+08:00
 lastmod: 2026-09-06T11:20:00+08:00
 draft: false
 categories: ["技术笔记"]
+topics: ["open-source-ai-tools"]
 tags: ["C++", "gRPC"]
 description: "Protocol Buffers 是 Google 的语言中立、平台中立、可扩展结构化数据序列化机制。本文拆解其协议层（proto2/proto3/editions/wire format/well-known types）、protoc 编译器工作流、跨语言运行时与代码生成策略、向后兼容与 JSON 映射机制。"
 ---

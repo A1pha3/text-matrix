@@ -8,6 +8,7 @@ source_key: "gh:docusealco/docuseal"
 description: "对照 docusealco/docuseal 的 master 分支、GitHub Release 3.3.0 与官方 API 文档拆解 DocuSeal：Template、Submission、Submitter 三个资源如何组成签署流程，11 种 Webhook 事件与 X-Docuseal-Signature 验签怎么接，SQLite、PostgreSQL 与本地磁盘、S3 这些默认值从哪来，以及 AGPLv3 附加署名条款和 Pro 功能墙对自托管采用的实际影响。"
 draft: false
 categories: ["技术笔记"]
+topics: ["open-source-ai-tools"]
 tags: ["开源", "PDF", "文档处理", "Docker"]
 ---
 

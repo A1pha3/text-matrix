@@ -5,7 +5,7 @@ slug: ai-side-hustle-morning-news-2026-10-05
 description: "2026年10月5日 AI 副业早报，精选过去 24 小时 Hacker News Show HN 上的浏览器内 UI 编辑器、AI 对话演练、本地小模型文件搜索、AI 代码审查等独立开发新品。"
 draft: false
 categories: ["行业快讯"]
-tags: ["AI副业", "独立开发", "ShowHN", "AI工具"]
+tags: ["AI副业", "独立开发", "Show HN", "AI 工具"]
 hiddenFromHomePage: true
 ---
 

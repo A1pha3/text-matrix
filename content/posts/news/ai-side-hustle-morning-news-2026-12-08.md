@@ -5,7 +5,7 @@ slug: ai-side-hustle-morning-news-2026-12-08
 description: "2026年12月8日 AI 副业早报：secretprobe 利用 Shannon 熵本地检测代码里的密钥和 token——vibe coding 越来越多，经常在代码 review 时发现有密钥被 check in 到仓库中；一位开发者没用 librime，纯 Swift 从零让 AI 写了一套五笔引擎和码表工具链，iOS 86 五笔输入法「易五笔」1.0 已上架 App Store；开源实时语音转文字本地推理 CUDA 运行时，针对 voice agent 场景，whisper 是批处理不是流处理；用 Antigravity + Cloudflare Workers 让 AI 上线了一个纯本地邮箱提取工具。"
 draft: false
 categories: ["行业快讯"]
-tags: ["AI副业", "独立开发", "开源工具", "语音识别", "安全"]
+tags: ["AI副业", "独立开发", "开源", "语音识别", "安全"]
 hiddenFromHomePage: true
 ---
 

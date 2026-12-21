@@ -8,6 +8,7 @@ source_key: "gh:anthropics/financial-services"
 description: "基于 anthropics/financial-services 仓库，解析 Claude for Financial Services 的命名智能体、垂直插件、MCP 连接器、Managed Agents 部署路径与工程取舍。"
 draft: false
 categories: ["技术笔记"]
+topics: ["coding-agent"]
 tags: ["Claude", "Anthropic", "AI Agent", "MCP"]
 ---
 

@@ -8,7 +8,8 @@ source_key: "gh:datawhalechina/hello-agents"
 description: "hello-agents（《从零开始构建智能体》）是 Datawhale 出品的开源智能体教程，16 章主线从 ReAct、Reflection 等经典范式讲到 MCP/A2A 协议、GRPO 训练与多智能体实战，另附 13 篇 Extra-Chapter。本文梳理其结构、关键知识点与学习路径。"
 draft: false
 categories: ["技术笔记"]
-tags: ["AI Agent", "Datawhale", "ReAct", "MCP", "多智能体"]
+topics: ["ai-agent"]
+tags: ["AI Agent", "Datawhale", "ReAct", "MCP", "Multi-Agent"]
 ---
 
 ## 学习目标

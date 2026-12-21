@@ -5,7 +5,7 @@ slug: financial-morning-news-2026-09-29
 description: "2026年9月29日经济财经早报，覆盖美债收益率新高冲击新兴市场、欧央行加息预期降温、美光财报前 AI 资本开支重新定价、亚洲科技股回调与隔夜行情速览。"
 draft: false
 categories: ["行业快讯"]
-tags: ["财经", "美债", "新兴市场", "欧央行", "AI资本开支"]
+tags: ["财经", "美债", "AI资本开支"]
 hiddenFromHomePage: true
 ---
 

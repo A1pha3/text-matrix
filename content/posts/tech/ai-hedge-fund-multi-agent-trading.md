@@ -8,6 +8,7 @@ source_key: "gh:virattt/ai-hedge-fund"
 description: "基于 2026 年 9 月的 main 分支源码，解析 virattt/ai-hedge-fund 重写后的引擎：AlphaModel 统一接口、观点与交易隔离、回测即实盘的流水线，以及可迁移的工程模式。"
 draft: false
 categories: ["技术笔记"]
+topics: ["ai-agent"]
 tags: ["多 Agent", "LLM", "Python", "量化交易"]
 ---
 

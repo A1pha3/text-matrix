@@ -8,6 +8,7 @@ source_key: "gh:f/prompts.chat"
 description: "prompts.chat（前身 Awesome ChatGPT Prompts）是 GitHub 17 万 Star 的开源提示词库。本文梳理它的四种用法（网页、CLI、Claude Code 插件、MCP）、库内数据结构、双许可证与自托管部署。"
 draft: false
 categories: ["技术笔记"]
+topics: ["coding-agent"]
 tags: ["ChatGPT", "Prompt Engineering", "开源", "MCP"]
 ---
 

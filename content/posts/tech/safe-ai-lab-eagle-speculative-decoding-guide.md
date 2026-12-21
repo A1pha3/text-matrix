@@ -8,6 +8,7 @@ source_key: "gh:SafeAILab/EAGLE"
 description: "从 SafeAILab/EAGLE 的源码与三篇论文拆清楚：EAGLE-1 特征层自回归、EAGLE-2 动态草稿树、EAGLE-3 训练时测试与多层特征融合，以及三代加速数字该按哪个口径读。"
 draft: false
 categories: ["技术笔记"]
+topics: ["open-source-ai-tools"]
 tags: ["LLM推理", "推测解码", "vLLM", "SGLang"]
 ---
 

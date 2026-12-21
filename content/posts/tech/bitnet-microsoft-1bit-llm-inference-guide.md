@@ -8,6 +8,7 @@ source_key: "gh:microsoft/BitNet"
 description: "微软官方 bitnet.cpp 是 1-bit LLM 推理框架：三元权重让矩阵乘法退化为整数加法，在 CPU 上无损运行。介绍 1.58 bit 原理、I2_S/TL1/TL2 内核、性能边界与部署路径。"
 draft: false
 categories: ["技术笔记"]
+topics: ["open-source-ai-tools"]
 tags: ["微软", "llama.cpp", "CPU 推理", "量化"]
 ---
 

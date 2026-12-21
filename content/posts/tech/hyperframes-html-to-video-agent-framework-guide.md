@@ -7,6 +7,7 @@ source_key: "gh:heygen-com/hyperframes"
 description: "HeyGen 开源 HyperFrames：Write HTML. Render video. Built for agents. 一文拆解 HTML→MP4 框架的设计哲学、21 个 Agent Skills 的分工，以及 frame.md 如何在设计系统与摄像机之间补上缺失的一层。"
 draft: false
 categories: ["技术笔记"]
+topics: ["ai-agent"]
 tags: ["视频生成", "AI Agent", "HTML", "开源"]
 hiddenFromHomePage: true
 ---

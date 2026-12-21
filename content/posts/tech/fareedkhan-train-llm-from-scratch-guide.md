@@ -7,6 +7,7 @@ source_key: "gh:FareedKhan-dev/train-llm-from-scratch"
 description: "TrainLLMFromScratch 是一个从零实现 Transformer 架构的 PyTorch 项目，支持百万到十亿参数级别的 LLM 训练。使用 Pile 数据集，单块 GPU 即可训练，提供完整的代码注释和一步步的详细讲解。"
 draft: false
 categories: ["技术笔记"]
+topics: ["open-source-ai-tools"]
 tags: ["LLM训练", "PyTorch", "Transformer", "深度学习"]
 ---
 

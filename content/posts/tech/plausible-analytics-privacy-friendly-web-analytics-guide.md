@@ -4,8 +4,9 @@ source_key: "gh:ukutaht/awesome-plausible"
 title: "Plausible Analytics 全方位技术指南：隐私优先的开源网站统计平台"
 date: 2026-05-17T20:25:00+08:00
 draft: false
-tags: ["Open Source", "Docker"]
+tags: ["开源", "Docker"]
 categories: ["技术笔记"]
+topics: ["open-source-ai-tools"]
 description: "深入解析 Plausible Analytics：隐私友好的开源网站统计平台，涵盖特性、安装、配置及与 Google Analytics 的全面对比。"
 coverImage: "https://plausible.io/assets/img/og-image.png"
 slug: plausible-analytics-privacy-friendly-web-analytics-guide

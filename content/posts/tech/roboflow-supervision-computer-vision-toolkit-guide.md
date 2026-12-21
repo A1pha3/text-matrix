@@ -6,8 +6,10 @@ source_key: "gh:roboflow/supervision"
 date: 2026-07-01T15:03:41+08:00
 lastmod: 2026-09-29T10:30:00+08:00
 categories: ["技术笔记"]
+topics: ["open-source-ai-tools"]
 tags: ["Python", "计算机视觉"]
 description: "roboflow/supervision 把检测、分割、关键点模型的输出统一到 sv.Detections，再提供 Annotators 可视化、跟踪计数、视频读写、数据集转换四类标准件。本文以 0.30.5 为基线拆解它的连接器、Annotator、切片推理，以及 0.30.0『OpenCV 可选化』的架构转折。"
+relatedPosts: ["/posts/tech/supervision-computer-vision-toolbox/"]
 ---
 
 supervision 解决的不是"模型不准"或"推理不快"，而是模型出结果之后的全部杂活：格式转换、画框画掩膜、跨帧跟踪、越线计数、视频读写、数据集格式互转。这些活每换一个模型框架就要重写一遍，supervision 的答案是把它们全部挂在一个统一的数据结构 `sv.Detections` 上。5.1 万 stars 的需求基础就在这里。

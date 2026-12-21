@@ -5,7 +5,8 @@ date: "2026-07-31T01:23:00+08:00"
 lastmod: "2026-09-20T09:10:00+08:00"
 draft: false
 categories: ["技术笔记"]
-tags: ["WhatsApp", "逆向工程", "WebSocket", "TypeScript", "加密通信"]
+topics: ["open-source-ai-tools"]
+tags: ["WhatsApp", "逆向工程", "WebSocket", "TypeScript"]
 description: "Baileys 是 WhiskeySockets 维护的 WhatsApp Web 逆向工程库，通过 WebSocket 长连接复用 WhatsApp Web 的 Noise 协议握手与 Signal 端到端加密体系，在 TypeScript/JavaScript 运行时中实现消息收发、群组管理和多设备同步。本文拆解其分层架构、加密握手流程、二进制协议编解码与认证状态管理。"
 ---
 

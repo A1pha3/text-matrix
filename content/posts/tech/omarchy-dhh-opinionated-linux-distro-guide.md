@@ -7,7 +7,8 @@ source_key: "gh:basecamp/omarchy"
 description: "Omarchy 是 DHH 基于 Arch + Hyprland + Quickshell 主理的 Linux 发行版，把「主厨精选」的桌面打包成带包仓库、迁移系统与快照回滚的可维护产品；v4 之后 AI 编码代理成为一等公民。本文梳理其设计哲学、安装路径、更新机制与适用边界。"
 draft: false
 categories: ["技术笔记"]
-tags: ["Linux", "发行版", "DHH", "Hyprland", "Quickshell", "开源"]
+topics: ["open-source-ai-tools"]
+tags: ["Linux", "Hyprland", "开源"]
 ---
 
 Linux 桌面世界有个老问题：可定制性无限，但默认体验粗糙。装完 Arch，面对的是黑屏和 Wiki；装完 Ubuntu，面对的是想删掉一半的预装软件。Omarchy 走的是第三条路——由 Ruby on Rails 作者 DHH 主导、37signals 孵化，基于 Arch Linux，把他本人的桌面直接打包成发行版。仓库 2025 年 6 月创建，截至 2026 年 9 月中旬约 40,500 stars、4,500 forks——一年出头跑到这个量级，在 Linux 桌面类项目里属于头部。

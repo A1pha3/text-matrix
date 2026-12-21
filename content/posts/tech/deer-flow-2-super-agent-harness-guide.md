@@ -9,7 +9,9 @@ aliases:
 description: "DeerFlow 2.0是字节跳动开发的开源超级智能体框架，通过编排子智能体、记忆系统和沙箱环境实现复杂任务自动化。本文详细解析其架构设计、主要特性、本地部署及适用场景。"
 draft: false
 categories: ["技术笔记"]
+topics: ["ai-agent"]
 tags: ["AI Agent", "字节跳动", "开源"]
+relatedPosts: ["/posts/tech/bytedance-deer-flow-long-horizon-superagent-guide/"]
 ---
 
 ## 学习目标

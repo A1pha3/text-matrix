@@ -8,7 +8,8 @@ source_key: "gh:Narcooo/inkos"
 description: "Narcooo/inkos 是一个开源长篇小说写作 AI Agent 系统，用十个专业 Agent、37 维度连续性审计、Zod 校验的结构化状态和 SQLite 检索记忆，把长篇写作中的上下文膨胀、状态漂移、AI 味三个问题做成可观察的工程环节。本文以 v1.8.0 为口径拆解其管线设计与适用边界。"
 draft: false
 categories: ["技术笔记"]
-tags: ["AI Agent", "多Agent协作", "创意写作"]
+topics: ["ai-agent"]
+tags: ["AI Agent", "多Agent协作"]
 ---
 
 # InkOS 解析：AI Agent 如何接管一部小说的全生命周期

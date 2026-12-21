@@ -5,7 +5,8 @@ slug: "elementalsouls-claude-bughunter-gated-bug-hunting-methodology"
 description: "Claude-BugHunter 是面向 Claude Code 的漏洞狩猎技能包，83 个技能、15 个斜杠命令、681 个已披露报告模式。它真正可迁移的部分不是 payload 本身，而是 7-Question Gate 的否决机制、开工前先定交付类型的纪律，以及证据脱敏规范。"
 draft: false
 categories: ["技术笔记"]
-tags: ["安全", "漏洞赏金", "AI Agent", "红队", "Claude Code"]
+topics: ["coding-agent"]
+tags: ["安全", "AI Agent", "Claude Code"]
 github_repo: "elementalsouls/Claude-BugHunter"
 source_key: "gh:elementalsouls/Claude-BugHunter"
 ---

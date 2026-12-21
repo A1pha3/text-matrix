@@ -7,6 +7,7 @@ source_key: "gh:Findomain/Findomain"
 description: "Findomain 是 3.8K Stars 的极速子域名发现工具，基于 Rust 实现，稳定版接入 Crt.sh、Certspotter、Virustotal 等 13 个数据源。5.5 秒发现 84,110 个子域名，内置 Discord/Slack/Telegram Webhook 监控告警，支持 DNS over TLS 和词表暴力枚举。"
 draft: false
 categories: ["技术笔记"]
+topics: ["open-source-ai-tools"]
 tags: ["安全", "BugBounty", "OSINT", "Rust"]
 ---
 

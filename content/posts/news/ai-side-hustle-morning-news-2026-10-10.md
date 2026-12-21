@@ -5,7 +5,7 @@ slug: ai-side-hustle-morning-news-2026-10-10
 description: "2026年10月10日 AI 副业早报，精选过去 24 小时内 Agent 开发、开源 RL、远程 Web3 运营、香港 Go 后端与蚂蚁算法岗等 8 条高密度招聘机会。"
 draft: false
 categories: ["行业快讯"]
-tags: ["AI副业", "招聘", "V2EX", "Agent", "Web3"]
+tags: ["AI副业", "招聘", "V2EX", "AI Agent", "Web3"]
 hiddenFromHomePage: true
 ---
 

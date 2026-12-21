@@ -6,7 +6,8 @@ description: "基于 ReAct、Chain-of-Thought、Lost in the Middle 与 Anthropic
 summary: "2026 年的提示词工程，重点已经从「把一句话写漂亮」转向「定义成功标准、组织上下文、设计工具循环与诊断失效层级」。文章围绕 Expert Panel、Compression Protocol、ReAct 与四层框架，说明它们分别解决什么问题、如何落地，以及何时不该继续加码。"
 draft: false
 categories: ["技术笔记"]
-tags: ["LLM", "Prompt Engineering", "提示词工程", "AI Agent", "ReAct", "Context Engineering", "上下文工程"]
+topics: ["ai-agent"]
+tags: ["LLM", "Prompt Engineering", "AI Agent", "ReAct", "Context Engineering"]
 ---
 > 提示词工程没死，只是长胖了。两年前讨论怎么写好一段话，现在要讨论一组配置：任务怎么定义、上下文怎么组织、工具什么时候启动和停下。措辞改到一定程度就封顶了，剩下的分数不在句子里面。
 >

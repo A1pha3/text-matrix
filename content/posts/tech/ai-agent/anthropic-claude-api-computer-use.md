@@ -8,6 +8,7 @@ aliases:
 description: "Computer Use 让 Claude 通过截图、鼠标、键盘操作桌面，真正的执行由调用方在自己控制的环境里完成。覆盖三版工具与模型对应关系、17 个成员工具、batch action、agent loop 代码、截图缩放与坐标换算，以及 Claude Code CLI 里开箱即用的 computer use 与提示注入防御。"
 draft: false
 categories: ["技术笔记"]
+topics: ["coding-agent"]
 tags: ["Claude", "Computer Use", "自动化"]
 github_repo: "anthropics/claude-quickstarts"
 source_key: "gh:anthropics/claude-quickstarts"

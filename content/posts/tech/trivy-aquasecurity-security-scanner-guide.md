@@ -6,6 +6,7 @@ github_repo: "aquasecurity/trivy"
 source_key: "gh:aquasecurity/trivy"
 description: "Trivy 是 Aqua Security 维护的 38K+ Stars 综合安全扫描器，覆盖容器镜像、文件系统、Git 仓库、K8s 集群、VM 镜像，集成 CVE 漏洞、SBOM、IaC 错误配置、密钥与 License 扫描。"
 categories: ["技术笔记"]
+topics: ["open-source-ai-tools"]
 tags: ["DevSecOps", "Kubernetes"]
 ---
 

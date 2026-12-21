@@ -8,7 +8,8 @@ github_repo = "refactoringhq/tolaria"
 source_key = "gh:refactoringhq/tolaria"
 description = 'refactoringhq/tolaria 是 Luca Roncín（refactoring.fm）做的桌面 markdown 知识库：vault 就是普通文件加 git 仓库，类型与关系全靠 frontmatter 约定；AI 分两条路径——本地 coding agent 经内置面板工具化编辑 vault，API 模型只读不改；AGPL-3.0 开源，无账号无订阅。'
 categories = ['技术笔记']
-tags = ['Tolaria', 'markdown', '知识库', 'second brain', 'Tauri', 'React', 'TypeScript', 'AI Agent', 'Claude Code', 'Obsidian 替代', '开源项目深拆']
+topics = ["coding-agent"]
+tags = ["Tolaria", "Markdown", "知识库", "Tauri", "React"]
 +++
 
 # Tolaria 深度解析：19.9K Stars 的 Files-first / Git-first 桌面 markdown 知识库，10,000+ 笔记的 second brain 怎么管

@@ -7,7 +7,8 @@ date: "2026-05-23T03:15:00+08:00"
 lastmod: "2026-10-03T00:00:00+08:00"
 draft: false
 categories: ["技术笔记"]
-tags: ["浏览器", "QR 码", "文件传输"]
+topics: ["open-source-ai-tools"]
+tags: ["浏览器"]
 description: "ShadowCat 是一个约 190 KB 的单文件 HTML 页面，把文件切成带序号的 QR 码帧循环播放，另一台设备用摄像头收齐后拼回原文件，全程无网络。本文对照 SPEC.md 与源码拆解 QRX1 帧格式、单向无回程的协议取舍和实际吞吐。"
 ---
 

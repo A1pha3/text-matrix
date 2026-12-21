@@ -7,7 +7,11 @@ source_key: "gh:simstudioai/sim"
 description: "Sim 是开源的 AI Agent 构建与编排平台，支持可视化工作流设计、Copilot 辅助、多模型集成和知识库检索。本文深入解析其架构设计、本地部署流程、核心功能实操及二次开发路径。"
 draft: false
 categories: ["技术笔记"]
-tags: ["AI Agent", "工作流编排", "Next.js", "RAG", "自动化", "Bun"]
+topics: ["coding-agent"]
+tags: ["AI Agent", "工作流编排", "Next.js", "RAG", "自动化"]
+aliases:
+  - "/posts/sim-studio-ai-agent-workflow-platform/"
+  - "/posts/sim-studio-ai-agent-workflow-platform"
 ---
 
 # Sim Studio AI 完全指南：从零构建 AI Agent 工作流

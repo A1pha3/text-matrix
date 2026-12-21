@@ -5,7 +5,7 @@ slug: financial-morning-news-2026-11-11
 description: "2026年11月11日经济财经早报：美国10月CPI环比涨0.4%、核心CPI涨0.3%双双超预期，美联储12月加息50基点押注升温；美股三大指数收跌，纳指跌0.74%；布伦特跌至91.49美元，现货黄金跌2.6%至4031.56美元。"
 draft: false
 categories: ["行业快讯"]
-tags: ["美联储", "CPI", "美股", "原油", "黄金"]
+tags: ["美联储", "美股", "原油", "黄金"]
 hiddenFromHomePage: true
 ---
 

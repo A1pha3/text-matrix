@@ -5,7 +5,7 @@ slug: ai-morning-news-2026-09-20
 description: "2026年9月20日 AI 新闻早报：华为全联接大会公布昇腾路线图、陶哲轩启动开放数学模型计划、Qwen 3.8-27B 网页生成实测，以及 DeepMind 前研究员安全警告等过去 24 小时动态。"
 draft: false
 categories: ["行业快讯"]
-tags: ["AI", "华为昇腾", "Qwen", "AI安全", "世界模型"]
+tags: ["华为昇腾", "Qwen", "AI 安全", "世界模型"]
 hiddenFromHomePage: true
 ---
 

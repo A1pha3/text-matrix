@@ -2,7 +2,8 @@
 title: "jellium-desktop：Jellyfin 的非官方桌面客户端，CEF + mpv 双引擎"
 date: "2026-07-20T03:02:36+08:00"
 categories: ["技术笔记"]
-tags: ["Rust", "Jellyfin", "CEF", "mpv", "桌面客户端"]
+topics: ["open-source-ai-tools"]
+tags: ["Rust"]
 description: "jellium-desktop 是非官方 Jellyfin 桌面客户端，用 CEF 承载 jellyfin-web、mpv 做播放内核，跨平台分发 Linux AppImage / Flatpak / AUR、macOS 与 Windows 构建。它不是官方 Qt 客户端的克隆，而是走了一条更薄的 native 壳路线：mpv 是播放状态唯一权威源，UI 以 overlay 纹理叠在视频层之上。"
 slug: andrewrabert-jellium-desktop-jellyfin-client
 github_repo: "andrewrabert/jellium-desktop"

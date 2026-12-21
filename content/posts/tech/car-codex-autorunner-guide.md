@@ -8,7 +8,8 @@ source_key: "gh:Git-on-my-level/codex-autorunner"
 description: "CAR（codex-autorunner）不是又一个编码智能体，而是给 Codex、OpenCode、Hermes、OMP 这些现成智能体套上的执行框架：计划写成 Ticket 文件，状态机按文件名顺序把任务喂给智能体，人只在与要输入时被 Telegram/Discord 叫醒。本文拆解它的四层架构、Ticket 机制、状态落盘设计与上手路径，并给出适用边界。"
 draft: false
 categories: ["技术笔记"]
-tags: ["Codex", "OpenCode", "AI智能体", "自动化"]
+topics: ["coding-agent"]
+tags: ["Codex", "OpenCode", "AI Agent", "自动化"]
 ---
 
 # CAR（Codex Auto-Runner）拆解：把 Ticket 队列当控制平面的智能体协调框架

@@ -10,6 +10,7 @@ aliases:
 description: "Anthropic 的 Skills 仓库真正解决的不是「AI 能做什么」，而是「怎么让 AI 稳定地产出可控结果」——19 个技能分别从方法论、品质控制和文件格式三个方向施加约束。本文拆解四个最深技能的工程细节，并给出一套按需采用的路线图。"
 draft: false
 categories: ["技术笔记"]
+topics: ["coding-agent"]
 tags: ["Claude", "Agent Skills", "Anthropic", "MCP", "工作流自动化"]
 ---
 

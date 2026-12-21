@@ -5,7 +5,7 @@ slug: ai-morning-news-2026-11-29
 description: "2026年11月29日 AI 新闻早报：黎曼猜想证明通过独立验证——MIT 数学系 Andrew Sutherland 在两台机器上断网隔离环境编译精简版源码，滑铁卢大学 Michael Rubinstein 团队在自有服务器上从源码重建全部 794 个模块，两组均以 Comparator 严格模式运行，并将导出的证明交给 Lean 默认内核、Lean 严格版内核及 nanoda、lean4lean、con-leche、con-ron 复核；中国电信继 9 月开源端侧模型 Xing4.0-29B-A4B 后放出千亿级主力开源模型，全程靠 8192 张昇腾 910C 与昇思 MindSpore 训完，权重开源并公开 32 页训练手册，含架构选型、八千卡集群训练方案与 Agent 后训练方法；浙江大学计算机学院与双脑中心联合多家单位发布面向难治性抑郁症精准治疗的侵入式脑机接口系统 DeepAxtiv，疗效大幅优于国际同行平均水平，全球首创抑郁个性化靶点选择技术 iTarget，为约 3000 万患者带来希望；卡帕西用 Claude 连跑约 7 小时、耗掉半周额度写出 4.5 万行代码做出可交互的美国版《文明》六边形地块地图，收录 524 个都市区及人口、GDP、就业结构、收入、住房等指标，网友自发玩成全球接力赛；没有本科学位也没读完大一的 Chris Olah 靠机器学习科普文章做成 200 亿美元估值的 AI 自媒体，前 mentor Jeff Dean 亲自转发认领门徒。"
 draft: false
 categories: ["行业快讯"]
-tags: ["AI新闻", "数学证明", "国产算力", "脑机接口", "AI编程"]
+tags: ["AI新闻", "数学证明", "国产算力", "AI 编程"]
 hiddenFromHomePage: true
 ---
 

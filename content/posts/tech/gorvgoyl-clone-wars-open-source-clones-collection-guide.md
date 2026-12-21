@@ -7,7 +7,8 @@ source_key: "gh:GorvGoyl/Clone-Wars"
 description: "Clone Wars 收录了 100+ 知名网站（Airbnb、Instagram、Netflix 等）的开源克隆项目，每条记录包含源码、demo、技术栈和 GitHub stars。本文深度解析这个资源库的价值、学习路径和实际使用建议。"
 draft: false
 categories: ["技术笔记"]
-tags: ["开源项目"]
+topics: ["open-source-ai-tools"]
+tags: ["开源"]
 ---
 
 # Clone Wars：100+ 开源克隆站的全栈学习资源宝库

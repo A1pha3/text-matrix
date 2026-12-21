@@ -4,6 +4,7 @@ date: 2026-07-24T03:02:00+08:00
 lastmod: 2026-10-03T00:00:00+08:00
 draft: false
 categories: ["技术笔记"]
+topics: ["open-source-ai-tools"]
 tags: ["OpenCut", "视频编辑", "Rust", "GPUI", "开源项目解读"]
 description: "OpenCut 是定位「开源 CapCut 替代品」的开源视频编辑器，91K Stars。本文对照 main 分支源码拆解它的重写：六项架构承诺各自落到哪一步、经典版留下了什么底子、现在该用哪个版本、以及怎么跟踪重写进展。"
 slug: opencut-app-opencut-rust-cross-platform-video-editor

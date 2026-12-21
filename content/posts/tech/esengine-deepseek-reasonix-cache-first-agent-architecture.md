@@ -6,7 +6,8 @@ slug: "deepseek-reasonix-cache-first-agent-architecture"
 github_repo: "esengine/DeepSeek-Reasonix"
 source_key: "gh:esengine/DeepSeek-Reasonix"
 categories: ["技术笔记"]
-tags: ["DeepSeek", "Coding Agent", "Go", "架构分析", "Prompt Cache"]
+topics: ["coding-agent"]
+tags: ["DeepSeek", "Coding Agent", "Go", "架构分析"]
 description: "Reasonix 把 prompt prefix cache 的字节稳定性做成可检查约束：环境探测落快照、工具 schema 由测试锁定、PR 必须声明 Cache-impact 等级。本文分清 v1 三条 Pillar 与 v2 真实实现，并核对安装通道、语义检索、成本机制的版本边界。"
 draft: false
 ---

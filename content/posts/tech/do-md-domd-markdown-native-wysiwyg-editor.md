@@ -4,8 +4,9 @@ slug: do-md-domd-markdown-native-wysiwyg-editor
 date: 2026-08-21 21:24:00
 lastmod: "2026-09-26T01:05:00+08:00"
 draft: false
-tags: ["markdown", "wysiwyg", "editor", "react", "ai-streaming", "crdt", "local-first", "open-source", "DOMD", "@do-md/core-react"]
+tags: ["Markdown", "React", "CRDT", "Local-First", "开源"]
 categories: ["技术笔记"]
+topics: ["open-source-ai-tools"]
 github_repo: "do-md/domd"
 source_key: "gh:do-md/domd"
 author: text-matrix

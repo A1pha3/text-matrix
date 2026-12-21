@@ -7,6 +7,7 @@ github_repo: "kyutai-labs/pocket-tts"
 source_key: "gh:kyutai-labs/pocket-tts"
 tags: ["TTS", "PyTorch", "CPU 推理", "开源模型"]
 categories: ["技术笔记"]
+topics: ["open-source-ai-tools"]
 description: "拆解 Kyutai Pocket TTS：100M 参数、纯 CPU 推理、首块延迟约 200ms 的开源 TTS。技术路线来自 Continuous Audio Language Models 论文——放弃离散音频 token，用连续 VAE 帧换低算力下的高音质。本文核对安装、CLI、Python API、HTTP 服务与声音克隆的真实用法。"
 ---
 

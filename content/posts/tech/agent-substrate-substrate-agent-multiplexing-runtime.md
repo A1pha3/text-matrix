@@ -8,7 +8,8 @@ github_repo: "agent-substrate/substrate"
 source_key: "gh:agent-substrate/substrate"
 description: "Agent Substrate 是一个 secure-by-default 的 Agent 执行运行时，把大量「常驻 Agent」当作可暂停/恢复的演员（Actor）多路复用到少量工人（Worker）上，靠全状态快照实现亚秒级激活与 30 倍超卖，让百万级沙箱的密度比标准容器运行时高一个数量级。"
 categories: ["技术笔记"]
-tags: ["AI Agent", "Kubernetes", "云原生", "Go"]
+topics: ["ai-agent"]
+tags: ["AI Agent", "Kubernetes", "Go"]
 ---
 
 ## 目录

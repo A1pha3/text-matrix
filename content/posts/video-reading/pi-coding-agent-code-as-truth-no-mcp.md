@@ -2,8 +2,9 @@
 title: "代码即真相、Bash 够用、反对 MCP：Pi 作者与 90k stars 的极简智能体（Agent）赌注（附视频逐字双语字幕）"
 slug: pi-coding-agent-code-as-truth-no-mcp
 date: 2026-08-17T17:10:00+08:00
-tags: ["Pi", "AI Agent", "Coding Agent", "Context Engineering", "MCP", "Bash", "RAG", "YOLO", "Mario Zechner", "Armin Ronacher", "Earendil", "Gondolin", "Claude Code", "Cursor"]
+tags: ["Pi", "AI Agent", "Coding Agent", "Context Engineering", "MCP"]
 categories: ["视频精读"]
+topics: ["coding-agent"]
 description: "深度解读 @宝玉xp 转发的一段 Pi 创始人访谈视频。Pi = github.com/earendil-works/pi，由 libGDX 创始人 Mario Zechner 与 Flask 创造者 Armin Ronacher 共同打造，90k stars，TypeScript，MIT 协议，v0.84.2。两位作者的核心主张：代码即真相，不需要 RAG（检索增强生成）；Bash 足够用，反对 MCP（模型上下文协议）；YOLO by default，permission popup 是 security theater。从 system prompt < 1000 tokens 到 4 个内置工具，把该减的全减完。"
 author: 钳岳
 ---

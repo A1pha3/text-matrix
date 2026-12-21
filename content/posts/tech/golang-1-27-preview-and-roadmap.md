@@ -9,6 +9,7 @@ aliases:
 description: "Go 1.27 于 2026 年 8 月 19 日发布，是 1.22 之后第二个语言层有明显形态变化的版本。本文按语言、标准库、运行时、工具链、平台要求五个层面拆解 1.27 的关键变化：泛型方法正式落地（Robert Griesemer 提案 #77273，math/rand/v2 首个采用）、结构体字面量支持字段选择器 key、crypto/tls 移除 5 个遗留 GODEBUG、goroutineleak profile 转正为 runtime/pprof 标准 profile、ML-DSA/MLKEM1024 后量子路线推进、encoding/json/v2 正式转正且 v1 重写为基于 v2 实现，并给出 macOS 13 起跳的迁移路径与自测建议。"
 draft: false
 categories: ["技术笔记"]
+topics: ["open-source-ai-tools"]
 tags: ["Go", "Golang", "编程语言", "AI Infra"]
 ---
 

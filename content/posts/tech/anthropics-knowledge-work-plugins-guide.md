@@ -5,6 +5,7 @@ description: "Anthropic 开源的 knowledge-work-plugins 是面向岗位工作�
 draft: false
 categories:
   - 技术笔记
+topics: ["open-source-ai-tools"]
 tags:
    - GitHub-Trending
    - Anthropic
@@ -14,6 +15,7 @@ slug: anthropics-knowledge-work-plugins-guide
 github_repo: "anthropics/knowledge-work-plugins"
 source_key: "gh:anthropics/knowledge-work-plugins"
 author: 钳岳星君
+relatedPosts: ["/posts/tech/anthropic-knowledge-work-plugins/"]
 ---
 `knowledge-work-plugins` 是 Anthropic 开源的岗位插件市场。它把三样东西打包成可安装的单元：岗位知识（写成技能文件）、外部工具（通过 MCP 连接）、固定工作流（斜杠命令入口）。它首先服务 [Claude Cowork](https://claude.com/product/cowork)——Anthropic 的桌面端代理应用，同时兼容 [Claude Code](https://claude.com/product/claude-code)。
 

@@ -11,6 +11,7 @@ aliases:
 description: "OpenHuman 是一个 Rust + Tauri 构建的桌面 AI 助理：用 Memory Tree 把 Gmail、Slack、GitHub、Notion 等 118+ 服务的数据本地化，压缩成可读的 Markdown 记忆，再让模型基于它工作。支持 auto-fetch 自动同步、TokenJuice 智能压缩、模型路由、桌面形象语音与 Google Meet 会议参与，并提供强制本地的隐私模式。开源，GPL-3.0。"
 draft: false
 categories: ["技术笔记"]
+topics: ["ai-agent"]
 tags: ["AI Agent", "Rust", "本地优先", "记忆系统"]
 ---
 

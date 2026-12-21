@@ -4,6 +4,7 @@ date: "2026-07-02T21:02:26+08:00"
 lastmod: "2026-09-19T00:00:00+08:00"
 draft: false
 categories: ["技术笔记"]
+topics: ["open-source-ai-tools"]
 tags: ["GitHub Actions", "CI/CD", "DevOps", "TypeScript"]
 description: "按 v7.0.1 源码拆解 actions/checkout：fork PR 守护到底在比较什么、2026-07-20 回移植到 v2–v6 的时间线、v6 凭据落进 $RUNNER_TEMP 的 includeIf 机制、fetch 与 checkout 的真实命令形状，以及一份对得上日志的排查表。"
 author: text-matrix

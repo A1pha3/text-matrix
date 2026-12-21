@@ -8,7 +8,8 @@ title: 'awesome-gpt-image-2：把提示词当作代码管理的图像生成资�
 slug: 'awesome-gpt-image-2-prompt-as-code-library'
 description: 'awesome-gpt-image-2 收录 544 个逆向案例与 20 多套工业级提示词模板，把散文式提示词压缩成主体/光照/材质/布局可组合的结构化协议，本文拆解其原子化 schema、Agent 接入方式与防坑经验。'
 categories: ['技术笔记']
-tags: ['GPT-Image-2', '提示词工程', '图像生成']
+topics: ["open-source-ai-tools"]
+tags: ["GPT-Image-2", "Prompt Engineering", "图像生成"]
 ---
 
 ## 核心判断

@@ -7,7 +7,8 @@ source_key: "gh:AprilNEA/OpenLogi"
 description: "OpenLogi 是一个用 Rust 编写的 Logitech Options+ 本地替代品，基于 HID++ 与 UVC 协议解锁罗技鼠标、键盘与摄像头的能力。本文梳理其特性边界、安装方式与跨平台现状，帮助读者判断是否值得替换官方驱动。"
 draft: false
 categories: ["技术笔记"]
-tags: ["Rust", "Logitech", "HID++", "开源硬件"]
+topics: ["open-source-ai-tools"]
+tags: ["Rust"]
 ---
 # OpenLogi：用 Rust 重写 Logitech Options+ 的本地优先替代
 

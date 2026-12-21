@@ -3,11 +3,13 @@ title: "Hallmark：让 AI 生成的页面不再长得像 AI 生成的"
 date: 2026-08-10T03:40:00+08:00
 draft: false
 categories: ["技术笔记"]
-tags: ["hallmark", "ai-design", "claude-code", "anti-slop", "frontend"]
+topics: ["coding-agent"]
+tags: ["hallmark", "Claude Code"]
 description: "Hallmark 是一个面向 Claude Code、Cursor 和 Codex 的设计技能（skill），用 21 种宏观结构、21 套主题、57 道 slop-test 检测门和预发射六轴自评，系统性地阻止 AI 生成千篇一律的 UI 页面。本文拆解它的机制分层、设计流程与多样化规则。"
 github_repo: "Nutlope/hallmark"
 source_key: "gh:Nutlope/hallmark"
 slug: "hallmark-anti-ai-slop-design-skill"
+relatedPosts: ["/posts/tech/nutlope-hallmark-invisible-watermark-2026/"]
 ---
 
 ## AI 生成的页面为什么一眼就能认出来

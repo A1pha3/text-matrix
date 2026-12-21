@@ -8,7 +8,9 @@ source_key: "gh:MemPalace/mempalace"
 description: "MemPalace 把对话原文一字不改存进本地向量库，用语义搜索代替 LLM 抽取，LongMemEval 检索召回 96.6% R@5 全程零 API 调用。本文对照 v3.10.0 解析宫殿式四级索引、时序知识图谱、四层记忆栈与 45 个 MCP 工具，并复盘项目两次公开自我纠错的过程。"
 draft: false
 categories: ["技术笔记"]
+topics: ["coding-agent"]
 tags: ["AI Memory", "Local-First", "MCP", "Claude Code"]
+relatedPosts: ["/posts/tech/mempalace-ai-memory-system-guide/"]
 ---
 
 # MemPalace：本地优先的 AI 记忆系统，96.6% R@5 背后的设计逻辑

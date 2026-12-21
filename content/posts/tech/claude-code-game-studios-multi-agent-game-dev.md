@@ -10,6 +10,7 @@ aliases:
 description: "Claude Code Game Studios 把 Claude Code 组织成一座游戏工作室：49 个 AI Agent 分三层协作，74 个技能覆盖从头脑风暴到发布的全流程，12 个事件钩子自动验证，再用 modes.rigor 一个旋钮控制流程重量。"
 draft: false
 categories: ["技术笔记"]
+topics: ["coding-agent"]
 tags: ["Claude Code", "游戏开发", "多 Agent", "工作流"]
 ---
 

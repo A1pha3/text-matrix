@@ -4,7 +4,8 @@ description: "tuios 是用 Go 写的终端复用器与平铺式窗口管理器�
 date: 2026-10-06T03:25:00+08:00
 draft: false
 categories: ["技术笔记"]
-tags: ["tuios", "terminal", "Go", "agent", "开发工具"]
+topics: ["ai-agent"]
+tags: ["tuios", "Terminal", "Go", "AI Agent", "开发工具"]
 github_repo: "Gaurav-Gosain/tuios"
 source_key: "gh:Gaurav-Gosain/tuios"
 slug : tuios-agent-aware-terminal-window-manager

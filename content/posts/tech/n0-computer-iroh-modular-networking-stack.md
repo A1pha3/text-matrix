@@ -8,6 +8,7 @@ source_key: "gh:n0-computer/iroh"
 description: "n0-computer/iroh 是 Rust P2P 网络栈，用公钥拨号 + QUIC + 中继回退建立连接，本文按 v1.2.0 拆解其架构、连接机制与子协议栈。"
 tags: ["P2P", "Rust", "networking"]
 categories: ["技术笔记"]
+topics: ["open-source-ai-tools"]
 author: 钳岳星君
 ---
 

@@ -7,6 +7,7 @@ source_key: "gh:puppeteer/puppeteer"
 description: "Puppeteer 是约 95k stars 的浏览器自动化 Node.js 库，提供 Chrome/Firefox 的高级 API，基于 DevTools Protocol 和 WebDriver BiDi。本文从协议抽象、安装模式、locator API、Chrome DevTools MCP 集成等维度深度拆解。"
 draft: false
 categories: ["技术笔记"]
+topics: ["open-source-ai-tools"]
 tags: ["Puppeteer", "浏览器自动化"]
 ---
 

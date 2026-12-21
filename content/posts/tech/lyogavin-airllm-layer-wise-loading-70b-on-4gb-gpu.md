@@ -3,12 +3,13 @@ title: "AirLLM 怎么把 70B 模型跑进 4GB 显存：把权重当数据流，�
 date: 2026-07-20T03:02:36+08:00
 lastmod: "2026-09-25T12:00:00+08:00"
 categories: ["技术笔记"]
+topics: ["open-source-ai-tools"]
 tags: ["LLM", "显存优化", "推理优化", "低资源"]
 description: "AirLLM 不量化、不蒸馏、不剪枝，靠逐层流式加载把 70B 模型跑进单卡 4GB 显存，最新版本还支持 Kimi K3 2.8T 与小显存 LoRA 训练。本文对照 main 分支源码拆解 meta device + forward hook 的流式实现、MoE 按 expert 加载、block-wise 量化与 MLX 后端，并给出适用边界与排查表。"
 slug: lyogavin-airllm-layer-wise-loading-70b-on-4gb-gpu
 github_repo: "lyogavin/airllm"
 source_key: "gh:lyogavin/airllm"
-
+relatedPosts: ["/posts/tech/airllm-lyogavin-low-vram-llm-inference-guide/"]
 ---
 
 # AirLLM 怎么把 70B 模型跑进 4GB 显存：把权重当数据流，而不是常驻显存

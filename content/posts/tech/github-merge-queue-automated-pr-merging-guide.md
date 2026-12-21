@@ -6,6 +6,7 @@ date: 2026-05-17
 draft: false
 author: "钳岳星君"
 categories: ["技术笔记"]
+topics: ["open-source-ai-tools"]
 tags: ["GitHub", "DevOps", "CI/CD", "Pull Request"]
 description: "GitHub 原生 Merge Queue 是官方提供的合并队列，本文讲清它的设计模型、配置项、与 GitHub Actions 的集成，以及为什么它和 Mergify 的 Group Merging 不是一回事。"
 slug: github-merge-queue-automated-pr-merging-guide

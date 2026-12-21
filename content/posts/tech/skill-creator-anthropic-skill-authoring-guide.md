@@ -7,7 +7,9 @@ source_key: "gh:anthropics/skills"
 description: "Skill Creator 是 Anthropic 官方出品的 AI Agent 技能开发框架，通过捕获意图→编写 SKILL.md→测试评估→迭代优化的闭环流程，让任何人能创建生产级的 Claude Code 技能。本文深入解析其核心理念、渐进式披露架构、评估体系和迭代工作流。"
 draft: false
 categories: ["技术笔记"]
-tags: ["Claude Code", "AI Agent", "Skill", "Anthropic", "工作流自动化"]
+topics: ["coding-agent"]
+tags: ["Claude Code", "AI Agent", "Agent Skills", "Anthropic", "工作流自动化"]
+relatedPosts: ["/posts/tech/anthropics-skills-18-skills-full-stack-guide/"]
 ---
 
 # Skill Creator：Anthropic 出品的 AI Agent 技能开发框架完全指南

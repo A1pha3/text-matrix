@@ -7,7 +7,8 @@ source_key: "gh:yc-software/qm"
 description: "QM 是 YC 实验室开源的团队级多人 Agent harness。本文拆解它的 scope 隔离模型、三档安全姿态（Strict/Auto/Dangerous）与共享姿态的分离、Postgres 写前日志式的回合执行、部署目录契约，以及 Wall of Shame 里那份用 PR 编号标注的反面教材清单。"
 draft: false
 categories: ["技术笔记"]
-tags: ["AI Agent", "团队协作", "多租户", "开源", "架构"]
+topics: ["ai-agent"]
+tags: ["AI Agent", "开源", "架构"]
 ---
 
 > **判断**：QM 的起点是一个具体的产品判断，而不是一个技术判断——「Most agents are designed like personal assistants. You can make one work for a whole team, but it quickly gets complex. QM is designed for teams.」个人 Agent 是一人一份配置、一人一间记忆、一套权限；团队场景要的是同一个 Agent 服务多个人、多间房、多条频道，且彼此的边界可审计。这个改动把 Agent 系统从「桌面软件」推向「多租户服务」，而多租户真正难的地方从来不是模型能力，是权限、共享与归属。

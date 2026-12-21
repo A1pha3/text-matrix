@@ -4,7 +4,8 @@ date: 2026-08-19T20:30:00+08:00
 lastmod: 2026-09-24T00:00:00+08:00
 slug: riley-brown-codex-content-business-1-5m
 categories: ["视频精读"]
-tags: ["Riley Brown", "Codex", "AI Agent", "Skills", "内容创业", "工作流"]
+topics: ["coding-agent"]
+tags: ["Riley Brown", "Codex", "AI Agent", "Agent Skills", "工作流"]
 description: "Peter Yang 主持的 41 分钟访谈。Riley Brown 现场演示一个 150 万跨平台粉丝的内容创业者怎么用 Codex 加自建 Skill 链跑内容生意：本地存储、computer use、Remotion 插件、图片抓取、YouTube 研究、开场钩子大纲、Excalidraw 图解、缩略图生成。方法论核心：质量重于批量、按结果迭代 Skill、链式提示、不离开 Codex。"
 
 author: 钳岳

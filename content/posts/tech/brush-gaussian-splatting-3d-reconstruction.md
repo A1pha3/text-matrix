@@ -10,6 +10,7 @@ aliases:
 description: "Brush 是用 Rust + Burn + WebGPU 构建的 Gaussian Splatting 3D 重建引擎，一个二进制覆盖 macOS、Windows、Linux、Android 和浏览器。拆解工作区分层、3DGS 原理、CLI 参数、构建流程与采用边界，全部事实对照仓库源码核验。"
 draft: false
 categories: ["技术笔记"]
+topics: ["open-source-ai-tools"]
 tags: ["Rust", "WebGPU", "开源"]
 ---
 

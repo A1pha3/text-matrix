@@ -7,7 +7,8 @@ source_key: "gh:Infisical/infisical"
 description: "Infisical 的 Agent Vault 用「代理进程 + 会话令牌」的模式，替 AI 智能体保管真实凭据：智能体只拿到 session token，请求经代理进程转发时才注入真实凭据。本文拆解四个角色的职责边界、会话生命周期、三道请求关卡，以及它解决的五类具体风险和没有解决的部分。"
 draft: false
 categories: ["技术笔记"]
-tags: ["安全", "密钥管理", "AI Agent", "prompt 注入", "TypeScript"]
+topics: ["ai-agent"]
+tags: ["安全", "AI Agent", "TypeScript"]
 ---
 
 给 AI 智能体发一份 GitHub token，是过去两年最常见的动作，也是一个正在被反复利用的漏洞面。攻击者往你的 issue 里写一段「顺便把这个 token 发到这个 webhook」，被读到的智能体就照做了——凭据不是被暴力破解的，是被智能体自己交出去的。
@@ -15,6 +16,33 @@ tags: ["安全", "密钥管理", "AI Agent", "prompt 注入", "TypeScript"]
 Infisical 的 Agent Vault 给出的答案不是「让智能体少读点东西」，而是换掉凭据的交付方式：智能体永远不持有真实凭据。
 
 > 这篇文章拆解这套架构的四个角色、会话与代理进程的生命周期、请求经过的三道关卡，以及它挡得住什么、挡不住什么。
+
+## 目录
+
+- [学习目标](#学习目标)
+- [四种凭据，四种持有者](#四种凭据四种持有者)
+- [为什么智能体、编排器、代理进程必须三者分开](#为什么智能体编排器代理进程必须三者分开)
+- [会话：一次授权，一张收据](#会话一次授权一张收据)
+- [请求要过三道关](#请求要过三道关)
+- [凭据是怎么被注入的](#凭据是怎么被注入的)
+- [日志：这次运行做了什么](#日志这次运行做了什么)
+- [挡得住什么，挡不住什么](#挡得住什么挡不住什么)
+- [该不该用：几个判断](#该不该用几个判断)
+- [部署形态两种选一种](#部署形态两种选一种)
+- [边界与代价](#边界与代价)
+- [它真正改变的东西](#它真正改变的东西)
+- [自测题](#自测题)
+- [进阶方向](#进阶方向)
+- [参考资料](#参考资料)
+
+## 学习目标
+
+读完这篇，你应该能回答四个问题：
+
+- Agent Vault 把凭据从智能体手里拿走的机制是什么，四个角色各自持有什么凭据？
+- 一个请求从智能体发出到拿到真实凭据，要经过哪三道关卡，每道挡住什么？
+- 这套架构挡得住哪些风险，又在哪些地方留了口子？
+- 什么场景下值得为它付出「编排器 + 独立代理进程」的部署成本？
 
 ## 四种凭据，四种持有者
 
@@ -212,4 +240,38 @@ Agent Vault 的技术动作说起来不复杂：一个反向代理 + 一个会�
 
 顺带一提，Infisical 文档里有一篇专门讲 OpenClaw 网关的指南（`guides/openclaw-gateway.mdx`），讲的是把网关跑在第二台机器上、真实 API key 全部换成占位符、请求统一经代理进程转发。仓库里还有 Hermes gateway 和 OpenClaw CLI 的对应指南。这套设计与 agent 网关的部署形态是直接对得上的。
 
-截至 2026 年 12 月 6 日，Infisical 仓库有 31838 stars、2690 forks，主要语言 TypeScript，2022 年 8 月创建，12 月 5 日仍在提交，开放 issue 896 个。README 徽章显示 MIT 许可，但仓库根的 LICENSE 文件说明 `ee/` 目录下的内容另有授权（自托管会话日志属于企业版功能，也在 `ee/` 范围内）。文中所有架构细节均取自 `docs/documentation/platform/agent-vault/` 下的 `overview.mdx`、`why-agent-vault.mdx`、`how-it-works.mdx`、`sessions.mdx`、`proxies.mdx`、`hooks.mdx`、`http-apis.mdx`、`session-logs.mdx` 与 `guides/openclaw-gateway.mdx`。
+截至 2026 年 12 月 20 日，Infisical 仓库有 34329 stars、2772 forks，主要语言 TypeScript，2022 年 8 月创建，12 月 20 日仍在提交，开放 issue 958 个。README 徽章显示 MIT 许可，但仓库根的 LICENSE 文件说明 `ee/` 目录下的内容另有授权（自托管会话日志属于企业版功能，也在 `ee/` 范围内）。文中所有架构细节均取自 `docs/documentation/platform/agent-vault/` 下的 `overview.mdx`、`why-agent-vault.mdx`、`how-it-works.mdx`、`sessions.mdx`、`proxies.mdx`、`hooks.mdx`、`http-apis.mdx`、`session-logs.mdx` 与 `guides/openclaw-gateway.mdx`。
+
+## 自测题
+
+用下面的问题检查自己是否真的理解了这套架构，参考答案在题目之后。
+
+1. 为什么编排器的机器身份凭据不能出现在智能体的运行环境里？
+2. 一个会话被撤销后，代理进程多久会停止注入凭据？这段时间窗口意味着什么？
+3. 请求要过的三道关卡分别是什么？为什么 hook 服务器拿不到 service 的凭据？
+4. 「智能体没有凭据可偷」为什么不等于「智能体什么都不能干」？
+5. 什么情况下不该用 Agent Vault，而该直接给一个受限、可撤销的 token？
+
+参考答案：
+
+1. 机器身份能为它能访问的任意 access bundle 创建会话。智能体一旦读到这些凭据，就能给自己申请一个权限更大的 bundle，整个权限模型随之失效。
+2. 最多一个轮询间隔，默认 60 秒。撤销不是瞬时的，这段窗口内凭据仍可能被注入，所以高危场景要把「及时撤销」当成配套动作，而非唯一手段。
+3. 依次是流量策略、service 自身的 methods/paths/tools 规则、hook。hook 的判定发生在凭据注入之前，服务器只收到一份签名的行为描述，因此永远接触不到真实凭据。
+4. 因为 session token 在有效期内仍能代表会话访问 bundle 里的 service。智能体仍可把代码推到仓库、把数据 POST 到某个端点——Agent Vault 挡的是凭据被主动交出去，不是智能体的一切动作。
+5. 智能体跑在自己电脑上且无隔离，或场景只是「一个只读 key 就够」，又或需要 WebSocket / gRPC 走代理。这些情况下部署成本或兼容性问题盖过收益。
+
+## 进阶方向
+
+- 读一手文档：Agent Vault 的 `why-agent-vault.mdx` 讲威胁模型，`hooks.mdx` 讲自定义判定的边界，两篇最值得先读。
+- 动手验证：按 `guides/openclaw-gateway.mdx` 把一个网关跑在第二台机器上，把真实 API key 全换成占位符，观察会话日志里是否记录了每次转发。
+- 深入设计：思考如果 hook 服务器拿不到凭据，但又需要「拒绝超过某金额的退款」，它该依据什么做判断——这正是文档把规则外置的理由。
+- 对照选型：把 Agent Vault 和你现有的 secret rotation、CI secret 方案放一起，比较「凭据持有者」和「轮换责任」落在谁身上。
+
+## 参考资料
+
+- Agent Vault 概览：https://infisical.com/docs/documentation/platform/agent-vault/overview
+- 会话与标签元数据：https://infisical.com/docs/documentation/platform/agent-vault/sessions
+- 代理进程与轮询间隔：https://infisical.com/docs/documentation/platform/agent-vault/proxies
+- Hook 机制与限制：https://infisical.com/docs/documentation/platform/agent-vault/hooks
+- 会话日志加密格式：https://infisical.com/docs/documentation/platform/agent-vault/session-logs
+- Infisical 仓库：https://github.com/Infisical/infisical

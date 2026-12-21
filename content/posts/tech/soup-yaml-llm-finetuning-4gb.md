@@ -4,7 +4,8 @@ date: 2026-09-27T03:23:02+08:00
 draft: false
 description: "MakazhanAlpamys/Soup 用一个 YAML 配置加一条命令封装 LLM 微调全流程，其 layer streaming 技术让 8B 模型在 4 GB 笔记本 GPU 上训练。本文拆解其配置体系、基准数字的来龙去脉、论文 v3 撤回的机理解释与 v0.75 的工程取舍。"
 categories: ["技术笔记"]
-tags: ["Soup", "LLM 微调", "LoRA", "开源训练工具", "Python"]
+topics: ["open-source-ai-tools"]
+tags: ["Soup", "Python"]
 github_repo: "MakazhanAlpamys/Soup"
 source_key: "gh:MakazhanAlpamys/Soup"
 slug: soup-yaml-llm-finetuning-4gb

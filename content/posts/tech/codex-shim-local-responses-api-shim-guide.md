@@ -11,6 +11,7 @@ aliases:
 description: "codex-shim 在 127.0.0.1:8765 上模拟 OpenAI Responses API，把 Codex 的请求按 slug 路由到 OpenAI chat completions、Anthropic Messages、ChatGPT 订阅或 Cursor 订阅，再把回流翻译回 Codex 的形状。本文按 main 分支源码拆解它的三类文件、四条路由、catalog 能力声明、ASAR picker patch 与环回安全边界，关键行为均在本机实跑验证。"
 draft: false
 categories: ["技术笔记"]
+topics: ["coding-agent"]
 tags: ["Codex", "OpenAI", "AI 工具", "Python", "BYOK"]
 ---
 

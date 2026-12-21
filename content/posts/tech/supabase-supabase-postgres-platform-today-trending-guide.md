@@ -6,6 +6,7 @@ draft: false
 slug: "supabase-supabase-postgres-platform-today-trending-guide"
 description: "Supabase 是建立在 Postgres 之上的开源 BaaS，把数据库、认证、对象存储、实时推送和边缘函数打包成一套带管理界面的平台。本文拆开它的系统组成：哪些组件属于主仓库、哪些是独立服务；再顺着一条真实请求，看 PostgREST、行级安全、Auth、Realtime 如何配合；最后给出一份选型边界与采用顺序。"
 categories: ["技术笔记"]
+topics: ["open-source-ai-tools"]
 tags: ["开源"]
 author: "text-matrix"
 ---

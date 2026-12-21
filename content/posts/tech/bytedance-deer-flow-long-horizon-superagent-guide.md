@@ -8,7 +8,8 @@ source_key: "gh:bytedance/deer-flow"
 description: "以 v2.0.0 与 2026-09-19 的 main（2.1.0-rc0）两条线拆解字节跳动 DeerFlow：子代理委派预算、RunStore/StreamBridge 运行态恢复、四类沙箱 Provider、SKILL.md 渐进加载与 DeerMem 记忆分层，并核对 README、Release notes 与源码三处口径。"
 draft: false
 categories: ["技术笔记"]
-tags: ["AI Agent", "LangGraph", "字节跳动", "多智能体"]
+topics: ["ai-agent"]
+tags: ["AI Agent", "LangGraph", "字节跳动", "Multi-Agent"]
 ---
 
 ## 先给判断：难点不在推理，在预算与恢复

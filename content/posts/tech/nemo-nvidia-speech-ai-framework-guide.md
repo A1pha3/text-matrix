@@ -7,6 +7,7 @@ source_key: "gh:NVIDIA-NeMo/NeMo"
 description: "NVIDIA 开源对话式 AI 框架 NeMo 完全指南，涵盖语音识别、TTS、对话AI、多模态模型等全方位讲解。"
 draft: false
 categories: ["技术笔记"]
+topics: ["open-source-ai-tools"]
 tags: ["NVIDIA", "语音识别", "TTS", "深度学习"]
 ---
 

@@ -8,6 +8,7 @@ source_key: "gh:alchaincyf/zhangxuefeng-skill"
 description: "深入解析 alchaincyf/zhangxuefeng-skill（10,332 stars）—— 一款基于 5 本著作、15+ 篇深度采访、30+ 条一手语录蒸馏出的张雪峰 Agent 思维操作系统。涵盖 5 心智模型、8 决策启发式、表达 DNA、内在张力、Agentic Protocol 工作流与女娲 skill 蒸馏管线。"
 draft: false
 categories: ["技术笔记"]
+topics: ["open-source-ai-tools"]
 tags: ["Agent Skills"]
 ---
 

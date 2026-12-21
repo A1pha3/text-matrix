@@ -8,6 +8,7 @@ source_key: "gh:apps/claude"
 description: "Anthropic 官方的 Claude GitHub App（github.com/apps/claude）配合开源的 claude-code-action，让团队在 PR 和 Issue 里 @claude 直接改代码、修 CI。本文按官方仓库文档与 GitHub API 读数梳理其两层架构、权限模型、安全边界与接入步骤。"
 draft: false
 categories: ["技术笔记"]
+topics: ["coding-agent"]
 tags: ["Anthropic", "Claude", "GitHub", "Pull Request", "代码审查"]
 ---
 

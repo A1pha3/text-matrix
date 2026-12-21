@@ -5,7 +5,7 @@ slug: web3-morning-news-2026-12-07
 description: "2026年12月7日 Web3 早报：以太坊基金会 12 月 6 日警告 BN254 对现有计算机已不安全，要求 Tornado Cash 用户在数周内撤离，该协议四个 ETH 池共持约 30.6 万枚 ETH；Vitalik 称 BLS12-381 已不再从容安全并加速转向基于哈希的共识；Ledger CTO 质疑 78 位安全估计；Base 称钱包与资产不受影响、2027 上半年完成后量子证明迁移；比特币自 41,300 美元低点反弹至约 46,000 美元。"
 draft: false
 categories: ["行业快讯"]
-tags: ["以太坊", "BN254", "后量子密码学", "Tornado Cash", "比特币反弹"]
+tags: ["以太坊", "后量子密码学"]
 hiddenFromHomePage: true
 ---
 

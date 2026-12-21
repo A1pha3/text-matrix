@@ -5,7 +5,7 @@ slug: financial-morning-news-2026-10-09
 description: "2026年10月9日经济财经早报，汇总过去 24 小时美股芯片回调、OpenAI 营收预期差、墨西哥湾飓风推油价、特朗普否认中选前打伊朗、美国首申再降及海外宏观动态。"
 draft: false
 categories: ["行业快讯"]
-tags: ["财经", "早报", "美股", "美债", "原油", "OpenAI"]
+tags: ["财经", "早报", "美股", "美债", "原油"]
 hiddenFromHomePage: true
 ---
 

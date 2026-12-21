@@ -6,6 +6,7 @@ slug: "ai-advertising-production-6-hours-vs-300k"
 description: "一个人用可灵 AI Cinema Studio 2.5，花 6 小时和 5420 积分做了一支奢侈品广告片。广告公司对同等质量的报价是 30 万美元。这个对照把成本结构拆开来看：哪些环节被压缩了，哪些还在原地。"
 draft: false
 categories: ["视频精读"]
+topics: ["open-source-ai-tools"]
 tags: ["AI视频生成", "AI工作流"]
 ---
 

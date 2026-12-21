@@ -5,6 +5,7 @@ slug: "we-promise-sure-maybe-finance-community-fork"
 description: "Sure 是已停运的 Maybe Finance 的社区 fork，一个 Rails 个人财务应用，同时向浏览器、桌面、移动端、API 与 LLM agent 提供入口。本文梳理它的商业失败史、社区接管的边界、AGPLv3 与商标约束，以及 MCP 接入时「agent 能读你全家账本」的权限设计。"
 draft: false
 categories: ["技术笔记"]
+topics: ["open-source-ai-tools"]
 tags: ["Rails", "个人财务", "开源", "AGPL", "MCP"]
 github_repo: "we-promise/sure"
 source_key: "gh:we-promise/sure"

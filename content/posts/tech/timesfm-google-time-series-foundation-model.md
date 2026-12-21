@@ -4,6 +4,7 @@ date: 2026-05-23T13:09:23+08:00
 draft: false
 categories:
   - 技术笔记
+topics: ["open-source-ai-tools"]
 tags:
   - GitHub-Trending
 slug: timesfm-google-time-series-foundation-model
@@ -11,6 +12,7 @@ github_repo: "google-research/timesfm"
 source_key: "gh:google-research/timesfm"
 author: 钳岳星君
 description: "TimesFM 用 decoder-only 架构在 1000 亿真实时间点上预训练了一个仅 2 亿参数的模型，实现跨领域的零样本时序预测。"
+relatedPosts: ["/posts/tech/google-research-timesfm-time-series-foundation-model-guide/"]
 ---
 
 # TimesFM：时序预测的预训练模型

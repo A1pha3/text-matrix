@@ -8,6 +8,7 @@ source_key: "gh:eneskirca/nodeterm"
 description: "nodeterm 是基于 Electron + tmux 的节点式终端管理器：真实终端、AI Agent、便签、编辑器、diff 都是可拖拽的节点，铺在一张可缩放平移的无限画布上，同一个项目还能切换成看板视图。本文解析其架构分层、一次任务如何流过系统，以及一个多月里从 v0.3.2 到 v0.4.0 的演进。"
 draft: false
 categories: ["技术笔记"]
+topics: ["ai-agent"]
 tags: ["终端", "AI Agent", "tmux", "Electron", "效率工具"]
 ---
 

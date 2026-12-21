@@ -2,8 +2,9 @@
 title: "pi-book 深度解读：当一本中文架构书把 commit 钉死、把行号写在每句话里——它对 pi-agent-core 做了什么"
 date: 2026-08-12T18:35:00+08:00
 draft: false
-tags: ["AI Agent", "开源项目深拆", "TypeScript", "Architecture", "技术写作"]
+tags: ["AI Agent", "开源", "TypeScript", "architecture", "技术写作"]
 categories: ["技术笔记"]
+topics: ["ai-agent"]
 description: "antinomie-lab/pi-book 是给 @earendil-works/pi-agent-core 写的中文架构书，锁定 commit cd20a8d2e、整体→局部→横切、每条论断附 文件:行号 与代码引文、插叙/岔路/为什么不去 三种反复出现的结构。这篇文章不走复述路线——讲的是这本书本身的写法如何决定它能写出什么，以及它对 runAgentLoop、四条拒绝、两个组合、waitForIdle 结算、prepareNextTurn 链、推 vs 拉事件、终止旗、长度截断的拆解到底走得多深。"
 slug: "pi-book-pi-agent-core-architecture"
 band: "review"

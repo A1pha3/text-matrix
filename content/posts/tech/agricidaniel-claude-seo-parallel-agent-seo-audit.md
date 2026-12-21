@@ -5,7 +5,8 @@ slug: "agricidaniel-claude-seo-parallel-agent-seo-audit"
 description: "Claude SEO 是 Claude Code 的 SEO 审计插件，由 29 个子技能与 20 个专职 agent 组成，一次审计最多 17 个 agent 并行跑站点。本文拆解其扇出式审计架构、按业务类型自适应检查项、扩展机制与漂移监控，并指出免费方案在覆盖面与数据口径上的边界。"
 draft: false
 categories: ["技术笔记"]
-tags: ["SEO", "AI Agent", "Claude Code", "审计工具", "GEO"]
+topics: ["coding-agent"]
+tags: ["SEO", "AI Agent", "Claude Code", "GEO"]
 github_repo: "AgriciDaniel/claude-seo"
 source_key: "gh:AgriciDaniel/claude-seo"
 ---

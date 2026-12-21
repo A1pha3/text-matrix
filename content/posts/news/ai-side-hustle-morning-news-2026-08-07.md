@@ -5,7 +5,7 @@ slug: ai-side-hustle-morning-news-2026-08-07
 description: "2026年8月7日 AI 副业早报，精选过去 24 小时内 MCP 新规、独立 AI 应用生成器、Claude 协作硬件项目与真实变现案例。"
 draft: false
 categories: ["行业快讯"]
-tags: ["AI副业", "独立开发", "MCP", "Show HN", "AI工具"]
+tags: ["AI副业", "独立开发", "MCP", "Show HN", "AI 工具"]
 hiddenFromHomePage: true
 ---
 

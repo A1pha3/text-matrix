@@ -7,6 +7,7 @@ source_key: "gh:kyegomez/OpenMythos"
 description: "OpenMythos 是开源社区对 Claude Mythos 架构的理论重建。本文深入剖析 Recurrent-Depth Transformer 的三阶段结构、MLA/GQA 注意力切换、稀疏 MoE 及动力学稳定性约束。"
 draft: false
 categories: ["技术笔记"]
+topics: ["open-source-ai-tools"]
 tags: ["Claude", "Anthropic", "PyTorch", "MoE"]
 ---
 

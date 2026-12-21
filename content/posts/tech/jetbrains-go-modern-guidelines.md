@@ -7,7 +7,8 @@ source_key: "gh:JetBrains/go-modern-guidelines"
 description: "JetBrains 发布的 go-modern-guidelines 是一份面向代码智能体的 Go 编码规范，针对训练数据滞后与频率偏置两大病根，让 agent 按项目 go.mod 版本使用现代 Go 语法。本文拆解其动机、机制与在 Junie、Claude Code、Codex、Cursor 中的接入方式。"
 draft: false
 categories: ["技术笔记"]
-tags: ["Go", "AI Agent", "JetBrains", "编码规范", "LLM"]
+topics: ["coding-agent"]
+tags: ["Go", "AI Agent", "LLM"]
 ---
 
 ## 核心判断

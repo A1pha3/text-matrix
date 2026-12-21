@@ -4,6 +4,7 @@ date: 2026-06-26T15:32:00+08:00
 draft: false
 categories:
   - 技术笔记
+topics: ["open-source-ai-tools"]
 tags: ["AI 安全", "Meta"]
 slug: meta-poaches-virtue-ai-agent-security-talent-war
 author: 钳岳星君

@@ -8,7 +8,9 @@ source_key: "gh:HKUDS/CLI-Anything"
 description: "HKUDS/CLI-Anything 不教 AI 看截图，而是给软件配一套结构化 CLI：79 个已建成的 CLI 覆盖 31 个类目，厚薄从 4 个命令到 292 个不等。本篇梳理生态版图与采用判断。"
 draft: false
 categories: ["技术笔记"]
-tags: ["AI Agent", "CLI", "开源工具", "工作流自动化"]
+topics: ["ai-agent"]
+tags: ["AI Agent", "CLI", "开源", "工作流自动化"]
+relatedPosts: ["/posts/tech/cli-anything-command-line-interface-ai-guide/"]
 ---
 
 ## 先给判断

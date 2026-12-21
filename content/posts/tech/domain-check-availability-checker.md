@@ -8,7 +8,9 @@ source_key: "gh:saidutt46/domain-check"
 description: "domain-check 的上手手册：安装后一条命令查 1,200+ TLD，RDAP 优先、WHOIS 兜底，五种输出格式适配终端与脚本。覆盖 v1.1.0 新增的 RFC 10023 待售域名检测、批量与生成模式、CI 参数、MCP 接入与 UNKNOWN 状态处理。"
 draft: false
 categories: ["技术笔记"]
+topics: ["ai-agent"]
 tags: ["域名", "Rust", "MCP"]
+relatedPosts: ["/posts/tech/domain-check-universal-domain-checker-guide/"]
 ---
 
 # domain-check 上手：从一条命令到 CI 与 AI Agent
@@ -17,7 +19,7 @@ tags: ["域名", "Rust", "MCP"]
 
 它的边界同样清楚：只判断"这个名字在这些 TLD 下有没有被注册"，不做子域名发现，不查历史记录，也不会替你下单。想要 `example.com` 下的子域名，用 `subfinder`；查注册变更历史，用 DomainTools 这类商业服务。
 
-本文按"装起来 → 查起来 → 接进脚本和 Agent"的顺序写，所有命令以 v1.1.0（2026-10-08 发布）实测口径为准。想看双协议机制、版本演进和采用判断的深度拆解，见本站另一篇[深度解读](/posts/domain-check-universal-domain-checker-guide/)。
+本文按"装起来 → 查起来 → 接进脚本和 Agent"的顺序写，所有命令以 v1.1.0（2026-10-08 发布）实测口径为准。想看双协议机制、版本演进和采用判断的深度拆解，见本站另一篇[深度解读](/posts/tech/domain-check-universal-domain-checker-guide/)。
 
 ## 安装与验证
 
@@ -267,4 +269,4 @@ WHOIS 兜底路径的解析质量因注册局而异。引擎内置了 18 种"域
 - 常见问题：[docs/FAQ.md](https://github.com/saidutt46/domain-check/blob/main/docs/FAQ.md)
 - MCP 服务器配置：[domain-check-mcp/README.md](https://github.com/saidutt46/domain-check/blob/main/domain-check-mcp/README.md)
 - Rust 库文档：[docs.rs/domain-check-lib](https://docs.rs/domain-check-lib)
-- 本站深度解读：[Domain Check：RDAP 优先的域名可用性检查引擎](/posts/domain-check-universal-domain-checker-guide/)——双协议机制、11 个预设完整清单、版本演进与采用建议
+- 本站深度解读：[Domain Check：RDAP 优先的域名可用性检查引擎](/posts/tech/domain-check-universal-domain-checker-guide/)——双协议机制、11 个预设完整清单、版本演进与采用建议

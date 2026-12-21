@@ -5,7 +5,7 @@ slug: ai-side-hustle-morning-news-2026-08-10
 description: "2026年8月10日 AI 副业早报，精选过去 24 小时内 V2EX 招聘帖、独立开发者 SideProject 实战案例与社区经验。"
 draft: false
 categories: ["行业快讯"]
-tags: ["AI副业", "招聘", "独立开发", "V2EX", "SideProject"]
+tags: ["AI副业", "招聘", "独立开发", "V2EX", "Side Project"]
 hiddenFromHomePage: true
 ---
 

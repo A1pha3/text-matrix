@@ -8,7 +8,9 @@ source_key: "gh:HKUDS/CLI-Anything"
 description: "香港大学数据智能实验室（HKUDS）的 CLI-Anything 用七阶段管道把有源码的软件自动改造成 Agent 可调用的 CLI。本文拆解 HARNESS.md 方法论、测试体系与 CLI-Hub 分发生态，并给出采用建议。"
 draft: false
 categories: ["技术笔记"]
+topics: ["ai-agent"]
 tags: ["CLI", "AI Agent", "开源"]
+relatedPosts: ["/posts/tech/cli-anything-command-line-interface-ai-guide/"]
 ---
 
 # CLI-Anything：真正的资产不是那堆 CLI，而是把软件改造成 Agent 接口的七阶段方法论

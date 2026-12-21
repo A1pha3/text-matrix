@@ -8,6 +8,7 @@ source_key: "gh:labuladong/fucking-algorithm"
 description: "labuladong 的算法笔记把 500 道力扣题装进十几个代码框架，仓库本体只有 70 篇文章，完整教程、可视化面板和三平台插件都在官网。本文拆解它的框架方法论、三层结构与会员边界。"
 draft: false
 categories: ["技术笔记"]
+topics: ["open-source-ai-tools"]
 tags: ["算法"]
 ---
 

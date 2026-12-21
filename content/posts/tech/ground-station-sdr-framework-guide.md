@@ -7,7 +7,8 @@ source_key: "gh:sgoudelis/ground-station"
 description: "Ground Station 是开源的浏览器端卫星地面站套件：SGP4 轨道跟踪、天线与电台控制、多普勒校正、SDR 接收解码、SigMF 录制回放，外加 AOS/LOS 自动观测调度。本文拆解它的三层架构、IQ 广播机制与一次自动过境的完整流转。"
 draft: false
 categories: ["技术笔记"]
-tags: ["SDR", "业余无线电", "卫星跟踪", "开源"]
+topics: ["open-source-ai-tools"]
+tags: ["SDR", "开源"]
 ---
 
 # Ground Station：把整座卫星地面站装进浏览器

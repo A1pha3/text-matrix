@@ -7,7 +7,9 @@ source_key: "gh:louis-e/arnis"
 description: "Arnis 用 OpenStreetMap 矢量数据、卫星高程和 ESA WorldCover 地表分类生成 Minecraft 世界，支持 Java、Bedrock 和 Luanti 三个目标，还能用 NASA 高程生成月球和火星。本文按 v3.2.0 拆解它的数据流水线、参数体系和部署方式。"
 draft: false
 categories: ["技术笔记"]
+topics: ["open-source-ai-tools"]
 tags: ["Rust", "OpenStreetMap", "Minecraft", "GIS"]
+relatedPosts: ["/posts/tech/arnis-real-world-to-minecraft-2026/"]
 ---
 
 # Arnis：用 OpenStreetMap 把真实城市搬进 Minecraft

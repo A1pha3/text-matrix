@@ -7,7 +7,8 @@ source_key: "gh:n8n-io/nod"
 description: "Nod 是 n8n 团队开源的个人助理，它的核心不是代理能力本身，而是把授权判断固化成服务器端的一次检查：只有用户的话能授权动作，模型看不到密钥，确认与动作严格绑定。本文拆解这套信任模型的结构、代价与适用边界。"
 draft: false
 categories: ["技术笔记"]
-tags: ["AI Agent", "权限边界", "Agent 架构", "本地优先", "开源"]
+topics: ["ai-agent"]
+tags: ["AI Agent", "Agent 架构", "本地优先", "开源"]
 ---
 
 ## 先说判断

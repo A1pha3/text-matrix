@@ -8,6 +8,7 @@ github_repo: "androoAGI/starnet"
 source_key: "gh:androoAGI/starnet"
 description: "StarNet 是一个本地优先的开源桌面 Agent harness：你把 AI Agent 编组成一支「船员」，安置在一座像素风太空站里——房间是权限域、走廊是授权交接通道、摆下的物件是真实的能力授予，画面不是装饰，而是实时运行状态的投影。BYOK、本地状态、真实模型调用与真实开销。"
 categories: ["技术笔记"]
+topics: ["ai-agent"]
 tags: ["AI Agent", "桌面应用", "Tauri", "本地优先"]
 ---
 

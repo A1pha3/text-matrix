@@ -4,11 +4,13 @@ date: 2026-08-07T03:24:04+08:00
 lastmod: 2026-10-04
 draft: false
 categories: ["技术笔记"]
+topics: ["coding-agent"]
 tags: ["AI编码", "DeepSeek", "Go", "CLI", "开发工具"]
 description: "Reasonix 把 DeepSeek prefix cache 当设计底色：配置驱动、双模型协作、插件协议与缓存感知修剪都服务长会话成本。2026 年 9 月底项目分线——1.x 进入维护，2.x Reasonix Studio 换架构 pre-release。本文按 2026-10-04 读数复核两条线该怎么选。"
 github_repo: "esengine/DeepSeek-Reasonix"
 source_key: "gh:esengine/DeepSeek-Reasonix"
 slug: "deepseek-reasonix-coding-agent"
+relatedPosts: ["/posts/tech/deepseek-reasonix-cache-first-agent-architecture/"]
 ---
 
 ## 一句话判断

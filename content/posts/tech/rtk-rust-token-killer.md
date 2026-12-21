@@ -7,7 +7,9 @@ source_key: "gh:rtk-ai/rtk"
 description: "RTK 是一个 Rust 写的高性能 CLI 代理，通过过滤和压缩命令输出让 LLM 节省 60-90% Token。一行命令安装，零依赖，单二进制，支持 Claude Code、Cursor、Copilot 等 12 种 AI 编码工具。"
 draft: false
 categories: ["技术笔记"]
+topics: ["coding-agent"]
 tags: ["Rust", "CLI", "Token", "Claude Code", "LLM"]
+relatedPosts: ["/posts/tech/rtk-rust-cli-proxy-token-optimization/"]
 ---
 
 # RTK：Rust 写的高性能 CLI 代理，Claude Code 场景节省 80% Token

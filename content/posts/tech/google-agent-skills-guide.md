@@ -8,6 +8,7 @@ source_key: "gh:google/skills"
 description: "解读 Google 官方 Agent Skills 仓库：SKILL.md 格式、description 路由、渐进式加载、配方技能与 plugin 分发，以及它和 RAG、MCP 的本质区别。"
 draft: false
 categories: ["技术笔记"]
+topics: ["ai-agent"]
 tags: ["AI Agent", "Agent Skills", "Google Cloud", "Gemini"]
 ---
 

@@ -10,7 +10,9 @@ aliases:
 description: "ECC 把计划、TDD、新鲜上下文评审、会话记忆和持续学习做成一套装一次就生效的 harness 原生系统：293 个技能、68 个子代理、21 个语言规则包，适配 Claude Code、Codex、Kimi Code 等 13 个安装目标，27 万 stars 的单维护者项目。"
 draft: false
 categories: ["技术笔记"]
+topics: ["coding-agent"]
 tags: ["AI Agent", "Claude Code", "Codex", "工作流自动化"]
+relatedPosts: ["/posts/tech/affaan-m-ecc-agent-harness-os-engineering-guide/"]
 ---
 
 # ECC：给 AI 编码 Agent 的 harness 操作系统，293 个技能、本能学习与 AgentShield 安全扫描

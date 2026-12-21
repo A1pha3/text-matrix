@@ -7,7 +7,8 @@ source_key: "gh:marin-community/marin"
 description: "Marin 是 Stanford CRFM 与 Open Athena 主导的开源基础模型训练框架，以 lazy artifacts + DAG 把数据、训练、评估、扩展整合成一份可复现、可追溯的工程语言，配套 Delphi 开放扩展套件与 8B/32B 真实训练复盘。本文拆解其核心机制、任务流与适用边界。"
 draft: false
 categories: ["技术笔记"]
-tags: ["大模型", "开源", "训练框架", "基础模型", "JAX"]
+topics: ["open-source-ai-tools"]
+tags: ["LLM", "开源", "基础模型", "JAX"]
 ---
 
 # Marin：把「造大模型的全过程知识」开源的训练框架

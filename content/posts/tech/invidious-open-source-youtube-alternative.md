@@ -8,6 +8,7 @@ source_key: "gh:iv-org/invidious"
 description: "Invidious 是用 Crystal 编写的开源 YouTube 替代前端，不使用官方 API，靠自研解析层获取数据。2024 年 YouTube 反爬封锁后，它把视频流拆给 TypeScript 写的 companion 进程，公共实例从数十个缩到 4 个，官方立场转向自托管。本文拆解它的双进程架构、缓存设计与真实部署成本。"
 draft: false
 categories: ["技术笔记"]
+topics: ["open-source-ai-tools"]
 tags: ["开源", "YouTube", "隐私保护", "自托管"]
 ---
 

@@ -2,6 +2,7 @@
 title: "GitHub Actions 生态：从基础工作流到自定义 Action 开发"
 date: 2026-05-15T10:25:00+08:00
 categories: ["技术笔记"]
+topics: ["open-source-ai-tools"]
 tags: ["GitHub", "GitHub Actions", "CI/CD", "DevOps", "自动化"]
 draft: false
 slug: github-actions-ecosystem-deep-dive

@@ -9,7 +9,8 @@ aliases:
 description: "Svelte 5 自 2024 年发布稳定版以来已是主流选择之一。runes 让响应式从隐式魔法变为显式语言能力。本文回顾 runes 的核心机制与完整 rune 族谱、5.56 系列新增的声明标签与 TypeScript 6 支持，以及与 React/Vue/Solid 的对照。"
 draft: false
 categories: ["技术笔记"]
-tags: ["Svelte", "JavaScript", "响应式"]
+topics: ["open-source-ai-tools"]
+tags: ["Svelte", "JavaScript"]
 ---
 
 # Svelte 5 Runes：稳定版两年后，前端响应式范式走到哪了

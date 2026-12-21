@@ -8,6 +8,7 @@ source_key: "gh:trycua/cua"
 description: "CUA（trycua/cua）是 26.6k Star 的开源计算机使用基础设施：Rust 驱动器后台操控 macOS/Windows/Linux 桌面，云地统一的沙箱 SDK，gym 式基准环境与专用小模型 CUA-S1。本文拆解五大板块、一次任务的完整流转与采用边界。"
 draft: false
 categories: ["技术笔记"]
+topics: ["ai-agent"]
 tags: ["AI Agent", "Computer Use", "沙箱", "开源", "Rust"]
 ---
 

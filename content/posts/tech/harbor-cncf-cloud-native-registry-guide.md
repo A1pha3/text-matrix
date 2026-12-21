@@ -8,7 +8,8 @@ source_key: "gh:goharbor/harbor"
 description: "Harbor 复核：v2.9 起移除 Notary、v2.8 起移除 ChartMuseum，签名走 Cosign/Notation，Chart 以 OCI 产物存储，v2.15 起内置缓存换成 Valkey。本文按 v2.15.2 源码与官方文档拆解组件结构、复制策略、漏洞扫描、内容信任与部署运维。"
 draft: false
 categories: ["技术笔记"]
-tags: ["Kubernetes", "容器镜像", "供应链安全", "CNCF"]
+topics: ["open-source-ai-tools"]
+tags: ["Kubernetes", "供应链安全"]
 ---
 
 # Harbor 复核：Notary 和 ChartMuseum 已成历史，签名、图表、缓存三条链路全换了方案

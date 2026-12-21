@@ -5,7 +5,7 @@ slug: web3-morning-news-2026-12-06
 description: "2026年12月6日 Web3 早报：比特币现价 42,848 美元、7 日累计跌 27.5%，交易所单日流入近 13.3 万枚创 FTX 崩盘以来最高、投资者同期录得约 40 亿美元亏损；Glassnode 称已实现亏损创 50 亿美元纪录、两日累计约 90 亿美元；Espresso 的抗量子比特币方案被开发者本人指出对量子攻击者无效；Gemini 因 Cloudflare CEO 的后量子警告评估转向 AWS；FinCEN 推迟对 MEXC 的转账禁令 30 天。"
 draft: false
 categories: ["行业快讯"]
-tags: ["Web3", "比特币", "抗量子", "交易所流入", "Cloudflare"]
+tags: ["Web3", "比特币", "抗量子", "Cloudflare"]
 hiddenFromHomePage: true
 ---
 

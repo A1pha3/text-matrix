@@ -7,6 +7,7 @@ source_key: "gh:google-ai-edge/gallery"
 description: "全面介绍 Google AI Edge Gallery 的功能与使用方法，涵盖 Agent Skills 扩展系统、JavaScript/Native 技能开发、移动端大模型运行等技术细节。"
 draft: false
 categories: ["技术笔记"]
+topics: ["open-source-ai-tools"]
 tags: ["Google", "Agent Skills", "LLM"]
 ---
 

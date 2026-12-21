@@ -10,7 +10,8 @@ aliases:
 description: "cmux 是 Manaflow 开源的原生 macOS 终端，基于 libghostty 渲染，为并行运行 AI 编程代理而设计：结构化通知、可编程内置浏览器、SSH 工作区、会话恢复与 Skills 扩展。"
 draft: false
 categories: ["技术笔记"]
-tags: ["终端", "AI编程", "macOS", "开源项目"]
+topics: ["open-source-ai-tools"]
+tags: ["终端", "AI 编程", "macOS", "开源"]
 ---
 
 # cmux：为 AI 编程代理打造的原生 macOS 终端

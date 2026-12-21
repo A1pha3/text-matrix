@@ -8,7 +8,8 @@ source_key: "gh:ayghri/i-have-adhd"
 description: "ayghri/i-have-adhd 是一个 Agent Skills 标准下的输出风格技能，显式调用后让 Claude Code/Codex 等编码代理先给动作、再给步骤、不再讲礼貌套话；本质是把\"代理如何回答\"这件事从模型层移到技能描述层。"
 draft: false
 categories: ["技术笔记"]
-tags: ["Agent Skills", "Claude Code", "Codex", "输出风格", "Prompt 工程"]
+topics: ["coding-agent"]
+tags: ["Agent Skills", "Claude Code", "Codex", "Prompt Engineering"]
 ---
 
 ## 一句话判断

@@ -10,7 +10,9 @@ aliases:
 description: "基于 2026-03-31 源码快照的 Claude Code 架构拆解:工具系统、命令系统、服务层、Bridge、权限模型与扩展机制,并对照 2026 年 9 月的官方文档标注哪些设计延续至今。"
 draft: false
 categories: ["技术笔记"]
-tags: ["Claude Code", "Anthropic", "TypeScript", "MCP", "智能体架构"]
+topics: ["coding-agent"]
+tags: ["Claude Code", "Anthropic", "TypeScript", "MCP"]
+relatedPosts: ["/posts/tech/anthropics-claude-code_official_cli_guide/"]
 ---
 
 # Claude Code 源码架构拆解:Tool、Command、MCP 与权限系统

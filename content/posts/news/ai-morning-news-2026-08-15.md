@@ -5,7 +5,7 @@ slug: ai-morning-news-2026-08-15
 description: "2026年8月15日 AI 新闻早报，精选过去 24 小时内值得关注的模型、产品、融资与行业动态。"
 draft: false
 categories: ["行业快讯"]
-tags: ["AI", "开源模型", "大模型", "行业动态"]
+tags: ["开源模型", "LLM", "行业动态"]
 hiddenFromHomePage: true
 ---
 

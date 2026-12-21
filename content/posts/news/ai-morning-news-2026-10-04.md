@@ -5,7 +5,7 @@ slug: ai-morning-news-2026-10-04
 description: "2026年10月4日 AI 新闻早报，精选过去 24 小时内值得关注的模型、产品、融资与行业动态。"
 draft: false
 categories: ["行业快讯"]
-tags: ["AI", "DeepSeek", "开源模型", "AI安全"]
+tags: ["DeepSeek", "开源模型", "AI 安全"]
 hiddenFromHomePage: true
 ---
 

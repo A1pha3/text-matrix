@@ -8,6 +8,7 @@ source_key: "gh:avelino/awesome-go"
 description: "awesome-go 是 GitHub 星标数最高的 Go 语言资源列表（186,145 stars），收录 70 多个分类、3000 多个项目。它的价值不在收录量，而在每一条目都要过的人工与 CI 双重筛选门槛。"
 draft: false
 categories: ["技术笔记"]
+topics: ["open-source-ai-tools"]
 tags: ["Go", "开源"]
 ---
 

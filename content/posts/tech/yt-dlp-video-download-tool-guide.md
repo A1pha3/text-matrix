@@ -7,7 +7,8 @@ source_key: "gh:yt-dlp/yt-dlp"
 description: "yt-dlp 是一款开源命令行音视频下载工具，内置 1700+ 个站点提取器，从 youtube-dl fork 而来且维护活跃。本文从安装、常用用法、格式选择、元数据处理、Python API、插件开发讲到架构解析，并给出适用边界与排查路径。"
 draft: false
 categories: ["技术笔记"]
-tags: ["FFmpeg", "Python", "开源工具"]
+topics: ["open-source-ai-tools"]
+tags: ["FFmpeg", "Python", "开源"]
 ---
 
 # yt-dlp：命令行音视频下载工具使用与架构指南

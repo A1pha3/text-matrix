@@ -10,6 +10,7 @@ aliases:
 description: "build-your-own-x：一份按 30 个技术方向整理的外部教程清单，55 万 star，GitHub 上 star 最多的仓库。它不提供教程，只做筛选和归类——让你跟着好教程从零写出 Git、Docker、BitTorrent。"
 draft: false
 categories: ["技术笔记"]
+topics: ["open-source-ai-tools"]
 tags: ["教育", "编程语言", "系统设计", "学习路径"]
 ---
 

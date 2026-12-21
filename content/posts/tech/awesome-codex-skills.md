@@ -12,6 +12,7 @@ aliases:
 description: "Codex Skills 是模块化指令包，让 Codex CLI 能执行发邮件、操作 GitHub、发 Slack 等真实任务。本文拆解 Composio 官方技能库的触发机制、五大分类、任务流与自建方法。"
 draft: false
 categories: ["技术笔记"]
+topics: ["coding-agent"]
 tags: ["Codex", "OpenAI", "自动化", "工作流"]
 ---
 

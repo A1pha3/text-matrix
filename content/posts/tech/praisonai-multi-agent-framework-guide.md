@@ -7,6 +7,7 @@ source_key: "gh:MervinPraison/PraisonAI"
 description: "PraisonAI 是 AutoGen 的继任者，支持 100+ LLM 和 MCP 原生，提供多智能体框架功能。"
 draft: false
 categories: ["技术笔记"]
+topics: ["ai-agent"]
 tags: ["AI Agent", "LLM", "MCP", "Python"]
 ---
 

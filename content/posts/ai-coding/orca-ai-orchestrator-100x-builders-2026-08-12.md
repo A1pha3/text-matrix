@@ -2,8 +2,9 @@
 title: "Orca 深度解读：那个把 30+ AI Coding Agent 装进同一个 IDE、还做了手机伴侣的 100x 编排器，它的产品逻辑跟 Claude Code 不在一个战场"
 date: 2026-08-12T23:58:00+08:00
 draft: false
-tags: ["AI Agent", "开源项目深拆", "Electron", "Orchestrator", "Mobile", "Worktree", "Coding Agent"]
+tags: ["AI Agent", "开源", "Electron", "Mobile", "Worktree"]
 categories: ["技术笔记"]
+topics: ["coding-agent"]
 description: "stablyai/orca（onOrca.dev）不是又一个 AI Coding Agent——它是「让 30+ AI Coding Agent 同时跑在桌面 + Mobile + CLI 的多端编排器」。本文拆它的产品定位：为什么是 IDE 而不是 Terminal、为什么是 Worktree 而不是 Branch、为什么 Electron 而不是 Tauri、为什么 30+ Agents 不是营销噱头而是技术债对冲、为什么 Mobile companion 把 agent 等待时间从成本变成资产，以及它在 100x builder 赛道上跟 Claude Code / oh-my-pi / pi-mono 三种路线的关系。"
 slug: "orca-ai-orchestrator-100x-builders"
 band: "review"

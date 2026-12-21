@@ -8,7 +8,8 @@ source_key: "gh:HKUDS/ViMax"
 description: "ViMax 是香港大学 HKUDS 实验室的开源多智能体视频生成框架。本文是实操指南：三类 API Key 怎么配、TUI、脚本与 Web UI 三种入口怎么选、四条工作流各自适合什么、一次任务的钱花在哪，以及 macOS 用户和账单超支的应对。"
 draft: false
 categories: ["技术笔记"]
-tags: ["AI视频生成", "AI Agent", "多智能体", "开源项目"]
+topics: ["ai-agent"]
+tags: ["AI视频生成", "AI Agent", "Multi-Agent", "开源"]
 ---
 
 ## 先给判断

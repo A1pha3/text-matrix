@@ -2,8 +2,9 @@
 title: "Moshi 深度解读：第一个开源的 full-duplex 实时语音对话 foundation model，它怎么做到 200ms 延迟同时建模用户 + Moshi + 内心独白三条流"
 date: 2026-08-13T00:25:00+08:00
 draft: false
-tags: ["AI Agent", "Speech", "Foundation Model", "Audio Codec", "Real-time", "Full-duplex", "开源项目深拆", "MLX", "Rust", "PyTorch"]
+tags: ["AI Agent", "Foundation Model", "Realtime", "开源", "MLX"]
 categories: ["技术笔记"]
+topics: ["ai-agent"]
 description: "kyutai-labs/moshi 是 2024-2025 年开源的 first full-duplex real-time speech-text foundation model，同时建模用户音频流 + Moshi 自己音频流 + 自己 inner monologue 文本流，理论延迟 160ms，实测 200ms on L4 GPU。三层架构：Mimi 神经音频编解码（12.5Hz / 1.1kbps）+ Depth Transformer（建模 codebook 内时间步）+ Temporal Transformer（7B 参数，建模跨时间步）。三个 inference stack：PyTorch（研究）+ MLX（iPhone/Mac 本地）+ Rust/Candle（生产）。本文拆 Moshi 怎么做到'边听边说边思考'、为什么 inner monologue 是关键设计、以及它跟 Hibiki / Delayed Streams Modeling 的家族关系。"
 slug: "moshi-full-duplex-speech-foundation-model"
 band: "review"

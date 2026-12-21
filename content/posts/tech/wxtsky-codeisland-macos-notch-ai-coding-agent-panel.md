@@ -7,7 +7,8 @@ draft: false
 github_repo: "wxtsky/CodeIsland"
 source_key: "gh:wxtsky/CodeIsland"
 categories: ["技术笔记"]
-tags: ["AI Agent", "macOS", "Swift", "灵动岛", "IPC", "开源项目深拆", "CLI 工具"]
+topics: ["coding-agent"]
+tags: ["AI Agent", "macOS", "Swift", "开源", "CLI工具"]
 toc: true
 ---
 

@@ -3,8 +3,9 @@ title: "CCS = Claude Codex Switch：一个 9 个月大的 Bun 工具把 Claude C
 slug: ccs-claude-codex-switch-multi-provider-runtime
 date: 2026-08-17T16:25:00+08:00
 draft: false
-tags: ["CCS", "Claude Code", "Codex", "CLIProxyAPI", "Bun", "TypeScript", "Express", "React", "Vite", "Tailwind 4", "semantic-release", "OAuth", "GLM", "Kimi", "Ollama", "OpenRouter", "Grok", "Kiro", "Codex CLI", "Factory Droid", "macOS Bar", "Swift", "Docker", "profile switching", "Anthropic", "ClaudeKit"]
+tags: ["CCS", "Claude Code", "Codex", "CLIProxyAPI", "Bun"]
 categories: ["技术笔记"]
+topics: ["coding-agent"]
 description: "深度解读 github.com/kaitranntt/ccs。一个 9 个月冲到 2,813 stars 的 Bun + TypeScript CLI：把 Claude Code 的账号、runtime、模型层全拆，profile 切换毫秒级。v8.9.0 重塑为 Claude Codex Switch，支持 Claude Code / Codex CLI / Factory Droid 三大 runtime + 13 个 OAuth provider + 300+ 模型。Docker + React dashboard + macOS 菜单栏伴侣三平台 + Bun/Node 双运行时。本文基于 Sonner 调研 + package.json + CLAUDE.md + 8 个核心 commit hash + 完整依赖矩阵整合。"
 github_repo: kaitranntt/ccs
 source_key: gh:kaitranntt/ccs

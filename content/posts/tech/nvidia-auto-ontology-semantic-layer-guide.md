@@ -5,7 +5,8 @@ slug: "nvidia-auto-ontology-semantic-layer-guide"
 description: "NVIDIA Auto Ontology 用编译—认证—回答三阶段，把业务术语、度量口径与表间关系沉淀进 Postgres 与 pgvector，向 Agent 提供只读 MCP 接口。本文拆解语义层结构、LangGraph 回答链路、覆盖度拒答机制与对照式 benchmark，并指出数据外传与明文凭据的治理代价。"
 draft: false
 categories: ["技术笔记"]
-tags: ["NVIDIA", "语义层", "Text-to-SQL", "MCP", "企业数据"]
+topics: ["ai-agent"]
+tags: ["NVIDIA", "语义层", "MCP"]
 github_repo: "NVIDIA/auto-ontology"
 source_key: "gh:NVIDIA/auto-ontology"
 ---

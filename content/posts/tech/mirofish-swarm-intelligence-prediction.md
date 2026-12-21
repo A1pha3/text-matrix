@@ -9,7 +9,8 @@ aliases:
 description: "解读盛大集团 MiroFish：55.7k Stars 的群体智能预测引擎，通过构建高保真数字平行世界，让 AI 智能体自主演化推演，实现按需预测。"
 draft: false
 categories: ["技术笔记"]
-tags: ["多智能体"]
+topics: ["ai-agent"]
+tags: ["Multi-Agent"]
 ---
 
 # MiroFish：55.7k Stars 的群体智能预测引擎，让未来在数字沙盘中预演

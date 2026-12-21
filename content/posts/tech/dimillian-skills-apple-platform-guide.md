@@ -8,7 +8,8 @@ source_key: "gh:Dimillian/Skills"
 description: "Dimillian/Skills 是 Ice Cubes 作者 Thomas Ricouard 的个人 Codex 技能库：16 个 Apple 平台技能、49 份参考文档、两个只读多智能体 swarm。仓库最后提交停在 2026-03-29，本文基于该最终状态逐一核实，并指出官网索引滞后、作者本机绝对路径泄漏等安装前须知。"
 draft: false
 categories: ["技术笔记"]
-tags: ["Skills", "Apple", "iOS", "macOS", "Codex", "代码审查"]
+topics: ["coding-agent"]
+tags: ["Agent Skills", "Apple", "iOS", "macOS", "Codex"]
 ---
 
 # Dimillian 的 16 个 Codex 技能停在 3 月：成色、坑与能搬走的东西

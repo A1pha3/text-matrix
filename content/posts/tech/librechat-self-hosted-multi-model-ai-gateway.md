@@ -4,11 +4,13 @@ date: 2026-09-25T03:20:00+08:00
 lastmod: 2026-10-02T00:00:00+08:00
 draft: false
 description: "45k star 的开源自托管 AI 聊天平台 LibreChat 部署拆解：两个 Compose 文件、六个容器的分工，上手三步与三个必改项，以及什么场景该用、什么场景不该。"
-tags: ["AI", "开源", "自托管", "LLM", "MCP"]
+tags: ["开源", "自托管", "LLM", "MCP"]
 categories: ["技术笔记"]
+topics: ["open-source-ai-tools"]
 github_repo: "LibreChat-AI/LibreChat"
 source_key: "gh:LibreChat-AI/LibreChat"
 slug : librechat-self-hosted-multi-model-ai-gateway
+relatedPosts: ["/posts/tech/librechat-self-hosted-multi-model-ai-platform/"]
 ---
 
 ## 一句话说清它是什么

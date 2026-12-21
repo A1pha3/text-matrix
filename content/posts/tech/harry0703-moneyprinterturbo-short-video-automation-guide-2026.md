@@ -8,7 +8,8 @@ source_key: "gh:harry0703/MoneyPrinterTurbo"
 description: "harry0703/MoneyPrinterTurbo 把 LLM 文案、TTS 配音、素材获取、字幕生成、MoviePy 视频合成 5 个服务模块装进 WebUI / API / CLI / AI Agent 四种入口。给定主题就能吐出可发布的短视频。本文按 main 分支源码与 v1.3.7 Release 拆开 5 个模块的边界、素材从库存检索到 AI 生成的扩展、以及单条全自动 vs 系列化的适用边界。"
 draft: false
 categories: ["技术笔记"]
-tags: ["FastAPI", "TTS", "Whisper", "短视频", "MoviePy"]
+topics: ["ai-agent"]
+tags: ["FastAPI", "TTS", "Whisper"]
 ---
 
 # MoneyPrinterTurbo：把 5 个服务模块装成一条命令的 AI 短视频工厂

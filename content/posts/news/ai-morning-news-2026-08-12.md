@@ -5,7 +5,7 @@ slug: ai-morning-news-2026-08-12
 description: "2026年8月12日 AI 新闻早报，精选过去 24 小时内谷歌 Gemini 调整、NVIDIA 模型发布、Anthropic 水印与数学突破、GPU 金融化及 AI 安全等关键动态。"
 draft: false
 categories: ["行业快讯"]
-tags: ["AI", "Gemini", "NVIDIA", "Anthropic", "GPU", "AI安全"]
+tags: ["Gemini", "NVIDIA", "Anthropic", "GPU", "AI 安全"]
 hiddenFromHomePage: true
 ---
 

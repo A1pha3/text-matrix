@@ -7,6 +7,7 @@ source_key: "gh:pablostanley/yoinks"
 description: "pablostanley 开源的终端视频下载工具 yoinks（约 7.5K Stars，TypeScript，MIT），基于 yt-dlp 支持 YouTube、X、TikTok 等 1,800+ 站点，用 Ink 做出全屏 React 终端 UI，自动管理 yt-dlp/ffmpeg 依赖。适合怕广告下载站的普通用户。"
 draft: false
 categories: ["技术笔记"]
+topics: ["open-source-ai-tools"]
 tags: ["CLI", "TypeScript", "开源", "终端", "工具"]
 ---
 

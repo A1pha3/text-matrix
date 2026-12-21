@@ -5,7 +5,7 @@ slug: ai-side-hustle-morning-news-2026-09-01
 description: "2026年9月1日 AI 副业早报，精选过去 24 小时内 V2EX 酷工作栏目 AI 招聘与求职机会：售前工程师、AI 应用架构师、增长工程师与区块链创作者平台多岗在招。"
 draft: false
 categories: ["行业快讯"]
-tags: ["AI副业", "招聘", "AI应用", "V2EX"]
+tags: ["AI副业", "招聘", "V2EX"]
 hiddenFromHomePage: true
 ---
 

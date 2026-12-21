@@ -7,7 +7,11 @@ source_key: "gh:multica-ai/andrej-karpathy-skills"
 description: "Andrej Karpathy Skills 源自 Karpathy 2026 年 1 月列举 LLM 编程毛病的一条 X 帖子，由开发者整理成一份可安装进 Claude Code 的 CLAUDE.md，用 Think Before Coding、Simplicity First、Surgical Changes、Goal-Driven Execution 四条规则管住盲目假设、隐藏困惑、过度工程和副作用盲区。"
 draft: false
 categories: ["技术笔记"]
+topics: ["coding-agent"]
 tags: ["Claude Code", "AI 编程", "最佳实践", "Agent Skills", "Karpathy"]
+aliases:
+  - "/posts/tech/andrej-karpathy-skills/"
+  - "/posts/tech/andrej-karpathy-skills"
 ---
 
 # Andrej Karpathy Skills：Claude Code 进化指南

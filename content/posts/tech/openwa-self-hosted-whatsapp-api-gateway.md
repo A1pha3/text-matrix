@@ -7,6 +7,7 @@ title = 'OpenWA 解读：把非官方 WhatsApp 协议包成可自托管 API 网�
 slug = 'openwa-self-hosted-whatsapp-api-gateway'
 description = 'OpenWA 是一个免费开源（MIT）的自托管 WhatsApp API 网关，14.3K Stars。本文拆解它的双引擎架构（whatsapp-web.js / Baileys）、多会话与密钥权限设计、真实的 API 流转链路、官方给出的封号风控参数，以及哪些场景明确不该用它。'
 categories = ['技术笔记']
+topics = ["open-source-ai-tools"]
 tags = ['开源', 'API', '自托管', 'WhatsApp']
 +++
 

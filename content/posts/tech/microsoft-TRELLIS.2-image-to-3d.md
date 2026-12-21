@@ -8,7 +8,8 @@ source_key: "gh:microsoft/TRELLIS.2"
 description: "TRELLIS.2（microsoft/TRELLIS.2）是 Microsoft 的 4B 参数图像到 3D 生成模型：field-free 稀疏体素 O-Voxel 表达任意拓扑，三阶段流匹配 DiT 级联采样，Sparse 3D VAE 把 1024³ 资产压到约 9.6K 潜 tokens，H100 上约 3 秒出 512³、约 60 秒出 1536³ 全 PBR 资产。"
 draft: false
 categories: ["技术笔记"]
-tags: ["3D 生成", "Image-to-3D", "Sparse Voxel", "DiT", "Flow Matching", "PBR"]
+topics: ["open-source-ai-tools"]
+tags: ["3D 生成", "DiT", "Flow Matching"]
 ---
 
 # TRELLIS.2：用 O-Voxel 把图像到 3D 生成推到 4B 参数级别

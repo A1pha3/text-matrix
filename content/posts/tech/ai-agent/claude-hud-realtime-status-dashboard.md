@@ -10,6 +10,7 @@ aliases:
 description: "Claude HUD 是 28k+ Stars 的 Claude Code 插件，实时显示上下文使用量、工具活动、智能体状态、Git 信息，让 AI 编程过程一目了然。"
 draft: false
 categories: ["技术笔记"]
+topics: ["coding-agent"]
 tags: ["Claude Code", "AI 编程", "终端工具"]
 ---
 

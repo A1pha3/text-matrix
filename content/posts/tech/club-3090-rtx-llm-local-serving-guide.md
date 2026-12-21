@@ -8,7 +8,8 @@ source_key: "gh:noonghunna/club-3090"
 description: "基于 noonghunna/club-3090 仓库的 RTX 3090 本地 LLM 部署指南：vLLM 与 llama.cpp 两条引擎路线的实测对比（69/89 TPS 对 21-59 TPS）、Qwen3.6-27B INT4 AutoRound 量化方案、prefill cliffs 显存悬崖的成因与 TP=2 逃逸原理，以及 Genesis、tolist_cudagraph、Marlin pad 三个补丁各自修复的真实问题。"
 draft: false
 categories: ["技术笔记"]
-tags: ["vLLM", "llama.cpp", "LLM", "Qwen", "本地部署", "Docker"]
+topics: ["open-source-ai-tools"]
+tags: ["vLLM", "llama.cpp", "LLM", "Qwen", "本地部署"]
 ---
 
 # RTX 3090 本地运行 LLM 实战：vLLM 与 llama.cpp 双引擎对比

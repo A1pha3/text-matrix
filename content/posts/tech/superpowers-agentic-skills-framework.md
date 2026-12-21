@@ -8,6 +8,7 @@ source_key: "gh:obra/superpowers"
 description: "结合官方 README、v6.4.2 仓库源码与 Jesse Vincent 的发布公告，解析 Superpowers 如何把 skills、worktree、TDD 与 code review 组装成 coding agent 的强制工程流程；v6 用评估数据重写了审查与执行方式，本文按 2026-10 口径梳理它的现状与判断信号。"
 draft: false
 categories: ["技术笔记"]
+topics: ["coding-agent"]
 tags: ["Superpowers", "AI Agent", "Claude Code", "软件工程", "TDD"]
 ---
 

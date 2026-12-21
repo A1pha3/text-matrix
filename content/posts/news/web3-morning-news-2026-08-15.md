@@ -5,7 +5,7 @@ slug: web3-morning-news-2026-08-15
 description: "2026年8月15日 Web3 早报：OCC 有条件批准 World Liberty 信托银行牌照，Cboe 申请首批 3 倍 BTC/ETH ETF，MSCI 咨询或剔除 Strategy，法国税务数据泄露波及 67.8 万人。"
 draft: false
 categories: ["行业快讯"]
-tags: ["Web3", "BTC", "ETF", "MSCI", "World Liberty"]
+tags: ["Web3", "BTC", "ETF"]
 hiddenFromHomePage: true
 ---
 

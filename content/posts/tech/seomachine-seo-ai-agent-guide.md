@@ -4,6 +4,7 @@ slug: "seomachine-seo-ai-agent-guide"
 date: "2026-04-08T16:35:00+08:00"
 lastmod: 2026-10-03
 categories: ["技术笔记"]
+topics: ["coding-agent"]
 tags: ["Claude Code", "SEO", "Python", "内容营销", "开源"]
 description: "7,400+ star 的开源 Claude Code 工作区 SEO Machine 解读：24 个斜杠命令、11 个专项 agent、24 个 Python 分析模块和 GA4/GSC/DataForSEO 三路数据，从选题研究、长文写作、去 AI 味到 WordPress 发布的完整内容流水线，以及采用前要想清楚的边界。"
 draft: false

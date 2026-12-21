@@ -8,7 +8,11 @@ source_key: "gh:lfnovo/open-notebook"
 description: "lfnovo/open-notebook 是 Google NotebookLM 的开源自托管替代品：22 个 Provider 行、1-4 说话人播客、完整 REST API 与 MCP 接入。本文按 2026-09-30 的 v1.14.0 口径核实安装流程、Provider 矩阵与适用边界。"
 draft: false
 categories: ["技术笔记"]
+topics: ["ai-agent"]
 tags: ["NotebookLM", "RAG", "AI 工具"]
+aliases:
+  - "/posts/open-notebook-ai-research-privacy-first/"
+  - "/posts/open-notebook-ai-research-privacy-first"
 ---
 
 # Open Notebook：把数据、模型、集成三件事还给你的自托管 NotebookLM

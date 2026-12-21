@@ -7,6 +7,7 @@ date: 2026-06-29T21:02:57+08:00
 lastmod: 2026-10-01T00:00:00+08:00
 draft: false
 categories: ["技术笔记"]
+topics: ["ai-agent"]
 tags: ["GitHub", "SaaS", "AI Agent", "开源"]
 description: "logto-io/logto 把 OIDC / OAuth 2.1 / SAML 封装成开箱即用的认证基础设施，多租户（Organizations）、企业 SSO、RBAC、MFA 一体，并对 MCP 与 AI Agent 场景做了官方支持。本文拆解它的真实架构、SDK 图景、MCP 接入路径与自托管付费边界，帮你判断何时该选它。"
 ---

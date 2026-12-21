@@ -8,7 +8,8 @@ title: 'Claude 社区插件市场：只读镜像与它背后的审查机器'
 slug: 'claude-plugins-community-marketplace-mechanics'
 description: 'claude-plugins-community 是 Anthropic 社区插件市场的只读镜像，本文拆解它的单向分发管道：外部 PR 自动关闭、插件条目钉死 commit SHA、自动 bump 与防用户名易主的安全机制，以及普通开发者如何消费与提交。'
 categories: ['技术笔记']
-tags: ['Claude', '插件市场', 'Anthropic']
+topics: ["open-source-ai-tools"]
+tags: ["Claude", "Anthropic"]
 ---
 
 ## 核心判断

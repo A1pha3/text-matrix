@@ -8,7 +8,8 @@ aliases:
 description: "Claude 101 官方课程第二课：用目标、背景、结果形式三要素开启第一段对话，再通过追问和迭代，让回答一轮轮变好。"
 draft: false
 categories: ["技术笔记"]
-tags: ["Claude", "提示词工程", "Anthropic"]
+topics: ["open-source-ai-tools"]
+tags: ["Claude", "Prompt Engineering", "Anthropic"]
 ---
 
 # Claude 101 第二课：你的第一段对话——先聊起来，再慢慢变好

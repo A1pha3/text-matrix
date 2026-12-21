@@ -8,8 +8,10 @@ source_key: "gh:karpathy/autoresearch"
 aliases:
   - /posts/tech/ai-agent-harness-design-long-running-applications/
 categories: ["技术笔记"]
+topics: ["coding-agent"]
 tags: ["AI Agent", "Harness", "Claude", "LLM", "代码生成"]
 description: "从 Anthropic 两代长时运行 Harness 到 Karpathy 的 AutoResearch，梳理 AI 编程 Agent 如何通过规划、交接与独立评价，在长任务中稳定逼近高质量输出。"
+relatedPosts: ["/posts/tech/ai-agent/autoresearch-ai-autonomous-research-guide/"]
 ---
 
 # AI 编程 Agent 的 Harness 设计：如何让大模型更稳定地产出高质量代码

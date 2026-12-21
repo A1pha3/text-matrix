@@ -4,7 +4,8 @@ date: 2026-08-01T02:54:21+08:00
 lastmod: 2026-09-29T00:00:00+08:00
 draft: false
 categories: ["技术笔记"]
-tags: ["Box3D", "物理引擎", "游戏开发", "C语言", "Box2D", "确定性"]
+topics: ["open-source-ai-tools"]
+tags: ["Box3D", "游戏开发", "C语言"]
 description: "Box3D 是 Box2D 作者 Erin Catto 用 C17 写的 3D 刚体物理库：延续 Box2D v3 的 Soft Step 求解器与 data-oriented 设计，新增跨平台确定性、录制回放和可选的大世界双精度模式。本文按 2026-09 仓库 main 分支核实。"
 slug: erincatto-box3d-3d-physics-engine-guide
 github_repo: "erincatto/box3d"

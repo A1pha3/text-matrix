@@ -8,7 +8,8 @@ source_key: "gh:cloudflare/quiche"
 description: "quiche 是 Cloudflare 用 Rust 写的 QUIC 传输协议与 HTTP/3 实现，支撑着 Cloudflare 边缘网络的 HTTP/3 流量，也被 Android 系统 DNS 解析器和 curl 采用。本文从「库不做 I/O」的 API 设计、BoringSSL 集成、C FFI 边界与 crate 生态布局四个维度拆解这个工业级协议栈。"
 draft: false
 categories: ["技术笔记"]
-tags: ["Cloudflare", "QUIC", "HTTP/3", "Rust", "网络协议", "BoringSSL", "开源项目"]
+topics: ["open-source-ai-tools"]
+tags: ["Cloudflare", "Rust", "开源"]
 ---
 
 ## 核心判断

@@ -8,6 +8,7 @@ source_key: "gh:bradautomates/claude-video"
 description: "bradautomates/claude-video 是一个装进 Claude Code、Codex、Cursor 等几十个 Agent Skills 宿主的 /watch 技能：有 Gemini API key 时让 Google 视频模型直接看完整视频，没有就走本地抽帧 + 转写。17.9k stars，MIT 协议，本文拆解双引擎架构、四档 detail 模式、帧预算与 RGB 去重。"
 draft: false
 categories: ["技术笔记"]
+topics: ["coding-agent"]
 tags: ["AI Agent", "Claude Code", "Agent Skills"]
 ---
 

@@ -10,7 +10,8 @@ description: "AI Scientist-v2 是 SakanaAI 开源的自动化科研系统，用�
 lastmod: "2026-09-24T10:00:00+08:00"
 draft: false
 categories: ["技术笔记"]
-tags: ["智能体", "自动化", "LLM"]
+topics: ["ai-agent"]
+tags: ["AI Agent", "自动化", "LLM"]
 ---
 
 # AI Scientist-v2：把实验设计从模板改成树搜索

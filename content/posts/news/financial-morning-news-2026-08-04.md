@@ -5,7 +5,7 @@ slug: financial-morning-news-2026-08-04
 description: "2026年8月4日经济财经早报，覆盖美股道指新高与 Palantir 财报、油价跌破 80 美元、美日联合干预日元、对冲基金 AI 股震荡、长债收益率预期上调等过去 24 小时的关键市场变化。"
 draft: false
 categories: ["行业快讯"]
-tags: ["财经", "早报", "美股", "Palantir", "日元", "长债"]
+tags: ["财经", "早报", "美股", "Palantir", "日元"]
 hiddenFromHomePage: true
 ---
 

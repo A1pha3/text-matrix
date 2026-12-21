@@ -3,7 +3,7 @@ title: "Web3早报 | 2026年4月29日"
 date: "2026-04-29T08:00:00+08:00"
 lastmod: 2026-04-29T08:00:00+08:00
 draft: false
-tags: ["Web3早报", "比特币", "以太坊", "加密货币", "区块链", "DeFi"]
+tags: ["Web3早报", "比特币", "以太坊", "加密货币", "区块链"]
 categories: ["行业快讯"]
 hiddenFromHomePage: true
 description: "每日Web3与加密货币市场速递，覆盖BTC、ETH、DeFi、NFT等生态动态。"

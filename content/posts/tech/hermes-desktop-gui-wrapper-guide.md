@@ -10,7 +10,8 @@ aliases:
 description: "Hermes One（原名 Hermes Desktop）是社区维护的 Hermes Agent 桌面外壳，非官方出品：把安装引导、Provider 配置、Profile 切换、19 个工具集启停、20 个消息网关、定时任务、记忆系统、SOUL.md 编辑全部做成图形界面。本文核查锚点为 2026-10-03 的 v0.7.7。"
 draft: false
 categories: ["技术笔记"]
-tags: ["Hermes Agent", "Hermes One", "Electron", "Nous Research", "GUI"]
+topics: ["ai-agent"]
+tags: ["Hermes Agent", "Electron", "Nous Research", "GUI"]
 ---
 
 # Hermes One（原 Hermes Desktop）：给 25 万星 Hermes Agent 套上桌面外壳的社区项目，19 个工具集 + 20 个消息网关

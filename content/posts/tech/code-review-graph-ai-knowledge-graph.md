@@ -4,11 +4,13 @@ date: 2026-08-10T03:45:00+08:00
 lastmod: 2026-10-03
 draft: false
 categories: ["技术笔记"]
-tags: ["code-review-graph", "知识图谱", "架构分析", "mcp", "tree-sitter"]
+topics: ["open-source-ai-tools"]
+tags: ["code-review-graph", "知识图谱", "架构分析", "MCP", "tree-sitter"]
 description: "code-review-graph 用 Tree-sitter 把代码库解析成持久的本地知识图谱：六仓库基准中位约 63 倍的 token 缩减之外，Leiden 社区检测、介数中心性、意外耦合评分和知识缺口分析让它同时是一台架构透视镜。"
 github_repo: "tirth8205/code-review-graph"
 source_key: "gh:tirth8205/code-review-graph"
 slug: "code-review-graph-ai-knowledge-graph"
+relatedPosts: ["/posts/tech/tirth8205-code-review-graph-context-reduction/"]
 ---
 
 [code-review-graph](https://github.com/tirth8205/code-review-graph)（下称 CRG）把"理解一个代码库"从每次 AI 会话里的临时开销，变成一份存在仓库里的持久资产：Tree-sitter 解析出函数、类、导入、调用点和继承关系，连同测试覆盖一起存进一个 SQLite 文件。这份资产有两种用法。第一种你已经猜到——审查时算出变更的爆炸半径，只让 agent 读受影响的文件，六仓库基准中位约 63 倍的 token 缩减就来自这条路（工作流细节见[姊妹篇](/posts/tech/tirth8205-code-review-graph-context-reduction/)，本文不重复）。第二种用得少得多，也更可惜：把图本身当作架构分析工具，回答"这个系统的社区结构长什么样、哪里是瓶颈、哪些依赖出乎意料、哪里没有测试"。

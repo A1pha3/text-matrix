@@ -8,6 +8,7 @@ source_key: "gh:atuinsh/atuin"
 description: "Atuin 用 SQLite 替换纯文本 Shell 历史，记录退出码、目录、主机等上下文，支持端到端加密同步，并能记录 AI Agent 执行的命令。"
 draft: false
 categories: ["技术笔记"]
+topics: ["ai-agent"]
 tags: ["Rust", "SQLite", "加密", "Shell"]
 ---
 

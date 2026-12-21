@@ -4,7 +4,8 @@ date: "2026-08-14T22:15:00+08:00"
 slug: "dsh-genui-deepseek-harness-genui-fence-architecture"
 description: "从 dsh-ui fence 协议、双渲染通道（registry vs DOM）、30+ 组件 spec 防御、本地优先 + 诚实交互 + 自愈四原则，到 action 事件循环和 render_ui tool 通道，拆解 omdsh-dev/dsh-genui v0.8.1 如何把 AI 回复从纯文本升级为可交互 UI。"
 categories: ["技术笔记"]
-tags: ["AI Agent", "开源项目深拆", "TypeScript", "React", "DeepSeek", "GenUI", "Cordis"]
+topics: ["coding-agent"]
+tags: ["AI Agent", "开源", "TypeScript", "React", "DeepSeek"]
 toc: true
 band: review
 gates: ["事实性", "去AI味", "观点依据"]

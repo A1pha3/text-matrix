@@ -5,7 +5,7 @@ slug: web3-morning-news-2026-08-17
 description: "2026年8月17日 Web3 早报，汇总过去 24 小时内 BTC/ETH/SOL 价格、安全事件、监管与机构动向。"
 draft: false
 categories: ["行业快讯"]
-tags: ["Web3", "BTC", "ETH", "SOL", "安全", "监管"]
+tags: ["Web3", "BTC", "ETH", "SOL", "安全"]
 hiddenFromHomePage: true
 ---
 

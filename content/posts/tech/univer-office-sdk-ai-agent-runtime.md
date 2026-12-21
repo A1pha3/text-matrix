@@ -4,7 +4,8 @@ date: 2026-09-27T03:23:02+08:00
 draft: false
 description: "dream-num/univer 以插件架构、Canvas 渲染引擎与统一 Facade API，把电子表格、文档、演示文稿做成可嵌入、可无头运行的 Office SDK，并在 1.0 版本把主轴转向 AI Agent 的工作面。本文拆解其架构分层、一次 Agent 任务如何流过系统，以及开源与 Pro 的边界。"
 categories: ["技术笔记"]
-tags: ["Univer", "Office SDK", "AI Agent", "TypeScript", "前端架构"]
+topics: ["ai-agent"]
+tags: ["Univer", "AI Agent", "TypeScript"]
 github_repo: "dream-num/univer"
 source_key: "gh:dream-num/univer"
 slug: univer-office-sdk-ai-agent-runtime

@@ -6,8 +6,9 @@ slug: odoo-open-source-erp-crm-business-management
 github_repo: "odoo/odoo"
 source_key: "gh:odoo/odoo"
 description: "Odoo 是 GitHub 上星数最高的 Python 业务应用之一，社区版以 LGPL-3.0 开源。本文梳理它从 TinyERP 到 Odoo 20 的二十年时间线、八大业务域约 50 个官方应用的模块地图、技术栈，以及官方教程里的模型与继承机制，帮你在选型或动手开发前建立整体认知。"
-tags: ["ERP", "CRM", "Python", "PostgreSQL", "Open Source", "企业管理"]
+tags: ["ERP", "CRM", "Python", "PostgreSQL", "开源"]
 categories: ["技术笔记"]
+topics: ["open-source-ai-tools"]
 author: 钳岳星君
 ---
 

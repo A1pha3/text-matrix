@@ -4,7 +4,8 @@ date: "2026-09-13T03:35:00+08:00"
 draft: false
 description: "petergyang/no-ai-slop 是一个 8.6k star 的 Python 仓库，本质是一份结构化编辑提示词：20 多条 AI 味反模式、三层词表、双职责工作流和自检 eval。本文拆解它的规则设计与工程取舍。"
 categories: ["技术笔记"]
-tags: ["AI写作", "prompt工程", "LLM", "开源项目"]
+topics: ["open-source-ai-tools"]
+tags: ["AI 写作", "Prompt Engineering", "LLM", "开源"]
 github_repo: "petergyang/no-ai-slop"
 source_key: "gh:petergyang/no-ai-slop"
 slug : no-ai-slop-prompt-engineering

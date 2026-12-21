@@ -8,6 +8,7 @@ source_key: "gh:google-deepmind/gemma"
 description: "google-deepmind/gemma 是 Gemma 开源权重模型的官方 JAX 使用与微调库。本文梳理 Gemma 2/3/3n/4 家族演进、Gemma 4 五档规格与 MoE 架构、库的真实 API，以及与 transformers 等路径的选型边界。"
 draft: false
 categories: ["技术笔记"]
+topics: ["open-source-ai-tools"]
 tags: ["Gemma", "Google", "DeepMind", "LLM", "JAX"]
 ---
 

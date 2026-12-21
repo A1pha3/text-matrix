@@ -5,7 +5,7 @@ slug: financial-morning-news-2026-03-31
 description: "经济财经早报——每日08:30自动更新，涵盖金融市场、经济动态，投资机会等财经资讯。"
 draft: false
 categories: ["行业快讯"]
-tags: ["财经", "经济", "金融", "投资", "特朗普", "伊朗", "黄金", "美股"]
+tags: ["财经", "经济", "金融", "投资", "特朗普"]
 hiddenFromHomePage: true
 ---
 

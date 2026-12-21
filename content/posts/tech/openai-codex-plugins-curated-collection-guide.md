@@ -9,6 +9,7 @@ aliases:
 description: "openai/plugins 是 OpenAI 官方维护的 Codex 插件精选合集，覆盖 Figma、Notion、iOS/macOS/Web 应用构建、Expo、Netlify、Remotion、Google Slides 等场景，每个插件以 plugin.json 清单为入口，可挂载 skills、agents、commands、hooks、MCP 等组件。"
 draft: false
 categories: ["技术笔记"]
+topics: ["coding-agent"]
 tags: ["Codex", "OpenAI", "Plugin", "MCP", "AI Agent"]
 ---
 

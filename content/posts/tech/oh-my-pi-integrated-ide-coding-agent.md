@@ -8,7 +8,9 @@ source_key: "gh:can1357/oh-my-pi"
 description: "oh-my-pi（omp）是一个用 TypeScript/Rust 编写的终端 AI Coding Agent，把 LSP、DAP 调试器、进程内 shell 和搜索直接接进 Agent 循环：hashline 内容哈希编辑、60+ 模型服务商接入、子 Agent 并行与会话记忆。Fork 自 Mario Zechner 的 Pi，约 8 万行 Rust 核心把搜索、shell、AST 全部做进进程内。本文梳理其架构主线、benchmark 数字的正确读法和采用建议。"
 draft: false
 categories: ["技术笔记"]
+topics: ["coding-agent"]
 tags: ["AI 编程", "Terminal", "LSP", "TypeScript", "Rust"]
+relatedPosts: ["/posts/tech/oh-my-pi-hyper-fork-of-pi-mono/"]
 ---
 
 # oh-my-pi：把 IDE 接进 Agent 循环的终端 Coding Agent

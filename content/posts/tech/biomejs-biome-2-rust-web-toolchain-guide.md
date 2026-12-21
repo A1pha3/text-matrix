@@ -7,6 +7,7 @@ source_key: "gh:biomejs/biome"
 description: "biomejs/biome 是用 Rust 写的一体化 Web 工具链，格式化兼容 Prettier 97%、Linter 收录 500+ 条规则，覆盖 JS/TS/JSX/JSON/CSS/GraphQL/HTML，下面拆解其架构、安装与相对 Prettier+ESLint 的取舍。"
 draft: false
 categories: ["技术笔记"]
+topics: ["open-source-ai-tools"]
 tags: ["代码格式化"]
 ---
 

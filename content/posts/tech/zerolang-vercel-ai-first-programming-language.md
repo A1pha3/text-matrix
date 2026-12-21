@@ -8,6 +8,7 @@ source_key: "gh:vercel-labs/zerolang"
 description: "zerolang 是 Vercel Labs 的实验性编程语言：程序的本体是一张编译器管理的语义图（zero.graph），Agent 用 zero query/patch 直接读写图，.0 文本文件只是给人类审查的投影。本文按 v0.3.4 口径拆解其图原生架构、投影同步模型、诊断修复契约，以及两个月换三代工作流背后的 pre-1.0 风险。"
 draft: false
 categories: ["技术笔记"]
+topics: ["ai-agent"]
 tags: ["编程语言", "Vercel", "AI Agent", "C语言"]
 ---
 

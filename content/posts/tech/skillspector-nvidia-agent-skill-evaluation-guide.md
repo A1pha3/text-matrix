@@ -7,7 +7,9 @@ source_key: "gh:NVIDIA/SkillSpector"
 description: "拆解 NVIDIA SkillSpector 安全扫描架构：64 条规则 + AST + 污点追踪 + YARA + OSV 实时 CVE + LLM 语义评估，输出 0-100 风险评分。"
 draft: false
 categories: ["技术笔记"]
+topics: ["ai-agent"]
 tags: ["AI Agent", "NVIDIA", "LangGraph"]
+relatedPosts: ["/posts/tech/nvidia-skillspector-agent-skill-security-scanner/"]
 ---
 
 # SkillSpector 架构拆解：NVIDIA 怎么用 64 条规则 + LLM 给 agent skill 打 0-100 分

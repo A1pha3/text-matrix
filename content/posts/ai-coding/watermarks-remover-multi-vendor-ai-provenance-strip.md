@@ -3,8 +3,9 @@ title: "六天 11k stars：当一个 Python stdlib 工具去剥掉 AI 的来路"
 slug: watermarks-remover-multi-vendor-ai-provenance-strip
 date: 2026-08-17T08:55:00+08:00
 draft: false
-tags: ["C2PA", "SynthID", "AI Watermark", "Claude", "Gemini", "OpenAI", "Kirchenbauer", "Python", "stdlib", "Agent Skill", "Cursor", "OpenAPI", "Layer A", "Layer B", "Unicode Steganography", "Privacy", "Provenance"]
+tags: ["C2PA", "Claude", "Gemini", "OpenAI", "Python"]
 categories: ["技术笔记"]
+topics: ["coding-agent"]
 description: "深度解读 github.com/guillaumemeyer/watermarks-remover。一个 6 天冲到 11,469 stars 的隐私工具：用 Python 标准库覆盖 4 大 AI 厂商（Claude / Gemini SynthID / OpenAI / open-LLM Kirchenbauer）的 3 类水印（不可见 Unicode / 统计性 token-sampling / C2PA/EXIF 元数据），清洗 47 个 STRIP_CODEPOINTS + 17 个 SPACE_HOMOGLYPHS + 全套 LATIN_CONFUSABLES，Agent skill + stdlib HTTP service 解耦架构，loopback-only bind 默认。"
 author: 钳岳
 ---

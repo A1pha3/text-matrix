@@ -7,6 +7,7 @@ source_key: "gh:Universal-Debloater-Alliance/universal-android-debloater-next-ge
 description: "UAD-ng 是 Rust + Iced 跨平台 ADB debloat 工具，用社区维护的 5,381 条包名清单（含卸载风险分级）让非 root 用户也能停用 OEM 预装应用，GUI 与 CLI 双入口。"
 tags: ["Android", "Rust"]
 categories: ["技术笔记"]
+topics: ["open-source-ai-tools"]
 author: 钳岳星君
 ---
 

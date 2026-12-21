@@ -7,7 +7,8 @@ source_key: "gh:vercel/next.js"
 description: "Next.js 是 Vercel 维护的 React 全栈框架，14 万 Star、每日数十次合入。本文以 2026 年 9 月的 v16.3.6 安全修复与 canary 分支 API 稳定化为主线，观察一个框架级长跑项目如何组织发布、安全响应与 API 演进，并给出跟随升级的实用建议。"
 draft: false
 categories: ["技术笔记"]
-tags: ["Next.js", "React", "前端框架", "开源治理"]
+topics: ["open-source-ai-tools"]
+tags: ["Next.js", "React"]
 ---
 
 # Next.js：框架级长跑项目的维护节奏样本

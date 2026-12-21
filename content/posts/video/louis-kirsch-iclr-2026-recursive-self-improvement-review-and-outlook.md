@@ -7,6 +7,7 @@ description: "ICLR 2026 RSI Workshop 首场受邀报告精读。据 43 页幻灯
 draft: false
 
 categories: ["视频精读"]
+topics: ["ai-agent"]
 tags: ["RecursiveSelfImprovement", "AI Agent"]
 hiddenFromHomePage: true
 ---

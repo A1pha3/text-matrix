@@ -8,6 +8,7 @@ github_repo: "clawkwork/clawk"
 source_key: "gh:clawkwork/clawk"
 description: "对照 clawkwork/clawk 的 main 分支（a67d04f，v0.4.0）读这套 coding agent 沙箱：短命 CLI 与常驻 daemon 的分工、气球加准入控制加 idle 停机的三层内存机制、gvproxy 用户态协议栈里的 139 条出网白名单与交互式闸口、vsock 单入口控制面、9p 共享工具链缓存从加装到撤回的全过程，以及 vz 与 firecracker 两个 provider 今天各自的缺口。"
 categories: ["技术笔记"]
+topics: ["coding-agent"]
 tags: ["Go", "Coding Agent", "AI Agent", "开源"]
 ---
 

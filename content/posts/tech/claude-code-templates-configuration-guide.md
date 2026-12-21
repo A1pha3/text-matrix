@@ -7,9 +7,11 @@ description: "面向 Claude Code 的即用型配置集合：agents、commands、
 date: "2026-04-28T11:40:00+08:00"
 lastmod: 2026-10-05
 categories: ["技术笔记"]
+topics: ["coding-agent"]
 tags: ["Claude Code", "AI Agent", "MCP", "Claude", "开发工具"]
 hiddenFromHomePage: false
 draft: false
+relatedPosts: ["/posts/tech/davila7-claude-code-templates-collection-guide/"]
 ---
 
 [Claude Code Templates](https://github.com/davila7/claude-code-templates)（Web 站点 [aitmpl.com](https://aitmpl.com)）把散在各处的 Claude Code 配置收拢成一套可搜索、可一键安装、装完还能看效果的系统。`settings.json`、MCP 配置、Agent 定义这些原本要手动写的文件，它按模块打包，用 CLI 或 Web UI 装进项目。

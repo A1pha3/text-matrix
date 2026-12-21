@@ -3,12 +3,14 @@ title: "GitHub Copilot 代码审查：官方没有 PR Reviewer 应用，只有�
 date: 2026-05-15T10:25:00+08:00
 lastmod: "2026-10-03"
 categories: ["技术笔记"]
-tags: ["GitHub", "Copilot", "Code Review", "AI Agent", "SDK"]
+topics: ["coding-agent"]
+tags: ["GitHub", "Copilot", "Code Review", "AI Agent"]
 draft: false
 slug: github-copilot-pr-reviewer
 github_repo: "github/copilot-sdk"
 source_key: "gh:github/copilot-sdk"
 description: "GitHub 没有一个叫 Copilot PR Reviewer 的官方应用。AI 审查 PR 的能力拆成三条路径：原生 Copilot code review（PR 页点 Request，通常 30 秒内回评）、Copilot CLI 的 /review 命令（本地改动预检）、Copilot SDK（六语言自建审查流）。本文按 2026-10-03 的官方文档与仓库读数，拆解每条路径的机制、成本与边界。"
+relatedPosts: ["/posts/tech/tools/github-copilot-sdk-multi-platform-agent-sdk-guide/"]
 ---
 
 想让 AI 审查你的 Pull Request，你会去搜 "Copilot PR Reviewer"——然后一无所获。GitHub 上没有叫这个名字的仓库或 Action（2026-10-03 实测搜索零命中）。如果你在别的教程里见过 `copilot-pr-reviewer-action` 这样的 Action 名、或 `.github/copilot-reviewer.yml` 这样的配置文件，它们在 [github/copilot-sdk](https://github.com/github/copilot-sdk) 仓库的全部 4,000 多个文件里逐个 grep 也都搜不到。这不是文档没写全，而是这个东西不存在。

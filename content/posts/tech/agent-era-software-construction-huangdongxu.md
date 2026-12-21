@@ -7,7 +7,8 @@ summary: "黄东旭在推进一个已进入生产环境的基础软件项目时�
 description: "梳理黄东旭基于高强度 Agent 实战的判断链：代码从思考载体退为执行载体、Spec 胜过堆 Agent、程序员能力快速分化、验证与治理成为下一代基础设施，并落到一套可试运行的实践清单。"
 draft: false
 categories: ["技术笔记"]
-tags: ["AI Agent", "软件工程", "Coding Agent", "LLM", "Skill", "Harness Engineering"]
+topics: ["coding-agent"]
+tags: ["AI Agent", "软件工程", "Coding Agent", "LLM", "Agent Skills"]
 ---
 
 > 黄东旭（TiDB CTO）在高强度 Agent 实战后提出了一个核心判断：代码作为人类思考媒介的地位正在下降，而定义目标、提供上下文、收紧约束的能力正在成为新的稀缺品。本文整理了他的观点链条和工程方法，不涉及"AI 会不会替代程序员"的泛泛讨论。

@@ -9,7 +9,8 @@ aliases:
 description: "Agent Reach 是一个能力层：替你选好每个平台当下最稳的接入方式、装好、体检好，每个平台维护一条首选加备选的有序后端链。实际读取由 Agent 直接调用上游工具完成，15 个渠道，零 API 费用。"
 draft: false
 categories: ["技术笔记"]
-tags: ["AI Agent", "MCP", "工具链", "Python", "OpenCLI"]
+topics: ["ai-agent"]
+tags: ["AI Agent", "MCP", "工具链", "Python"]
 ---
 
 # Agent Reach：CLI Agent 的联网能力层，不是又一层框架

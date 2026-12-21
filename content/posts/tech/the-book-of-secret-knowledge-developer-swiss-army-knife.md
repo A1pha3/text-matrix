@@ -7,7 +7,9 @@ title = 'The-Book-of-Secret-Knowledge：程序员技术手册合集'
 slug = 'the-book-of-secret-knowledge-developer-swiss-army-knife'
 description = 'trimstray/the-book-of-secret-knowledge 是一份巨型单文件 README 技术索引，按 CLI/GUI/Web 工具、系统与网络、容器编排、手册教程、博客播客等章节收录上千条精选链接，面向系统与网络管理员、DevOps、渗透测试者与安全研究员。'
 categories = ['技术笔记']
+topics = ["open-source-ai-tools"]
 tags = ['DevOps', '工具', '教程', 'Linux']
+relatedPosts = ["/posts/tech/the-book-of-secret-knowledge-sysadmin-toolkit/"]
 +++
 
 # The-Book-of-Secret-Knowledge：程序员技术手册合集

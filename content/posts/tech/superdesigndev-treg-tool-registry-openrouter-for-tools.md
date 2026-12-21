@@ -3,7 +3,8 @@ title: "Treg：把 3000 个 API 装进一个 URL 的「工具版 OpenRouter」"
 date: 2026-09-24T03:23:16+08:00
 draft: false
 categories: ["技术笔记"]
-tags: ["ai", "agent", "api", "mcp", "tools", "registry", "proxy"]
+topics: ["ai-agent"]
+tags: ["AI Agent", "API", "MCP"]
 description: "superdesigndev/treg 自称「agent 工具的 OpenRouter」：一个 base URL + 一个 token，就能调用 60+ 供应商的 3000+ 端点，按次计费从一美分起，还能把团队自己的 API key、CLI 和 skill 注册进去共享——密钥永远不落到调用方手里。本文拆解它的架构设计与真实用法。"
 github_repo: "superdesigndev/treg"
 source_key: "gh:superdesigndev/treg"

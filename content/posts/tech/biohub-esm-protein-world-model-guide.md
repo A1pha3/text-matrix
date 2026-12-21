@@ -8,6 +8,7 @@ source_key: "gh:Biohub/esm"
 description: "Chan Zuckerberg Biohub 发布的 esm 是一套蛋白质生物学世界模型，包含 ESMC 蛋白质语言模型、ESMFold2 结构预测和 ESM Atlas（覆盖 68 亿序列与 11 亿个预测结构的可解释图谱）。本文解析其三层架构、组件间的协同机制，以及它在蛋白质设计中的适用边界。"
 draft: false
 categories: ["技术笔记"]
+topics: ["open-source-ai-tools"]
 tags: ["世界模型", "开源"]
 ---
 

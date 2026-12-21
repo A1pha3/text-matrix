@@ -9,7 +9,8 @@ author: text-matrix
 description: "S-UI 是构建在 SagerNet/Sing-Box 之上的多协议 Web 管理面板。把 v1.6.3 整个仓库读完之后可以确认一件事：它不是「面板 + 外部 sing-box」，而是把 sing-box 1.14.1 当 Go 库嵌在自己进程里——所以安装脚本会主动停掉 sing-box.service，改入站是直接调用内核的对象管理器。本文按这个事实重写安装、订阅、配额三条主线，并给出 2095/2096 之外的真实默认值来源。"
 draft: false
 categories: ["技术笔记"]
-tags: ["网络工具", "代理", "Go", "sing-box", "运维"]
+topics: ["open-source-ai-tools"]
+tags: ["网络工具", "代理", "Go", "运维"]
 ---
 
 S-UI 要解决的问题很窄：sing-box 的配置是一份 JSON，节点多了以后，改端口、加用户、算流量都得回头编辑文件并重启进程。S-UI 把这份 JSON 拆进数据库，按对象逐个管起来，再给一层网页界面。

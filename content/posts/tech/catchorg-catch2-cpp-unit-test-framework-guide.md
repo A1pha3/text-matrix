@@ -6,6 +6,7 @@ github_repo: "catchorg/Catch2"
 source_key: "gh:catchorg/Catch2"
 description: "Catch2 v3 是 C++ 原生测试框架的重要选择。本文拆解其 TEST_CASE / SECTION 嵌套重跑模型、Matchers、BDD 宏、Approx 弃用后的浮点比较方案与微基准能力，并对比 GoogleTest / doctest 的工程取舍。"
 categories: ["技术笔记"]
+topics: ["open-source-ai-tools"]
 tags: ["C++", "测试框架", "TDD"]
 ---
 

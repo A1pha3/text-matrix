@@ -8,6 +8,7 @@ title = 'supervision 的模型无关，来自它放弃推理'
 slug = 'supervision-computer-vision-toolbox'
 description = 'supervision 常被介绍成模型无关的计算机视觉工具箱，这个说法没错但没说到点上：它之所以能接住 17 种模型输出，是因为它不做前处理、不调模型、不解码输出。本文按 0.30.4 实机核查它的 Detections、标注器、数据集工具与视频链路，并把 OpenCV 降为可选依赖之后必须重新判断的几件事一并写清。'
 categories = ['技术笔记']
+topics = ["open-source-ai-tools"]
 tags = ['计算机视觉', 'Python', '开源', '工具']
 +++
 

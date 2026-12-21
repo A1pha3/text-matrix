@@ -7,7 +7,9 @@ source_key: "gh:TencentYoutuResearch/T2I-L2P"
 description: "腾讯音视频实验室开源的 L2P 项目，将 latent-space 扩散模型（如 Z-Image-Turbo）的知识通过参数高效微调迁移到 pixel-space 端到端生成，在 1K 分辨率下实现高质量图像合成，训练数据需求和计算开销均显著低于从零训练。"
 draft: false
 categories: ["技术笔记"]
+topics: ["open-source-ai-tools"]
 tags: ["文生图", "扩散模型", "腾讯"]
+relatedPosts: ["/posts/tech/t2i-l2p-tencent-pixel-space-diffusion-generation/"]
 ---
 
 ## 项目概览

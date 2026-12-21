@@ -8,8 +8,10 @@ source_key: "gh:NVIDIA/cosmos"
 description: "拆解 NVIDIA Cosmos 3 的统一 MoT 架构、Reasoner/Generator 两种运行时表面、三档模型族（Edge/Nano/Super）、Diffusers 到 NIM 的多条集成路径、benchmark 测什么，以及 guardrail 与 Limitations 划出的采用边界。"
 draft: false
 categories: ["技术笔记"]
+topics: ["open-source-ai-tools"]
 tags: ["NVIDIA", "世界模型", "Physical AI", "具身智能", "扩散模型"]
 toc: true
+relatedPosts: ["/posts/tech/ai-agent/nvidia-cosmos-world-foundation-model-platform-guide/"]
 ---
 
 NVIDIA Cosmos（[github.com/NVIDIA/cosmos](https://github.com/NVIDIA/cosmos)）是 NVIDIA 的 Physical AI 开放平台，Cosmos 3 模型族于 2026 年 5 月发布，仓库目前约 12,000 颗星，源码和权重都走 OpenMDW-1.1 许可（GitHub API 2026-10-03 核实，stars 波动以仓库实时为准）。如果只把 Cosmos 当成"另一个视频生成模型"来看，会丢掉它真正想解决的问题——这件事既不是 Sora 那种纯文生视频，也不是 Qwen-VL 那种纯视觉理解，而是把"理解世界"和"生成世界"塞进**同一套 transformer 权重**，由同一组多模态注意力层和统一的 3D mRoPE 位置编码承载。

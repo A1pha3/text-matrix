@@ -5,7 +5,7 @@ slug: ai-morning-news-2026-08-19
 description: "2026年8月19日 AI 新闻早报，精选过去 24 小时内值得关注的模型、产品、融资与行业动态。"
 draft: false
 categories: ["行业快讯"]
-tags: ["AI", "Agent", "阿里", "Anthropic", "Cursor"]
+tags: ["AI Agent", "阿里", "Anthropic", "Cursor"]
 hiddenFromHomePage: true
 ---
 

@@ -7,7 +7,8 @@ date: 2026-09-01T14:50:00+08:00
 lastmod: 2026-09-18T10:30:00+08:00
 draft: false
 categories: ["技术笔记"]
-tags: ["AI 写作", "Skill", "去 AI 味", "Agent", "Claude Code"]
+topics: ["coding-agent"]
+tags: ["AI 写作", "Agent Skills", "AI Agent", "Claude Code"]
 description: "Humanizer 是一个 47.6k stars 的 agent skill，把维基百科『AI 写作迹象』整理成 25 条规则，让任何 agent 能把 AI 味文本改成人的写法而不改事实。本文基于 v3.0.0 解读它的规则结构、四步工作流、事实红线与自我校验脚本。"
 ---
 

@@ -3,6 +3,7 @@ title: "code-review-graph：把 Code Review 的上下文收缩成一张本地代
 date: 2026-07-20T03:02:36+08:00
 lastmod: 2026-10-03
 categories: ["技术笔记"]
+topics: ["coding-agent"]
 tags: ["Code Review", "MCP", "tree-sitter", "AI 编程"]
 description: "code-review-graph 是本地优先的代码智能图（CRG），用 Tree-sitter 把代码库解析成 nodes + edges 持久化到 SQLite，回答 AI Coding Agent 的'读哪些文件就够'问题。31.9K stars、六仓库基准中位数 63x token 削减、16 个平台一键接入，另有 GitHub Action 做 CI 里的风险评分 review。"
 slug: tirth8205-code-review-graph-context-reduction

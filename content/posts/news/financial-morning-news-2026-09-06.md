@@ -5,7 +5,7 @@ slug: financial-morning-news-2026-09-06
 description: "2026年9月6日经济财经早报，覆盖美联储9月议息路径分歧、伊朗冲突推高油气与LNG价格、韩国半导体出口剑指万亿、AI用电与网安新主线及下周CPI前瞻。"
 draft: false
 categories: ["行业快讯"]
-tags: ["财经", "早报", "美联储", "能源", "半导体", "AI基建"]
+tags: ["财经", "早报", "美联储", "能源", "半导体"]
 hiddenFromHomePage: true
 ---
 

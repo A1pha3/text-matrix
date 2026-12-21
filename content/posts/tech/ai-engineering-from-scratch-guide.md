@@ -11,6 +11,7 @@ aliases:
 description: "AI Engineering From Scratch 是一个覆盖 20 个阶段、523 节课程、约 342 小时的免费 AI 工程课程，涵盖数学基础、深度学习、LLM 从零构建、Agent 开发、多 Agent 系统的完整路径，支持 Python、TypeScript、Rust、Julia 四种语言。每课遵循'从零构建→生产库验证→产出可安装工件'的方法，已获 52.5k Stars。本文解析课程架构、方法论、三种上手方式与学习路径。"
 draft: false
 categories: ["技术笔记"]
+topics: ["open-source-ai-tools"]
 tags: ["AI工程", "LLM", "MCP", "深度学习"]
 ---
 

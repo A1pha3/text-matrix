@@ -3,8 +3,9 @@ title: "AI 编程缺失的抽象层：siddontang 那篇元视角文章真正在�
 date: 2026-08-12T21:50:00+08:00
 lastmod: 2026-09-06T23:10:00+08:00
 draft: false
-tags: ["AI Agent", "AI 编程", "抽象层", "软件工程"]
+tags: ["AI Agent", "AI 编程", "软件工程"]
 categories: ["技术笔记"]
+topics: ["ai-agent"]
 description: "siddontang《AI 编程缺失的抽象层》把'AI Coding 是什么'放进计算机抽象升级史里看：编程关系正从人→Programming Language→Computer 变成人→Intent→Agent→Programming Language→Computer，新基本功是 Spec、Decomposition、Verification、Context Engineering，而我们正处在'AI Programming 的 Assembly Era'。这篇文章拆的是这些论点的内在结构、为什么这个结构现在才被看清，以及它对 Junior Engineer 训练梯子的具体含义。"
 slug: "ai-programming-missing-abstraction-layer"
 band: "essay"

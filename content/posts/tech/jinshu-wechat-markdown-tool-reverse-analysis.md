@@ -5,6 +5,7 @@ slug: "jinshu-wechat-markdown-tool-reverse-analysis"
 description: "Rainman @0xdeusyu 2026-06-20 发布锦书 jinshu 公众号 Markdown 排版工具深度解析：为什么 Markdown 粘进公众号会乱？mdnice 28 主题生态 + WYSIWYG + 一键复制的产品哲学；公众号编辑器全景（135 / 壹伴 / mdnice / 锦书）；独立开发者工具发布学。"
 tags: ["Markdown"]
 categories: ["技术笔记"]
+topics: ["open-source-ai-tools"]
 draft: false
 ---
 

@@ -5,6 +5,7 @@ slug: "pydantic-python-data-validation-guide"
 description: "Pydantic V2 用 Rust 重写了验证核心，性能提升显著。本文讲清楚类型注解怎么变成验证规则、验证和序列化为何成对设计、Rust 核心的实际影响，以及一次 FastAPI 请求的完整验证路径。"
 draft: false
 categories: ["技术笔记"]
+topics: ["open-source-ai-tools"]
 tags: ["Pydantic", "Python", "FastAPI"]
 ---
 

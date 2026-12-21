@@ -4,7 +4,8 @@ date: "2026-09-05T16:00:00+08:00"
 lastmod: "2026-09-19T00:00:00+08:00"
 draft: false
 categories: ["技术笔记"]
-tags: ["spring-ai", "java", "spring-boot", "chatclient", "advisors", "mcp", "rag", "etl", "项目解读"]
+topics: ["ai-agent"]
+tags: ["spring-ai", "Java", "MCP", "RAG", "项目解读"]
 description: "Spring AI 2.0（最新发布 2.0.1，main 已进入 2.1.0-SNAPSHOT）主线深读。README 把项目目标写成两件事：把 Spring 生态的 portability 与 modular design 用到 AI 域，用强类型数据结构和 API 做应用构件。本文按这个口径拆五个工程决策——ChatClient 链式 API 的 builder 注入规则、Advisor 链的栈式 order 与工具调用循环的内外之分、ETL 复用 Supplier/Function/Consumer、VectorStore 的 SQL-like 过滤 DSL 与它的算子边界、MCP 的五个 starter 与一次 Maven 坐标迁移。全部断言按 2026-09-19 的仓库 HEAD、分支 pom、Maven Central 与文档原文核对。"
 slug: "spring-ai-application-framework-design"
 band: "review"

@@ -8,6 +8,7 @@ source_key: "gh:github/copilot-cli"
 description: "GitHub Copilot CLI 把 Copilot coding agent 搬进本地终端：2026 年 2 月底 GA，现已迭代到 v1.0.88。本文拆解它的权限模型、沙箱机制、GitHub MCP 集成与四个月来的快速演进，并给出与 Claude Code、Codex CLI 的选型对比。"
 draft: false
 categories: ["技术笔记"]
+topics: ["coding-agent"]
 tags: ["GitHub", "Copilot", "CLI", "编程助手"]
 ---
 

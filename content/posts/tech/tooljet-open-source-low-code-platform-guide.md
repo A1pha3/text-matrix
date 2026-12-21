@@ -7,7 +7,8 @@ source_key: "gh:ToolJet/ToolJet"
 description: "ToolJet 是一个开源的低代码平台，社区版提供可视化拖拽构建器、内置数据库和 90+ 数据源连接器，企业版叠加 AI 生成、Workflow 编排与 Agent。本文拆解其 Server / Client 架构、代理式数据流、MCP 构建入口与上手路径。"
 draft: false
 categories: ["技术笔记"]
-tags: ["低代码", "内部工具", "开源", "JavaScript"]
+topics: ["open-source-ai-tools"]
+tags: ["低代码", "开源", "JavaScript"]
 ---
 
 内部工具开发是个尴尬的领域：需求琐碎但真实，认真写一套前后端太重，用 Excel 凑合又撑不住权限和协作。ToolJet 在这个位置做了多年积累——一个 AGPL v3 开源的低代码平台，主语言 JavaScript/TypeScript（仓库约 41k stars、5.5k forks），2026 年仍在以几乎每天一个版本的节奏发版（LTS 与 beta 双线并行，例如 v3.20.237-lts 与 v3.21.75-beta 前后脚落地）。

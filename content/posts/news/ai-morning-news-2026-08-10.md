@@ -5,7 +5,7 @@ slug: ai-morning-news-2026-08-10
 description: "2026年8月10日 AI 新闻早报：亚马逊用 Claude 烧掉 180 万美元预算、GPT-5.6 与 Fable 联手解开 25 年悬案、张一鸣内部反对模型蒸馏、哈萨比斯卸任 DeepMind CEO。"
 draft: false
 categories: ["行业快讯"]
-tags: ["AI", "OpenAI", "DeepMind", "字节跳动", "Claude"]
+tags: ["OpenAI", "DeepMind", "字节跳动", "Claude"]
 hiddenFromHomePage: true
 ---
 

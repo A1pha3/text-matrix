@@ -5,7 +5,7 @@ slug: web3-morning-news-2026-06-22
 description: "2026年6月22日 Web3 早报，BTC $63.3K 24h 跌 1.36%、ETH 报 $1,707 / SOL 守 $72；BTC ETF 30 天净流出 $6.4B 创纪录、日本企业年金首披 1% 加密配置、Mashinsky 遭 CFTC 终身禁令、GENIUS Act 推稳定币银行级 KYC、Ethereum Foundation 再失关键人、Moody's 上线 Solana 链上评级、MiCA 7 月生效前夕 Binance 与 ECB 博弈、Solana 国库阵营拒绝 Forward 整合。"
 draft: false
 categories: ["行业快讯"]
-tags: ["Web3", "BTC", "ETH", "ETF", "监管", "RWA"]
+tags: ["Web3", "BTC", "ETH", "ETF", "监管"]
 hiddenFromHomePage: true
 ---
 

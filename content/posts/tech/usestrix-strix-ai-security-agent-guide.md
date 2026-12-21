@@ -7,6 +7,7 @@ source_key: "gh:usestrix/strix"
 description: "Strix 是 usestrix 开源的 AI 渗透测试框架，靠多智能体编排 + 真实 PoC 动态验证，区别于传统静态扫描。本文拆解其架构、工具栈与任务流，给出 CI/CD 接入建议。"
 draft: false
 categories: ["技术笔记"]
+topics: ["ai-agent"]
 tags: ["AI Agent", "渗透测试", "DevSecOps"]
 ---
 

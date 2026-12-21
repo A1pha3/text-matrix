@@ -5,7 +5,8 @@ date: 2026-09-06T21:00:00+08:00
 lastmod: 2026-09-06T21:45:00+08:00
 draft: false
 categories: ["视频精读"]
-tags: ["视频精读", "FDE", "Agent", "Claude Skills", "上下文工程", "ColaOS", "李继刚", "归藏", "橘子", "易论AI", "Agent+X", "微信小微", "Claude 水印", "DeepSeek 缓存", "Palantir", "SaaS"]
+topics: ["coding-agent"]
+tags: ["视频精读", "FDE", "AI Agent", "Claude Skills", "上下文工程"]
 description: "精读 YouTube 频道「易论AI」2026-09-01 发布的 93 分钟对谈《AI最前沿的人，已经不聊模型了》，嘉宾为李继刚、归藏、橘子（ColaOS 创始人）。本文按对话逻辑重组六条主线：模型能力与业务之间的差距由谁来填（FDE 与三条路径）、为什么卖 Skill 给个人是伪生意、Agent+X 与 X+Agent 的路线之争、上下文工程的兴起与阴暗面、下一张社交网络一半节点不是人、以及模型价格分化与红皇后效应。文中所有讲者观点均为转写大意的转述，关键论点附视频时间点，事实性内容经外部资料核验，文末附时间点索引与参考资料。"
 author: 钳岳
 ---

@@ -8,6 +8,7 @@ source_key: "gh:PrefectHQ/prefect"
 description: "按 PyPI 上的 Prefect 3.8.7 实机核查：装饰器到底接管了什么、cache_policy 与 persist_result 的真实命中条件、run 历史写进哪个 SQLite、work pool 与 worker 的分工、18 类自动化动作，以及 2.x 那套心智里已经失效的写法。"
 draft: false
 categories: ["技术笔记"]
+topics: ["open-source-ai-tools"]
 tags: ["Python", "工作流编排", "数据工程", "开源"]
 ---
 

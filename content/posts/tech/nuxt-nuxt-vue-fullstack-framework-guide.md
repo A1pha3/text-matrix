@@ -7,7 +7,8 @@ date: 2026-07-12T02:58:14+08:00
 lastmod: 2026-10-09T00:00:00+08:00
 draft: false
 categories: ["技术笔记"]
-tags: ["Vue", "全栈框架", "SSR", "Nitro", "Nuxt 4"]
+topics: ["open-source-ai-tools"]
+tags: ["Vue", "全栈框架", "SSR"]
 description: "Nuxt 是 Vue 生态的全栈框架。本文对照 nuxt/nuxt v4.6.0 与官方文档，拆解它的文件路由、app/ 与 shared/ 目录约定、Nitro 引擎、SSR/SSG/ISR 混合渲染与数据层，跟踪一次请求的完整流转，并给出版本选择与 Next.js 对比的取舍建议。"
 ---
 

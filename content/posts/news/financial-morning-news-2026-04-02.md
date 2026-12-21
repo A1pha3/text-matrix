@@ -5,7 +5,7 @@ slug: financial-morning-news-2026-04-02
 description: "2026年4月2日经济财经早报，涵盖美股下跌、中东战争影响、油价大涨、黄金波动、特朗普讲话等重要资讯"
 draft: false
 categories: ["行业快讯"]
-tags: ["财经", "早报", "美股", "黄金", "原油", "特朗普", "中东局势"]
+tags: ["财经", "早报", "美股", "黄金", "原油"]
 hiddenFromHomePage: true
 ---
 

@@ -8,6 +8,7 @@ source_key: "gh:Kilo-Org/kilocode"
 description: "Kilo-Org/kilocode 是开源 AI 编码 Agent，覆盖 VS Code、JetBrains、CLI、Cloud Agent 与 Code Reviews 五个入口，500+ 模型可在任务中途切换、按 provider 实价计费，CLI 部分源自 OpenCode。"
 draft: false
 categories: ["技术笔记"]
+topics: ["coding-agent"]
 tags: ["AI 编程", "MCP", "VS Code", "CLI", "开源"]
 ---
 

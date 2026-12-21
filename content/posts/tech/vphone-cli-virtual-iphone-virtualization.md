@@ -8,7 +8,8 @@ source_key: "gh:Lakr233/vphone-cli"
 description: "vphone-cli 借 Apple Virtualization.framework 与 PCC 研究 VM 基础设施，在 Apple Silicon Mac 上创建并运行虚拟 iPhone。本文以 2.3.2 为基准拆解它的组件分工、混合恢复管线、补丁预设体系、vphone.sock 与 HTTP/WebSocket 双控制面，并给出 AI 驱动 E2E 测试的完整任务流与采用边界。"
 draft: false
 categories: ["技术笔记"]
-tags: ["iOS", "虚拟化", "macOS", "逆向", "自动化测试"]
+topics: ["open-source-ai-tools"]
+tags: ["iOS", "macOS", "逆向"]
 ---
 
 ## 核心判断

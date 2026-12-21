@@ -8,6 +8,7 @@ source_key: "gh:langgenius/dify"
 description: "Dify 把工作流编排、RAG 管道、Agent 和模型接入收进一个可视化平台。本文基于 v1.17 拆它的服务构成、调用链与部署路径，并用 license 条款和对比表划清适用边界。"
 draft: false
 categories: ["技术笔记"]
+topics: ["ai-agent"]
 tags: ["LLM", "AI Agent", "RAG", "工作流", "Python"]
 ---
 

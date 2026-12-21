@@ -8,7 +8,9 @@ source_key: "gh:router-for-me/CLIProxyAPI"
 description: "CLIProxyAPI 把 Claude Code、Codex、Antigravity 等 CLI 订阅凭据包装成本地 OpenAI/Gemini/Claude 兼容 API。本文按当前 v8 版本梳理安装、配置、账号登录与客户端接入，并给出旧教程失效点的版本对照。"
 draft: false
 categories: ["技术笔记"]
-tags: ["Claude Code", "OpenAI Codex", "API 代理", "Go"]
+topics: ["coding-agent"]
+tags: ["Claude Code", "OpenAI Codex", "API代理", "Go"]
+relatedPosts: ["/posts/tech/cliproxyapi-unified-ai-cli-proxy/"]
 ---
 
 # CLIProxyAPI 上手与迁移指南：把 CLI 订阅变成 OpenAI 兼容 API

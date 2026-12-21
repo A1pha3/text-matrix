@@ -8,6 +8,7 @@ lastmod: "2026-10-01T12:00:00+08:00"
 summary: "基于 README、CONTRIBUTING 与 officialskills.sh 的交叉核实，本文拆解这个 Agent Skills 索引仓库的三个数量口径、66 个团队分组、跨工具 skills 路径约定、收录门槛与安全边界，并给出装 skill 前的完整审查流程。"
 description: "深度解读 VoltAgent/awesome-agent-skills：它不是统一安装器，而是收录 66 个开发团队官方技能与社区技能的纯索引仓库。本文覆盖数量口径、兼容路径、收录标准、质量规范、风险边界与引入流程，帮助开发者更准确地使用 Agent Skills 生态。"
 categories: ["技术笔记"]
+topics: ["coding-agent"]
 tags: ["Agent Skills", "Claude Code", "Codex", "AI Agent", "开源"]
 ---
 

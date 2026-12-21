@@ -5,7 +5,8 @@ date: 2026-09-02T00:15:00+08:00
 lastmod: 2026-09-02T01:10:00+08:00
 draft: false
 categories: ["视频精读"]
-tags: ["小模型", "开源大模型", "评测基准", "Qwen3", "Gemma 4", "GPT-OSS", "Ornith", "Three.js", "karminski", "B 站", "量化", "NVFP4", "thinking budget", "chat template", "H100"]
+topics: ["open-source-ai-tools"]
+tags: ["小模型", "Qwen3", "Three.js", "B站", "量化"]
 description: "B 站 UP 主 @karminski-牙医 用 7 分 21 秒给 8 款小模型 × 4 量化 + thinking 档位 + chat template 替换做了 51 个评测点。本文基于视频音频的 whisper 逐字转写（前 2 分 50 秒全量摘录）、B 站评论区 205 条、UP 的 GitHub 评测 prompt 集（karminski/awesome-llm-benchmark-prompts，18 个 frontend + Python 复杂 prompt）与 8 款模型的 HuggingFace 真实身份，拆开「谁是源神」背后的三个评测硬选择。"
 author: 钳岳
 ---

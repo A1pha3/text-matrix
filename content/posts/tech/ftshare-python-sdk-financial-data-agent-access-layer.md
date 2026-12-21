@@ -4,7 +4,8 @@ date: 2026-06-26T20:45:00+08:00
 draft: false
 categories:
   - 技术笔记
-tags: ["金融数据", "开源项目"]
+topics: ["open-source-ai-tools"]
+tags: ["金融数据", "开源"]
 slug: ftshare-python-sdk-financial-data-agent-access-layer
 github_repo: "ftshare-lab/ftshare-python-sdk"
 source_key: "gh:ftshare-lab/ftshare-python-sdk"

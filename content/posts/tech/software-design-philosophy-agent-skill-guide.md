@@ -7,6 +7,7 @@ source_key: "gh:luoling8192/software-design-philosophy-skill"
 description: "软件设计哲学 Agent Skill 将《A Philosophy of Software Design》与 AI 代码审查结合，提供系统化的软件设计指导。"
 draft: false
 categories: ["技术笔记"]
+topics: ["ai-agent"]
 tags: ["AI Agent", "代码审查", "Python"]
 ---
 

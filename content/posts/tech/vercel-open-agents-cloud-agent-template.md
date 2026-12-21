@@ -7,7 +7,8 @@ source_key: "gh:vercel-labs/open-agents"
 description: "Open Agents 是 Vercel Labs 开源的参考模板，用来在 Vercel 上构建和运行后台编码 Agent。它用三层架构（Web / Agent Workflow / Sandbox）把界面、Agent 逻辑和执行环境拆开，Agent 运行在沙箱之外，通过工具文件读写、搜索、Shell 与沙箱交互。本文讲清设计要点、部署流程、GitHub 集成与定制方向。"
 draft: false
 categories: ["技术笔记"]
-tags: ["Vercel", "AI Agent", "TypeScript", "Workflow"]
+topics: ["ai-agent"]
+tags: ["Vercel", "AI Agent", "TypeScript", "workflow"]
 ---
 
 # Vercel Open Agents：在 Vercel 上自托管云端编码 Agent

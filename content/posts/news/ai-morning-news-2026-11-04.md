@@ -5,7 +5,7 @@ slug: ai-morning-news-2026-11-04
 description: "2026年11月4日 AI 新闻早报，覆盖 Anthropic 招股书披露 RSI 临界与开源 FlashProve 可验证推理、苹果国行 Apple 智能开发者 Beta 开放、存储股成 AI 行情中最先被抛弃的资产、清华 Nature 子刊智能体极化涌现等 24 小时内关键动态。"
 draft: false
 categories: ["行业快讯"]
-tags: ["Anthropic", "OpenAI", "具身智能", "AI安全", "苹果"]
+tags: ["Anthropic", "OpenAI", "具身智能", "AI 安全", "苹果"]
 hiddenFromHomePage: true
 ---
 

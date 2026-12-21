@@ -5,6 +5,7 @@ slug: "tradermonty-claude-trading-skills-gated-workflow-manifests"
 description: "Claude Trading Skills 是面向个人投资者的 74 技能交易工作流工具包，用 YAML 清单定义 14 条工作流的步骤、决策闸门与产物契约。本文拆解其「先定仓位姿态再找机会」的门控设计、consumes/produces 产物契约与日英双语强制校验，并说明它为何不做信号服务。"
 draft: false
 categories: ["技术笔记"]
+topics: ["coding-agent"]
 tags: ["交易系统", "AI Agent", "工作流编排", "Claude Skills", "风险管理"]
 github_repo: "tradermonty/claude-trading-skills"
 source_key: "gh:tradermonty/claude-trading-skills"

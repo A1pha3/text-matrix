@@ -6,8 +6,9 @@ slug: "yangmeng-anker-consumer-electronics-ai-2026"
 source_key: "bv:BV1dyE86bENz"
 description: "张小珺 x 安克创新阳萌 4 小时访谈的深度整理：1982 年生、北大计算机、UT Austin 硕士、Google 创始人奖、2011 创业、市值 600 亿的安克创始人，在 2026 这个 AI 拐点谈消费电子的三层护城河、AI 的组织革命，以及创造者拿 70%、股东拿 30% 的价值分配。"
 aliases: ["/posts/wealth/yangmeng-anker-consumer-electronics-ai-2026/"]
-tags: ["创业", "安克创新", "消费电子", "AI Agent", "组织管理"]
+tags: ["创业", "AI Agent"]
 categories: ["视频精读"]
+topics: ["ai-agent"]
 draft: false
 ---
 

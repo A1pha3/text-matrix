@@ -7,7 +7,9 @@ source_key: "gh:KKKKhazix/khazix-skills"
 description: "数字生命卡兹克开源的 AI Skills 合集，包含三个结构化 Skill 和一个 Prompt，覆盖知识同步、深度研究、公众号写作等高频场景。"
 draft: false
 categories: ["技术笔记"]
+topics: ["coding-agent"]
 tags: ["AI Agent", "Agent Skills", "Claude Code", "Codex", "Prompt Engineering"]
+relatedPosts: ["/posts/tech/khazix-leader-task-book-2026/"]
 ---
 
 # khazix-skills：一个 AI Agent 技能集的开源实践

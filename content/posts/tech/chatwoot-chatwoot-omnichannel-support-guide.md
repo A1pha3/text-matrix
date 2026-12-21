@@ -2,14 +2,15 @@
 title: "Chatwoot：开源全渠道客服平台，Intercom/Zendesk 的自托管替代"
 date: 2026-08-01T02:54:21+08:00
 lastmod: 2026-09-14T12:00:00+08:00
-draft: false
+draft: true
 categories: ["技术笔记"]
-tags: ["Chatwoot", "客服", "全渠道", "开源", "Ruby", "Rails", "自托管"]
+topics: ["ai-agent"]
+tags: ["Chatwoot", "开源", "Rails", "自托管"]
 description: "Chatwoot 是 36.8k Stars 的开源客服平台，将网站实时聊天、邮件、WhatsApp、Telegram、Facebook、Instagram 等渠道统一到一个收件箱，内置 Captain AI agent、分配策略和自助知识库。本文核实其许可证结构、技术栈与官方部署流程，并给出采用建议。"
 slug: chatwoot-chatwoot-omnichannel-support-guide
 github_repo: "chatwoot/chatwoot"
 source_key: "gh:chatwoot/chatwoot"
-
+recommend: false
 ---
 
 ## 一句话判断

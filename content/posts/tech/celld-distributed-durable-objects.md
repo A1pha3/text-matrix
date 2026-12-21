@@ -8,6 +8,7 @@ source_key: "gh:denoland/celld"
 description: "celld 是 Deno Land 开源的分布式 Durable Objects 守护进程，把 Cloudflare 的 Workers 平台搬到自己的机器上：对象所有权靠 bucket 上的条件写仲裁，写确认靠 follower fsync（RPO=0），bucket 只是慢一级的持久层。本文按 v0.6.0 拆解它的所有权、复制与恢复机制，并给出部署、运维与采用判断。"
 draft: false
 categories: ["技术笔记"]
+topics: ["open-source-ai-tools"]
 tags: ["Deno", "Durable Objects", "分布式系统", "SQLite", "Rust"]
 ---
 

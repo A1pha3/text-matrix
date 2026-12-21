@@ -10,6 +10,7 @@ aliases:
 description: "CocoIndex 是一个开源 Python 框架，把全量重新索引这个默认操作改成只同步变化量：源数据变更、转换函数升级，都只重算受影响的部分。代码库、文档、消息流经它持续同步成 AI Agent 可用的检索索引，运维成本从 O(全量) 降到 O(变化量)。"
 draft: false
 categories: ["技术笔记"]
+topics: ["ai-agent"]
 tags: ["AI Agent", "RAG", "向量搜索", "Python"]
 ---
 

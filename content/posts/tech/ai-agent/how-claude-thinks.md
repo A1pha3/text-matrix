@@ -7,7 +7,8 @@ aliases:
 description: "解读 Anthropic 可解释性研究：借助替代模型、归因图与扰动实验，在 Claude 3.5 Haiku 内部观察到跨语言共享概念、提前规划、心算与口头解释不一致、幻觉与越狱机制，并给出方法与结论的边界。"
 draft: false
 categories: ["技术笔记"]
-tags: ["Claude", "Anthropic", "可解释性", "大语言模型", "AI 安全"]
+topics: ["open-source-ai-tools"]
+tags: ["Claude", "Anthropic", "可解释性", "LLM", "AI 安全"]
 ---
 
 # Claude 是如何思考的？Anthropic 可解释性研究深度解读

@@ -8,6 +8,7 @@ source_key: "gh:memvid/memvid"
 description: "Memvid 用一个 .mv2 文件装下数据、向量、索引和 WAL，把 RAG 管线里的向量库、嵌入服务、API 服务器换成零运维的单文件。本文以 v2.0.140 源码与 memvid-cli 2.0.140 实测为口径，覆盖 Smart Frames 结构、检索模式与自适应召回、时间旅行回放、实体记忆卡、容量票证与加密，并核对四端 SDK 的真实 API。"
 draft: false
 categories: ["技术笔记"]
+topics: ["ai-agent"]
 tags: ["AI Agent", "记忆系统", "向量检索", "Rust"]
 ---
 

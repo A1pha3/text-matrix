@@ -5,7 +5,8 @@ title: "Claude 的 9 件事：大多数人浪费的，是把 AI 助手当成了 
 slug: "claude-9-things-most-people-miss"
 description: "翻译反写 @anatolikopadze 长推文《Claude Can Do All of This. Most People Have No Idea.》的前 9 条——把清单还原为一个底层问题：大多数用户把 Claude 锁死在「AI 助手模式」里，没切换到「AI 角色模式」，也没把 Claude 的 4 个能力扩展用到尽头"
 categories: ["技术笔记"]
-tags: ["Claude", "AI", "翻译反写", "提示工程", "LLM"]
+topics: ["open-source-ai-tools"]
+tags: ["Claude", "Prompt Engineering", "LLM"]
 ---
 
 # Claude 的 9 件事：大多数人浪费的，是把 AI 助手当成了 AI 角色

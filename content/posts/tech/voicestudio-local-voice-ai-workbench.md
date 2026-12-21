@@ -6,7 +6,8 @@ source_key: "gh:debpalash/VoiceStudio"
 date: 2026-09-06T03:22:55+08:00
 draft: false
 categories: ["技术笔记"]
-tags: ["TTS", "voice-cloning", "local-first", "AI"]
+topics: ["open-source-ai-tools"]
+tags: ["TTS", "Local-First"]
 description: "VoiceStudio 是一个 AGPL-3.0 开源的本地语音工作站：16 个 TTS 引擎与 11 个 ASR 引擎可切换，覆盖声音克隆、语音设计、视频配音、听书制作与听写，数据默认不出机器。本文拆解其引擎抽象、本地工作流与硬件选型逻辑，并给出与托管语音服务的取舍判断。"
 ---
 

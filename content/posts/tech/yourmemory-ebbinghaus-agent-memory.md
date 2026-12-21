@@ -8,6 +8,7 @@ source_key: "gh:sachitrafa/YourMemory"
 description: "YourMemory 把艾宾浩斯遗忘曲线写成按类别分 λ 的衰减公式，配合 BM25+向量+实体图两轮检索与 N→1 记忆合并，LoCoMo-10 Recall@5 59%（Zep Cloud 28%），LongMemEval-S Recall@5 89.4%。默认 DuckDB 本地零设置，哈希链审计与数据导出端点内置，适合需要跨会话记忆且数据不出本机的 AI 开发工作流。"
 draft: false
 categories: ["技术笔记"]
+topics: ["ai-agent"]
 tags: ["AI Agent", "MCP", "记忆系统"]
 ---
 

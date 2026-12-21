@@ -8,7 +8,8 @@ aliases:
 date: "2026-04-01T01:22:00+08:00"
 lastmod: "2026-09-24T00:00:00+08:00"
 categories: ["技术笔记"]
-tags: ["多智能体", "Multi-Agent", "OpenClaw", "Docker"]
+topics: ["ai-agent"]
+tags: ["Multi-Agent", "OpenClaw", "Docker"]
 description: "深度解析 ChatDev 2.0 DevAll (34.3k Stars)：OpenBMB 开源的零代码多智能体编排平台，支持通过简单 YAML 配置构建数据可视化、3D 生成、游戏开发、深度研究等工作流，采用 FastAPI + Vue 3 技术栈，提供 Python SDK 和 OpenClaw 集成，支持 Docker 一键部署。"
 ---
 

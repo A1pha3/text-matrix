@@ -3,7 +3,8 @@ title: "KTransformers：让 CPU-GPU 异构推理跑超大 MoE 的实战框架"
 date: 2026-07-20T03:02:36+08:00
 lastmod: 2026-09-19T00:00:00+08:00
 categories: ["技术笔记"]
-tags: ["MoE", "LLM 推理", "微调"]
+topics: ["open-source-ai-tools"]
+tags: ["MoE", "LLM推理"]
 description: "KTransformers 是清华 MADSys 实验室与 Approaching.AI 主导的 CPU-GPU 异构 LLM 推理/微调框架，约 19.5K stars，SOSP 2025 论文工作。GPU 放高频激活的 MoE 专家、CPU 内存放其余专家，GLM-5.3-flash（1M 上下文）、DeepSeek-V4-Flash、Kimi-K2.5 等超大 MoE 在 24GB 级消费显卡 + 大内存上即可运行，并经 LLaMA-Factory 集成提供 LoRA 与全参微调。本文拆解 expert 放置机制、CPU 内核精度格式、三层 KV cache 与微调路径，附官方 benchmark 的正确读法和采用建议。"
 slug: kvcache-ai-ktransformers-heterogeneous-llm
 github_repo: "kvcache-ai/ktransformers"

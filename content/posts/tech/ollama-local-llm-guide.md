@@ -8,7 +8,8 @@ source_key: "gh:ollama/ollama"
 description: "全面介绍 Ollama 本地大模型运行平台。不仅覆盖安装、模型管理、Modelfile 自定义、OpenAI 兼容 API，更深入解释「为什么」要做某些配置、不同参数的实际影响、以及什么时候应该用 Ollama 而不是其他方案。"
 draft: false
 categories: ["技术笔记"]
-tags: ["Ollama", "本地大模型", "LLM", "隐私计算", "开源", "GPU加速"]
+topics: ["open-source-ai-tools"]
+tags: ["Ollama", "本地大模型", "LLM", "隐私计算", "开源"]
 ---
 
 Ollama 是最受欢迎的本地大模型运行平台之一：一条命令把开源模型跑起来，自带模型管理、Modelfile 自定义和 OpenAI 兼容 API。本文的命令、参数默认值和模型库名单，以 Ollama v0.34.4（2026-09-23 发布）与官方文档为口径，2026-09-29 逐项核实。

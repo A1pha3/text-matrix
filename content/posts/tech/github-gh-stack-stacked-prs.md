@@ -7,7 +7,8 @@ source_key: "gh:github/gh-stack"
 description: "github/gh-stack 是 GitHub 官方推出的 Stacked PRs CLI 扩展：一条 gh 子命令接管建栈、级联 rebase、批量 push、创建 PR 与层间导航，并配套 gh-stack 技能让 AI 代理学会按层拆分改动。"
 draft: false
 categories: ["技术笔记"]
-tags: ["GitHub", "Stacked PRs", "gh CLI", "代码评审", "Agent Skills"]
+topics: ["open-source-ai-tools"]
+tags: ["GitHub", "代码评审", "Agent Skills"]
 keywords: ["gh-stack", "Stacked PRs", "堆叠式 PR", "级联 rebase", "GitHub CLI"]
 toc: true
 ---

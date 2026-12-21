@@ -8,6 +8,7 @@ aliases:
 description: "Claude 101 官方课程收官单元解读：结合 8 万余人访谈研究与 NASA 火星车路径规划两个真实案例，讲清如何把对话、Projects、Artifacts、Skills、MCP 与扩展思考组合成属于自己的工作流。"
 draft: false
 categories: ["技术笔记"]
+topics: ["coding-agent"]
 tags: ["Claude", "工作流", "Anthropic"]
 ---
 

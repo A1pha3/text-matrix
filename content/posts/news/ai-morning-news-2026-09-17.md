@@ -5,7 +5,7 @@ slug: ai-morning-news-2026-09-17
 description: "2026年9月17日 AI 新闻早报，汇总过去 24 小时内模型发布、终端智能体、协同办公与开源研究的值得关注的动态。"
 draft: false
 categories: ["行业快讯"]
-tags: ["AI", "多模态", "智能体", "开源模型", "行业动态"]
+tags: ["多模态", "AI Agent", "开源模型", "行业动态"]
 hiddenFromHomePage: true
 ---
 

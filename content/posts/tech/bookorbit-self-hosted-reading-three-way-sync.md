@@ -8,7 +8,8 @@ source_key: "gh:bookorbit/bookorbit"
 description: "BookOrbit 是 AGPLv3 的自托管电子书/有声书/漫画平台，靠模拟 Kobo 官方同步服务器打通网页阅读器、Kobo、KOReader 的双向进度和高亮同步，v3.0 起加入官方 iPhone/Apple Watch 应用。本文拆解其同步架构与上手路径。"
 draft: false
 categories: ["技术笔记"]
-tags: ["自托管", "电子书", "Kobo", "KOReader", "iPhone", "Docker"]
+topics: ["open-source-ai-tools"]
+tags: ["自托管", "Docker"]
 ---
 
 > **先给判断**：自托管书库这件事，Calibre 系工具已经做了十几年，BookOrbit 真正的差异点只有一个——**跨设备续读**。网页阅读器、Kobo 墨水屏、KOReader、官方 iPhone 应用之间的阅读进度和高亮双向流动，换设备不用人工对齐。其余能力（多库、元数据抓取、OPDS、多用户）是这一代自托管项目的标配，唯有把四个阅读面接进同一个进度轴是它做到位的护城河。评估它值不值得装，就看你的阅读是否横跨其中两个以上。

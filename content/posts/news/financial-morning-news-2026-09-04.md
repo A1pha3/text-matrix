@@ -5,7 +5,7 @@ slug: financial-morning-news-2026-09-04
 description: "2026年9月4日经济财经早报，汇总过去24小时沃勒转鸽信号下的美股两连涨、Snowflake财报引爆高贝塔行情、日元逼近155关口、黄金破4500美元等关键市场变化。"
 draft: false
 categories: ["行业快讯"]
-tags: ["财经", "早报", "美股", "美联储", "日元", "黄金"]
+tags: ["财经", "早报", "美股", "美联储", "日元"]
 hiddenFromHomePage: true
 ---
 

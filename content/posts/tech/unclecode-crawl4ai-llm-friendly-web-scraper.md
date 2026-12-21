@@ -6,6 +6,7 @@ github_repo: "unclecode/crawl4ai"
 source_key: "gh:unclecode/crawl4ai"
 tags: ["LLM", "RAG", "Python", "Playwright"]
 categories: ["技术笔记"]
+topics: ["ai-agent"]
 description: "梳理 Crawl4AI 的核心机制——82K+ stars 的开源 Web 爬虫，专注把任意网页转成干净 Markdown，配合 LLM 抽取、CSS 选择器、深度爬取，喂给 RAG / Agent 流水线。"
 ---
 

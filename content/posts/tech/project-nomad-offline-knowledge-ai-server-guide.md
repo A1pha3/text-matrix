@@ -8,7 +8,8 @@ github_repo = 'Crosstalk-Solutions/project-nomad'
 source_key = 'gh:Crosstalk-Solutions/project-nomad'
 description = 'Crosstalk-Solutions/project-nomad 是一个离线优先的知识与教育服务器：一条命令装在 Debian 系机器上，Kiwix 离线维基与药品参考、Kolibri 可汗学院课程、ProtoMaps 地图、CyberChef、Supply Depot 应用目录一应俱全，本地 Ollama + Qdrant RAG 为可选件；断网可用、零遥测、无认证需自行做网络隔离、Apache-2.0 开源。'
 categories = ['技术笔记']
-tags = ['Project NOMAD', '离线优先', 'Ollama', 'Qdrant', 'Kiwix', 'Kolibri', 'Docker', '知识管理', '应急工具', '开源项目深拆']
+topics = ["ai-agent"]
+tags = ["Project NOMAD", "Ollama", "Docker", "知识管理", "开源"]
 +++
 
 # Project NOMAD 深度解析：38K Stars 的离线优先知识服务器，断网也能查维基、上课、问本地 AI

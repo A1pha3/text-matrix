@@ -10,7 +10,8 @@ gates: ["事实性", "去AI味", "观点依据"]
 description: "Browserbase Skills 是 Browserbase 官方的 Agent 技能集，围绕 browse CLI 提供浏览器自动化、反爬与 CAPTCHA 处理、登录态同步、CDP 全量追踪和无服务器部署。本文按 2026 年 9 月的仓库状态拆解其运行模型、18 个技能的分工与采用边界。"
 draft: false
 categories: ["技术笔记"]
-tags: ["AI Agent", "Claude Code", "浏览器自动化", "Browserbase", "开源"]
+topics: ["coding-agent"]
+tags: ["AI Agent", "Claude Code", "浏览器自动化", "开源"]
 ---
 
 # Browserbase Skills：让 Claude Code 拥有浏览器自动化能力

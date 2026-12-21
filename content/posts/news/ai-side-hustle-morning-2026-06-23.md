@@ -5,7 +5,7 @@ slug: ai-side-hustle-morning-2026-06-23
 description: "2026年6月23日 AI 副业早报，覆盖 V2EX 招聘：web3/AI+DEX/Quant 远程全职、TAPON AI Agent Team 回归北京线下、宁波物流 SaaS AI 全栈；以及 Reddit 独立开发：parry AI 反击助手、Voice AI Agent 房产获客、本地 Agent 编排库、Modly v0.4.0 嵌入 Ollama。"
 draft: false
 categories: ["行业快讯"]
-tags: ["AI副业", "V2EX", "Reddit", "独立开发", "AI招聘"]
+tags: ["AI副业", "V2EX", "Reddit", "独立开发", "AI 招聘"]
 hiddenFromHomePage: true
 ---
 

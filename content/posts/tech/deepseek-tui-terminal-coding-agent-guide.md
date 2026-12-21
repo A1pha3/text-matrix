@@ -8,7 +8,8 @@ source_key: "gh:codewhale-hq/Codewhale"
 description: "DeepSeek-TUI 自 v0.8.41（2026-05-23）起更名为 Codewhale，并在五个月内从 DeepSeek 专属工具转型为模型无关的终端编程智能体：50 条 provider 路由、Plan/Work/Operate 三模式、Fleet 与 Workflow 编排、macOS Seatbelt 与 Linux bubblewrap 沙箱。本文基于 v0.10.0 梳理它的现状、迁移路径与采用建议。"
 draft: false
 categories: ["技术笔记"]
-tags: ["AI Agent", "Coding Agent", "Codewhale", "DeepSeek", "Rust"]
+topics: ["coding-agent"]
+tags: ["AI Agent", "Coding Agent", "DeepSeek", "Rust"]
 ---
 
 # DeepSeek-TUI 已更名 Codewhale：终端编程智能体的五个月转型

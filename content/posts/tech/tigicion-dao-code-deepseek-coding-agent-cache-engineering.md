@@ -4,7 +4,8 @@ date: 2026-06-27T02:28:00+08:00
 draft: false
 categories:
   - 技术笔记
-tags: ["AI Agent", "终端工具", "DeepSeek", "开源项目"]
+topics: ["coding-agent"]
+tags: ["AI Agent", "终端工具", "DeepSeek", "开源"]
 slug: tigicion-dao-code-deepseek-coding-agent-cache-engineering
 github_repo: "tigicion/dao-code"
 source_key: "gh:tigicion/dao-code"

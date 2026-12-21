@@ -7,7 +7,8 @@ source_key: "gh:FxEmbed/FxEmbed"
 description: "FxEmbed 是 FxTwitter 与 FixupX 背后的开源项目，通过在链接域名前加前缀改写 OpenGraph 元数据，让 Discord、Telegram 正确显示 X 与 Bluesky 帖子的多图、视频、投票和翻译。本文拆解其基于 Cloudflare Worker 的路由架构与自托管路径。"
 draft: false
 categories: ["技术笔记"]
-tags: ["Cloudflare Workers", "OpenGraph", "自托管", "TypeScript"]
+topics: ["open-source-ai-tools"]
+tags: ["Cloudflare Workers", "自托管", "TypeScript"]
 ---
 
 # FxEmbed：一个跑在 Cloudflare Worker 上的链接修复器，凭什么让 Discord 重新显示 X 帖子

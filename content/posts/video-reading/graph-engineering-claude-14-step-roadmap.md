@@ -3,8 +3,9 @@ title: "14 张图，一份路线图：从 0 到 Graph Architect 的 Claude Code 
 slug: graph-engineering-claude-14-step-roadmap
 date: 2026-08-10T19:18:00+08:00
 draft: false
-tags: ["Graph Engineering", "GraphRAG", "Knowledge Graph", "Claude Code", "Claude Opus", "Subagent", "MCP", "Agent", "Neo4j", "Cypher", "Worktree", "CI Pipeline"]
+tags: ["Graph Engineering", "Claude Code", "Subagent", "MCP", "AI Agent"]
 categories: ["视频精读"]
+topics: ["coding-agent"]
 description: "翻译 + 深度解读 @0xCodez 在 X 发布的 17 张图教程《Graph Engineering with Claude: 14-Step roadmap from 0 to graph architect》。从 6 大方法论图到 14 步实战路径，从 Linear 到 Assembled Graph，把 Claude Code / Subagent / Opus 4.8 ultracode 全部装进一张图。"
 author: 钳岳
 ---

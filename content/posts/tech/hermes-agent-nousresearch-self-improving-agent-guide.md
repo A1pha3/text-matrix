@@ -7,7 +7,11 @@ source_key: "gh:NousResearch/hermes-agent"
 description: "Hermes Agent 不是又一个终端 Copilot。它的差异在于把「任务执行→经验沉淀→技能复用→跨会话召回」串成一条自治循环，配合 FTS5 会话检索、Honcho 辩证式用户建模，以及覆盖 Telegram、Discord、Slack、WhatsApp、Signal 等多个平台的消息网关。"
 draft: false
 categories: ["技术笔记"]
-tags: ["AI Agent", "Terminal", "Nous Research", "OpenClaw", "Skills", "MCP"]
+topics: ["coding-agent"]
+tags: ["AI Agent", "Terminal", "Nous Research", "OpenClaw", "Agent Skills"]
+aliases:
+  - "/posts/hermes-agent-self-improving-ai-agent/"
+  - "/posts/hermes-agent-self-improving-ai-agent"
 ---
 
 # Hermes Agent 深度解析：从「用完即忘」到「越用越强」的工程路径

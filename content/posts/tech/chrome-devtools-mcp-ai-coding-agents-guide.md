@@ -14,7 +14,7 @@ draft: false
 lastmod: "2026-09-29T00:00:00+08:00"
 categories: ["技术笔记"]
 topics: ["coding-agent"]
-tags: ["MCP", "Chrome DevTools", "Puppeteer", "AI Agent", "浏览器自动化", "Claude"]
+tags: ["MCP", "Chrome DevTools", "Puppeteer", "AI Agent", "浏览器自动化"]
 ---
 
 `chrome-devtools-mcp` 的价值不在"给大模型加了一层协议壳"。它做的是把 Chrome DevTools 的调试能力改写成智能体用得上的两级寻址：pageId 定位标签页，uid 定位元素，而 uid 来自可访问性树快照，不是 CSS 选择器。

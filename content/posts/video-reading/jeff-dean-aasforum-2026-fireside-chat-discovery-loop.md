@@ -2,8 +2,9 @@
 title: "Jeff Dean 离开 Google 的第 12.5 小时：一场关于 MoE、Gemini 与自动化科学的临别独白（AASForum 2026 视频精读）"
 slug: jeff-dean-aasforum-2026-fireside-chat-discovery-loop
 date: 2026-08-22T14:20:00+08:00
-tags: ["Jeff Dean", "Discovery Loop", "Dawn Song", "Gemini", "MoE", "TensorFlow", "recursive self-improvement", "AI for Science", "AASForum", "Stanford", "视频精读"]
+tags: ["Jeff Dean", "Discovery Loop", "Gemini", "MoE", "TensorFlow"]
 categories: ["视频精读"]
+topics: ["ai-agent"]
 description: "深度精读 YouTube 视频 0kC3xOZChdA：Jeff Dean 离开 Google 后的第一次公开对话（2026 Frontier & Pioneer Symposium，Eric Yuan 主持，Jeff Dean 与 Dawn Song 对谈）。对话发生在他就职 Discovery Loop 的第 12.5 小时。本文按对话逻辑重组五个核心段落：MoE 的十年回望、TensorFlow 的两个错误、Gemini 的一页备忘录、工程师的问题选择方法论、以及 Discovery Loop 把科学方法自动化成循环的完整陈述——附带真实攻击事件（OpenAI Agent 四天半攻破 Hugging Face）与两位观众提问的现场回应。"
 author: 钳岳
 ---

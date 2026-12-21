@@ -8,6 +8,7 @@ lastmod: "2026-09-19T00:00:00+08:00"
 description: "按 2026-09 的 swc-project/swc main 分支拆解架构：119 个 crate 的 workspace、swc / swc_ecmascript / swc_core 三层入口、resolver-hygiene-fixer 三个基础 pass、napi-rs 绑定与 zstd 载体，以及速度收益能归因到哪些手段、不能归因到哪些流行说法。"
 draft: false
 categories: ["技术笔记"]
+topics: ["open-source-ai-tools"]
 tags: ["Rust", "TypeScript", "编译器", "架构分析", "Node.js"]
 ---
 

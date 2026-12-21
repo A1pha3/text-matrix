@@ -8,7 +8,8 @@ source_key: "gh:chenhg5/cc-connect"
 description: "CC-Connect 用出向长连接把 Claude Code、Codex、Gemini CLI 等本地 Agent 桥接进飞书、Telegram、微信等 13 个聊天平台，免公网 IP；真正值得学的是它以聊天软件为主界面的会话、权限与安全隔离设计。"
 draft: false
 categories: ["技术笔记"]
-tags: ["AI Agent", "Claude Code", "Go", "IM 集成"]
+topics: ["coding-agent"]
+tags: ["AI Agent", "Claude Code", "Go"]
 hiddenFromHomePage: false
 ---
 

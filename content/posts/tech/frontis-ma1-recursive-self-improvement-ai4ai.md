@@ -3,12 +3,14 @@ title: "35B 追平 2.8T：Frontis-MA1 如何用递归自我改进重写 AI 编�
 date: "2026-08-01T22:45:00+08:00"
 draft: false
 categories: ["技术笔记"]
-tags: ["Frontis-MA1", "RSI", "递归自我改进", "AI4AI", "OpenMLE", "机器学习工程", "清华大学", "FrontisAI", "进化搜索", "强化学习"]
+topics: ["open-source-ai-tools"]
+tags: ["Frontis-MA1", "RSI", "递归自我改进", "AI4AI", "OpenMLE"]
 slug: frontis-ma1-recursive-self-improvement-ai4ai
 github_repo: "FrontisAI/OpenRSI"
 source_key: "gh:FrontisAI/OpenRSI"
 description: "一个 35B 参数的模型，在单卡 RTX 4090 上，如何通过递归自我改进追平 2.8T 参数的 Kimi K3？清华 FrontisAI 的最新论文给出了答案：OpenMLE 全栈系统 + 四个原子操作符 + 执行接地的进化搜索。"
 hiddenFromHomePage: false
+relatedPosts: ["/posts/tech/openrsi-engineering-deep-dive/"]
 ---
 
 2026 年 7 月 31 日，清华与 FrontisAI 联合放出一篇论文，里面藏着一个足以让算力军备竞赛的逻辑松动的数字：**一个 35B 参数的模型，在单卡 RTX 4090 上，跑出了 71.21% 的 MLE-Bench Lite 成绩——超过 GPT-5.5 + Codex 的 68.18%，距离 GPT-5.6 Sol 的 72.73% 和 2.8T 参数的 Kimi K3 的 72.73% 只差 1.5 个百分点。**

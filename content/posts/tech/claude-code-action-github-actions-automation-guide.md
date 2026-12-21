@@ -8,6 +8,7 @@ source_key: "gh:anthropics/claude-code-action"
 description: "Claude Code Action 是 Anthropic 官方的 GitHub Action，把 Claude Code 接入 PR 与 Issue 工作流：自动代码审查、问题回复、简单修复与新功能实现。本文讲解工作原理、最小配置、触发方式、权限边界与典型自动化场景。"
 draft: false
 categories: ["技术笔记"]
+topics: ["coding-agent"]
 tags: ["Claude Code", "GitHub Actions", "CI/CD", "AI 编程", "代码审查"]
 ---
 

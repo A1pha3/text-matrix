@@ -7,7 +7,8 @@ source_key: "gh:mvschwarz/openrig"
 description: "OpenRig 是开源的多智能体编排系统，用 YAML 定义智能体团队拓扑，在 tmux 上把 Claude Code、Codex 等编程代理组织成有角色、有共享上下文的常驻团队。本文拆解其架构分层、核心概念与安全边界。"
 draft: false
 categories: ["技术笔记"]
-tags: ["AI Agent", "多智能体", "tmux", "Claude Code"]
+topics: ["coding-agent"]
+tags: ["AI Agent", "Multi-Agent", "tmux", "Claude Code"]
 ---
 
 # OpenRig：把 Claude Code 与 Codex 编成一支常驻团队的 tmux 编排器

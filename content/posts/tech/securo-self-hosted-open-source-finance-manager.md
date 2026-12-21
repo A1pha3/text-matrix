@@ -7,6 +7,7 @@ source_key: "gh:securo-finance/securo"
 description: "解读开源项目 Securo：隐私优先的自托管个人财务管理器，Docker 一键部署，多账户、预算、净资产报表、OFX/QIF/CAMT/CSV 导入、自动分类规则引擎，可选银行同步（Pluggy / Enable Banking / SimpleFIN）、OIDC 单点登录、Passkey 登录与自托管 AI Agent，AGPL-3.0 协议。"
 draft: false
 categories: ["技术笔记"]
+topics: ["ai-agent"]
 tags: ["自托管", "个人财务", "开源", "Docker", "隐私"]
 ---
 

@@ -10,7 +10,8 @@ canonical: "https://txtmix.com/posts/tech/earthtojake-text-to-cad-cad-skills/"
 description: "earthtojake/text-to-cad 把 CAD、CAE、CAM 工程链路拆成 13 个可独立加载的代理技能：build123d 参数化建模、几何引用与快照验证、URDF/SDF/SRDF 机器人描述、DFM 审查、真实切片器切片、Bambu 打印接力。本文拆解它的模型契约、验证机制与适用边界，数据核实至 2026 年 9 月底。"
 draft: false
 categories: ["技术笔记"]
-tags: ["Agent Skills", "CAD", "URDF", "SDF", "机器人", "3D 打印", "DFM"]
+topics: ["open-source-ai-tools"]
+tags: ["Agent Skills", "CAD", "机器人", "DFM"]
 ---
 
 ## 一句话判断

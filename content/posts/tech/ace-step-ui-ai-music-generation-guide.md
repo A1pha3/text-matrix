@@ -7,6 +7,7 @@ source_key: "gh:ace-step/ACE-Step-1.5"
 description: "ACE-Step UI 是 ACE-Step 1.5 AI 音乐生成模型的第三方 Web UI，Spotify 风格界面，完全本地运行、免费无限制，是 Suno 的开源替代方案。"
 draft: false
 categories: ["技术笔记"]
+topics: ["open-source-ai-tools"]
 tags: ["React", "TypeScript", "AI音乐", "Tailwind CSS", "开源"]
 ---
 

@@ -7,6 +7,7 @@ source_key: "gh:stefan-jansen/machine-learning-for-trading"
 description: "Stefan Jansen《Machine Learning for Algorithmic Trading》第 2 版配套代码库，150+ Jupyter Notebooks 覆盖 23 章，四大主题：数据源与特征工程、监督/无监督交易策略、文本 NLP 信号、深度与强化学习。覆盖端到端 ML4T 工作流与 Zipline-reloaded 回测引擎集成。"
 draft: false
 categories: ["技术笔记"]
+topics: ["open-source-ai-tools"]
 tags: ["量化交易", "机器学习", "Python"]
 ---
 

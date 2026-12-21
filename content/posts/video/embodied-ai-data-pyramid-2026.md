@@ -8,6 +8,7 @@ description: "硅谷 101 实地探访 200 台机器人数采工厂，拆解四�
 
 draft: false
 categories: ["视频精读"]
+topics: ["open-source-ai-tools"]
 tags: ["具身智能", "硅谷101", "VLA"]
 hiddenFromHomePage: false
 ---

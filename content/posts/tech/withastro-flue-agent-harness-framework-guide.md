@@ -9,6 +9,7 @@ aliases:
 description: "withastro/flue 是 Astro 团队推出的 TypeScript Agent Harness 框架，重点不在模型调用，而在 session、sandbox、skills、持久化和跨运行时部署。"
 draft: false
 categories: ["技术笔记"]
+topics: ["ai-agent"]
 tags: ["Agent Harness", "Astro", "TypeScript", "Cloudflare"]
 ---
 

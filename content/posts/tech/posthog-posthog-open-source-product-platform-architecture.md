@@ -4,7 +4,8 @@ date: 2026-07-17T02:57:12+08:00
 lastmod: 2026-10-09T00:00:00+08:00
 draft: false
 categories: ["技术笔记"]
-tags: ["React", "Monorepo", "AI Agent", "PostHog"]
+topics: ["ai-agent"]
+tags: ["React", "Monorepo", "AI Agent"]
 description: "PostHog 是开源产品分析平台，40.2k stars。README 宣传 7 组 22 项产品能力，monorepo 的 products/ 下实际有 98 个垂直切片目录——每个产品自带 Django backend、React frontend、MCP 工具定义和 agent skills。本文拆解它的垂直切片架构、信号到 PR 的 self-driving 管线（Signals + Tasks），以及 self-hosting 与 steering 两条使用主线，读数截至 2026-10-08。"
 slug: "posthog-posthog-open-source-product-platform-architecture"
 github_repo: "PostHog/posthog"

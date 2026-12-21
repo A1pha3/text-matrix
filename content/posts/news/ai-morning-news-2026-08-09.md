@@ -5,7 +5,7 @@ slug: ai-morning-news-2026-08-09
 description: "2026年8月9日 AI 新闻早报：OpenAI 因网络安全风险暂缓最强模型 Astra 发布，SpaceX 600 亿美元收购 Cursor 并将弃用品牌名，Jeff Dean 创业公司 BP 曝光。"
 draft: false
 categories: ["行业快讯"]
-tags: ["AI", "OpenAI", "Cursor", "Jeff Dean", "模型安全"]
+tags: ["OpenAI", "Cursor", "Jeff Dean", "模型安全"]
 hiddenFromHomePage: true
 ---
 

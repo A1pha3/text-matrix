@@ -8,7 +8,8 @@ source_key: "gh:BigPizzaV3/CodexPlusPlus"
 description: "CodexPlusPlus（Codex++）是面向 OpenAI Codex / ChatGPT 桌面应用的外部启动器与管理工具，Rust + Tauri 实现，通过 Chromium DevTools Protocol 注入增强脚本而非改写 app.asar，提供供应商切换、协议转换、会话管理与界面增强。"
 draft: false
 categories: ["技术笔记"]
-tags: ["Codex", "OpenAI", "Tauri", "Rust", "CDP", "AI 编程", "桌面应用"]
+topics: ["coding-agent"]
+tags: ["Codex", "OpenAI", "Tauri", "Rust", "CDP"]
 hiddenFromHomePage: false
 ---
 

@@ -5,7 +5,8 @@ lastmod: "2026-09-22T10:00:00+08:00"
 slug: frank-quant-llm-quant-trading-benchmark-2026
 source_key: "bv:BV15HMS6DETZ"
 categories: ["视频精读"]
-tags: ["量化交易", "LLM横评", "Freqtrade", "AI评测", "回测"]
+topics: ["open-source-ai-tools"]
+tags: ["量化交易", "AI评测"]
 description: "frank-quant 横评 Kimi K3 / Opus 5 / Fable 5 / DeepSeek V4 Flash 四家顶级大模型在量化交易任务上的真实表现：模型 + CLI 组合、严苛样本外测试、alpha 与 beta 拆解、参数选择与成本结构。"
 summary: "B 站 UP 主 frank-quant 把四家顶级大模型关进同一间教室，让它们用各自的官方 CLI 写出「能写的最好的量化交易策略」，并放进一段从未见过的熊市样本外做物理隔离回测。Fable 5 的选股这一年 +7.9%，但 34% 净多头敞口把它亏回 -7.5%；Opus 5 是四家里唯一做到市场中性的一家，但它的选股为负；四家都没跑满 2000 轮预算；三家主动放弃了自己跑出来的最高分参数；最贵比最便宜贵 350 倍，而成本和产出毫无关系。本文按视频章节（0:00 - 18:31）逐段重读，数字以作者公开在 GitHub 的完整评测报告为准。"
 ---

@@ -8,7 +8,8 @@ source_key: "gh:Wenyueh/MinivLLM"
 description: "逐条核对 Wenyueh/MinivLLM 的 main 分支（HEAD 00db3b4）：六步构建路径各自落在哪个文件、BlockManager 八个方法的真实判据、前缀缓存要满足哪三个条件才会命中、CUDA Graph 为什么在演示配置里进不去，以及三个基准测试其实都只报毫秒这一件事。结论都附可重跑的命令或本机实跑输出。"
 draft: false
 categories: ["技术笔记"]
-tags: ["vLLM", "LLM推理", "CUDA", "Triton"]
+topics: ["open-source-ai-tools"]
+tags: ["vLLM", "LLM推理", "CUDA"]
 hiddenFromHomePage: true
 ---
 

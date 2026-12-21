@@ -8,6 +8,7 @@ aliases:
 description: "RAG 系统的完整构建指南：从文档分块策略、嵌入向量生成、向量数据库选型到语义搜索与重排序，附带生产级 Python 代码实现。"
 draft: false
 categories: ["技术笔记"]
+topics: ["ai-agent"]
 tags: ["Claude", "RAG", "向量数据库", "Python"]
 ---
 

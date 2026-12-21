@@ -7,6 +7,7 @@ source_key: "gh:Fission-AI/OpenSpec"
 description: "对照 @fission-ai/openspec 1.13.2 与仓库 main 分支实跑一遍 openspec 的变更闭环：specs 与 changes 两个目录怎么分、delta spec 的四种操作、归档时怎么合并回真相、40 个工具目标靠 30 个命令适配器和 10 个 skills-only 落地，以及遥测在什么条件下才真的发出第一条数据。"
 draft: false
 categories: ["技术笔记"]
+topics: ["coding-agent"]
 tags: ["AI Agent", "Spec-Driven Development", "Claude Code", "Cursor"]
 lastmod: "2026-09-29T10:30:00+08:00"
 ---

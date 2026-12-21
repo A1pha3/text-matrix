@@ -7,7 +7,8 @@ source_key: "gh:thesysdev/openui"
 description: "OpenUI 用一门行式 DSL 取代 JSON 树来描述界面，1.0 规范把流式解析、错误降级、增量编辑写成了可测的字节级契约。本文拆解它的语言设计、67% token 节省是怎么测出来的，以及 21 个包铺开后哪些部分值得用、哪些是重复建设。"
 draft: false
 categories: ["技术笔记"]
-tags: ["TypeScript", "生成式 UI", "LLM", "流式渲染", "DSL"]
+topics: ["open-source-ai-tools"]
+tags: ["TypeScript", "LLM", "dsl"]
 ---
 
 模型生成界面这件事，难点不在「让它输出 HTML」——输出 HTML 太容易了，难在流式。token 是一块一块吐的，JSON 树要到最后一个 `}` 才闭合，而用户等的是三秒内看见东西。

@@ -7,7 +7,8 @@ source_key: "gh:citrolabs/ego-lite"
 description: "citrolabs/ego-lite 是一款 Chromium 系 macOS 浏览器，让人和 AI 代理共用同一份登录态：代理在自己的 Space 里跑任务，不抢你的标签页，并通过 ego-browser 这组页面内 JavaScript 工具直接干活。"
 draft: false
 categories: ["技术笔记"]
-tags: ["AI Agent", "Browser Automation", "browser-use", "Mac 工具", "浏览器自动化"]
+topics: ["ai-agent"]
+tags: ["AI Agent", "Browser Automation", "浏览器自动化"]
 ---
 
 ## 一句话判断

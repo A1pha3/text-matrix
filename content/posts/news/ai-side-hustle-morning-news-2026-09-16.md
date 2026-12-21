@@ -5,7 +5,7 @@ slug: ai-side-hustle-morning-news-2026-09-16
 description: "过去 24h AI 副业与远程招聘动态：V2EX 出现 AI Agent / ComfyUI / 海外运营 / 游戏 Unity 等多岗，Product Hunt 与 Reddit SideProject 发布多款 AI 工具。"
 draft: false
 categories: ["行业快讯"]
-tags: ["AI副业", "远程招聘", "V2EX", "Product Hunt", "Reddit SideProject", "AI Agent"]
+tags: ["AI副业", "远程招聘", "V2EX", "Product Hunt", "AI Agent"]
 hiddenFromHomePage: true
 ---
 

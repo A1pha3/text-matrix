@@ -7,7 +7,8 @@ source_key: "gh:google/googletest"
 description: "GoogleTest 是 Google 的 C++ 测试与模拟框架，GoogleTest 与 GoogleMock 同仓统一发布，约 3.9 万 Stars、BSD-3-Clause 许可。v1.16.x 是最后支持 C++14 的分支，v1.17 起强制要求 C++17，v1.18.0 于 2026-08-10 发布。本文梳理其核心能力、版本演进、GMock 上手路径与存量项目的升级决策。"
 draft: false
 categories: ["技术笔记"]
-tags: ["C++", "单元测试", "GoogleTest", "GoogleMock", "开源"]
+topics: ["open-source-ai-tools"]
+tags: ["C++", "开源"]
 ---
 
 # googletest：C++ 测试的事实标准，C++17 时代的一次例行升级

@@ -8,7 +8,8 @@ source_key: "gh:GyulyVGC/sniffnet"
 description: "Sniffnet 是一款用 Rust 和 iced 构建的跨平台网络流量监控工具，提供实时图表、进程归属、地理定位、端口服务识别、BPF 过滤与 PCAP 导入导出。本文对照 v1.5.1 源码解析其线程模型、编译期服务表与跨平台权限设计。"
 draft: false
 categories: ["技术笔记"]
-tags: ["Rust", "跨平台", "网络监控"]
+topics: ["open-source-ai-tools"]
+tags: ["Rust", "跨平台"]
 ---
 
 ## 快速信息卡

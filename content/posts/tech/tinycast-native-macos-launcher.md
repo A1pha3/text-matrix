@@ -8,7 +8,8 @@ source_key: "gh:abue-ammar/tinycast"
 description: "Tinycast 用 Swift 6 与 SwiftUI/AppKit 写成，零第三方依赖、无遥测、内存低于 100 MB，还能用系统自带的 JavaScriptCore 直接运行 Raycast 扩展并渲染为原生界面。本文拆解它的兼容实现、工程约束与适用边界。"
 draft: false
 categories: ["技术笔记"]
-tags: ["macOS", "Swift", "启动器", "开源软件", "效率工具"]
+topics: ["open-source-ai-tools"]
+tags: ["macOS", "Swift", "开源软件", "效率工具"]
 ---
 
 ## 核心判断

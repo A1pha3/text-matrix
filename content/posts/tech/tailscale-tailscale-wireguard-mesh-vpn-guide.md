@@ -7,6 +7,7 @@ date: 2026-07-11T02:50:00+08:00
 lastmod: 2026-09-14T00:00:00+08:00
 draft: false
 categories: ["技术笔记"]
+topics: ["open-source-ai-tools"]
 tags: ["WireGuard", "networking"]
 description: "Tailscale 是用 WireGuard 做传输层、加上 NAT 穿透与身份层（带外控制面）组成的 mesh VPN。它把传统 VPN 的配置复杂度降到最低，让个人开发者和小型团队几分钟跑起全球内网。本文拆解其架构、控制面/数据面分离、与传统 IPSec VPN、ZeroTier 的取舍。"
 ---

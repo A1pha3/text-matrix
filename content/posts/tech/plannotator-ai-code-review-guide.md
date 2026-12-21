@@ -7,6 +7,7 @@ source_key: "gh:backnotprop/plannotator"
 description: "全面解析 Plannotator (3.7k Stars)：交互式计划与代码审查工具，支持 Claude Code/Codex/OpenCode/Pi。可视化审核 AI 计划，端到端加密，零知识存储。"
 draft: false
 categories: ["技术笔记"]
+topics: ["coding-agent"]
 tags: ["AI Agent", "Claude Code", "Codex", "OpenCode", "代码审查"]
 ---
 

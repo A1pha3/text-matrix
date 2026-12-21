@@ -7,7 +7,8 @@ source_key: "gh:cloudflare/security-audit-skill"
 description: "Cloudflare 开源的 security-audit-skill 是一个面向编码 Agent 的安全审计 skill：用六阶段工作流（侦察、覆盖账本驱动狩猎、候选验证、结构化输出、独立复核、中立报告）和对抗式验证纪律，把单个 Agent 编排成一支互相质疑的审计团队。本文拆解其证据契约、覆盖账本与预算模型。"
 draft: false
 categories: ["技术笔记"]
-tags: ["Cloudflare", "安全审计", "AI Agent", "LLM", "Skills", "漏洞挖掘"]
+topics: ["ai-agent"]
+tags: ["Cloudflare", "AI Agent", "LLM", "Agent Skills"]
 ---
 
 ## 核心判断

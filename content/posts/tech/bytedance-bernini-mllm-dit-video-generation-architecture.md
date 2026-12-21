@@ -9,6 +9,7 @@ description: "Bernini 是字节跳动开源的视频生成与编辑统一框架�
 summary: "Bernini 不是又一个 DiT 视频模型。它把「MLLM 语义规划 + Wan2.2 双专家 DiT 渲染 + Open-VeOmni 序列并行」三段式架构开源，并且把 6 类视频任务（t2i/i2i/t2v/v2v/rv2v/r2v）和 9 种 guidance mode 显式化。本文从 Bernini 仓库的 configs、cli.py、parallel/ops.py、docs 出发，拆出这套架构的设计取舍与适用边界，并同步校正到 2026-09-09 的开源现状。"
 draft: false
 categories: ["技术笔记"]
+topics: ["open-source-ai-tools"]
 tags: ["视频生成", "DiT", "字节跳动", "视频编辑", "架构分析"]
 ---
 

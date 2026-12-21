@@ -5,7 +5,8 @@ slug: "ai-coding-fundamentals-workflow-matt-pocock"
 description: "基于 Matt Pocock 在 AI Engineer 大会上的两段视频，解读 AI 辅助开发的核心：软件基础功决定 AI 输出上限，以及一套从模糊需求到生产代码、从人盯循环到 AFK 离席运行的完整工作流。"
 lastmod: 2026-09-19T00:00:00+08:00
 categories: ["视频精读"]
-tags: ["AI编程", "软件工程", "工作流", "代码审查", "TDD"]
+topics: ["open-source-ai-tools"]
+tags: ["AI 编程", "软件工程", "工作流", "代码审查", "TDD"]
 ---
 
 # AI Coding 实战指南：基础功比工具更重要

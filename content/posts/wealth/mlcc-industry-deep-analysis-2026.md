@@ -6,7 +6,7 @@ description: "从 MLCC 制造工艺、堆叠与共烧技术壁垒出发，分析
 draft: false
 categories: ["财富自由"]
 hiddenFromHomePage: true
-tags: ["国产替代", "AI算力", "人形机器人"]
+tags: ["国产替代", "AI 算力", "人形机器人"]
 ---
 
 ## 一、判断

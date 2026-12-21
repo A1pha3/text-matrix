@@ -7,7 +7,8 @@ source_key: "gh:anthropics/formal-math"
 description: "anthropics/formal-math 用 Lean 4 形式化了六篇数学论文的定理。本文拆解它的双文件信任模型（Challenge 与 Solution 分离）、Comparator 加 nanoda 双内核复检机制、Palomar 验收流程，以及 DEVIATIONS.md 里逐条列出的证明路线偏差，说明机器检查到底保证了什么、没保证什么。"
 draft: false
 categories: ["技术笔记"]
-tags: ["Lean", "形式化验证", "数学证明", "开源", "AI"]
+topics: ["open-source-ai-tools"]
+tags: ["Lean", "形式化验证", "数学证明", "开源"]
 ---
 
 > **判断**：这个仓库的价值不在于「AI 证明了六篇论文」这个新闻点，而在于它把「AI 写的证明是否可信」这个问题变成了一份可以逐条核对的工程清单。形式化最容易被误解的地方是：机器检查的是**代码**，不是**论文与代码是否说的是同一件事**。anthropics/formal-math 的整套设计恰好围绕这个缺口展开——它把可信陈述单独放在一个文件里，用第二个独立内核复检，再用一份 `DEVIATIONS.md` 把 Lean 与论文不一致的地方逐条摊开。最后这份文件，比任何定理本身都更能说明形式化验证的真实边界。

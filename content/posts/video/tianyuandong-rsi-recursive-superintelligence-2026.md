@@ -8,6 +8,7 @@ description: "对照硅谷 101 田渊栋访谈、36 氪授权文字稿及 RSI、
 aliases: ["/posts/tech/tianyuandong-rsi-recursive-superintelligence-2026/"]
 tags: ["RSI", "递归自我改进", "可解释性", "硅谷101"]
 categories: ["视频精读"]
+topics: ["open-source-ai-tools"]
 draft: false
 ---
 

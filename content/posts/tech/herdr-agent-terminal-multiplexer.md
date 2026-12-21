@@ -4,13 +4,15 @@ date: "2026-08-01T22:28:00+08:00"
 lastmod: "2026-09-26T00:00:00+08:00"
 draft: false
 categories: ["技术笔记"]
-tags: ["herdr", "终端复用器", "AI智能体", "tmux", "Rust", "开发者工具", "终端", "Socket API"]
+topics: ["ai-agent"]
+tags: ["herdr", "AI Agent", "tmux", "Rust", "开发者工具"]
 slug: herdr-agent-terminal-multiplexer
 description: "对着 herdrdev/herdr 的 README 与 herdr.dev/docs 逐条核对后拆解它：状态权威（Status Authority）一条线把智能体感知、状态机、检测清单、会话恢复串成一体。22 种开箱即用的智能体各自靠什么判定状态，五种状态谁该让人看，会话恢复的四条路径分别在哪个文件、由哪个配置键开关，以及 live handoff 与 64 块窗格上限这层语义。结论都附官方文档出处或可直接复跑的命令。"
 author: text-matrix
 hiddenFromHomePage: false
 github_repo: "herdrdev/herdr"
 source_key: "gh:herdrdev/herdr"
+relatedPosts: ["/posts/tech/herdr-rust-agent-multiplexer-guide/"]
 ---
 
 > **目标读者**：同时跑两个以上 AI 编程智能体、需要在终端里把它们的状态和协作管起来的人；以及打算把 herdr 当多智能体运行时装进自己工作流、要先判断它承受到哪一步的人。

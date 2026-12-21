@@ -4,7 +4,8 @@ date: 2026-08-07T03:24:02+08:00
 lastmod: 2026-10-06T12:00:00+08:00
 draft: false
 categories: ["技术笔记"]
-tags: ["Agent框架", "Kotlin", "JVM", "LLM", "Spring"]
+topics: ["open-source-ai-tools"]
+tags: ["Agent框架", "Kotlin", "LLM"]
 description: "Embabel 是 Spring 创造者 Rod Johnson 主导的 JVM Agent 框架：强类型领域模型支撑 Action、Goal、Condition，默认用 GOAP 在运行时生成计划、每个 Action 完成后重规划，本文对照 README 与官方发布数据拆解它的规划机制、三种执行模式和工程化配套，并给出选型判断。"
 slug: embabel-agent-framework
 github_repo: "embabel/embabel-agent"

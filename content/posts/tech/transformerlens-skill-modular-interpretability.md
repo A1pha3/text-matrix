@@ -7,7 +7,8 @@ source_key: "gh:Durararananke/transformerlens-skill"
 description: "transformerlens-skill 经历过一次推倒重来：5 月是六个 Python 模块的 TransformerLens 包装库，9 月重写为教 Agent 设计、编写、评审机制可解释性实验的 Agent Skill。本文拆解它的路由设计、实验纪律与正确性约束，并给出来自 git 历史的转型分析。"
 draft: false
 categories: ["技术笔记"]
-tags: ["可解释性", "LLM", "Agent Skill"]
+topics: ["ai-agent"]
+tags: ["可解释性", "LLM", "Agent Skills"]
 ---
 
 这个仓库真正解决的不是"替你写可解释性代码"，而是把机制可解释性实验里最容易出错的那些判断——目标 token 怎么定、什么才算因果证据、归因修补该在哪个点求梯度——固化成一份 AI Agent 可执行的研究纪律。它自己经历过一次形态切换：2026 年 5 月出生时是六个 Python 模块的包装库，9 月被作者推倒，重写为纯指令文档的 Agent Skill。今天再评估它，得按后者来。

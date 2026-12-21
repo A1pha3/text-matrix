@@ -7,8 +7,10 @@ github_repo: llm-as-a-verifier/llm-as-a-verifier
 source_key: gh:llm-as-a-verifier/llm-as-a-verifier
 description: "llm-as-a-verifier 把 LLM-as-a-Judge 的离散打分改写成对评分 token 概率分布的期望，用 G=20 粒度 + 重复评估 + 准则分解 + 概率化枢轴巡回赛压低成本，做出 4 项 SOTA：Terminal-Bench V2 86.5%、SWE-Bench Verified 78.2%、RoboRewardBench 87.4%、MedAgentBench 73.3%。本文照 README + 文档站 + 论文 arXiv 2607.05391 把这套系统拆到第一性原理层面。"
 categories: ["技术笔记"]
-tags: ["LLM-as-a-Verifier", "Terminal-Bench", "SWE-Bench", "RoboRewardBench", "MedAgentBench", "Verifiers", "Agent", "Test-Time Scaling", "arXiv 2607.05391", "Benchmark", "Bradley-Terry", "Pivot Tournament", "Reinforcement Learning", "SAC", "GRPO", "Claude Code", "Open Source"]
+topics: ["ai-agent"]
+tags: ["LLM-as-a-Verifier", "SWE-bench", "AI Agent", "Test-Time Scaling", "Benchmark"]
 author: 钳岳
+relatedPosts: ["/posts/tech/llm-as-a-verifier-framework/"]
 ---
 
 # LLM-as-a-Verifier：当「验证」成为继预训练 / 训练后 / 测试时之后的第四条扩展轴

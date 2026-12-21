@@ -8,6 +8,7 @@ source_key: "gh:mnfst/llm-gateway"
 description: "Manifest 是开源 LLM Gateway：把 API key、订阅套餐和本地模型接到一个 OpenAI 兼容端点后面，按规则路由、失败自动回退和修复、按 harness 限额记账。本文按 2026-10 源码与文档核实其架构与半年转型过程。"
 draft: false
 categories: ["技术笔记"]
+topics: ["ai-agent"]
 tags: ["LLM Gateway", "AI Agent", "成本优化", "OpenClaw", "API"]
 ---
 

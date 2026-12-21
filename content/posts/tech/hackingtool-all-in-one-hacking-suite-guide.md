@@ -8,6 +8,7 @@ source_key: "gh:Z4nzu/hackingtool"
 description: "HackingTool 在 2026 年完成两次重构（3 月 v2 结构重组、7 月 v3.0.0 AI 运营台），从数字菜单进化为带 AI 引导层的授权测试控制台：215 个工具、21 个分类、63 个标签，pipx 安装，支持 headless 编排。本文对照仓库核实其架构约束、安装路径与适用边界。"
 draft: false
 categories: ["技术笔记"]
+topics: ["ai-agent"]
 tags: ["安全", "渗透测试", "AI Agent", "Python"]
 ---
 

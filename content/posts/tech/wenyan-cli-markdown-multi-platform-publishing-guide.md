@@ -7,6 +7,7 @@ source_key: "gh:caol64/wenyan"
 description: "文颜CLI是一款多平台Markdown排版与发布工具，支持将Markdown一键转换并发布至微信公众号、知乎，今日头条等内容平台，让写作者专注内容而非排版。涵盖本地模式、Server模式、CI/CD集成和AI Agent集成等进阶用法。"
 draft: false
 categories: ["技术笔记"]
+topics: ["ai-agent"]
 tags: ["Markdown", "CLI工具", "自动化", "TypeScript"]
 ---
 

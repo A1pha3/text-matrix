@@ -7,7 +7,9 @@ source_key: "gh:NousResearch/hermes-agent"
 description: "Hermes Agent 是 Nous Research 开源的自进化 AI 智能体，核心特色是内建学习闭环：从经验自动创建技能、使用中自我改进、跨会话检索历史对话并持续深化对用户的理解。本文解析其学习闭环机制、多平台网关架构与部署形态。"
 draft: false
 categories: ["技术笔记"]
-tags: ["AI Agent", "Hermes", "自我改进", "开源智能体", "Nous Research"]
+topics: ["ai-agent"]
+tags: ["AI Agent", "Hermes", "自我改进", "Nous Research"]
+relatedPosts: ["/posts/tech/hermes-agent-nousresearch-self-improving-agent-guide/"]
 ---
 
 # Hermes Agent：自带学习闭环的自我进化智能体

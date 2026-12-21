@@ -7,6 +7,7 @@ github_repo: "zhangfengcdt/memoir"
 source_key: "gh:zhangfengcdt/memoir"
 description: "Memoir 把记忆库做成一个 git 仓库：每次写入一个提交，分支、回滚、溯源全部复用 git 语义。本文按 v0.2.5 逐层拆开存储、路径、合并、检索与加密证明，并给出本机实测数字与文档自述数字的差值。"
 categories: ["技术笔记"]
+topics: ["ai-agent"]
 tags: ["AI Agent", "开源", "Git", "记忆系统"]
 toc: true
 draft: false

@@ -7,6 +7,7 @@ source_key: "gh:browser-use/video-use"
 description: "video-use 是 browser-use 团队开源的 AI 视频剪辑工作流。本文从公开 README 与 SKILL.md 出发，拆解它如何用 Claude Code 协调转录、FFmpeg、字幕、动画与自检，把自然语言指令变成可确认、可迭代的视频编辑流程。"
 draft: false
 categories: ["技术笔记"]
+topics: ["coding-agent"]
 tags: ["视频编辑", "Claude Code", "FFmpeg"]
 ---
 

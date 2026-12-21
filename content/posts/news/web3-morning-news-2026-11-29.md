@@ -5,7 +5,7 @@ slug: web3-morning-news-2026-11-29
 description: "2026年11月29日 Web3 早报：WLFI 抛售以太坊引发代币腰斩与 USD1 短暂脱锚，币安回注 SAFU、布局不丹，日本央行与东盟加三各自推进稳定币与支付规则。"
 draft: false
 categories: ["行业快讯"]
-tags: ["Web3", "WLFI", "USD1", "稳定币", "比特币"]
+tags: ["Web3", "WLFI", "稳定币", "比特币"]
 hiddenFromHomePage: true
 ---
 

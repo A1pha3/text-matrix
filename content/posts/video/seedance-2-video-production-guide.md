@@ -4,7 +4,8 @@ date: "2026-03-30T15:36:00+08:00"
 lastmod: "2026-09-25T00:00:00+08:00"
 slug: seedance-2-video-production-guide
 categories: ["视频精读"]
-tags: ["Seedance", "AI视频", "提示词工程"]
+topics: ["open-source-ai-tools"]
+tags: ["Seedance", "AI 视频", "Prompt Engineering"]
 description: "面向 Seedance 2.0 实操用户的视频生成指南，覆盖分镜工作流、提示词结构、一致性控制、排错方法与可复用模板。"
 summary: "把 Seedance 2.0 当成镜头生成器而不是成片导演：先分镜、再提示词，用五模块结构、三类参考素材包和参数控制稳住出片质量。从创意到可剪辑素材的每一步都拆成可执行规则，附四套模板与排查清单。"
 ---

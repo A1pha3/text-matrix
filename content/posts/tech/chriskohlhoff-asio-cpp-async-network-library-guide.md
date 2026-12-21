@@ -7,6 +7,7 @@ date: 2026-07-11T02:50:00+08:00
 lastmod: 2026-09-27T00:00:00+08:00
 draft: false
 categories: ["技术笔记"]
+topics: ["open-source-ai-tools"]
 tags: ["C++", "networking"]
 description: "Asio 是 C++ 异步网络与并发编程的事实标准库，Boost.Asio 与独立版 asio 共享同一份代码库。本文拆解其 io_context 调度模型、Proactor 模式、完成记号与 C++20 协程集成，并对比 libevent / libuv / Boost.Beast 的工程取舍。"
 ---

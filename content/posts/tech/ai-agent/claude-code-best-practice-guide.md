@@ -10,6 +10,7 @@ aliases:
 description: "梳理 shanraisshan/claude-code-best-practice 仓库：Claude Code 的核心概念、配置结构、工作流组织方式、扩展边界与团队落地建议。数据与机制核对至 2026 年 9 月。"
 draft: false
 categories: ["技术笔记"]
+topics: ["coding-agent"]
 tags: ["Claude Code", "AI 编程", "Anthropic", "最佳实践"]
 ---
 

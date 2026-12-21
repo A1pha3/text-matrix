@@ -5,6 +5,7 @@ title: "Open-Inspect 源码剖析：后台 AI 编码代理，从能跑到能管"
 date: 2026-07-13T03:01:47+08:00
 lastmod: 2026-10-04
 categories: ["技术笔记"]
+topics: ["ai-agent"]
 tags: ["AI Agent", "Cloudflare", "TypeScript"]
 description: "Open-Inspect 是受 Ramp Inspect 启发的开源后台编码代理平台。本文按 2026-10-04 的 main 分支复核：双 harness 运行时、七个 provider 六十五个模型、团队级访问控制与审计，以及没变的单租户边界。"
 slug: colemurray-background-agents-async-agent-framework

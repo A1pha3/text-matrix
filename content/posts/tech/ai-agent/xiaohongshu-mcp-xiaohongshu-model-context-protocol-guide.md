@@ -8,7 +8,8 @@ aliases:
 date: "2026-03-31T17:05:00+08:00"
 lastmod: "2026-09-24T10:00:00+08:00"
 categories: ["技术笔记"]
-tags: ["MCP", "小红书", "AI助手", "Claude Code", "Cursor", "OpenClaw", "社交媒体"]
+topics: ["coding-agent"]
+tags: ["MCP", "小红书", "AI 助手", "Claude Code", "Cursor"]
 description: "全面解析 xiaohongshu-mcp (16k Stars)：小红书 Model Context Protocol 服务，让 AI 助手直接发布内容、搜索、评论、点赞、收藏，提供 18 个 MCP 工具，支持 Claude Code/Cursor/Cline 等多种客户端。"
 ---
 

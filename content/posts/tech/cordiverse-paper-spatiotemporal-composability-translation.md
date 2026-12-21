@@ -6,7 +6,8 @@ slug: "cordiverse-paper-spatiotemporal-composability-translation"
 description: "Yifan Shi / Wei Zhang / Tianyi Cui 2026 论文《A Programming Paradigm for Spatiotemporal Composability》88 页 PDF 翻译与解读——把 effect systems 和 coeffect systems 从 compile-time 静态分析抬升到 runtime 机制（revertible effects + reactive coeffects），用单 context type 统一成编程范式，给出 calculus of dynamic composition 的形式化微积分，metatheory 证明 preservation / temporal composability / spatial composability / progress / confluence 5 条定理，配套 Cordis 框架的 core library + declarative component loader + HMR 实现。"
 source_key: "gh:cordiverse/paper"
 categories: ["技术笔记"]
-tags: ["论文解读", "Cordis", "插件框架", "形式化方法", "Effect System", "Coeffect", "Programming Paradigm", "Type Theory"]
+topics: ["open-source-ai-tools"]
+tags: ["论文解读", "Cordis", "插件框架"]
 toc: true
 band: review
 gates: ["事实性", "去AI味", "观点依据"]

@@ -5,7 +5,7 @@ slug: ai-morning-news-2026-09-21
 description: "2026年9月21日 AI 新闻早报，汇总过去 24 小时内模型发布、AI 安全事件、企业落地与硬件扩产动态。"
 draft: false
 categories: ["行业快讯"]
-tags: ["AI", "模型发布", "AI安全", "企业落地"]
+tags: ["模型发布", "AI 安全"]
 hiddenFromHomePage: true
 ---
 

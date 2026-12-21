@@ -8,6 +8,7 @@ source_key: "gh:kadaliao/claude-code-skills-collection"
 aliases:
   - /posts/tech/self-rationalization-guard-ai-agent-quality-guide/
 categories: ["技术笔记"]
+topics: ["coding-agent"]
 tags: ["AI Agent", "OpenClaw", "Claude Code"]
 description: "解读 self-rationalization-guard 技能：从 Claude Code 泄露源码中提取的自我合理化防护模式，用四维借口表、三个红灯信号和完成前自查清单反制 AI Agent 的偷懒与自我欺骗。"
 ---

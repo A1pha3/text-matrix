@@ -7,7 +7,8 @@ github_repo: "comet-ml/opik"
 source_key: "gh:comet-ml/opik"
 description: "comet-ml/opik 项目解读：把 Tracing、Evaluation、Datasets/Experiments、Production Monitoring、Agent Optimizer、Guardrails 六件事装进同一个 Apache-2.0 平台。按 main 分支实机核查集成表 64 项、40M+ traces/day 规模声明与六种优化器的真实接口，并对照 Langfuse、Phoenix、MLflow 给出工程边界。"
 categories: ["技术笔记"]
-tags: ["LLM", "可观测性", "评估", "开源"]
+topics: ["open-source-ai-tools"]
+tags: ["LLM", "可观测性", "开源"]
 draft: false
 ---
 

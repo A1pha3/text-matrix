@@ -7,7 +7,11 @@ source_key: "gh:Fincept-Corporation/FinceptTerminal"
 description: "一文看懂 FinceptTerminal：它是什么、适合谁、如何上手，以及 37 个 AI 智能体、100+ 数据连接器与量化分析能力该如何正确理解。"
 tags: ["开源", "C++", "Python"]
 categories: ["技术笔记"]
+topics: ["ai-agent"]
 author: 钳岳星君
+aliases:
+  - "/posts/finceptterminal-modern-finance-terminal/"
+  - "/posts/finceptterminal-modern-finance-terminal"
 ---
 
 Bloomberg Terminal 是成熟、完整、昂贵且封闭的；FinceptTerminal 走的是另一条路——用开源方式把数据接入、量化分析、AI 辅助研究、交易连接和可视化工作流装进同一个桌面环境。

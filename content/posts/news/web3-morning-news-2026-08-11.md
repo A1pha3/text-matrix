@@ -5,7 +5,7 @@ slug: web3-morning-news-2026-08-11
 description: "2026年8月11日 Web3 早报，汇总过去 24 小时 BTCPay 安全事件、Trump Media Q2 持仓缩水、Bitwise 看好 Circle、Strategy 增持现金、BIP-110 分叉夭折与 Vitalik 路线图。"
 draft: false
 categories: ["行业快讯"]
-tags: ["Web3", "BTC", "ETH", "Stablecoin", "Bitcoin"]
+tags: ["Web3", "BTC", "ETH", "Bitcoin"]
 hiddenFromHomePage: true
 ---
 

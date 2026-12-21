@@ -7,6 +7,7 @@ source_key: "gh:masterking32/MasterDnsVPN"
 description: "MasterDnsVPN 是 Go 实现的对抗性 DNS 隧道 VPN，自研 ARQ + 多解析器均衡 + 重复发送。本文拆解它和 DNSTT/SlipStream 的真实差异与适用边界。"
 draft: false
 categories: ["技术笔记"]
+topics: ["open-source-ai-tools"]
 tags: ["Go"]
 ---
 

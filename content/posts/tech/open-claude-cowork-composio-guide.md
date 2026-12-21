@@ -8,6 +8,7 @@ source_key: "gh:composio-community/open-claude-cowork"
 description: "Composio 开源的桌面 AI 助手：约 5,400 行代码演示 Claude Agent SDK + Opencode 双引擎、SSE 流式与会话恢复，但 README 仍宣传已删除的第二产品，主分支已停更五个月。"
 draft: false
 categories: ["技术笔记"]
+topics: ["coding-agent"]
 tags: ["Claude", "AI Agent", "桌面应用"]
 ---
 

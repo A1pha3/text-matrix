@@ -5,7 +5,7 @@ slug: web3-morning-news-2026-09-19
 description: "2026年9月19日 Web3 早报：比特币突破 8 万美元、L2 与 DeFi 代币领涨，CFTC 绕开国会向白宫提交加密监管草案，欧央行总裁拉加德被曝亲自阻止币安获得欧盟牌照，Haruko 网络攻击波及 15 家机构客户。"
 draft: false
 categories: ["行业快讯"]
-tags: ["Web3", "比特币", "CFTC", "币安", "Solana"]
+tags: ["Web3", "比特币", "CFTC", "Solana"]
 hiddenFromHomePage: true
 ---
 

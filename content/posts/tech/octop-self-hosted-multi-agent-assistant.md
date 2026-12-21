@@ -3,7 +3,8 @@ title: "Octop：腾讯开源的自托管多智能体 AI 助手，一个进程装
 date: 2026-09-23T04:10:00+08:00
 draft: false
 categories: ["技术笔记"]
-tags: ["AI 助手", "自托管", "多智能体", "开源项目"]
+topics: ["ai-agent"]
+tags: ["AI 助手", "自托管", "Multi-Agent", "开源"]
 description: "TencentCloud/Octop 是腾讯云开源的自托管 AI 助手平台：单进程跑起 Web 控制台、CLI、七个 IM 渠道与定时任务，多用户隔离、专家库、RAG 知识库、浏览器与终端自动化全在一台自己的机器上。本文拆解其架构取舍、消息流转与上手路径。"
 github_repo: "TencentCloud/Octop"
 source_key: "gh:TencentCloud/Octop"

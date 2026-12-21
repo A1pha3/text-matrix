@@ -7,6 +7,7 @@ source_key: "gh:InsForge/InsForge"
 description: "InsForge 是一个面向 agentic coding 的开源后端平台：十个后端产品共用同一套 REST、JWT 与 MCP 接口，AI 编码代理通过 MCP 服务器和 CLI 建表、跑迁移、部署函数、读日志，人只负责定义意图和审查结果。"
 draft: false
 categories: ["技术笔记"]
+topics: ["coding-agent"]
 tags: ["AI 编程", "MCP", "Docker", "开源", "后端"]
 lastmod: "2026-09-26T22:14:00+08:00"
 ---

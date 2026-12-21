@@ -8,6 +8,7 @@ aliases:
 description: "介绍如何通过 MCP (Model Context Protocol) 扩展 Claude 的能力边界，实现企业级搜索与复杂场景下的深度研究与推理。"
 draft: false
 categories: ["技术笔记"]
+topics: ["coding-agent"]
 tags: ["Claude", "MCP", "Anthropic"]
 ---
 

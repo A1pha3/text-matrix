@@ -8,6 +8,7 @@ source_key: "gh:jaywcjlove/awesome-mac"
 description: "jaywcjlove 维护的 awesome-mac 已收录 1300 多条 macOS 软件条目、持续更新至 2026 年 10 月。它只提供名字、一句话简介和链接，不评分、不对比、不带安装命令。本文核对仓库实况，拆解它的分类体系与 AI Tools 等活跃分类，并给出从清单到 Homebrew 安装的完整用法。"
 draft: false
 categories: ["技术笔记"]
+topics: ["open-source-ai-tools"]
 tags: ["macOS", "开发工具"]
 ---
 

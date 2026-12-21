@@ -7,6 +7,7 @@ source_key: "gh:OpenBMB/VoxCPM"
 description: "OpenBMB 开源的 2B 参数 Tokenizer-Free TTS 模型，基于 MiniCPM-4 骨干，在超 200 万小时多语种数据上训练。支持 30 种语言、音色设计、可控声音克隆，原生输出 48kHz 音频。"
 draft: false
 categories: ["技术笔记"]
+topics: ["open-source-ai-tools"]
 tags: ["TTS", "语音合成", "多语言", "扩散模型"]
 ---
 

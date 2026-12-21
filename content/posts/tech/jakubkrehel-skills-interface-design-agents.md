@@ -8,6 +8,7 @@ source_key: "gh:jakubkrehel/skills"
 description: "设计工程师 Jakub Krehel 的 agent skills 合集，覆盖 UI、排版、配色、无障碍、布局与产品文案共 11 个技能，把界面审查经验封装成可安装的 Claude Code 能力。"
 draft: false
 categories: ["技术笔记"]
+topics: ["coding-agent"]
 tags: ["Claude Code", "UI 设计", "Agent Skills", "开源"]
 ---
 

@@ -8,6 +8,7 @@ source_key: "gh:apache/superset"
 aliases:
   - /posts/tech/apache-superset-bi-dashboard-guide/
 categories: ["技术笔记"]
+topics: ["open-source-ai-tools"]
 tags: ["Python"]
 description: "Apache Superset 是 Apache 软件基金会的顶级开源 BI 平台，75k Stars。本文从入门到精通，涵盖 40+ 可视化类型、SQL Lab、权限管理、生产部署和扩展开发。"
 ---

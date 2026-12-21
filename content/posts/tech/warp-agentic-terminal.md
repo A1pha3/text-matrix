@@ -7,6 +7,7 @@ source_key: "gh:warpdotdev/warp"
 description: "Warp 是一个基于 Rust 的 agentic development environment，从终端模拟器演进而来。它用自研的 WarpUI 框架撑起 GUI 与 TUI 两个前端，内置 GPT 驱动的 Oz coding agent，并通过 build.warp.dev 把开源库的 issue/PR 治理全程透明化。"
 draft: false
 categories: ["技术笔记"]
+topics: ["coding-agent"]
 tags: ["AI Agent", "Rust", "终端", "开源"]
 ---
 

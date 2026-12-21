@@ -6,7 +6,8 @@ github_repo: "tw93/Weekly"
 source_key: "gh:tw93/Weekly"
 description: "解析 tw93/Weekly：从 2020 年 11 月连载至今的潮流周刊，Astro 静态站、中英双语、Pagefind 搜索、PhotoSwipe 灯箱，内容以封面照片和随笔为主，每周一更新。"
 categories: ["技术笔记"]
-tags: ["Astro", "Tailwind CSS", "周刊", "个人博客"]
+topics: ["open-source-ai-tools"]
+tags: ["Astro", "Tailwind CSS"]
 draft: false
 ---
 

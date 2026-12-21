@@ -5,7 +5,7 @@ slug: ai-morning-news-2026-09-29
 description: "2026年9月29日 AI 新闻早报，汇总过去 24 小时内空间智能收购、开源智能体模型、AI 数据中心基础设施与行业观点等关键动态。"
 draft: false
 categories: ["行业快讯"]
-tags: ["AI", "空间智能", "智能体", "AIDC", "开源模型"]
+tags: ["空间智能", "AI Agent", "开源模型"]
 hiddenFromHomePage: true
 ---
 

@@ -7,7 +7,8 @@ source_key: "gh:cloudflare/computer"
 description: "Cloudflare Computer 是一个运行在 Durable Object 内的虚拟文件系统，通过 FUSE 挂载、Worker 隔离沙箱和 JavaScript 动态 Worker 三种后端，为 AI Agent 提供可持久化的文件操作与代码执行环境。本文拆解其架构分层、同步协议、安全模型与性能边界，并追踪 PREVIEW 两个月的版本演进。"
 draft: false
 categories: ["技术笔记"]
-tags: ["Cloudflare", "Durable Objects", "FUSE", "AI Agent", "虚拟文件系统"]
+topics: ["ai-agent"]
+tags: ["Cloudflare", "Durable Objects", "AI Agent"]
 ---
 
 ## 核心判断

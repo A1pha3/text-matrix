@@ -6,6 +6,7 @@ slug: "dbt-labs-dbt-core-data-transformation-framework-guide"
 description: "dbt（原 dbt-core）是 dbt-labs 维护的开源数据转换框架，把 SELECT 语句 + Jinja 模板组织成可追溯、可测试、可版本化的 dbt project；2026 年 9 月 Rust 重写的 v2.0 正式发布，仓库同步改名 dbt-labs/dbt，parse 与 compile 耗时压缩到 v1 的零头，并新增 Parquet 格式工件与内置 DuckDB。"
 draft: false
 categories: ["技术笔记"]
+topics: ["open-source-ai-tools"]
 tags: ["Rust"]
 ---
 

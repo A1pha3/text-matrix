@@ -5,7 +5,8 @@ slug: "pookjw-hermesenabler-verified-reverse-engineering-watch-face"
 description: "HermesEnabler 通过修改设备上的 MobileGestalt 缓存 plist 启用 Hermes 表盘。它的技术价值不在绕过本身，而在研究笔记的证据分级：代码 / 静态分析 / 运行时观察三档标注，加上逐构建的偏移量表与 SHA-256 溯源。"
 draft: false
 categories: ["技术笔记"]
-tags: ["iOS", "watchOS", "逆向工程", "MobileGestalt", "研究方法"]
+topics: ["open-source-ai-tools"]
+tags: ["iOS", "逆向工程"]
 github_repo: "pookjw/HermesEnabler"
 source_key: "gh:pookjw/HermesEnabler"
 ---

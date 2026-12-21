@@ -10,7 +10,8 @@ aliases:
 description: "Claude Code Harness 把「让 AI 写代码」收束为「让 AI 按合同交付」：写 Spec→实施→验证→独立 Review→打包证据，Go 守护引擎在每次工具调用执行前裁决，五类运行时下限没有全局开关。本文基于 v5.15.0，覆盖审批前置、模型角色路由与多会话协作。"
 draft: false
 categories: ["技术笔记"]
-tags: ["Claude Code", "AI 编程", "工作流", "Skill", "Go"]
+topics: ["coding-agent"]
+tags: ["Claude Code", "AI 编程", "工作流", "Agent Skills", "Go"]
 ---
 
 # Claude Code Harness：给 AI 编程助手加一套有约束的交付流程

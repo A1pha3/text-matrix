@@ -7,6 +7,7 @@ source_key: "gh:andrewyng/aisuite"
 description: "拆解 andrewyng/aisuite 的设计：Chat Completions API 统一多 provider，Agents API 提供工具治理与状态持久化。"
 draft: false
 categories: ["技术笔记"]
+topics: ["ai-agent"]
 tags: ["Python", "LLM", "MCP", "AI Agent", "OpenAI"]
 ---
 

@@ -8,7 +8,9 @@ source_key: "gh:JuliusBrussee/caveman"
 description: "Caveman 靠『让 Agent 用穴居人语气说话』一周拿下 4000 星，随后把自己宣传的 65% 省 Token 数字撤了下来：JetBrains 独立测试显示纯 skill 只省 8.5% 输出。项目转向压输入侧的本地 proxy（54 项基准实测输入 -33.2%）。本文拆解它的证据链、三件套架构与净亏损边界。"
 draft: false
 categories: ["技术笔记"]
+topics: ["coding-agent"]
 tags: ["AI Agent", "Claude Code", "Token 优化"]
+relatedPosts: ["/posts/tech/caveman-claude-code-token-optimization-guide/"]
 ---
 
 # Caveman 拆解：Agent 省 Token，少说话是小头，少读字才是大头

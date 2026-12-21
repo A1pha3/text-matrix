@@ -7,6 +7,7 @@ source_key: "gh:TheTom/turboquant_plus"
 description: "深度解读 TheTom/turboquant-plus 项目：基于 Google ICLR 2026 论文的 KV Cache 压缩实现，3.8-6.4x 压缩率，6,482 Stars，涵盖 PolarQuant、非对称 K/V、Boundary V、Sparse V 等核心优化。"
 draft: false
 categories: ["技术笔记"]
+topics: ["open-source-ai-tools"]
 tags: ["LLM", "KV Cache", "量化", "llama.cpp", "Python"]
 ---
 

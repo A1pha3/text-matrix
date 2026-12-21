@@ -5,7 +5,7 @@ slug: ai-morning-news-2026-09-28
 description: "2026年9月28日 AI 新闻早报（精简版），精选过去 24 小时内值得关注的模型安全、量子计算与开源工具动态。"
 draft: false
 categories: ["行业快讯"]
-tags: ["AI", "模型安全", "量子计算", "开源模型"]
+tags: ["模型安全", "量子计算", "开源模型"]
 hiddenFromHomePage: true
 ---
 

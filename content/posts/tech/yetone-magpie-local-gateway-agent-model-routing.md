@@ -5,7 +5,8 @@ slug: "yetone-magpie-local-gateway-agent-model-routing"
 description: "magpie 是一个 Go 写的本地 LLM 网关，用 127.0.0.1:3425 把 Claude Code、Codex 等 90 个 agent 的模型配置收进一处，做协议互译与多账号故障转移。本文拆解它的接线层、路由引擎与插件运行时。"
 draft: false
 categories: ["技术笔记"]
-tags: ["AI Agent", "LLM 网关", "Go", "模型路由"]
+topics: ["coding-agent"]
+tags: ["AI Agent", "LLM 网关", "Go"]
 github_repo: "yetone/magpie"
 source_key: "gh:yetone/magpie"
 ---

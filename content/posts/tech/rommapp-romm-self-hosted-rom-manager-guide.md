@@ -6,7 +6,8 @@ draft: false
 slug: "rommapp-romm-self-hosted-rom-manager-guide"
 description: "romm 是一款自托管 ROM 管理器与播放器：扫描识别、十多个元数据源、浏览器模拟器与服务端串流、多用户权限与跨设备存档同步。本文按 v5.3.1 口径拆解其架构与采用边界。"
 categories: ["技术笔记"]
-tags: ["自托管", "Python", "游戏"]
+topics: ["open-source-ai-tools"]
+tags: ["自托管", "Python"]
 author: "text-matrix"
 ---
 

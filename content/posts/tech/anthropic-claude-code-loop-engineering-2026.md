@@ -5,7 +5,8 @@ slug: "anthropic-claude-code-loop-engineering-2026"
 description: "Anthropic 免费课 Claude Code 101 的笔记：agentic loop 三阶段、5 类内置工具 + 4 类扩展、hooks 的 33 个事件、Explore/Plan 内置 sub-agent，再加上 Draft PR、声音输入、Fable 5 的非代码用法和 5 条工程经验。"
 draft: false
 categories: ["技术笔记"]
-tags: ["Anthropic", "Claude Code", "Loop Engineering", "Hooks", "MCP", "Skills", "AI Coding Agent"]
+topics: ["coding-agent"]
+tags: ["Anthropic", "Claude Code", "Loop Engineering", "Hooks", "MCP"]
 hiddenFromHomePage: false
 ---
 

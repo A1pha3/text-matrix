@@ -7,7 +7,9 @@ source_key: "gh:citrolabs/ego-lite"
 description: "ego lite 是专为AI代理设计的浏览器，通过Space机制让人类和多个AI代理在同一个浏览器中并行工作，支持Chrome数据继承和JavaScript技能调用。"
 draft: false
 categories: ["技术笔记"]
-tags: ["AI代理", "浏览器", "自动化", "开源", "ego-lite"]
+topics: ["open-source-ai-tools"]
+tags: ["AI代理", "浏览器", "自动化", "开源"]
+relatedPosts: ["/posts/tech/citrolabs-ego-lite-agent-browser/"]
 ---
 
 ## 核心判断：AI代理需要自己的浏览器

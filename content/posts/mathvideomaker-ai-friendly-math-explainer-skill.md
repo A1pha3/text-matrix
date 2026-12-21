@@ -5,6 +5,7 @@ slug: "mathvideomaker-ai-friendly-math-explainer-skill"
 description: "mathVideoMaker 用 SafeScene、checktext、checkweb 三项护栏把「看图纠错」机械化，让无视觉 AI 稳定产出 Manim 视频与配套交互网页。"
 draft: false
 categories: ["技术笔记"]
+topics: ["ai-agent"]
 tags: ["AI Agent"]
 ---
 

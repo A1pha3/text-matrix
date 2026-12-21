@@ -5,7 +5,7 @@ slug: ai-morning-news-2026-08-13
 description: "2026年8月13日 AI 新闻早报，精选过去 24 小时内 Grok 4.6 发布、DeepSeek V4 Pro 上线、Qwen3.8 开源、Jeff Dean 离职创业、Anthropic IPO 前瞻、Manus 恢复独立等关键动态。"
 draft: false
 categories: ["行业快讯"]
-tags: ["AI", "Grok", "DeepSeek", "Qwen", "Anthropic", "具身智能"]
+tags: ["Grok", "DeepSeek", "Qwen", "Anthropic", "具身智能"]
 hiddenFromHomePage: true
 ---
 

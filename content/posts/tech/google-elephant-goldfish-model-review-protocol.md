@@ -7,7 +7,8 @@ source_key: "gh:google/elephant-goldfish-model"
 description: "Google 的 Elephant-Goldfish Model 把「谁写设计、谁评审设计」拆成两个角色：大象持有上下文起草规格，金鱼在全新上下文里带着不同 persona 评审。本文拆解这套协议的十个 persona、五阶段评审流水线、语义切分机制，以及它对「同一上下文自我评审」的诊断。"
 draft: false
 categories: ["技术笔记"]
-tags: ["AI Agent", "代码评审", "规格驱动", "上下文工程", "Apache-2.0"]
+topics: ["ai-agent"]
+tags: ["AI Agent", "代码评审", "上下文工程"]
 ---
 
 AI 编码代理有一个结构性的弱点：写代码的模型和检查代码的模型共享同一段对话历史。这段历史里装着模型的假设、模型的措辞、模型刚刚说服自己的那些论断。让你评审一份刚写完的设计，它大概率会说「这份设计很清晰」。
@@ -15,6 +16,32 @@ AI 编码代理有一个结构性的弱点：写代码的模型和检查代码�
 Google 的 Elephant-Goldfish Model（EGM）给出了一个具体解法：评审者在一个**全新的上下文**里读文档，看不到起草时的推理过程。
 
 > 这篇文章拆解 EGM 的角色划分、十个 persona 各自盯什么、五阶段评审流水线怎么走，以及它的 FAQ 里承认的代价。
+
+## 目录
+
+- [学习目标](#学习目标)
+- [两个角色，一句话职责](#两个角色一句话职责)
+- [十个 persona，各盯一个面](#十个-persona各盯一个面)
+- [五阶段流水线](#五阶段流水线)
+- [语义切分：先找边界，再分工](#语义切分先找边界再分工)
+- [交互门：每阶段都要问一次](#交互门每阶段都要问一次)
+- [支持哪些宿主](#支持哪些宿主)
+- [打包：不只是复制文件](#打包不只是复制文件)
+- [FAQ 里的诚实](#faq-里的诚实)
+- [什么时候用](#什么时候用)
+- [常见错误排查](#常见错误排查)
+- [自测题](#自测题)
+- [进阶方向](#进阶方向)
+- [它真正在解决的问题](#它真正在解决的问题)
+
+## 学习目标
+
+读完你应该能回答四个问题：
+
+1. 为什么「在同一个上下文里自我评审」不算真正的评审，EGM 用什么机制强制执行上下文隔离？
+2. 十个 persona 分别盯什么，Stage 5 到 9 各自把哪种文档范围交给谁？
+3. 语义切分线是怎么机器划定的，为什么 Stage 6 拿不到 `GoldfishContext`？
+4. 一次完整评审要启动多少评审者，什么情况下这套流程并不划算？
 
 ## 两个角色，一句话职责
 
@@ -178,6 +205,19 @@ python3 scripts/pack_plugin.py --target claude --output /tmp/egm-release
 
 **「有替代方案吗？」** 有，而且不止一个。FAQ 的原话是 EGM 不是唯一的方式，它只是其中之一，「不管你选哪个工具，请记住：结果归你负责。」
 
+**「零上下文的 agent，真能读出足够完整的设计吗？」** 有时能，有时不能。FAQ 承认 LLM 仍然非确定性，要求你像带一个新工程师那样判断：小错就调整，方向偏了就回去改设计。工具不替你做判断。
+
+**「能公开分享评审案例吗？」** 可以，但 EGM 只在本地写文件、不外发数据（见 `docs/privacy.md`）；分享前要删掉密钥、个人名、内部路径和私有数据，因为报告可能复述输入原文，也不要贴原始会话记录。
+
+FAQ 里还有两次实测记录值得单独拎出来当示例，因为它们把「一次评审到底多贵」从猜测变成数字（仓库明确声明这是单次运行，不是平均值，不能当基准值）：
+
+| 运行 | 场景 | 评审者 | 耗时与 token |
+|---|---|---|---|
+| Antigravity CLI 1.4.5（2026-10-22） | brainstorm + draft + review，无中断、每阶段一遍、评审者直连 | 9 个（当时 Stage 5 还没加入 `egm-inventive-catalyst`） | 全流程 1398.7 秒 / 309,915 token；五个评审阶段 17 分 56 秒 |
+| Claude Code 2.1.325（2026-11-15） | 169 行、无实施计划的设计，无中断、每阶段一遍 | 6 个（Stage 5-8，同一版本尚未加入 catalyst） | 每评审者 20,196–38,044 token，共 176,520；单人 27–44 秒；后续 Stage 7 复审再花 84,505 token |
+
+这两次测量的口径并不干净——仓库自己列出了缺失项：Antigravity 那次没记录模型名和设计大小，token 是否含评审者自身会话未知；Claude Code 那次没记主会话 token 和总时长；两次都没测交互式评审，也没有换算成钱。所以正确的用法是把它们当**数量级参考**，而不是基准值。FAQ 还提醒：订阅制套餐可能在评审跑完前先触到用量上限——有一次 Claude Cowork 的 brainstorm+draft+review 就在 Stage 8 撞上上限，此时可以用 `egm-review` 的 `Step` 输入（阶段号 5–9）分阶段补跑。
+
 这份 FAQ 的语气本身也是 EGM 设计的一部分——一个要求评审者「永远不要默认同意」的框架，它自己的文档也得诚实。
 
 ## 什么时候用
@@ -196,6 +236,42 @@ python3 scripts/pack_plugin.py --target claude --output /tmp/egm-release
 
 **落地顺序建议**：先拿一份真实的设计文档跑一次 `egm-review` 的 consolidated 预设（非交互），数一下 10 个评审者实际找出了几条有效发现——这个数字比任何宣传都更能说明它对你团队有没有用。如果有效，再考虑把它接到日常流程里；一开始就上交互式预设会消耗大量对话轮次。
 
+## 常见错误排查
+
+| 症状 | 根因 | 处理 |
+|---|---|---|
+| 评审报告说「这份设计很清晰」，没有真发现 | 评审跑在同一个上下文里，根子没被隔离 | 换到支持子代理的宿主；没有 `invoke_subagent` 就别把同上下文输出当成 Goldfish 评审 |
+| 子代理启动时报找不到 persona 或 standard 文件 | 只复制了 `skills/`，没带 `agents/` 和 `resources/document_standards/` | 按整包方式安装插件，这些目录是运行时依赖 |
+| 实施计划写了却没进 Stage 9 | 语义切分线没被识别，`DetailedRange` 为空 | 用 `## Detailed Implementation Plan` 或同义标题做切分点，必要时按单选门手工指定 |
+| 理解测试报告没有逐字改写 | 报告经过了 synthesizer，把 paraphrase 丢了 | Stage 6 必须直连 `egm-comprehension`，不经 `egm-synthesizer` |
+| 报告只贴了行号引用，找不到证据 | Uninterrupted 流程要求 Blocker / Major 带可核对引用或标注 `unverified` | 补上目标文件路径 + 章节标题或短引文，否则标 `unverified` |
+| 评审跑到一半停住 | 订阅套餐触到用量上限 | 用 `egm-review` 的 `Step` 输入从阶段 5–9 里挑未完成的阶段单独补跑 |
+
+## 自测题
+
+1. 为什么 Stage 6 刻意不传 `GoldfishContext`？如果传了，会破坏它想测的哪一项能力？
+2. 一份带 `## Work Breakdown` 的设计文档，语义切分后 `FeatureRange` 和 `DetailedRange` 分别覆盖哪些内容？
+3. consolidated 预设下，有实施计划和无实施计划的评审各启动多少评审者？为什么交互式预设会远超这个数字？
+4. `egm-resolve` 把发现分成哪四类？为什么「允许评审意见被反驳」是重要设计？
+5. 你的宿主是 Antigravity IDE 独立版，能装 EGM 吗？依据是什么？
+
+<details>
+<summary>参考答案</summary>
+
+1. Stage 6 测的是文档自包含性——一个零上下文的 naive reader 能否读懂。给了 `GoldfishContext`，评审者就能靠外部资料补全文档没写的东西，恰好把要测的能力掩掉。
+2. `Work Breakdown` 是实施计划同义标题，该行是切分线：`FeatureRange = 1..(L-1)`（设计意图），`DetailedRange = L..End`（实施细节）。Stage 6 只看前者，Stage 9 只看后者。
+3. 有实施计划 10 个评审者（Stage 5–9 各一次），无实施计划 7 个（只跑 Stage 5–8）。交互式预设在 Stage 7/9 走 `egm-review-loop`，每轮重启 3 个评审者、连续两轮干净才结束，5 轮还会停下来问用户，加上 synthesizer 可能复制评审者、失败重试，数量远超 10。
+4. `PROPOSE FIX`、`CONTEST`、`ESCALATE`、`DECLINE`。允许反驳意味着评审结论不是必须照做的命令，起草方可以带着理由拒绝，避免评审者变成新的权威瓶颈。
+5. 不支持。文档标注 Antigravity IDE 独立版拿不到创建全新上下文子代理的 `invoke_subagent` 工具，而这正是 Goldfish 评审的前提；没有该工具时 `egm-review` 等技能会停下并告知用户。
+
+</details>
+
+## 进阶方向
+
+- **从数字判断值不值**：照 FAQ 的口径，在自己的真实任务上对比总耗时、有效发现数、返工量，而不是只看「跑完了 EGM」。
+- **先读一手仓库**：`skills/egm-review/SKILL.md` 定义了阶段和门，`resources/execution_instructions.md` 定义了隔离与 Artifact-First 规则，`docs/harnesses.md` 定义了宿主差异；协议仍在 0.x 快速变动，本文细节以这些文件为准。
+- **小改动走 EGM Lite**：FAQ 明确建议小而清楚的变化用 `/egm-lite` 或常规流程，把完整评审留给不确定或有后果的设计。
+
 ## 它真正在解决的问题
 
 EGM 的技术动作是「开一个没上下文的新会话，让它按预设人格读你的文档」。真正值得琢磨的是它对「AI 自我评审」这个问题的诊断。
@@ -206,4 +282,4 @@ EGM 的技术动作是「开一个没上下文的新会话，让它按预设人�
 
 这个取舍是整个方法最有价值的部分：**隔离是默认状态，上下文是显式补充**。和「让模型自己写完再自己检查」相比，它多花了一次子代理调用的成本，换来的是评审结论不再被起草时的推理污染。
 
-值得留意的是，这个仓库 2026 年 9 月 13 日才创建，到 12 月 6 日不到三个月，已经有 25237 stars、1871 forks，Apache-2.0 许可，主要语言 Python，开放 issue 141 个，v0.2.0 版本发布于 12 月 4 日（v0.1.0 是 10 月 27 日，v0.1.1 是 11 月 6 日）。刚发布两个多月就有 2.5 万 star 说明关注度高，但版本号诚实地停在了 0.2——技能协议和评审规则仍在快速变动期。文中所有流程细节均取自 `skills/egm-review/SKILL.md`、`resources/execution_instructions.md`、`resources/document_standards/` 下的标准文件、`agents/` 下的十份 persona、`docs/harnesses.md`、`docs/faq.md`、`docs/directory.md` 与 `README.md`。
+值得留意的是，这个仓库 2026 年 9 月 13 日才创建，到 12 月 20 日大约三个月，已经有约 27,634 stars、2,059 forks，Apache-2.0 许可，主要语言 Python，开放 issue 129 个（以上为 2026-12-20 从 GitHub API 读取的快照，会持续增长）。v0.2.0 版本发布于 12 月 4 日（v0.1.0 是 10 月 27 日，v0.1.1 是 11 月 6 日）。发布三个多月就有 2.7 万星说明关注度高，但版本号诚实地停在了 0.2——技能协议和评审规则仍在快速变动期。文中所有流程细节均取自 `skills/egm-review/SKILL.md`、`resources/execution_instructions.md`、`resources/document_standards/` 下的标准文件、`agents/` 下的十份 persona、`docs/harnesses.md`、`docs/faq.md`、`docs/directory.md` 与 `README.md`。

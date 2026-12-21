@@ -3,7 +3,8 @@ title: "microsoft/terminal：从 conhost 到 ConPTY，Windows Terminal 到底重
 date: 2026-07-20T03:02:36+08:00
 lastmod: 2026-09-06T11:30:00+08:00
 categories: ["技术笔记"]
-tags: ["C++", "Windows", "ConPTY"]
+topics: ["open-source-ai-tools"]
+tags: ["C++", "Windows"]
 description: "microsoft/terminal 不止是一个终端模拟器，它同时重写了 Windows 的两种命令行体验：新终端应用 Windows Terminal 与系统原生 console host。核心是 ConPTY 伪控制台把「shell 渲染」和「UI 渲染」彻底解耦，让所有历史控制台应用都能无缝迁入 GPU 加速的多 tab 终端。本文按架构分层拆解其设计。"
 slug: microsoft-terminal-windows-terminal-architecture
 github_repo: "microsoft/terminal"

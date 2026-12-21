@@ -5,7 +5,7 @@ slug: ai-side-hustle-morning-news-2026-09-25
 description: "2026年9月25日 AI 副业早报【精简版·源冷场】，精选过去 24 小时内 V2EX 酷工作中与 AI Agent、Agentic 平台、云原生基础设施相关的高质量招聘与远程机会。"
 draft: false
 categories: ["行业快讯"]
-tags: ["AI副业", "招聘", "Agent", "V2EX"]
+tags: ["AI副业", "招聘", "AI Agent", "V2EX"]
 hiddenFromHomePage: true
 ---
 

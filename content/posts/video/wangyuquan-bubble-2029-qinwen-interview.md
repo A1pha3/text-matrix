@@ -9,7 +9,8 @@ summary: "这篇反写想拆的不是“AI 泡沫会不会来”，而是王煜�
 
 draft: false
 categories: ["视频精读"]
-tags: ["视频精读", "AI泡沫", "自动驾驶", "英伟达", "B站反写", "特朗普"]
+topics: ["open-source-ai-tools"]
+tags: ["视频精读", "AI泡沫", "自动驾驶", "英伟达", "B站反写"]
 hiddenFromHomePage: false
 ---
 

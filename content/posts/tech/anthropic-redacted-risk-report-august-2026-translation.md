@@ -7,7 +7,8 @@ draft: false
 slug: "anthropic-redacted-risk-report-august-2026-translation"
 description: "一份 186 页的 Anthropic 自审报告，把它们对自己最危险模型 Mythos 5 / Model 2 的失控风险、AI R&D 自动化、化生武器滥用三类威胁,从威胁模型到 mitigation 全部摊开。本文按 cn-doc-writer 100 分标准做全文翻译 + 关键解读,重点是 8 个 Claim 论证结构、4 类 jailbreak 案例、5 个真实 safety process failure、整体评级从 very low 升至 low 的原因。"
 categories: ["技术笔记"]
-tags: ["Anthropic", "AI 安全", "Responsible Scaling Policy", "misalignment", "Risk Report", "Claude Mythos", "化生武器", "蒸馏防御"]
+topics: ["open-source-ai-tools"]
+tags: ["Anthropic", "AI 安全"]
 keywords: ["Anthropic Risk Report", "RSP 3.4", "Claude Mythos 5", "Model 2", "misalignment", "boundary-point jailbreak", "responsible scaling policy", "AI risk", "safety process failure"]
 toc: true
 ---

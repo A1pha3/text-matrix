@@ -8,7 +8,8 @@ source_key: "gh:andreknieriem/open-headunit"
 description: "Open Headunit（原名 Headunit Revived）是一个用 Kotlin 写的 Android Auto 接收端 App,让旧 Android 平板或手机变身为车载主机屏幕,复活了 mikereidis/headunit 原始项目,支持有线 USB 与四种无线路径,并提供完整的 Intent 自动化契约。"
 draft: false
 categories: ["技术笔记"]
-tags: ["Kotlin", "开源项目"]
+topics: ["open-source-ai-tools"]
+tags: ["Kotlin", "开源"]
 ---
 
 # Open Headunit：把旧 Android 平板变成 Android Auto 车机的开源方案

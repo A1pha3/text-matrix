@@ -8,7 +8,8 @@ source_key: "gh:zhaoxuya520/reverse-skill"
 description: "zhaoxuya520/reverse-skill 是一个面向 AI 编码代理（Claude Code/Codex/Cursor/Cline 等）的安全任务技能路由包：44 条路由规则把 APK、二进制、前端 JS 加密、CTF 题目、渗透目标分派给对应方法论，配合同意门控、scope 授权门禁和证据链，让代理按可重复流程做事，而不是凭直觉猜命令。本文以 2026-09 仓库状态（v1.0.1 之后的 main）为口径。"
 draft: false
 categories: ["技术笔记"]
-tags: ["Agent Skills", "网络安全", "逆向工程", "渗透测试", "CTF", "Claude Code"]
+topics: ["coding-agent"]
+tags: ["Agent Skills", "网络安全", "逆向工程", "渗透测试", "Claude Code"]
 ---
 
 ## 一句话判断

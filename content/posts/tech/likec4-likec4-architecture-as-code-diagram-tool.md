@@ -4,7 +4,8 @@ date: 2026-07-24T03:08:00+08:00
 lastmod: 2026-09-25T10:30:00+08:00
 draft: false
 categories: ["技术笔记"]
-tags: ["diagram", "architecture", "dsl", "c4"]
+topics: ["open-source-ai-tools"]
+tags: ["diagram", "architecture", "dsl"]
 description: "受 C4 模型启发的架构即代码工具：用 DSL 描述系统结构，自动生成实时同步的可视化图表，支持自定义元素类型、任意嵌套层级，并可导出静态站点、接入 MCP 供 AI 查询架构模型。"
 slug: likec4-likec4-architecture-as-code-diagram-tool
 github_repo: "likec4/likec4"

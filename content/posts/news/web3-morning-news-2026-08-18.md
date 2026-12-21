@@ -5,7 +5,7 @@ slug: web3-morning-news-2026-08-18
 description: "2026年8月18日 Web3 早报，汇总过去 24 小时内主流币价格、监管动态与机构动向，涵盖 Stripe 收购 OpenRouter、GENIUS Act 细则征求意见、矿企加速 AI 云转型等关键事件。"
 draft: false
 categories: ["行业快讯"]
-tags: ["Web3", "加密货币", "稳定币", "机构动态"]
+tags: ["Web3", "加密货币", "稳定币"]
 hiddenFromHomePage: true
 ---
 

@@ -7,6 +7,7 @@ source_key: "gh:jenkinsci/jenkins"
 description: "jenkinsci/jenkins 是 Java 编写、MIT 协议的开源自动化服务器，2000+ 插件覆盖构建、测试、静态分析、部署全链路。本文拆解其 controller/agent 架构、双发行线节奏与 2026 年的选型取舍。"
 draft: false
 categories: ["技术笔记"]
+topics: ["open-source-ai-tools"]
 tags: ["CI/CD", "Java", "DevOps"]
 ---
 

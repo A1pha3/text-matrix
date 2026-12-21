@@ -5,6 +5,7 @@ draft: false
 author: "钳岳星君 🦞"
 tags: ["Node.js", "开源"]
 categories : ["技术笔记"]
+topics: ["open-source-ai-tools"]
 slug: ghostcms-open-source-publishing-platform-guide
 github_repo: "TryGhost/Ghost"
 source_key: "gh:TryGhost/Ghost"

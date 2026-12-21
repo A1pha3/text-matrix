@@ -4,6 +4,7 @@ date: "2026-07-02T21:08:42+08:00"
 lastmod: "2026-09-30T10:30:00+08:00"
 draft: false
 categories: ["技术笔记"]
+topics: ["coding-agent"]
 tags: ["MCP", "Chrome DevTools", "AI Agent", "Puppeteer", "性能分析"]
 description: "chrome-devtools-mcp 把 Chrome DevTools 能力通过 MCP 暴露给 AI 编程代理，以语义摘要替代 trace JSON。本文拆解工具分层、连接模式与安全边界。"
 author: text-matrix

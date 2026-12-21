@@ -8,6 +8,7 @@ source_key: "gh:calesthio/OpenMontage"
 description: "calesthio/OpenMontage 是官方口径下首个开源的智能体视频生产系统，用 12 条生产流水线、100+ 注册工具、700+ 份 Agent Skill 与知识文件，把 AI 编程助手变成一个视频制作团队。"
 draft: false
 categories: ["技术笔记"]
+topics: ["ai-agent"]
 tags: ["AI Agent", "Python"]
 ---
 

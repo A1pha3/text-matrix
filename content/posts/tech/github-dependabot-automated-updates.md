@@ -7,6 +7,7 @@ source_key: "gh:github/dependabot-action"
 description: "Dependabot 把依赖更新的责任从人的记忆力转移到系统上，支持 Alerts、Version Updates 和 Security Updates 三条独立机制，覆盖 npm、pip、Go、Cargo 等主流生态。"
 draft: false
 categories: ["技术笔记"]
+topics: ["open-source-ai-tools"]
 tags: ["GitHub", "DevOps", "依赖管理", "工具"]
 ---
 

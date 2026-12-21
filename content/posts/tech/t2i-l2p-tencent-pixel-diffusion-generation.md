@@ -8,6 +8,7 @@ source_key: "gh:TencentYoutuResearch/T2I-L2P"
 description: "L2P（Latent-to-Pixel）是腾讯优图实验室与南京大学开源的迁移范式：丢弃 VAE、改用大图块切分、冻结中层只训浅层，训练数据全部由源模型合成，8 张 GPU 就把 Z-Image 迁移成像素空间扩散模型。DPG-Bench 86.00 略超源模型，GenEval 保留 93.6%，原生支持 4K 生成。"
 draft: false
 categories: ["技术笔记"]
+topics: ["open-source-ai-tools"]
 tags: ["文生图", "扩散模型", "计算机视觉"]
 ---
 

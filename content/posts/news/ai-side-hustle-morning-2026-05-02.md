@@ -5,7 +5,7 @@ slug: ai-side-hustle-morning-2026-05-02
 description: "2026年5月2日AI副业早报，汇总过去24小时V2EX和Reddit上的AI独立开发、副业变现、远程工作机会与创业经验分享。"
 draft: false
 categories: ["行业快讯"]
-tags: ["AI副业", "独立开发", "远程工作", "变现", "V2EX", "Reddit"]
+tags: ["AI副业", "独立开发", "远程工作", "变现", "V2EX"]
 hiddenFromHomePage: true
 ---
 

@@ -7,6 +7,7 @@ source_key: "gh:karakeep-app/karakeep"
 description: "Karakeep（前身 Hoarder）是一个自托管、开源的书签 + 笔记 + 高亮 + 全文/语义搜索 + AI 自动打标签的「数字囤积者」工具。支持 Chrome/Firefox/Safari 扩展、iOS/Android app、CLI / Agent Skills / MCP 三种 agent 接入、RSS 自动归档、monolith 整页存档、yt-dlp 视频存档。Next.js + Drizzle + tRPC + Meilisearch 栈，AGPL-3.0。"
 draft: false
 categories: ["技术笔记"]
+topics: ["open-source-ai-tools"]
 tags: ["Agent Skills"]
 ---
 

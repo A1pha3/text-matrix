@@ -8,7 +8,8 @@ aliases:
 description: "Claude 101 官方课程第三课：用少样本示例、结构约束、迭代修正等七个技巧，让 Claude 的回答一轮比一轮更贴合你的真实需求。"
 draft: false
 categories: ["技术笔记"]
-tags: ["Claude", "提示词工程", "Anthropic"]
+topics: ["open-source-ai-tools"]
+tags: ["Claude", "Prompt Engineering", "Anthropic"]
 ---
 
 # Claude 101 第三课：Getting Better Results——让回答更贴合需求的七个技巧

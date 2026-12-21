@@ -3,8 +3,9 @@ title: "AI Coding Agent 的新型攻击面：AMOS Stealer 通过 Cursor 会话�
 date: "2026-06-20T15:25:00+08:00"
 slug: "ai-coding-agent-new-attack-surface-amos-stealer-cursor"
 description: "Field Effect 真实事件复盘（2026-04-23 检测，04-24 披露）：AMOS Stealer 通过 Cursor 中的 Claude Code 会话投递，2 分钟内窃取 Keychain、SSH keys、加密钱包凭据，揭示 AI Coding agent 作为新型 malware delivery 通道的工程化风险与防御盲区。"
-tags: ["AI 安全", "AI Coding Agent", "Cursor", "MITRE ATT&CK", "Claude Code", "AI Infra"]
+tags: ["AI 安全", "AI Coding Agent", "Cursor", "MITRE ATT&CK", "Claude Code"]
 categories: ["技术笔记"]
+topics: ["coding-agent"]
 draft: false
 lastmod: "2026-09-26T10:00:00+08:00"
 ---

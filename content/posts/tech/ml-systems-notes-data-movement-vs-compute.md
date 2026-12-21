@@ -7,6 +7,7 @@ source_key: "gh:JINO-ROHIT/ml-systems-notes"
 description: "从数据移动视角重新理解量化与分布式训练，把 roofline 分析落到 A100/H100 的实际数字上，给 ML 工程师一套可立刻上手的系统思维。"
 tags: ["量化", "PyTorch", "性能优化", "AI Infra"]
 categories: ["技术笔记"]
+topics: ["open-source-ai-tools"]
 draft: false
 ---
 

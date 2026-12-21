@@ -7,6 +7,7 @@ source_key: "gh:ton-blockchain/acton"
 description: "TON 生态的工具链正从 Blueprint、FunC/Tolk 编译器、@ton/sandbox 本地沙盒、@ton/test-utils 测试断言库组成的拼装链路，向官方的 Acton 一体化工具链演进。本文以一个 Jetton 代币合约为例，串联脚手架、编写、编译、测试、调试、部署、验证七个阶段，给出工具选型、采用顺序和常见错误排查。"
 draft: false
 categories: ["技术笔记"]
+topics: ["open-source-ai-tools"]
 tags: ["智能合约", "TypeScript"]
 ---
 

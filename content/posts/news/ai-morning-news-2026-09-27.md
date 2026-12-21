@@ -5,7 +5,7 @@ slug: ai-morning-news-2026-09-27
 description: "2026年9月27日 AI 新闻早报，汇总过去 24 小时内具身智能、推理基建、游戏 AI 与智能体安全等领域的发布与研究动态。"
 draft: false
 categories: ["行业快讯"]
-tags: ["AI", "具身智能", "推理优化", "智能体安全", "开源工具"]
+tags: ["具身智能", "推理优化", "开源"]
 hiddenFromHomePage: true
 ---
 

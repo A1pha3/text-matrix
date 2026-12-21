@@ -9,6 +9,7 @@ aliases:
 description: "Twenty 是 42.6k Stars 的开源 CRM 平台，Salesforce 的现代替代品。本文全面介绍其功能架构、技术栈、权限系统、工作流、API 集成和推荐做法。"
 draft: false
 categories: ["技术笔记"]
+topics: ["open-source-ai-tools"]
 tags: ["CRM", "开源", "TypeScript", "NestJS", "GraphQL"]
 ---
 

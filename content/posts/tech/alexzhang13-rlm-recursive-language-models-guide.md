@@ -5,6 +5,7 @@ slug: "alexzhang13-rlm-recursive-language-models-guide"
 description: "alexzhang13/rlm 是 MIT OASYS 实验室开源的 Recursive Language Models 推理引擎，把长上下文变成 REPL 环境里的变量，让 LLM 写代码检查、拆解并递归调用自己。本文拆解其调用范式、7 种沙箱环境与论文实验数据。"
 draft: false
 categories: ["技术笔记"]
+topics: ["open-source-ai-tools"]
 tags: ["Python"]
 ---
 

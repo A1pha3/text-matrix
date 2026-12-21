@@ -10,7 +10,8 @@ aliases:
 date: "2026-03-31T12:50:00+08:00"
 lastmod: "2026-09-26T12:00:00+08:00"
 categories: ["技术笔记"]
-tags: ["AI智能体", "GitHub Copilot", "多智能体"]
+topics: ["coding-agent"]
+tags: ["AI Agent", "GitHub Copilot", "Multi-Agent"]
 description: "Squad 把 GitHub Copilot 扩展成一支 human-led 的 AI 开发团队：成员有名字有章程，决策和偏好作为文件写回仓库，跨会话、跨机器可读。本文拆解它的多智能体分工、文件持久化与治理机制，并给出上手路径与适用边界。"
 ---
 

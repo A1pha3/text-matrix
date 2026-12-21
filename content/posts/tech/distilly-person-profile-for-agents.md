@@ -7,7 +7,8 @@ source_key: "gh:titanwings/distilly"
 description: "Distilly 是一个本地优先的开源项目，把一个人的素材、工作习惯、判断力和语气蒸馏成版本化的人物档案，供编码 Agent 临时召回或长期安装为 Skill。本文解析其五工具架构、fail-closed 主机验证机制与适用边界。"
 draft: false
 categories: ["技术笔记"]
-tags: ["AI Agent", "MCP", "知识蒸馏", "开源"]
+topics: ["ai-agent"]
+tags: ["AI Agent", "MCP", "开源"]
 ---
 
 # Distilly：把一个人的思维方式蒸馏成 Agent 可用的档案

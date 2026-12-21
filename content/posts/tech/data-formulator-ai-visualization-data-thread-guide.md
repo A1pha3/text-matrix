@@ -4,7 +4,8 @@ date: 2026-09-15T03:23:00+08:00
 draft: false
 description: "微软研究院的 Data Formulator 用 AI 代理驱动数据可视化探索：数据连接器维护数据记忆，Data Thread 让问题分叉可回溯，Flint 图表引擎渲染 30+ 图型。本文拆解其设计逻辑、上手路径与适用边界。"
 categories: ["技术笔记"]
-tags: ["Data Formulator", "数据可视化", "AI 数据分析", "微软研究院"]
+topics: ["open-source-ai-tools"]
+tags: ["Data Formulator", "微软研究院"]
 github_repo: "microsoft/data-formulator"
 source_key: "gh:microsoft/data-formulator"
 slug: data-formulator-ai-visualization-data-thread-guide

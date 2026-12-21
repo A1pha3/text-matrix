@@ -8,6 +8,7 @@ aliases:
 description: "Anthropic 官方学习平台现有 22 门免费课程与 4 门 Claude 认证考试，覆盖 Claude 入门、API 开发、Agent Skills、MCP、云平台部署与 AI 素养，附认证费用与备考路径。"
 draft: false
 categories: ["技术笔记"]
+topics: ["coding-agent"]
 tags: ["Claude", "Anthropic", "LLM"]
 ---
 

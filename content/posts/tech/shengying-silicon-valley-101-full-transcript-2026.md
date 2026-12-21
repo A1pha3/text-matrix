@@ -3,8 +3,9 @@ title: "硅谷101 视频播客「对话盛颖：xAI, Infra 的浪漫, SGLang, �
 date: 2026-08-04T02:39:32+08:00
 draft: false
 slug: "shengying-silicon-valley-101-full-transcript-2026"
-tags: ["硅谷101", "盛颖", "SGLang", "RadixArk", "xAI", "Grok", "AI Infra", "视频播客", "字幕记录"]
+tags: ["硅谷101", "SGLang", "Grok", "AI Infra"]
 categories: ["视频精读"]
+topics: ["open-source-ai-tools"]
 source:
   youtube: "https://www.youtube.com/watch?v=svNElhOYajQ"
   bilibili: "https://www.bilibili.com/video/BV1GaM968E6T/"

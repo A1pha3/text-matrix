@@ -5,7 +5,7 @@ slug: ai-morning-news-2026-11-22
 description: "2026年11月22日 AI 新闻早报：Anthropic 万亿 IPO 冲击波致智谱、MiniMax 港股大跌（MINIMAX 跌 10.8%）、黎曼猜想 1700 万行 Lean 证明通过社区与 MIT 独立认证；英伟达董事会正式接受黄仁勋辞职；Anthropic 研究员 Tao Lin 预测 2027 年底 AI 超越顶尖专家；腾讯元宝×KCL 发布首个基于群聊构建的 Agent 记忆基准；腾讯混元 Hy4 flash 主干 1560 亿参数、权重已开放、单任务成本降至 1/20；GPT-6.2 Astra 具身综合成功率翻倍至 41.2%。"
 draft: false
 categories: ["行业快讯"]
-tags: ["AI新闻", "英伟达", "Anthropic", "Agent记忆", "开源"]
+tags: ["AI新闻", "英伟达", "Anthropic", "Agent 记忆", "开源"]
 hiddenFromHomePage: true
 ---
 

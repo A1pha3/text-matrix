@@ -4,7 +4,8 @@ date: "2026-08-14T22:05:00+08:00"
 slug: "arxiv-2608-09696-model-discovery-agent-murphy-llm-bayesian"
 description: "arXiv 2608.09696 / Murphy 2026 / MDA = LLM proposer + SMC + SBI + VoI，在 ForceBench/ChemBench/NeuronBench 三个跨物理化生 benchmark 上做 data-efficient mechanistic world model 发现。从 interventional question 出发拆 §3 Methods 五个机制 + §4 三个 benchmark 的关键设计取舍。"
 categories: ["技术笔记"]
-tags: ["AI Agent", "论文解读", "Bayesian Inference", "LLM", "Causal Discovery", "Scientific Discovery", "arXiv"]
+topics: ["ai-agent"]
+tags: ["AI Agent", "论文解读", "LLM", "arxiv"]
 toc: true
 band: review
 gates: ["事实性", "去AI味", "观点依据"]

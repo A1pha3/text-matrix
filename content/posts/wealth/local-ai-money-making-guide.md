@@ -6,7 +6,7 @@ slug: "local-ai-money-making-guide"
 description: "从 unix.foo 原文与 Hacker News 讨论出发，拆解本地 AI 的赚钱边界：哪些功能适合本地优先、哪些场景应该走私有部署、哪些方向还不该硬做。"
 draft: false
 categories: ["财富自由"]
-tags: ["财富自由", "本地AI", "独立开发", "隐私计算", "SaaS", "副业"]
+tags: ["财富自由", "本地AI", "独立开发", "隐私计算", "SaaS"]
 hiddenFromHomePage: true
 ---
 

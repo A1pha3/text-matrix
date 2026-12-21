@@ -7,6 +7,7 @@ source_key: "gh:alibaba/page-agent"
 description: "拆解 alibaba/page-agent v1.12.4 的单仓多包架构与 PageAgentCore 主循环：文本化 DOM、单次调用的反思输出、MCP 桥接，并对比 browser-use 与 Playwright MCP 的设计取舍。"
 draft: false
 categories: ["技术笔记"]
+topics: ["open-source-ai-tools"]
 tags: ["Page Agent", "阿里巴巴", "MCP", "浏览器自动化"]
 ---
 

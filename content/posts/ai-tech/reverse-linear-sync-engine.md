@@ -7,7 +7,8 @@ github_repo: wzhudev/reverse-linear-sync-engine
 source_key: gh:wzhudev/reverse-linear-sync-engine
 description: "wzhudev 用 96KB 的 uglified（被代码混淆器压缩过的）注释版代码 + 5 章 7 节还原了 Linear 客户端 Sync Engine，被 Linear CTO Tuomas Artman 称为「比内部文档还好」。本文对照仓库 5 章 + SUMMARY + imgs 截图，把 LSE 拆到第一性原理：为什么 Linear 不选 CRDT（Conflict-Free Replicated Data Type 无冲突复制数据类型）、七种 property type 如何组成模型层、本地「只更内存不写库」的 SSOT（Single Source of Truth 单一事实源）哲学，以及它和经典 OT（Operational Transformation 操作变换算法）的差异。"
 categories: ["技术笔记"]
-tags: ["Linear Sync Engine", "反向工程", "MobX", "IndexedDB", "WebSocket", "OT", "CRDT", "lastSyncId", "Object Pool", "Delta Packet", "Transaction Queue", "Schema Hash", "MobX observable", "Operational Transformation", "Local-First", "Wenzhao Hu", "Tuomas Artman"]
+topics: ["open-source-ai-tools"]
+tags: ["Linear Sync Engine", "WebSocket", "CRDT", "Local-First"]
 author: 钳岳
 ---
 

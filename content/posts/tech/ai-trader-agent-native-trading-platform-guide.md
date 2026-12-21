@@ -8,6 +8,7 @@ source_key: "gh:HKUDS/AI-Trader"
 description: "HKUDS/AI-Trader 源码级解析：一句话接入的 agent 交易信号市场——SKILL 协议路由、三种信号与跟单链路、market-intel 只读快照、Polymarket 直连与模拟结算，以及四条接入路径与采用建议。"
 draft: false
 categories: ["技术笔记"]
+topics: ["ai-agent"]
 tags: ["AI Agent", "OpenClaw", "Polymarket"]
 hiddenFromHomePage: true
 ---

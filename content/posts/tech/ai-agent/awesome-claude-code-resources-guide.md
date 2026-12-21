@@ -8,7 +8,8 @@ source_key: "gh:hesreallyhim/awesome-claude-code"
 aliases:
   - /posts/tech/awesome-claude-code-resources-guide/
 categories: ["技术笔记"]
-tags: ["Claude Code", "AI 编程", "Awesome List", "Skills", "Hooks"]
+topics: ["coding-agent"]
+tags: ["Claude Code", "AI 编程", "Awesome List", "Agent Skills", "Hooks"]
 description: "Awesome Claude Code 是 Claude Code 资源精选列表，54.4k Stars、收录 220+ 条资源，涵盖 Agent Skills、Workflows、Hooks、Slash Commands、Tooling 等扩展项目。本文梳理各类扩展的分工与一条能落地的采用路径。"
 ---
 

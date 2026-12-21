@@ -7,7 +7,8 @@ source_key: "gh:virgiliojr94/book-to-skill"
 description: "virgiliojr94/book-to-skill 用确定性 Python 提取器加规格驱动生成器，把 PDF/EPUB/DOCX 等技术书或文档蒸馏成符合 Agent Skills 标准的技能包：常驻约 4K token 的 SKILL.md 加按需加载的章节文件，回答一个问题的上下文开销比整本塞入低 24–51 倍，转换成本约 1 美元一本。"
 draft: false
 categories: ["技术笔记"]
-tags: ["Agent Skills", "文档蒸馏", "Claude Code", "Copilot CLI", "Amp", "RAG"]
+topics: ["coding-agent"]
+tags: ["Agent Skills", "Claude Code", "RAG"]
 ---
 
 ## 一句话判断

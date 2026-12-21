@@ -5,7 +5,7 @@ slug: ai-morning-news-2026-08-17
 description: "2026年8月17日 AI 新闻早报：Anthropic 二季度营收超 115 亿美元、xAI 联创购置硅谷庄园、华为系 WorkSwarm 蜂群办公智能体上架鸿蒙、七鲜无人咖啡店开业，以及一篇模型主动变笨的技术分析。"
 draft: false
 categories: ["行业快讯"]
-tags: ["AI", "Anthropic", "智能体", "行业动态"]
+tags: ["Anthropic", "AI Agent", "行业动态"]
 hiddenFromHomePage: true
 ---
 

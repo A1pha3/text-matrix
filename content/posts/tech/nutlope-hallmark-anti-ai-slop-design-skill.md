@@ -7,8 +7,10 @@ date: 2026-07-13T03:03:14+08:00
 lastmod: 2026-07-13T03:03:14+08:00
 draft: false
 categories: ["技术笔记"]
-tags: ["设计", "Claude Code", "Skill", "前端"]
+topics: ["coding-agent"]
+tags: ["设计", "Claude Code", "Agent Skills", "前端"]
 description: "Hallmark 是 Together AI 出品的反 AI 同质化设计 skill（Claude Code / Cursor / Codex 通用）。本文解读其规则集结构与 4 动词。"
+relatedPosts: ["/posts/tech/nutlope-hallmark-invisible-watermark-2026/"]
 ---
 
 # Hallmark 项目导读：用反 AI 味规则让 Claude Code、Cursor、Codex 生成不一致的网页

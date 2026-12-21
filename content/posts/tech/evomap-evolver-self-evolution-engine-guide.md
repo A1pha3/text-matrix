@@ -8,6 +8,7 @@ source_key: "gh:EvoMap/evolver"
 description: "EvoMap/evolver 是基于 GEP 协议的 Agent 自进化引擎：Gene/Capsule 资产是声明式 JSON 而非代码模块，solidify 阶段有命令白名单护栏。本文对照 2026-04 与 2026-10 两个时点的仓库实况，梳理它的六平台 hooks 集成、Validator/ATP 网络层、许可证从 MIT 到 GPL-3.0 再到 source-available 公告的三次变化，以及 CritPt 数字能说明什么。"
 draft: false
 categories: ["技术笔记"]
+topics: ["ai-agent"]
 tags: ["AI Agent", "自进化", "Prompt Engineering", "Node.js"]
 featuredImage: ""
 extraMetadata:

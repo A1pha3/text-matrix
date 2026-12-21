@@ -7,7 +7,9 @@ source_key: "gh:emilkowalski/skills"
 description: "emilkowalski/skills 是 Emil Kowalski 开源的 13 个 Agent Skills：主线是把动画决策拆成该不该动、为什么动、用什么曲线、多快的固定顺序，周边覆盖 Apple 设计原则、移动端原生感、Swift 与库选型。作者有 Vercel、Linear 的工作经历，本文对照 README 与技能源文件拆解它的结构与规则。"
 draft: false
 categories: ["技术笔记"]
-tags: ["Agent Skills", "UI 设计", "前端", "动画", "品味"]
+topics: ["open-source-ai-tools"]
+tags: ["Agent Skills", "UI 设计", "前端", "动画"]
+relatedPosts: ["/posts/tech/emilkowalski-skills-ui-animation-design/"]
 ---
 
 ## 开场判断

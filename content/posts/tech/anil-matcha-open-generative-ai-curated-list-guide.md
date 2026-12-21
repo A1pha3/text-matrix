@@ -8,7 +8,8 @@ source_key: "gh:Anil-matcha/Open-Generative-AI"
 description: "Open Generative AI 是自托管、无内容过滤的 AI 工作室,400+ 模型覆盖图像/视频/唇同步/音频,支持 17 个双模式 Studio 与 sd.cpp/Wan2GP 本地推理。"
 draft: false
 categories: ["技术笔记"]
-tags: ["AI视频", "开源工具", "Electron"]
+topics: ["open-source-ai-tools"]
+tags: ["AI 视频", "开源", "Electron"]
 ---
 
 # Anil-matcha/Open-Generative-AI 指南

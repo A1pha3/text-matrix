@@ -5,6 +5,7 @@ draft: false
 description: "RAD Debugger 是 Epic Games 开源的 Windows x64 原生图形化调试器，8k+ Star。本文拆解它「调试器 + RDI 调试信息格式 + RAD Linker」三位一体的架构决策，解释自造格式与链接器解决了 PDB 工具链的哪些结构性问题。"
 tags: ["debugger", "C", "Windows", "逆向工程"]
 categories: ["技术笔记"]
+topics: ["open-source-ai-tools"]
 github_repo: "EpicGames/raddebugger"
 source_key: "gh:EpicGames/raddebugger"
 slug : epicgames-raddebugger-rdi-linker-explained

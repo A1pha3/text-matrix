@@ -8,7 +8,9 @@ source_key: "gh:harry0703/MoneyPrinterTurbo"
 description: "MoneyPrinterTurbo 上手指南：四种使用方式怎么选、三条安装路径各自的前置条件与验证方法、config.toml 必填项、API 异步任务的正确调用姿势，以及 FFmpeg、Whisper 模型等常见故障的排查。数据核对自 2026-10-02 的 GitHub API 与 main 分支。"
 draft: false
 categories: ["技术笔记"]
+topics: ["open-source-ai-tools"]
 tags: ["AI视频生成", "Python"]
+relatedPosts: ["/posts/tech/harry0703-moneyprinterturbo-short-video-automation-guide-2026/"]
 ---
 
 [harry0703/MoneyPrinterTurbo](https://github.com/harry0703/MoneyPrinterTurbo) 做的事情一句话能说完：给它一个主题或一段现成文案，它把脚本生成、配音、素材匹配、字幕、配乐、合成整条链跑完，交给你一条 9:16、16:9 或 1:1 的高清短视频。它自己不训练任何视频模型，而是把成熟的云服务（大语言模型、语音合成（TTS）、素材库、可选的文生视频 API）和本地的 MoviePy/FFmpeg 串成一条流水线——理解这一点，后面所有配置项的用途都由此展开。

@@ -7,6 +7,7 @@ title = 'Caveman：嘴上省的是零头，读进来省的才是正账'
 slug = 'caveman-claude-code-token-optimization-guide'
 description = 'caveman 从「让 AI 说短话」的技能长成了三层：skill 压输出（JetBrains 实测 agentic 任务 8.5%，质量无损），proxy 压输入（官方 54 轮基准 -33.2%），middleware 供自建应用调用。官方撤回了自测的 65%，把红色数字留在表里。本文按仓库 2026-09-28 读数核实。'
 categories = ['技术笔记']
+topics = ["coding-agent"]
 tags = ['LLM', 'Token 优化', '开发工具']
 +++
 

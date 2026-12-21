@@ -6,6 +6,7 @@ github_repo: "tw93/Mole"
 source_key: "gh:tw93/Mole"
 description: "深度解析Mole：macOS全能维护工具，合并CleanMyMac/AppCleaner/DaisyDisk/iStat于一个二进制，45k Stars，支持深度清理、智能卸载、磁盘分析、实时监控。"
 categories: ["技术笔记"]
+topics: ["open-source-ai-tools"]
 tags: ["macOS", "Go"]
 draft: false
 ---

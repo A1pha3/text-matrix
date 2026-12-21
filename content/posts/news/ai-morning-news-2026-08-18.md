@@ -5,7 +5,7 @@ slug: ai-morning-news-2026-08-18
 description: "2026年8月18日 AI 新闻早报，精选过去 24 小时内模型、机器人、融资与行业安全动态。"
 draft: false
 categories: ["行业快讯"]
-tags: ["AI", "机器人", "模型", "安全"]
+tags: ["机器人", "模型", "安全"]
 hiddenFromHomePage: true
 ---
 

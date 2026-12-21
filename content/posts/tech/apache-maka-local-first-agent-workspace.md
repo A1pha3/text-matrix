@@ -10,6 +10,7 @@ canonical: "https://txtmix.com/posts/tech/apache-maka-local-first-agent-workspac
 description: "Apache 孵化器项目 Maka 把 Agent 执行记录当作一等公民：模型消息、工具调用、权限决策与终止事件全部落为只追加日志，桌面端、CLI、Bot 与评测共用同一个 Runtime Host。本文拆解其架构、一次任务的完整流转与上手路径。"
 draft: false
 categories: ["技术笔记"]
+topics: ["ai-agent"]
 tags: ["AI Agent", "Apache", "开源", "架构", "本地优先"]
 ---
 

@@ -7,7 +7,8 @@ date: 2026-07-12T02:58:14+08:00
 lastmod: 2026-09-14T00:00:00+08:00
 draft: false
 categories: ["技术笔记"]
-tags: ["C++", "日志库", "性能优化", "Header-only"]
+topics: ["open-source-ai-tools"]
+tags: ["C++", "性能优化"]
 description: "spdlog 是 C++ 生态最流行的 header-only 日志库,29.6K stars。本文拆解它的 fmt 集成、异步模式、sinks 架构与适用场景,并给出可运行的示例代码。"
 ---
 

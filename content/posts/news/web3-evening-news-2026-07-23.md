@@ -5,7 +5,7 @@ slug: web3-evening-news-2026-07-23
 description: "7月23日Web3晚间要闻：BitMEX运营11年后宣布9月关停；阿联酋Mubadala Capital联合Coinbase把私募基金代币化部署至Solana/Sui/Base；BNY计划年底前在私有链测试代币化美债结算；Arbitrum生态AFX Trade因桥密钥泄露遭2400万美元盗刷。"
 draft: false
 categories: ["行业快讯"]
-tags: ["Web3", "加密货币", "比特币", "以太坊", "监管", "ETF", "机构", "安全"]
+tags: ["Web3", "加密货币", "比特币", "以太坊", "监管"]
 hiddenFromHomePage: true
 ---
 

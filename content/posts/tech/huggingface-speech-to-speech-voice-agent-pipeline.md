@@ -7,7 +7,9 @@ source_key: "gh:huggingface/speech-to-speech"
 description: "HuggingFace 开源的语音对话管道，将 VAD、STT、LLM、TTS 四个阶段解耦为可互换模块，并通过 OpenAI Realtime 兼容协议对外暴露。本文拆解其架构设计、运行命令、组件选型与工程取舍。"
 draft: false
 categories: ["技术笔记"]
-tags: ["语音交互", "Hugging Face", "开源", "语音代理", "实时通信"]
+topics: ["open-source-ai-tools"]
+tags: ["语音交互", "Hugging Face", "开源"]
+relatedPosts: ["/posts/tech/huggingface-speech-to-speech-voice-agent-pipeline-guide/"]
 ---
 
 ## 一条更务实的语音对话路线

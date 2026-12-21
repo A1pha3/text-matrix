@@ -8,6 +8,7 @@ source_key: "gh:aloshdenny/reverse-SynthID"
 description: "Reverse SynthID 只用信号处理和频谱分析，就完成了对 Google Gemini SynthID 水印的发现、检测与去除：V3 频谱码本相减做到 43.5 dB PSNR，V4 七阶段攻击在 Gemini 官方检测界面上确认绕过。本文梳理其逆向发现、两代绕过的原理与上手路径。"
 draft: false
 categories: ["技术笔记"]
+topics: ["open-source-ai-tools"]
 tags: ["Gemini"]
 ---
 

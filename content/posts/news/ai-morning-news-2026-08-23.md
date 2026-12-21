@@ -5,7 +5,7 @@ slug: ai-morning-news-2026-08-23
 description: "2026年8月23日 AI 新闻早报，精选过去 24 小时内 DeepSeek 视觉模型上线、神秘模型 Ox Alpha、Codex 用户破 2000 万与世界机器人大会具身智能落地动态。"
 draft: false
 categories: ["行业快讯"]
-tags: ["DeepSeek", "具身智能", "OpenRouter", "AI编程", "世界机器人大会"]
+tags: ["DeepSeek", "具身智能", "OpenRouter", "AI 编程"]
 hiddenFromHomePage: true
 ---
 

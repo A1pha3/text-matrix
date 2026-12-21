@@ -6,7 +6,7 @@ slug: "seth-klarman-rare-interview-baupost-palantir-ai-three-principles"
 band: "review"
 gates: ["事实性", "去AI味", "观点依据"]
 description: "聪明投资者 2026-04 翻译整理的卡拉曼 CNBC 访谈全文精读：Baupost 44 年只亏 5 年的方法、跨资产 + 不加杠杆 + 重视下行保护；当下市场泡沫特征与 AI 三原则；信用 / 商业地产 / 数据中心土地的当下偏好；错过 Palantir 15-20 年前 4000-5000 万美元风险投资份额的真实故事；美国 100% GDP 债务与「无风险资产」风险。"
-tags: ["Seth Klarman", "Baupost", "价值投资", "Palantir", "AI 投资", "资产配置", "财富自由"]
+tags: ["Seth Klarman", "Palantir", "AI 投资", "财富自由"]
 categories: ["财富自由"]
 draft: false
 ---

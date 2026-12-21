@@ -5,7 +5,7 @@ slug: financial-morning-news-2026-08-24
 description: "2026年8月24日经济财经早报，覆盖周末加密货币跳水与伊朗警告、杰克逊霍尔下周议程、AI 资本开支周期与英伟达新叙事，以及中国平安中报与 mRNA 技术突破。"
 draft: false
 categories: ["行业快讯"]
-tags: ["财经", "早报", "加密货币", "美联储", "英伟达", "中报"]
+tags: ["财经", "早报", "加密货币", "美联储", "英伟达"]
 hiddenFromHomePage: true
 ---
 

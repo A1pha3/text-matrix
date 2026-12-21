@@ -9,7 +9,7 @@ github_repo: "DioxusLabs/dioxus"
 source_key: "gh:DioxusLabs/dioxus"
 categories: [技术笔记]
 description: "Dioxus 是 Rust 生态的全栈 UI 框架：React 式声明、Copy 的信号状态、一套组件覆盖 Web、桌面、移动与 SSR。本文基于 0.7 稳定版拆解其架构、性能来源与采用取舍。"
-tags: ["Rust", "全栈框架", "UI", "SSR"]
+tags: ["Rust", "全栈框架", "SSR"]
 
 ---
 

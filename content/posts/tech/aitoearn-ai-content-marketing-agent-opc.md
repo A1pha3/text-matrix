@@ -7,7 +7,9 @@ github_repo: "yikart/AiToEarn"
 source_key: "gh:yikart/AiToEarn"
 description: "AiToEarn 是一款面向 OPC（一人公司）的 AI 内容营销工具，通过 AI Agent 自动化实现内容创作、多平台分发、互动运营和变现结算。本文解析其四大核心 Agent 能力（Monetize/Publish/Engage/Create）、API 接入方式和变现模式。"
 categories: ["技术笔记"]
+topics: ["ai-agent"]
 tags: ["AI Agent", "抖音", "小红书", "TypeScript"]
+relatedPosts: ["/posts/tech/aitoearn-ai-content-marketing-platform-guide/"]
 ---
 
 ## 快速信息卡

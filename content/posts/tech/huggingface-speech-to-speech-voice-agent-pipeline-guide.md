@@ -6,6 +6,7 @@ slug: "huggingface-speech-to-speech-voice-agent-pipeline-guide"
 description: "Hugging Face speech-to-speech（13.4k stars / Apache 2.0 / PyPI 已发 1.0.0）是一个低延迟、可全本地化、模块化的语音 agent pipeline：VAD→STT→LLM→TTS 四段可换，以 OpenAI Realtime 协议的 WebSocket / WebRTC 接口对外暴露。Reachy Mini 机器人以它作为生产对话后端，本文拆四段模块化设计与本地部署路径。"
 draft: false
 categories: ["技术笔记"]
+topics: ["open-source-ai-tools"]
 tags: ["TTS", "Hugging Face", "语音 Agent", "Realtime"]
 github_repo: "huggingface/speech-to-speech"
 source_key: "gh:huggingface/speech-to-speech"

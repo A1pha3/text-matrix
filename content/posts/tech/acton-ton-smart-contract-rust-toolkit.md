@@ -7,7 +7,9 @@ source_key: "gh:ton-blockchain/acton"
 description: "Acton 是 ton-blockchain 官方组织出品的智能合约开发工具链，基于 Rust 编写，用单条 CLI 覆盖项目脚手架、编译、测试、脚本、钱包操作、网络部署和调试等合约全生命周期环节。"
 draft: false
 categories: ["技术笔记"]
+topics: ["open-source-ai-tools"]
 tags: ["智能合约", "Rust", "Web3"]
+relatedPosts: ["/posts/tech/acton-ton-smart-contract-toolchain-guide/"]
 ---
 
 # Acton：TON 智能合约全生命周期开发工具链

@@ -5,7 +5,7 @@ slug: ai-morning-news-2026-09-12
 description: "2026年9月12日 AI 新闻早报，汇总过去 24 小时内网商银行 AI Agent 落地、百度秒哒企业级升级、OpenAI 千禧年难题进展与数学界 AI 错配宣言等关键动态。"
 draft: false
 categories: ["行业快讯"]
-tags: ["AI", "AI Agent", "OpenAI", "百度", "数学"]
+tags: ["AI Agent", "OpenAI", "百度", "数学"]
 hiddenFromHomePage: true
 ---
 

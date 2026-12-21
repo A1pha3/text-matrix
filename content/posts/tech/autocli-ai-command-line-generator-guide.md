@@ -6,9 +6,11 @@ source_key: "gh:nashsu/AutoCLI"
 date: "2026-04-08T12:50:00+08:00"
 lastmod: 2026-09-28T12:00:00+08:00
 categories: ["技术笔记"]
-tags: ["CLI", "Rust", "数据抓取", "AI Agent"]
+topics: ["ai-agent"]
+tags: ["CLI", "Rust", "AI Agent"]
 description: "AutoCLI 是 TypeScript 项目 OpenCLI 的 Rust 重写：把 Twitter/X、Reddit、YouTube、B 站、知乎、小红书等 55 个网站、333 条抓取命令装进一个 4.7 MB 的单文件二进制，零运行时依赖。登录站点靠 Chrome 扩展复用会话，新站点靠 autocli.ai 生成适配器，为 AI Agent 提供全网实时数据。"
 draft: false
+relatedPosts: ["/posts/tech/autocli-skill-55-platforms-cli/"]
 ---
 
 AutoCLI 用 Rust 编写，前身是 opencli-rs，从 v0.2.4 起改名；它是对 TypeScript 项目 [OpenCLI](https://github.com/jackwener/OpenCLI) 的完整重写。它把 Twitter/X、Reddit、YouTube、Bilibili、知乎、小红书等 55 个网站的抓取逻辑封装成 333 条命令，编成一个 4.7 MB 的静态二进制，零运行时依赖。AutoCLI 适合需要频繁从公开网页拿数据的开发者和数据爱好者，不适合当生产级数据管道的核心组件——优势在覆盖广度、启动速度和零依赖部署，边界在浏览器会话依赖和站点改版风险。

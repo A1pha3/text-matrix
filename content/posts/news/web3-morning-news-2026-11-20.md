@@ -5,7 +5,7 @@ slug: web3-morning-news-2026-11-20
 description: "2026年11月20日 Web3 早报：Anthropic IPO 当日 xStocks、Ondo、Backpack、Binance Wallet 四家同步上线 Anthropic 代币化股票；加密市场急跌，BTC 跌至 63027 美元、ETH 跌至 1776.55 美元、XRP 跌破 1 美元；Sky 资金池 1.6 亿美元无法提取，近半被创始人借走；北韩相关钱包经 Sky 兑换逾 1 亿美元；Hyperliquid 被香港证监会列入可疑交易平台名单；MAS 发行 7700 万美元代币化票据。"
 draft: false
 categories: ["行业快讯"]
-tags: ["Anthropic", "代币化股票", "行情", "Sky", "监管"]
+tags: ["Anthropic", "代币化股票", "行情", "监管"]
 hiddenFromHomePage: true
 ---
 

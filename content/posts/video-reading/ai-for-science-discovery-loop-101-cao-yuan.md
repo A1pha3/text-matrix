@@ -3,8 +3,9 @@ title: "AI for Science 爆发：一个新时代到来的征兆、赌注与未解
 slug: ai-for-science-discovery-loop-101-cao-yuan
 date: 2026-08-20T22:00:00+08:00
 draft: false
-tags: ["AI for Science", "Discovery Loop", "Jeff Dean", "Oriol Vinyals", "Quoc Le", "Sanjay Ghemawat", "DeepMind", "曹原", "硅谷101", "AI Co-Scientist", "RSI", "AlphaFold", "Gemini", "视频精读"]
+tags: ["AI for Science", "Discovery Loop", "Jeff Dean", "DeepMind", "硅谷101"]
 categories: ["视频精读"]
+topics: ["open-source-ai-tools"]
 description: "深度解读硅谷 101 「对话前 DeepMind 曹原：AI for Science 爆发，一个新时代到来了」（BV1GQgg6yEy5，2026-08 上线，时长 1 小时 49 分）。背景事件：2026-08-05 Jeff Dean 携 Sanjay Ghemawat、Oriol Vinyals、Quoc Le 三位长期搭档离开 Google，创办 Public Benefit Corporation「Discovery Loop」，把「自动化机器学习 + 自动化科研 + 自动化工程」作为唯一方向；Alphabet 是创始投资人 + 第一年 Cloud 算力供应商；Hassabis 接任 Alphabet 首席科学家 + Google DeepMind 主席。本文按视频 10 段章节结构组织，串起三个核心命题：为什么 AI for Science 在此刻爆发、三大公司的科学路线有何不同、自动化科研会不会是通向 AGI 的最后一英里。"
 author: 钳岳
 ---

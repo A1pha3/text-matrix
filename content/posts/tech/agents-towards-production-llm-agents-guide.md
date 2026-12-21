@@ -3,11 +3,14 @@ title: "开源热点：Agents Towards Production——LLM Agent 开发工程化�
 date: 2026-05-17T20:15:00+08:00
 lastmod: "2026-09-21T14:30:00+08:00"
 categories: ["技术笔记"]
+topics: ["ai-agent"]
 slug: agents-towards-production-llm-agents-guide
 github_repo: "NirDiamant/agents-towards-production"
 source_key: "gh:NirDiamant/agents-towards-production"
 tags: ["LangGraph", "RAG", "Multi-Agent"]
 description: "Nir Diamant 的 agents-towards-production 提供 24 个可直接运行的配套教程，覆盖从状态编排、记忆、工具集成到部署、安全观测的完整 LLM Agent 生产化路径。"
+draft: true
+recommend: false
 ---
 
 # 开源热点：Agents Towards Production——LLM Agent 开发工程化实践

@@ -8,7 +8,9 @@ source_key: "gh:obra/superpowers"
 description: "Superpowers 是 Jesse Vincent 与 Prime Radiant 团队开发的开源技能框架，让主流 AI 编程工具自动遵循 TDD、设计优先、子智能体驱动等开发原则。本文按 v6.4.2 拆解其七步工作流、15 个技能、16 个编程工具的接入方式与采用边界。"
 draft: false
 categories: ["技术笔记"]
-tags: ["AI 编程", "TDD", "Superpowers", "Claude Code", "开源工具"]
+topics: ["coding-agent"]
+tags: ["AI 编程", "TDD", "Superpowers", "Claude Code", "开源"]
+relatedPosts: ["/posts/tech/superpowers-agentic-skills-framework/"]
 ---
 
 # Superpowers：给编程智能体装上一套完整开发方法论

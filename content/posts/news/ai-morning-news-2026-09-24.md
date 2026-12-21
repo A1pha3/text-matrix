@@ -5,7 +5,7 @@ slug: ai-morning-news-2026-09-24
 description: "2026年9月24日 AI 新闻早报：DeepSeek 公开 Agent 训练系统论文，Qwen 新负责人刘大一恒接棒，Claude 发现类 CRISPR 新酶系统，Gemini 3.8 TTS 发布。"
 draft: false
 categories: ["行业快讯"]
-tags: ["DeepSeek", "Qwen", "Claude", "Gemini", "Agent"]
+tags: ["DeepSeek", "Qwen", "Claude", "Gemini", "AI Agent"]
 hiddenFromHomePage: true
 ---
 

@@ -6,6 +6,7 @@ source_key: "gh:jackwener/bilibili-summary"
 date: "2026-04-08T13:10:00+08:00"
 lastmod: 2026-09-28T08:00:00+08:00
 categories: ["技术笔记"]
+topics: ["open-source-ai-tools"]
 tags: ["Python", "B站", "FastAPI", "知识管理"]
 description: "BiliSummary 是一个桌面优先的 B 站视频 AI 摘要工具：字幕优先、ASR 兜底，把视频整理成结构化 Markdown，支持 URL、UP 主、收藏夹三种输入模式。"
 draft: false

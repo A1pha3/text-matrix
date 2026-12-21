@@ -8,7 +8,8 @@ source_key: "gh:TencentCloud/CubeSandbox"
 description: "按 v0.7.1 的仓库与代码拆解腾讯开源的 AI Agent 沙箱 CubeSandbox：模板快照与 XFS reflink 如何省掉开机开销、逃逸面从共享内核换到 VMM 边界之后剩什么、CubeVS 三个 TC 程序与双 Map 会话跟踪的真实处理顺序、CubeEgress 的 L7 裁决、裸金属实测数据的口径边界，以及部署硬前置与三类对得上日志的故障。"
 draft: false
 categories: ["技术笔记"]
-tags: ["沙箱", "AI Agent", "eBPF", "Rust", "KVM"]
+topics: ["ai-agent"]
+tags: ["沙箱", "AI Agent", "ebpf", "Rust"]
 author: text-matrix
 ---
 

@@ -8,7 +8,8 @@ date: 2026-05-29T19:30:00+08:00
 lastmod: 2026-09-19T00:00:00+08:00
 draft: false
 categories: ["技术笔记"]
-tags: ["Anthropic", "Claude", "MCP", "AI Agent", "Skills"]
+topics: ["coding-agent"]
+tags: ["Anthropic", "Claude", "MCP", "AI Agent", "Agent Skills"]
 hiddenFromHomePage: false
 featuredImage: ""
 externalUrl: ""

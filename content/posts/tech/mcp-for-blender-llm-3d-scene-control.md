@@ -8,7 +8,9 @@ source_key: "gh:ahujasid/mcp-for-blender"
 description: "约 3.96 万 Star 的 blender-mcp 已更名 mcp-for-blender。它用「Blender 插件起 Socket 服务 + MCP server 做协议转换」的两段式架构，把建模、材质、场景查询乃至 Python 代码执行交给 LLM。本文拆解桥接架构、十三个工具、真实能力边界与安全底线。"
 draft: false
 categories: ["技术笔记"]
+topics: ["open-source-ai-tools"]
 tags: ["MCP", "Blender", "LLM", "3D 建模", "AI 工具"]
+relatedPosts: ["/posts/tech/blender-mcp-claude-ai-3d-modeling-guide/"]
 ---
 
 # MCP for Blender：让 LLM 直接操作 3D 场景的桥接设计

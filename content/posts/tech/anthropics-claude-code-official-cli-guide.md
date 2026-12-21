@@ -7,6 +7,7 @@ source_key: "gh:anthropics/claude-code"
 description: "Claude Code 是 Anthropic 官方终端 AI 编程助手，默认模型随账户类型而定（Pro 与 Team Standard 为 Sonnet，Max、Enterprise 与 API 为 Opus），支持文件编辑、Git 操作、多轮对话、Skill 扩展和 MCP 协议，涵盖安装配置、核心用法和自定义选项。"
 draft: false
 categories: ["技术笔记"]
+topics: ["coding-agent"]
 tags: ["Claude Code", "Anthropic", "AI 编程", "CLI", "MCP"]
 ---
 
