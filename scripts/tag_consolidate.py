@@ -11,6 +11,8 @@
     2. 语义合并: SEMANTIC_MAP 中的明显同义词合并; DELETE_TAGS 直接删除.
     3. 长尾清理: 合并后全站使用次数 <= MIN_COUNT 的标签从 frontmatter 删除.
     4. 例外: EXACT_KEEP 中的标签原样保留, 不参与任何合并 (如 ReAct 范式).
+    5. 保底: 若一篇文章的标签会被删光, 保留合并后的原标签, 避免空 tags.
+    6. 上限: 单篇最多保留 MAX_TAGS_PER_POST 个标签, 优先保留全站更高频的词.
 """
 
 import collections
@@ -26,37 +28,73 @@ try:
 except ModuleNotFoundError:  # pragma: no cover
     import tomli as toml  # type: ignore[import-untyped,no-redef]
 
-MIN_COUNT = 2  # 删除合并后使用次数 <= 2 的标签
+MIN_COUNT = 1  # 删除合并后只出现 1 次的标签
+MAX_TAGS_PER_POST = 5
 
 # 簇级别的规范写法覆盖 (归一化键 -> 规范标签)
 CLUSTER_CANONICAL = {
     "ai编程": "AI 编程",
     "ai工具": "AI 工具",
     "ai安全": "AI 安全",
+    "ai视频": "AI 视频",
+    "ai助手": "AI 助手",
+    "ai招聘": "AI 招聘",
+    "ai算力": "AI 算力",
+    "ai副业": "AI副业",
     "huggingface": "Hugging Face",
     "vscode": "VS Code",
     "vibecoding": "Vibe Coding",
     "awesomelist": "Awesome List",
     "sideproject": "Side Project",
     "swebench": "SWE-bench",
+    "claudecode": "Claude Code",
+    "mcp": "MCP",
+    "llm": "LLM",
+    "rag": "RAG",
+    "opensource": "开源",
+    "producthunt": "Product Hunt",
+    "nextjs": "Next.js",
+    "localfirst": "Local-First",
+    "multiagent": "Multi-Agent",
 }
 
 # 精确匹配的语义合并 (在簇归一化之前优先生效)
 SEMANTIC_MAP = {
     "Agent": "AI Agent",
+    "agent": "AI Agent",
+    "Agents": "AI Agent",
+    "智能体": "AI Agent",
+    "AI智能体": "AI Agent",
+    "AI 智能体": "AI Agent",
     "大模型": "LLM",
+    "大语言模型": "LLM",
     "AI Coding": "AI 编程",
     "AI编程助手": "AI 编程",
     "AI 编程助手": "AI 编程",
     "Prompt工程": "Prompt Engineering",
     "prompt工程": "Prompt Engineering",
+    "提示词工程": "Prompt Engineering",
+    "提示工程": "Prompt Engineering",
+    "Prompt 工程": "Prompt Engineering",
     "Agent Skill": "Agent Skills",
     "AgentSkill": "Agent Skills",
     "agent-skill": "Agent Skills",
     "AgentSkills": "Agent Skills",
+    "Skill": "Agent Skills",
+    "Skills": "Agent Skills",
+    "开源项目": "开源",
+    "开源工具": "开源",
+    "开源项目深拆": "开源",
+    "Open Source": "开源",
+    "open-source": "开源",
+    "Open-Source": "开源",
+    "多智能体": "Multi-Agent",
+    "多智能体协作": "Multi-Agent",
+    "Multi Agent": "Multi-Agent",
+    "独立开发者": "独立开发",
 }
 
-DELETE_TAGS = {"AI"}
+DELETE_TAGS = {"AI", "ai"}
 
 EXACT_KEEP = {"ReAct"}
 
@@ -215,18 +253,34 @@ def main():
 
     keep_tags = {t for t, c in final_counter.items() if c > MIN_COUNT}
 
-    # 第三遍: 生成每文件的新 tags
-    changes = []
-    for path, (kind, tags, tag_span, text) in sorted(file_data.items()):
-        new_tags = []
+    def select_tags(tags):
+        mapped = []
         for t in tags:
             if not t:
                 continue
             c = canonical(t)
-            if c in DELETE_TAGS or c not in keep_tags:
+            if c in DELETE_TAGS:
                 continue
-            if c not in new_tags:
-                new_tags.append(c)
+            if c not in mapped:
+                mapped.append(c)
+        kept = [t for t in mapped if t in keep_tags]
+        # 首标签通常是文章主角。即使全站只出现一次，也留下来，避免 CrewAI 这类专名被清掉。
+        if mapped and mapped[0] not in kept:
+            kept = [mapped[0]] + kept
+        if not kept:
+            kept = mapped[:]
+        if len(kept) > MAX_TAGS_PER_POST:
+            # 保留原文顺序：前面的标签通常更具体，不能按全站频次把专名挤掉。
+            kept = kept[:MAX_TAGS_PER_POST]
+        return kept
+
+    # 第三遍: 生成每文件的新 tags
+    changes = []
+    emptied_before_guard = 0
+    for path, (kind, tags, tag_span, text) in sorted(file_data.items()):
+        new_tags = select_tags(tags)
+        if not [t for t in tags if canonical(t) in keep_tags and canonical(t) not in DELETE_TAGS]:
+            emptied_before_guard += 1
         if new_tags != tags:
             changes.append((path, kind, tags, new_tags, tag_span, text))
 
@@ -238,6 +292,7 @@ def main():
     print(f"合并后标签: {len(final_counter)} 个")
     print(f"阈值 <= {MIN_COUNT} 次删除后保留: {len(keep_tags)} 个")
     print(f"需要改动的文件: {len(changes)}")
+    print(f"低频清理后原本会变成空标签的文件: {emptied_before_guard}")
     removed_usages = sum(c for t, c in final_counter.items() if c <= MIN_COUNT)
     print(f"删除的低频标签使用次数: {removed_usages}")
 

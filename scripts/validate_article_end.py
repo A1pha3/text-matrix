@@ -374,6 +374,18 @@ def resolve_content_file(content_root: Path, ref: str) -> Optional[Path]:
     ):
         if candidate.exists():
             return candidate
+    slug = Path(rel).name
+    section = str(Path(rel).parent).replace("\\", "/")
+    for path in content_root.rglob("*.md"):
+        if path.name == "_index.md":
+            continue
+        text = path.read_text(encoding="utf-8")
+        frontmatter = split_frontmatter(text) or ""
+        match = re.search(r"^slug\s*:\s*[\"']?([^\"'\n]+)[\"']?\s*$", frontmatter, re.MULTILINE)
+        page_slug = match.group(1).strip() if match else path.stem
+        page_section = path.relative_to(content_root).parent.as_posix()
+        if page_slug == slug and page_section == section:
+            return path
     return None
 
 
