@@ -11,8 +11,6 @@ topics: ["open-source-ai-tools"]
 tags: ["LLM", "Datawhale", "教程", "Transformer"]
 ---
 
-# Datawhale 大模型基础（so-large-lm）：把 CS324 搬进中文世界的 LLM 理论教材
-
 中文学习者想系统读 LLM 原理时，一直只有两条路：直接啃斯坦福 CS324 的英文讲义，或者在社交平台捡碎片化的"十分钟看懂 Transformer"。Datawhale 的 [so-large-lm](https://github.com/datawhalechina/so-large-lm)（大模型基础）做的事情很具体：把 CS324 的课程框架完整搬成中文，14 章从数据一路讲到安全伦理，再配上两个 B 站视频。截至 2026 年 10 月 5 日，它有 7,712 Stars、637 Forks。
 
 先说清它的边界：这是一本"原理打底"的教材，框架继承自 2022 年前后的 CS324，追前沿不是它的任务——第 14 章的"前沿"停在 Llama 3。它的价值在于把分词、架构、训练这些不过时的底层机制讲扎实，再交给姐妹项目去做应用和实战。

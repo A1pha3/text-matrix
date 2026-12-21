@@ -12,8 +12,6 @@ topics: ["open-source-ai-tools"]
 tags: ["Claude", "Prompt Engineering", "Anthropic"]
 ---
 
-# Claude 101 第二课：你的第一段对话——先聊起来，再慢慢变好
-
 > 预计阅读时间：16 分钟 | 难度：⭐
 
 ---

@@ -5,6 +5,7 @@ slug: ai-morning-news-2026-09-08
 description: "2026年9月8日 AI 新闻早报：GPT-6 Sol 内测曝光、菲尔兹奖得主团队 4B+753B 组合刷爆 ARC-AGI 3、千问办公推出多人工作台、中科类脑完成数亿元 B+ 轮融资、Anthropic 和解金分配争议等。"
 draft: false
 categories: ["行业快讯"]
+series: "ai-morning-news"
 tags: ["GPT-6", "具身智能", "ARC-AGI"]
 hiddenFromHomePage: true
 ---

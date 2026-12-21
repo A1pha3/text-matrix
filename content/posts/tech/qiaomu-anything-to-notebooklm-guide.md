@@ -14,8 +14,6 @@ aliases:
   - "/posts/tech/qiaomu-anything-to-notebooklm-claude-skill"
 ---
 
-# qiaomu-anything-to-notebooklm：任意内容一键转播客、PPT、思维导图
-
 在信息爆炸的时代，我们每天要处理来自微信文章、付费新闻、播客、PDF、YouTube 视频等各种来源的内容。但每种内容格式各异，获取成本高，整理耗时——你可能想在通勤时听一篇长文做成播客，把一本书做成 PPT 分享给团队，把付费报道做成思维导图理清逻辑。
 
 [qiaomu-anything-to-notebooklm](https://github.com/joeseesun/qiaomu-anything-to-notebooklm)（简称 qiaomu）正是为解决这个痛点而生。这是一个运行在 [Claude Code](https://docs.anthropic.com/claude-code) 中的 Skill，只需一句自然语言，就能把**任意内容**变成**任意你想要的格式**。

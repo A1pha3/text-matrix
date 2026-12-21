@@ -5,6 +5,7 @@ slug: web3-evening-news-2026-07-31
 description: "2026年7月31日Web3晚报：BTC回落至6.4万美元下方，纽约州起诉预测市场Kalshi，Coldcard硬件钱包漏洞致594枚BTC被盗，Strategy二季度亏损82亿美元。"
 draft: false
 categories: ["行业快讯"]
+series: "web3-evening-news"
 tags: ["Web3", "BTC", "ETH", "Kalshi", "Coldcard"]
 hiddenFromHomePage: true
 ---

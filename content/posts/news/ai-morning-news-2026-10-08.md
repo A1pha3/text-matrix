@@ -5,6 +5,7 @@ slug: ai-morning-news-2026-10-08
 description: "2026年10月8日 AI 新闻早报，精选过去 24 小时内 OpenAI 数学论文、DeepMind EmbeddingGemma 2、Nemotron 竞赛金牌、AI 影视与消费应用收入等关键动态。"
 draft: false
 categories: ["行业快讯"]
+series: "ai-morning-news"
 tags: ["模型发布", "OpenAI", "DeepMind", "行业动态"]
 hiddenFromHomePage: true
 ---

@@ -12,8 +12,6 @@ topics = ["open-source-ai-tools"]
 tags = ['PostgreSQL', '数据库', '工作流', 'Microsoft']
 +++
 
-# pg_durable 解析：把 durable execution 直接搬进 PostgreSQL，Microsoft 给后端工程师的零基础设施工作流
-
 > **目标读者**：负责后台数据流水线、AI 嵌入管道、运维 runbook 的后端 / 数据工程师和 DBA
 > **核心问题**：能不能不引入 Temporal、Airflow、Step Functions、pg_cron+worker，就在 PostgreSQL 内部跑出可恢复、可检查点、可并行 fan-out 的长跑工作流？
 > **难度**：⭐⭐⭐（中级，需要熟悉 PostgreSQL 扩展和 SQL 函数）

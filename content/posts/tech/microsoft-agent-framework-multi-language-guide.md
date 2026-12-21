@@ -11,8 +11,6 @@ topics: ["open-source-ai-tools"]
 tags: ["Microsoft", "AI Agent", "Python", ".NET", "工作流"]
 ---
 
-# Microsoft Agent Framework：把多步 Agent 执行改造成可观测系统
-
 ## 学习目标
 
 读完本文你应该能够：

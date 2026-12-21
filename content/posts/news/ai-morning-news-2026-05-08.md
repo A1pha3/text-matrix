@@ -7,6 +7,7 @@ description: "每日AI行业新闻速览，涵盖产品发布、技术进展、�
 slug: ai-morning-news-2026-05-08
 tags: ["早报", "LLM", "AI 视频", "AI Agent"]
 categories: ["行业快讯"]
+series: "ai-morning-news"
 ---
 
 ## 🚀 产品发布

@@ -9,8 +9,6 @@ topics: ["open-source-ai-tools"]
 tags: ["OCR", "VLM", "Python"]
 ---
 
-# MinerU 架构拆解：高精度文档解析引擎的 pipeline / vlm-engine / hybrid 三路后端与多模态输出
-
 `opendatalab/MinerU` 想做的事情并不只是一份 PDF 转 Markdown 工具——它要替代的是 PDF-Extract-Kit、marker、unstructured 这类在 InternLM 预训练数据生产线上被反复重写的"半成品"工作流。截至 2026-06-25，这个 69,156 Stars、5,843 Forks、MinerU Open Source License（基于 Apache 2.0 加附加条款）的项目（创建于 2024-02-29）已经把"PDF / DOCX / PPTX / XLSX / 图片"五大输入格式、109 种语言 OCR、scan / handwriting / multi-column / 跨页表格合并等复杂版面都跑通了，并在 OmniDocBench v1.6 上做到 pipeline 86.47、hybrid 95.39 (high) / 95.26 (medium) 的端到端精度。本文是一篇架构分析，文章会拆 MinerU 的三路后端（pipeline / vlm-engine / hybrid-engine / *-http-client）、MCP Server 与 LangChain/Dify/FastGPT 的多端集成、以及从 CPU 到 10+ 国产 AI 芯片的部署策略，并讨论为什么 LLM 训练数据生产线上需要一个"全格式原生 + 严格保序"的解析层。
 
 ## 一、核心判断：MinerU 是"为下游 Agent / RAG / 训练数据生产线而设计"的解析层

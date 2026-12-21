@@ -5,6 +5,7 @@ slug: web3-morning-news-2026-08-13
 description: "2026年8月13日 Web3 早报：BTC 在 CPI 公布后守稳 6.3 万美元；CoinDesk、The Defiant、Bankless 三大来源汇总监管、机构与链上动态。"
 draft: false
 categories: ["行业快讯"]
+series: "web3-morning-news"
 tags: ["Web3", "BTC", "ETH", "监管", "ETF"]
 hiddenFromHomePage: true
 ---

@@ -12,8 +12,6 @@ topics: ["open-source-ai-tools"]
 tags: ["工具", "CLI", "Rust", "MCP"]
 ---
 
-# Domain Check：RDAP 优先的域名可用性检查引擎
-
 查一个域名有没有被注册，看起来就是发一次 WHOIS 查询的事，但真要做成可靠的自动化能力，问题立刻变多：新 gTLD 大多没有统一的 WHOIS 格式，`.es`、`.jp` 这类 ccTLD 连 RDAP 端点都缺，批量查询会撞上注册表限流，脚本里解析半结构化的 WHOIS 文本更是常年出错的来源。
 
 [saidutt46/domain-check](https://github.com/saidutt46/domain-check) 的思路是把这件事重新拆一遍：以结构化的 RDAP 为主协议，WHOIS 只做回退；IANA 的 bootstrap 注册表在首次使用时自动加载，让 1,200 多个 TLD 开箱可用；再把同一个检查内核封装成 CLI、Rust 库和 MCP 服务器三种形态。它不是"又一个 whois 命令"，而是一个可以被脚本、Rust 程序和 AI Agent 共用的检查引擎。

@@ -5,6 +5,7 @@ slug: ai-side-hustle-morning-news-2026-08-15
 description: "2026年8月15日 AI 副业早报，精选过去 24 小时内 AI 招聘、外包合作与独立开发变现机会，覆盖 V2EX、电鸭社区与 Reddit 社区。"
 draft: false
 categories: ["行业快讯"]
+series: "ai-side-hustle"
 tags: ["AI副业", "招聘", "外包", "独立开发", "V2EX"]
 hiddenFromHomePage: true
 ---

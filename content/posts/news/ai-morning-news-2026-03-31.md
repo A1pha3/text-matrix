@@ -5,11 +5,10 @@ slug: ai-morning-news-2026-03-31
 description: "AI新闻早报——每日08:00自动更新。今日要点：阿里千问上线Qwen3.6系列全模态模型、美团开源LongCat-AudioDiT、GitHub遭遇投毒攻击、Mistral AI融资8.3亿美元。"
 draft: false
 categories: ["行业快讯"]
+series: "ai-morning-news"
 tags: ["Qwen", "Claude", "Kimi", "GitHub", "开源"]
 hiddenFromHomePage: true
 ---
-
-# AI 新闻早报：2026 年 3 月 31 日
 
 采集时间：2026-03-31 08:47 | 来源：36kr + 量子位 + 橘鸦 AI 早报 + Reddit | ⚠️ 本期内容经过严格核实
 

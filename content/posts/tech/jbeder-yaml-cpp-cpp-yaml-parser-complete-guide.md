@@ -12,8 +12,6 @@ tags: ["C++"]
 description: "yaml-cpp 是 C++ 生态里历史最久、维护最稳的 YAML 1.2 解析/生成器。本文从 CMake 构建入手，拆解 Node/Emitter 两条主线 API，对比 YAML 与 JSON/Protobuf 的工程取舍，并给出常见坑点、错误处理与替代方案评估。"
 ---
 
-# yaml-cpp 完整指南：C++ 生态最稳的 YAML 解析器
-
 读完本文，你会知道怎么把 yaml-cpp 接进 CMake 项目、用 Node 读、用 Emitter 写，也知道它在什么场景该用、什么场景该换。文中所有代码都可以直接编译运行，建议跟着跑一遍。
 
 前置条件：一个可用 CMake 3.15+ 的 C++ 工具链。示例基于 C++11。

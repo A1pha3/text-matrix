@@ -11,8 +11,6 @@ topics: ["open-source-ai-tools"]
 tags: ["项目管理", "自托管", "开源", "React", "MCP"]
 ---
 
-# Kaneo 拆解：功能做减法、接口做加法的自托管项目管理
-
 自托管项目管理工具长年困在两个极端：要么像 Plane、OpenProject 那样把功能做全，代价是多容器架构和可观的运维负担；要么像 Focalboard 那样轻巧，官方仓库如今却挂着“不再维护”的警告。`usekaneo/kaneo`（下称 Kaneo）走的是中间路线：功能只保留任务协作的最小集，交付形态压成单个 Docker 容器，然后把 MCP（Model Context Protocol，模型上下文协议）、webhook、OAuth/OIDC（OpenID Connect）这些对外接口做齐。
 
 截至 2026 年 9 月 12 日（GitHub API），Kaneo 有 9,056 Stars、775 Forks，主语言 TypeScript，MIT 许可。仓库创建于 2024 年 12 月 31 日，数据基准日前一天仍有推送，不到两年积累近万 Star。

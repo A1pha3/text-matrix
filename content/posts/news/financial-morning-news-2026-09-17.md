@@ -5,6 +5,7 @@ slug: financial-morning-news-2026-09-17
 description: "2026年9月17日经济财经早报，覆盖美联储三年来首次加息、点阵图年内或再加息、白宫与特朗普施压降息、10年期美债收益率破5%、黄金跳水、美元走强、日本减持美债等过去24小时全球市场与宏观关键变化。"
 draft: false
 categories: ["行业快讯"]
+series: "financial-morning-news"
 tags: ["美联储", "加息", "美债", "黄金"]
 hiddenFromHomePage: true
 ---

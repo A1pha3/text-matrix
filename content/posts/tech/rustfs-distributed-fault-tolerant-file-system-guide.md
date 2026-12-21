@@ -12,8 +12,6 @@ topics: ["open-source-ai-tools"]
 tags: ["Rust"]
 ---
 
-# RustFS：用纠删码而不是 Raft 的 S3 对象存储，MinIO 的 Apache 2.0 替代
-
 先把一个常见误解纠正掉：RustFS 不是"Raft 共识的分布式文件系统"。仓库描述、README 与源码三方一致——它是一个 **S3 兼容的分布式对象存储**，用 Rust 写成，数据持久性靠 Reed-Solomon 纠删码保证，对标的生态位是 MinIO 与 Ceph 的对象存储部分。全仓库 52 个 workspace crate 里没有任何 Raft 实现，"raft" 一词的词边界命中只出现在 KMS 测试文件里，指的是外部依赖 HashiCorp Vault 自己的 Raft 存储。
 
 把它认成文件系统不奇怪——GitHub topics 里它确实挂着 `filesystem` 标签，URL slug 也带着 file system 的历史痕迹。但对象存储和文件系统是两类接口：前者暴露的是 bucket + object + S3 API，应用通过 AWS SDK、rclone、mc 这类客户端读写；不提供 POSIX 挂载。理解这一点，后面所有设计才说得通。

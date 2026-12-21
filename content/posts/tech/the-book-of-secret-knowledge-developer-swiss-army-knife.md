@@ -12,8 +12,6 @@ tags = ['DevOps', '工具', '教程', 'Linux']
 relatedPosts = ["/posts/tech/the-book-of-secret-knowledge-sysadmin-toolkit/"]
 +++
 
-# The-Book-of-Secret-Knowledge：程序员技术手册合集
-
 搜一条命令、找一个工具，结果往往散落在博客、文档和论坛里，下次要用还得再搜一遍。trimstray 维护的 [the-book-of-secret-knowledge](https://github.com/trimstray/the-book-of-secret-knowledge) 就是冲着这个麻烦来的：作者把自己日常工作里反复查阅的清单、手册、速查表和命令，收进同一个 README，按章节排好，随时可查、可检索。
 
 ## 项目概览

@@ -5,6 +5,7 @@ slug: financial-morning-news-2026-05-17
 description: "2026年5月17日经济财经早报，汇总过去24小时内市场、宏观、商品与政策的重要变化。"
 draft: false
 categories: ["行业快讯"]
+series: "financial-morning-news"
 tags: ["财经", "早报", "美股", "市场"]
 hiddenFromHomePage: true
 ---

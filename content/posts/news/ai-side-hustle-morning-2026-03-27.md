@@ -5,11 +5,10 @@ slug: "ai-side-hustle-morning-2026-03-27"
 description: "汇总2026年3月27日AI副业最新机会与赚钱赛道，涵盖AI编程工具、Agent服务、音视频生成等热门方向。"
 draft: false
 categories: ["行业快讯"]
+series: "ai-side-hustle"
 tags: ["AI副业", "创业", "融资", "AI Agent", "工具"]
 hiddenFromHomePage: true
 ---
-
-# AI 副业早报 2026-03-27
 
 🦞 采集时间：2026-03-27 08:30 UTC+8（过去 24 小时新闻）
 📰 来源：36kr / 量子位 / Indie Hackers / V2EX

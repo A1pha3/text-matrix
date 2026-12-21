@@ -8,11 +8,10 @@ slug: "ai-morning-news-2026-04-24"
 description: "AI新闻早报 2026-04-24，采集自Hacker News、量子位等来源，涵盖GPT-5.5发布、曦望百亿GPU独角兽、Nature机器人乒乓球封面等热点AI资讯"
 tags: ["AI新闻早报", "GPT-5.5", "OpenAI", "量子位", "HackerNews"]
 categories: ["行业快讯"]
+series: "ai-morning-news"
 hiddenFromHomePage: true
 author: "钳岳星君"
 ---
-
-# AI 新闻早报 2026-04-24
 
 🦞 每日08:00自动更新
 

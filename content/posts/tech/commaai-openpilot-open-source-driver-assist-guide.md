@@ -12,8 +12,6 @@ topics: ["open-source-ai-tools"]
 tags: ["自动驾驶", "Python"]
 ---
 
-# commaai/openpilot 深度拆解：开源 L2 驾驶辅助的真正边界在哪里
-
 ## 1. 一句话定位：L2，不是 L4
 
 openpilot 是 [commaai/openpilot](https://github.com/commaai/openpilot) 项目。GitHub 上的描述只有两行：

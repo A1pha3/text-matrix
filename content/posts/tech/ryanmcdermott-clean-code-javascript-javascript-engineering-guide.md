@@ -14,8 +14,6 @@ source_key: "gh:ryanmcdermott/clean-code-javascript"
 
 ---
 
-# ryanmcdermott/clean-code-javascript 精读：把 Clean Code 原则落到 JavaScript 工程实践
-
 > 一句话定位：把 Robert C. Martin 的《Clean Code》核心原则按 JavaScript 工程语境重写的开源手册，仓库 12 个章节、46 条规则，每条配一组可直接对比的反例/正例，Translation 节收录 20 个翻译条目。
 
 ## 项目是什么

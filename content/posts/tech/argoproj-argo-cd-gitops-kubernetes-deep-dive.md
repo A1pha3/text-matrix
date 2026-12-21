@@ -11,8 +11,6 @@ topics: ["open-source-ai-tools"]
 tags: ["Kubernetes"]
 ---
 
-# Argo CD 深度拆解：GitOps 控制器的同步、漂移修复与多租户边界
-
 ## 核心判断
 
 很多人把 Argo CD 当成"会 watch Git 的 kubectl"。这个理解漏掉了要害：Argo CD 把"集群当前的实时状态"（live state）和"Git 上声明的目标状态"（target state）做成两份可以随时对比的事实，再以 Kubernetes 控制器的形式持续把前者收敛到后者。`kubectl apply` 只执行一次，Argo CD 管的是执行之后的一生。

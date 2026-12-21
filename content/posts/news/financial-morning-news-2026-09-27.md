@@ -5,11 +5,10 @@ slug: financial-morning-news-2026-09-27
 description: "海外资金12个月净买入美股9420亿美元创1985年以来纪录；10年期美债收益率突破5.1%；高利率下AI资本开支为何未见刹车；船东迎来暴利周期预期；中美达成八点成果共识。"
 draft: false
 categories: ["行业快讯"]
+series: "financial-morning-news"
 tags: ["美债收益率", "AI资本开支", "中美经贸"]
 hiddenFromHomePage: true
 ---
-
-# 经济财经早报（2026-09-27）
 
 ## 📊 隔夜市场速览（周五收盘）
 

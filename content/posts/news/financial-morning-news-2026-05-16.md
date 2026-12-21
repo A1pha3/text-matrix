@@ -5,6 +5,7 @@ slug: financial-morning-news-2026-05-16
 description: "2026年5月16日经济财经早报，汇总过去24小时内全球市场、重要政策与行业动态的关键变化。"
 draft: false
 categories: ["行业快讯"]
+series: "financial-morning-news"
 tags: ["财经", "早报", "美股", "美债", "伯克希尔"]
 hiddenFromHomePage: true
 ---

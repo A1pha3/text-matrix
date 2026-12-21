@@ -5,6 +5,7 @@ slug: ai-side-hustle-morning-news-2026-09-02
 description: "2026年9月2日 AI 副业早报，精选过去 24 小时内 V2EX 招聘、Reddit 独立项目变现与 Product Hunt AI 工具发布等真实机会。"
 draft: false
 categories: ["行业快讯"]
+series: "ai-side-hustle"
 tags: ["AI副业", "招聘", "V2EX", "独立开发"]
 hiddenFromHomePage: true
 ---

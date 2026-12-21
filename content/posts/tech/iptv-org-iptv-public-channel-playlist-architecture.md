@@ -12,8 +12,6 @@ topics: ["open-source-ai-tools"]
 tags: ["GitHub", "TypeScript", "GitHub Actions", "开源"]
 ---
 
-# iptv-org/iptv 架构拆解：14 万星仓库把 GitHub 当成带审批流的频道数据库
-
 > 一句话核心判断：**iptv-org/iptv 把 GitHub 当成一个带审批流的数据库——Issue 是工单，标签是状态机，维护者的 `approved` 标签是审批章，GitHub Actions 是每日定时执行的 ETL 引擎，Git 提交历史就是审计日志**。它不存任何视频文件，只存频道流链接的元数据；整个系统没有一台自己的服务器，却支撑着约 1,277 个每日更新的公开播放列表。这个案例真正值得学的，不是"用 Issues 当数据库"这个点子，而是它给这个点子配齐的三件基础设施：提交时的即时校验、入库前的审批门禁、写入时的失败回滚。
 
 ## 目录

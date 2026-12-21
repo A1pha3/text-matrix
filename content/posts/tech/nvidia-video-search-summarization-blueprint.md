@@ -11,8 +11,6 @@ topics = ["open-source-ai-tools"]
 tags = ['NVIDIA', '视频', '开源']
 +++
 
-# NVIDIA AI Blueprint：视频搜索与摘要系统
-
 ## 学习目标
 
 学完本文，你应该能够：

@@ -5,6 +5,7 @@ slug: financial-morning-news-2026-06-20
 description: "2026年6月20日经济财经早报，覆盖沃什鹰派首秀后美元创一年新高、高盛下调黄金目标价至4900美元、8000万桶原油待发霍尔木兹、广东剑指11万亿服务业、韩国5月PPI涨8.5%创近四年新高、英特尔任命前SK海力士CEO股价大涨10%等关键政策、市场与公司动态。"
 draft: false
 categories: ["行业快讯"]
+series: "financial-morning-news"
 tags: ["财经", "早报", "美股", "美联储", "黄金"]
 hiddenFromHomePage: true
 ---

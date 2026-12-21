@@ -5,6 +5,7 @@ slug: ai-morning-news-2026-08-26
 description: "2026年8月26日 AI 新闻早报，精选过去 24 小时内模型、芯片、融资与具身智能领域的重要动态。"
 draft: false
 categories: ["行业快讯"]
+series: "ai-morning-news"
 tags: ["具身智能", "LLM"]
 hiddenFromHomePage: true
 ---

@@ -11,8 +11,6 @@ source_key: "gh:superdesigndev/treg"
 slug : superdesigndev-treg-tool-registry-openrouter-for-tools
 ---
 
-# Treg：把 3000 个 API 装进一个 URL 的「工具版 OpenRouter」
-
 > 仓库：[superdesigndev/treg](https://github.com/superdesigndev/treg)（Python，2615★，2026-07 开源，持续活跃更新中）｜托管实例：[treg.to](https://treg.to)
 
 ## 一句话说清楚它是干什么的

@@ -12,8 +12,6 @@ source_key: "gh:lyogavin/airllm"
 relatedPosts: ["/posts/tech/airllm-lyogavin-low-vram-llm-inference-guide/"]
 ---
 
-# AirLLM 怎么把 70B 模型跑进 4GB 显存：把权重当数据流，而不是常驻显存
-
 常规推理把全部权重装进显存，70B 模型 FP16 就是约 140GB，多数卡直接出局。AirLLM 把这笔账反过来算：显存里永远只放一个模块的权重，其余的躺在磁盘上，用到哪层搬哪层。显存需求从「模型总大小」变成「最大单层大小」，代价是每个 token 都要把全部权重重新装载一遍——这是一笔用存储带宽换显存容量的交易，收益写在标题里，代价也写在明面上：快不起来。
 
 本文的判断钉在三份证据上：GitHub API 2026-09-25 的仓库读数、main 分支 README、`air_llm/airllm/` 下的源码。凡是只有 README 口径或属于机制推断的，都在原位标出。

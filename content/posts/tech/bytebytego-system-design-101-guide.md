@@ -11,8 +11,6 @@ topics: ["open-source-ai-tools"]
 tags: ["面试", "技术写作", "系统设计"]
 ---
 
-# ByteByteGo system-design-101 资源地图
-
 [ByteByteGoHq/system-design-101](https://github.com/ByteByteGoHq/system-design-101) 是一份可以读的系统设计图解合集。`data/guides/` 里存放 400 篇图文说明：正文文字在仓库内直接可读，配图托管在官网 CDN；README 由脚本生成，把 400 篇按 15 个分类整理成目录，每篇都同时指向 [bytebytego.com/guides](https://bytebytego.com/guides) 的在线版本。截至 2026-09-28，仓库拥有 90.0k stars、10.0k forks，自 2023-09-18 创建以来一共只有 25 次提交，最后一次停在 2025-04-04。每篇 guide 篇幅不长，单篇几分钟就能读完——它的价值在于分类与索引，把散装的图解串成一张主题地图。
 
 把它当地图读，价值在于回答三个问题：系统设计有哪些主题、每个主题下有哪些图解、按什么顺序读。它是面试准备的主题地图，不是实现参考。

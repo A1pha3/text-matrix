@@ -5,6 +5,7 @@ slug: ai-side-hustle-morning-news-2026-11-29
 description: "2026年11月29日 AI 副业早报：具身模型算法研究员（世界模型，北京）岗聚焦全模态世界模型（Omnimodal World Model）的架构设计与算法迭代，探索语言、视觉、动作、触觉的多模态统一建模与跨模态对齐，构建能理解物理世界、预测行动结果并做任务规划的机器人基础模型；一条'我们做的不是 Demo，也不是简单调 API，而是真正让大模型能够高效跑在生产环境'，技能清单包含 LLM/Multimodal Model Serving、GPU Kernel Optimization、CUDA/Triton、Quantization、Speculative Decoding、KV Cache & Batching、Distributed Training & Inference、AI Agent for Model Optimization，一句话总结是'研究如何让大模型更快、更便宜、更稳定地运行'；一条远程技术招聘汇总了 26 类岗位，从 AI 工作流工程师 25-38K、AI 全栈 30-40K 到 DevOps 20-42K、安全攻防 40-150K、SEO 15-25K，其中游戏 Mod 适配工程师 10-15K；一条'都说前端完了，但是招个人也太难了'的帖子暴露了招聘端的真实体感——西安 3 年以上 vue 技术栈、自研项目、非 996、13k-23k 的岗位一周能看的也没几份简历；一条 Web3 交易所招聘给出 CBO/CMO 岗的硬门槛——必须持非中国护照、5 年以上金融/Web3 且 3 年以上 CEX 或资管商务管理经验、能适应 40%-60% 全球高频出差、自带机构与 AUM 增长业绩。"
 draft: false
 categories: ["行业快讯"]
+series: "ai-side-hustle"
 tags: ["AI副业", "招聘", "CUDA", "远程办公", "Web3"]
 hiddenFromHomePage: true
 ---

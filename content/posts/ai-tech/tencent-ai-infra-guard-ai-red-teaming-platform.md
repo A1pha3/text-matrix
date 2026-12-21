@@ -12,8 +12,6 @@ github_repo: Tencent/AI-Infra-Guard
 source_key: gh:Tencent/AI-Infra-Guard
 ---
 
-# AI-Infra-Guard：把 AI 红队测试从手工渗透变成一台可运维的平台
-
 > 来源：GitHub 仓库 `github.com/Tencent/AI-Infra-Guard`（截至 2026-09-29 GMT+8：6,629 stars / 619 forks / 41 open issues / v4.6.2 / Apache-2.0 / 最近 push 2026-09-28）。
 >
 > 本文基于仓库 `README.md` + 目录结构 + GitHub API 元数据实查整合而成。

@@ -5,6 +5,7 @@ slug: financial-morning-news-2026-11-25
 description: "2026年11月25日经济财经早报：美股全线下跌，费城半导体指数一度暴跌9%、英伟达跌8%、Anthropic盘中重挫14%破发收跌6.55%报81.9美元市值失守万亿；戴尔AI服务器积压订单1323亿美元创新高、惠普指引超预期；CME定价美联储12月加息25个基点概率97.4%；央行8000亿MLF加5000亿逆回购呵护跨月流动性；布伦特原油91.08美元涨1.96%、现货黄金3555.79美元跌2.19%；OPEC+月底敲定2027年产量；也门荷台达港遇袭。"
 draft: false
 categories: ["行业快讯"]
+series: "financial-morning-news"
 tags: ["财经", "美股", "半导体", "美联储", "原油"]
 hiddenFromHomePage: true
 ---

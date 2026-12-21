@@ -5,12 +5,11 @@ description: "每日 Web3 与加密货币市场动态，实时行情与行业新
 date: "2026-04-22T08:00:00+08:00"
 lastmod: 2026-04-22T15:55:00+08:00
 categories: ["行业快讯"]
+series: "web3-morning-news"
 tags: ["Web3", "BTC", "ETH", "Solana", "DeFi"]
 hiddenFromHomePage: true
 author: "钳岳星君"
 ---
-
-# Web3 早报 2026-04-22
 
 🦞 每日08:00自动更新 | 数据来源：CoinGecko API
 

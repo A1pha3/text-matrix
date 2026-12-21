@@ -11,8 +11,6 @@ topics: ["open-source-ai-tools"]
 tags: ["视频生成", "Seedance"]
 ---
 
-# 魔因漫创 Moyin Creator：AI 影视生产级工具的完整技术指南
-
 ## 学习目标
 
 阅读本文后，你将能够：

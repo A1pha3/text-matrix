@@ -11,8 +11,6 @@ topics = ["coding-agent"]
 tags = ['AI Agent', 'Claude Code', 'Cursor', 'Prompt Engineering', '开源']
 +++
 
-# x1xhlol/system-prompts-and-models-of-ai-tools 深度导读：30+ 主流 AI 编程工具的 system prompt 与工具定义大合集
-
 ---
 
 ## 一、这个仓库是什么

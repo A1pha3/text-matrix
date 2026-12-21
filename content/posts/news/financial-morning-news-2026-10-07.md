@@ -5,6 +5,7 @@ slug: financial-morning-news-2026-10-07
 description: "2026年10月7日经济财经早报，汇总过去24小时美EIA上调布油预期至98美元、谷歌签3590兆瓦核电大单、美联储重组银行监管、卡塔尔斡旋美伊间接磋商、深圳国庆二手房签约同比增长23%等关键变化。"
 draft: false
 categories: ["行业快讯"]
+series: "financial-morning-news"
 tags: ["财经", "早报", "油价", "美联储", "地缘政治"]
 hiddenFromHomePage: true
 ---

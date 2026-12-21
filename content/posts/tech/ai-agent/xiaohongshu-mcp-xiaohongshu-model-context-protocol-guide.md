@@ -13,8 +13,6 @@ tags: ["MCP", "小红书", "AI 助手", "Claude Code", "Cursor"]
 description: "全面解析 xiaohongshu-mcp (16k Stars)：小红书 Model Context Protocol 服务，让 AI 助手直接发布内容、搜索、评论、点赞、收藏，提供 18 个 MCP 工具，支持 Claude Code/Cursor/Cline 等多种客户端。"
 ---
 
-# xiaohongshu-mcp：小红书 MCP 服务完全指南
-
 > 预计阅读时间：21 分钟 | 难度：⭐⭐⭐
 
 ---

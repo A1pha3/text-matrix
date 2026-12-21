@@ -11,8 +11,6 @@ topics: ["coding-agent"]
 tags: ["AI Agent", "Claude Code", "上下文工程", "Manus"]
 ---
 
-# Planning with Files：Manus 风格的 AI Agent 持久化规划工作流
-
 2025 年 12 月 29 日，Meta 宣布以 20 亿美元收购 Manus。一家从上线到过亿美元收入仅用了 8 个月的公司，被巨头用这个价格买走，最让人好奇的不是它的产品形态——聊天界面早已泛滥——而是它底层的工作流引擎。Manus 官方将这套引擎概括为一句话：
 
 > Markdown is my 'working memory' on disk. Since I process information iteratively and my active context has limits, Markdown files serve as scratch pads for notes, checkpoints for progress, building blocks for final deliverables.

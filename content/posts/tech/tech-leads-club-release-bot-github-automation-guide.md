@@ -13,8 +13,6 @@ tags: ["CI/CD", "GitHub Actions", "TypeScript"]
 relatedPosts: ["/posts/tech/agent-skills-secure-validated-skill-registry/"]
 ---
 
-# tech-leads-club-release-bot：一个闭源 GitHub App 背后的开源发布流水线
-
 先说结论：**tech-leads-club-release-bot** 这个 GitHub App 本体并不开源（Tech Leads Club 组织下的公开仓库里找不到它的源码），它值得解读的地方在于用法——它所驱动的 [agent-skills](https://github.com/tech-leads-club/agent-skills) 发布流水线完全开源，完整展示了多包 monorepo 如何做到**权限精控、安全扫描前置、防自触发**这三件事。任何维护多包 npm 项目、又要往发布链路里塞安全门禁的团队，都能直接从这套 workflow 里抄作业。
 
 本文机制描述以文章发表时点的 workflow 快照为基准（commit `81e7e0dd`，2026-04-28），仓库读数与演进状态截至 2026-10-03 刷新。

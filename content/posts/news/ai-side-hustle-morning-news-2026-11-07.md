@@ -5,6 +5,7 @@ slug: ai-side-hustle-morning-news-2026-11-07
 description: "2026年11月7日 AI副业早报，精选过去24小时 AI 相关招聘与机会：AdmitPlus 面向学生的 AI 学习产品招远程 AI 应用工程师 30-40K、阿里巴巴 Token Foundry Infra 团队社招支撑 Qwen 系列、上海 AI Agent 全栈 25-35K、上海 AI Infra / Agent Infra 工程师 30-50K、C++ 低延迟交易系统工程师（HKPS 加密衍生品高频交易）。"
 draft: false
 categories: ["行业快讯"]
+series: "ai-side-hustle"
 tags: ["AI副业", "AI Agent", "远程工作", "AI Infra", "招聘"]
 hiddenFromHomePage: true
 ---

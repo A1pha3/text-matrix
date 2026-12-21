@@ -9,8 +9,6 @@ topics: ["open-source-ai-tools"]
 tags: ["机器人", "自动驾驶"]
 ---
 
-# Introduction to Autonomous Robots：MIT Press 自动驾驶机器人入门教材开源笔记
-
 ## 学习目标
 
 读完本文后能回答这 6 件事：

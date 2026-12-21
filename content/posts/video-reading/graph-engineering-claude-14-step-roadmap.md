@@ -10,8 +10,6 @@ description: "翻译 + 深度解读 @0xCodez 在 X 发布的 17 张图教程《G
 author: 钳岳
 ---
 
-# 14 张图，一份路线图：从 0 到 Graph Architect 的 Claude Code 实战路径
-
 > 来源：X 推文 `https://x.com/0xCodez/status/2079165300625330317` ——@0xCodez 发布的 17 张图组成的图文教程《Graph Engineering with Claude: 14-Step roadmap from 0 to graph architect (Full Course)》。
 >
 > 本文翻译 + 深度解读，全文基于 17 张原图的 OCR 文字逐句校核，不引入 OCR 之外未声明的素材。

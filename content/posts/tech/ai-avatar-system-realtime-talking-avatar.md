@@ -11,8 +11,6 @@ topics: ["open-source-ai-tools"]
 tags: ["MuseTalk", "Whisper", "FastAPI", "WebSocket"]
 ---
 
-# AvatarAI：把一张照片变成实时对话数字人，token 级流式管线才是护城河
-
 > **快速信息卡**
 >
 > | 项目 | 信息 |

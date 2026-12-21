@@ -5,6 +5,7 @@ slug: ai-morning-news-2026-12-03
 description: "2026年12月3日 AI 新闻早报，汇总过去 24 小时内模型发布、融资动态、技术突破与算力基础设施的关键变化。"
 draft: false
 categories: ["行业快讯"]
+series: "ai-morning-news"
 tags: ["开源模型", "AI Agent", "算力", "行业动态"]
 hiddenFromHomePage: true
 ---

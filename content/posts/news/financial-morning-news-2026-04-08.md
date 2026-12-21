@@ -4,13 +4,12 @@ slug: "financial-morning-news-2026-04-08"
 date: "2026-04-08T20:30:00+08:00"
 lastmod: 2026-04-08T20:30:00+08:00
 categories: ["行业快讯"]
+series: "financial-morning-news"
 tags: ["经济", "金融", "投资", "美股", "A股"]
 description: "经济财经早报，汇总重要财经资讯和市场动态。"
 draft: false
 hiddenFromHomePage: true
 ---
-
-# 经济财经早报 2026-04-08
 
 ## 📊 市场概览
 

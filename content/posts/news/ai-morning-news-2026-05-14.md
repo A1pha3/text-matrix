@@ -5,11 +5,10 @@ slug: "ai-morning-news-2026-05-14"
 description: "2026年5月14日AI大模型、Agent应用、安全治理、商业融资等领域的最新动态与核心事件解读，来源VentureBeat、Ars Technica、Wired等。"
 draft: false
 categories: ["行业快讯"]
+series: "ai-morning-news"
 tags: ["LLM", "Anthropic", "AI Agent", "OpenAI"]
 hiddenFromHomePage: true
 ---
-
-# AI 新闻早报 | 2026 年 5 月 14 日
 
 > 数据范围：2026-05-13 08:00 至 2026-05-14 08:00（北京时间）
 > 采集来源：VentureBeat、Ars Technica、Wired、TechCrunch、Hacker News

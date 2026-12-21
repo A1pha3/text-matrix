@@ -15,8 +15,6 @@ topics: ["coding-agent"]
 tags: ["Codex", "OpenAI", "AI 工具", "Python", "BYOK"]
 ---
 
-# codex-shim：让 Codex Desktop 支持任意自定义模型
-
 ## 核心判断
 
 codex-shim 的全部工作可以压成一句话：**在 `127.0.0.1:8765` 上摆一个 Responses 协议的门面，按 slug 查到上游，把请求翻译过去，再把回流翻译回来。** Codex 以为自己在一问一答地调用 OpenAI 的 /v1/responses。实际对面可能是 DeepSeek 的 Anthropic 兼容端点、本机的 Ollama，或者你自己的 ChatGPT 订阅。

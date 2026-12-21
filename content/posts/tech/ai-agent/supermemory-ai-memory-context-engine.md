@@ -14,8 +14,6 @@ description: "Supermemory 称在 LongMemEval / LoCoMo / ConvoMem 三大 AI 记�
 relatedPosts: ["/posts/tech/supermemory-ai-memory-context-engine-guide/"]
 ---
 
-# Supermemory：AI 记忆不是 RAG，是一条独立的上下文通路
-
 AI 对话的失忆不是"存不下"，而是存下来的东西和"该给模型看什么"没对上。Supermemory 把这个问题拆成了两条不同的通路：RAG 负责检索知识库里的文档块，Memory 负责追踪每个用户的事实，两条通路各管各的，再合并成一次查询返回给模型。
 
 这个区分是理解它的关键。RAG 检索出来的东西是无状态的——同一个问题，对所有人返回一样的结果。而记忆要处理的是会变的事实："我住纽约"和"我刚搬到旧金山"是矛盾的，RAG 不会发现，记忆层必须处理。Supermemory 的价值不在存得多，而在它把"这个人是谁"从"库里有什么"里单独拆出来维护。

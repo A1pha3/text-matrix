@@ -12,8 +12,6 @@ topics: ["open-source-ai-tools"]
 tags: ["Claude", "提示词", "Python"]
 ---
 
-# Claude API 基础专题（二）：提示词工程
-
 > **目标读者**：正在用 Claude API 写应用、希望输出更稳定可用的开发者
 > **前置知识**：了解 Messages API 的基本调用，会用 Python 调 `client.messages.create`
 > **学习目标**：学完能独立判断一条提示词哪里写得不好、知道该改什么，能针对任务选对系统提示词、示例、思考模式和采样参数，并有一套评估迭代的方法

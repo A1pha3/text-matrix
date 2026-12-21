@@ -5,6 +5,7 @@ slug: ai-side-hustle-morning-news-2026-09-11
 description: "2026年9月11日 AI 副业早报，精选过去 24 小时内远程招聘、AI 工具发布与商业化动态，含 V2EX 酷工作验真岗位与 Product Hunt 新品。"
 draft: false
 categories: ["行业快讯"]
+series: "ai-side-hustle"
 tags: ["AI副业", "远程招聘", "AI 工具", "V2EX"]
 hiddenFromHomePage: true
 ---

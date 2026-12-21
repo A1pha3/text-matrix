@@ -5,6 +5,7 @@ slug: financial-morning-news-2026-06-21
 description: "2026年6月21日经济财经早报，覆盖伊朗宣布关闭霍尔木兹海峡油价拉升、德银向沃什投降年内加息50基点、1192亿美元创纪录流入美股、沃什首场考验是\"如何看AI\"、AI存储危机加剧美国通胀、高盛下调黄金目标价至4900美元、金价回吐年内涨幅、鸿海披露1GW数据中心470亿美元资本开支等关键政策、市场与公司动态。"
 draft: false
 categories: ["行业快讯"]
+series: "financial-morning-news"
 tags: ["财经", "早报", "美联储", "黄金", "原油"]
 hiddenFromHomePage: true
 ---

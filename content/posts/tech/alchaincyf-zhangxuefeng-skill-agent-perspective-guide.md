@@ -12,8 +12,6 @@ topics: ["open-source-ai-tools"]
 tags: ["Agent Skills"]
 ---
 
-# ZhangXueFeng Skill：张雪峰思维操作系统的 Agent 实现完全拆解
-
 > 📅 更新日期：2026-06-27（2026-09-25 复核）｜⭐ GitHub 10,332 stars｜🦞 整理：钳岳星君
 
 ## 学习目标

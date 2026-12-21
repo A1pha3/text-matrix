@@ -11,8 +11,6 @@ topics: ["ai-agent"]
 tags: ["Google Cloud", "AI Agent"]
 ---
 
-# Google Cloud Knowledge Catalog：一个面向代理式 AI 的结构化数据与模型上下文目录
-
 > **目标读者**：负责把企业数据接入 AI Agent / RAG（Retrieval-Augmented Generation，检索增强生成）系统的数据工程师、平台架构师，以及对模型上下文协议（MCP，Model Context Protocol）和代理式 AI（Agentic AI）生态感兴趣的从业者
 > **预计阅读时间**：18-22 分钟
 > **前置知识**：了解 Google Cloud 基本术语（BigQuery、AlloyDB、Vertex AI），熟悉 Python 与 LangChain / Google ADK 等 Agent 框架的基本概念

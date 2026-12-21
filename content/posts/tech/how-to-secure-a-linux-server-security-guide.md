@@ -12,8 +12,6 @@ tags: ["Linux", "SSH"]
 relatedPosts: ["/posts/tech/linux-server-security-hardening-guide/"]
 ---
 
-# How-To-Secure-A-Linux-Server：一份按顺序执行就能生效的 Linux 加固路线图
-
 加固一台 Linux 服务器的知识并不稀缺，稀缺的是秩序：SSH 怎么配、防火墙怎么关、入侵检测装哪个、装完怎么验证，答案散落在几百篇文章里，口径不一，没人有时间逐一查证。**How-To-Secure-A-Linux-Server** 做的就是这件事——把散落的知识整理成一条按顺序执行的路线。它是 GitHub 上星数最高的 Linux 加固指南之一（31,755 星，2026 年 10 月数据），由 Anchal Nigam（imthenachoman）从 2019 年维护至今，CC-BY-SA-4.0 协议。
 
 先给判断：这不是一本参考手册，而是一份跟着做完就生效的路线图。它假设你在管理一台家用 Linux 服务器，愿意逐条执行命令；它的价值在顺序和取舍，不在大而全——作者在 README 里写明：「我从未找到一个涵盖所有内容的指南——这就是我的尝试。」

@@ -11,8 +11,6 @@ topics: ["open-source-ai-tools"]
 tags: ["Windows"]
 ---
 
-# DS4Windows：让你的 PS 手柄在 Windows 上当成 Xbox 手柄用
-
 > **目标读者**：在 Windows 上使用 PS 手柄的玩家
 > **预计阅读时间**：15-20 分钟
 > **前置知识**：熟悉 Windows 基本操作

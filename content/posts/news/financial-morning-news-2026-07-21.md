@@ -5,6 +5,7 @@ slug: financial-morning-news-2026-07-21
 description: "2026年7月21日经济财经早报，汇总过去24小时内全球市场、地缘政治、大宗商品与政策的重要变化。"
 draft: false
 categories: ["行业快讯"]
+series: "financial-morning-news"
 tags: ["财经", "早报", "美股", "原油", "美伊冲突"]
 hiddenFromHomePage: true
 ---

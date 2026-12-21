@@ -12,8 +12,6 @@ topics: ["coding-agent"]
 tags: ["macOS", "AI 编程"]
 ---
 
-# CodexBar：把 AI 编程服务的额度塞进菜单栏
-
 同时用几家 AI 编程服务的人，每天都在回答同一个问题：Codex 还剩多少、Claude 周额度什么时候重置、OpenRouter 余额够不够今晚这批任务。每家一个 web dashboard，每套窗口规则还都不一样。CodexBar（[steipete/CodexBar](https://github.com/steipete/CodexBar)，MIT）的回答是一个菜单栏状态图标：89 家服务的额度（quota）、花费和重置倒计时悬停可见（provider 数为 2026-10-03 核验值，官方 [providers.md](https://github.com/steipete/CodexBar/blob/main/docs/providers.md) 写明 "currently registers 89 provider IDs"，这个列表还在增长）。
 
 ## 学习目标

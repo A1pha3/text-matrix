@@ -5,6 +5,7 @@ slug: financial-morning-news-2026-11-22
 description: "2026年11月22日经济财经早报：纳指100单周重挫10.4%跌入熊市、科技股蒸发逾4万亿美元；高盛警示再现800亿美元抛售，美联储连续加息预期升温；恒生科技指数扩容至50只、带来291亿港元被动配置需求。"
 draft: false
 categories: ["行业快讯"]
+series: "financial-morning-news"
 tags: ["美股", "美联储", "大宗商品", "地缘政治"]
 hiddenFromHomePage: true
 ---

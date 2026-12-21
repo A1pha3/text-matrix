@@ -12,8 +12,6 @@ tags: ["Tauri", "MCP", "Rust", "AI Agent"]
 draft: false
 ---
 
-# t8y2/dbx 深度评测：15 MB 的 60+ 数据库客户端，Rust + Tauri 2 + 内置 MCP——把 DBeaver / TablePlus / Beekeeper 一锅端的轻量新选择
-
 ## 读完能回答什么
 
 - DBX 是什么、解决了什么问题、和 DBeaver/TablePlus/Beekeeper 的本质差异

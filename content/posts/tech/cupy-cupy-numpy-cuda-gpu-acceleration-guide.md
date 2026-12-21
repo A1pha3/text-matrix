@@ -12,8 +12,6 @@ topics: ["open-source-ai-tools"]
 tags: ["CUDA"]
 ---
 
-# CuPy 架构拆解：把 NumPy/SciPy 移植到 GPU 的分层与边界
-
 ## 开场判断
 
 CuPy 想做的事，是把 NumPy/SciPy 这套 Python 数值计算体系，从 CPU 生态端到端搬到 GPU 生态，同时让上层 API 几乎不变。它不是「把某个算子加速」，而是「生态平移」。判断它值不值得用，只看代码里是否同时满足两个前提：已经写好的 NumPy/SciPy 资产，以及明确想用 GPU 的意图。

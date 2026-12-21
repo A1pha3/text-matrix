@@ -5,6 +5,7 @@ slug: ai-side-hustle-morning-2026-06-01
 description: "2026年6月1日 AI副业早报，精选过去24小时内招聘、项目、工具与真实赚钱机会，涵盖AI多智能体工程师招聘与AI音乐平台远程职位。"
 draft: false
 categories: ["行业快讯"]
+series: "ai-side-hustle"
 tags: ["AI副业", "招聘", "远程工作", "V2EX", "AI工程师"]
 hiddenFromHomePage: true
 ---

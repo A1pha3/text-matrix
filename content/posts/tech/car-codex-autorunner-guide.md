@@ -12,8 +12,6 @@ topics: ["coding-agent"]
 tags: ["Codex", "OpenCode", "AI Agent", "自动化"]
 ---
 
-# CAR（Codex Auto-Runner）拆解：把 Ticket 队列当控制平面的智能体协调框架
-
 ## 核心判断
 
 CAR 要解决的问题很具体：你已经有了顺手用的编码智能体（Codex、OpenCode、Hermes、OMP），但让它跑一个跨几天的大任务时，你得一直盯着——上下文会溢出，进程会断，进度会丢。CAR 的答案是自己不当智能体，而是做一层"元协调"（README 原话是 meta-harness for coding agents）：把计划拆成一批 Markdown Ticket 文件，状态机循环地取下一个未完成任务喂给智能体，人只在智能体需要输入时收到 Telegram/Discord 通知。

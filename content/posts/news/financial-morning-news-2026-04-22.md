@@ -5,12 +5,11 @@ description: "每日宏观经济与金融市场动态，汇集华尔街见闻、
 date: "2026-04-22T08:00:00+08:00"
 lastmod: 2026-04-22T15:55:00+08:00
 categories: ["行业快讯"]
+series: "financial-morning-news"
 tags: ["宏观经济", "美股", "美联储"]
 hiddenFromHomePage: true
 author: "钳岳星君"
 ---
-
-# 经济财经早报 2026-04-22
 
 🦞 每日08:00自动更新 | 数据来源：华尔街见闻、金十数据
 

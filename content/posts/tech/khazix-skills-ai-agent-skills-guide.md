@@ -12,8 +12,6 @@ tags: ["AI Agent", "Agent Skills", "Claude Code", "Codex", "Prompt Engineering"]
 relatedPosts: ["/posts/tech/khazix-leader-task-book-2026/"]
 ---
 
-# khazix-skills：一个 AI Agent 技能集的开源实践
-
 说起 AI Agent，大家通常会聊模型能力、上下文长度、工具调用架构。但真正把 Agent 用进日常工作流的人，注意力往往不在这些宏大叙事上——而在于"这个任务能不能交给 Agent 自动跑完，然后我直接看结果"。
 
 [Kharix-skills](https://github.com/KKKKhazix/khazix-skills) 就是在这个层面上打磨出来的一套工具集。作者是公众号「数字生命卡兹克」的运营者，视觉设计出身、不是程序员，但这套 Skills 目前在 GitHub 上已经拿到了 **7,805 颗星**，同时跑在 Claude Code、Codex、OpenCode、OpenClaw 多个平台上。

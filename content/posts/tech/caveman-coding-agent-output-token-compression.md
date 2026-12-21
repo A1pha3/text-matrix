@@ -13,8 +13,6 @@ tags: ["AI Agent", "Claude Code", "Token 优化"]
 relatedPosts: ["/posts/tech/caveman-claude-code-token-optimization-guide/"]
 ---
 
-# Caveman 拆解：Agent 省 Token，少说话是小头，少读字才是大头
-
 ## 先给判断
 
 2026 年 4 月的一个周五，Julius Brussee 把「让 coding agent 用穴居人语气说话」做成一份规则文件发上 GitHub，一周拿了 4000 星，7 月登顶 GitHub Trending，如今 10.8 万星（2026-09-29 GitHub API 查询）。梗是传播的壳，这个项目真正值得记的是两个工程判断：

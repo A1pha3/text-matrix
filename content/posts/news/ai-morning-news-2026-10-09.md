@@ -5,6 +5,7 @@ slug: ai-morning-news-2026-10-09
 description: "2026年10月9日 AI 新闻早报：Anthropic 发布 Claude Haiku 5.5、GPT-6 免费开放、Manus 重启北京招聘、阶跃终端智能体手机定档、多学科论文复现基准 PaperBenchX 发布等过去 24 小时动态。"
 draft: false
 categories: ["行业快讯"]
+series: "ai-morning-news"
 tags: ["Claude", "GPT-6", "AI Agent", "开源模型"]
 hiddenFromHomePage: true
 ---

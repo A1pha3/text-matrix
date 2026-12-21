@@ -11,8 +11,6 @@ topics: ["coding-agent"]
 tags: ["LLM", "AI Agent", "Claude Code"]
 ---
 
-# HeavySkill 完全指南：测试时 Scaling 的推理增强技术
-
 > **难度**：⭐⭐⭐⭐ | **类型**：专家设计 | **更新日期**：2026-05-06 | **预计阅读时间**：25 分钟
 >
 > **目标读者**：AI 研究者、LLM 应用开发者、Agent 系统架构师

@@ -11,8 +11,6 @@ topics: ["open-source-ai-tools"]
 tags: ["Python", "Playwright", "爬虫", "CDP", "开源"]
 ---
 
-# MediaCrawler：不做 JS 逆向，靠浏览器登录态取签名的多平台爬虫
-
 ## 一、这个项目解决了什么
 
 MediaCrawler 是作者 NanmiCoder 维护的开源项目，用 Playwright 浏览器自动化抓取国内自媒体平台的公开数据，覆盖小红书、抖音、快手、B 站、微博、百度贴吧、知乎七个平台。截至 2026 年 8 月 6 日（GitHub API），Star 约 5.96 万，Fork 约 1.17 万，主语言 Python。License 是作者自定义的 `NON-COMMERCIAL LEARNING LICENSE 1.1`，明确禁止商业用途，和常规 OSI 开源协议不兼容。

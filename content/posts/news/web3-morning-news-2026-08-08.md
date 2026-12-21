@@ -5,6 +5,7 @@ slug: web3-morning-news-2026-08-08
 description: "2026年8月8日 Web3 早报：Trump Media 与 Crypto.com 终止 CRO 财库合作，美国扩大对伊朗加密交易所制裁，Bybit 就 15 亿美元被盗案起诉朝鲜 Lazarus Group 并冻结部分资产，BTCPay Server 紧急修复在野利用漏洞。"
 draft: false
 categories: ["行业快讯"]
+series: "web3-morning-news"
 tags: ["Web3", "加密货币", "监管", "安全", "BTC"]
 hiddenFromHomePage: true
 ---

@@ -5,6 +5,7 @@ slug: financial-morning-news-2026-09-14
 description: "2026年9月14日经济财经早报，汇总过去24小时美联储9月议息会议临近的加息预期、沙特延布港原油库存仅余5-7天、英伟达AI投资回报1:100、央行算力平台31省全接入、智谱零息+溢价转股融资50亿美元、欧洲央行年内二度加息。"
 draft: false
 categories: ["行业快讯"]
+series: "financial-morning-news"
 tags: ["财经", "早报", "美联储", "原油", "AI基建"]
 hiddenFromHomePage: true
 ---

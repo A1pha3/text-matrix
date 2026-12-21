@@ -5,6 +5,7 @@ slug: ai-side-hustle-noon-news-2026-07-14
 description: "2026年7月14日 AI 副业午报，精选过去 24 小时内 AI 智能体招聘、十年经验远程求职、开源 SSH+数据库 MCP 工具、古建 AI 副业站点与本地化 AI 仿照需求。"
 draft: false
 categories: ["行业快讯"]
+series: "ai-side-hustle"
 tags: ["AI副业", "V2EX", "AI Agent", "独立开发", "远程招聘"]
 hiddenFromHomePage: true
 ---

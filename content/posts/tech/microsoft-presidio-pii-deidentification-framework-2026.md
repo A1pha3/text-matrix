@@ -12,8 +12,6 @@ tags: ["Microsoft", "Hugging Face"]
 hiddenFromHomePage: false
 ---
 
-# Presidio：企业 AI 数据合规的事实标准
-
 ## §1 先给判断
 
 如果一家公司在 2026 年还在用 LLM 处理用户数据，却**没有**用 Presidio 之类的工具在 prompt 出去之前把姓名、身份证号、信用卡号、SSN、电话号码去掉，那它要么没真跑过生产负载，要么把合规外包给了法务。

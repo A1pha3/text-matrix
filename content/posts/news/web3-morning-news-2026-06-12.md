@@ -5,6 +5,7 @@ slug: web3-morning-news-2026-06-12
 description: "2026年6月12日 Web3 早报，汇总过去 24 小时内加密货币行情、机构动态、银行代币化与宏观风险事件。"
 draft: false
 categories: ["行业快讯"]
+series: "web3-morning-news"
 tags: ["Web3", "BTC", "ETH", "代币化", "稳定币"]
 hiddenFromHomePage: true
 ---

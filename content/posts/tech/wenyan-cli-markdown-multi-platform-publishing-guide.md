@@ -11,8 +11,6 @@ topics: ["ai-agent"]
 tags: ["Markdown", "CLI工具", "自动化", "TypeScript"]
 ---
 
-# 文颜 CLI：Markdown 一键发布微信公众号的多平台排版工具
-
 ## §1 学习目标
 
 读完本文你会了解：

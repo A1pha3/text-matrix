@@ -12,8 +12,6 @@ tags: ["TypeScript", "开源"]
 relatedPosts: ["/posts/tech/openscreen-free-screen-recording-guide/"]
 ---
 
-# openscreen：开源项目演示录制工具
-
 ## §1 本文覆盖内容
 
 - openscreen 的定位和适用场景

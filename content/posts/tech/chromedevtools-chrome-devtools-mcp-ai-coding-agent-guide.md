@@ -12,8 +12,6 @@ slug: chromedevtools-chrome-devtools-mcp-ai-coding-agent-guide
 
 ---
 
-# chrome-devtools-mcp：把 Chrome DevTools 装进 AI 编码代理
-
 `ChromeDevTools/chrome-devtools-mcp` 是 Chrome DevTools 官方团队维护的 MCP（Model Context Protocol）服务器，让 Claude、Cursor、Copilot、Antigravity、Codex、Gemini CLI 这类编码代理直接驱动一个真实的 Chrome 实例——自动化、调试、性能分析都能做，而不只是拿到截图和 console log。截至 2026-09-30，仓库 52,746 Stars，最新版 v1.10.1（2026-09-23）；从 5 月 18 日 v1.0.0 算起，四个月发了 14 个版本。
 
 它跟 Puppeteer / Playwright 的差异不在"能不能自动化浏览器"，在返回值的形态。Puppeteer 把原始数据交给调用方，chrome-devtools-mcp 先把数据消化成代理能直接用的结论：

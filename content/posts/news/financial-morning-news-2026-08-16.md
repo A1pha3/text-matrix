@@ -5,6 +5,7 @@ slug: financial-morning-news-2026-08-16
 description: "华尔街见闻与新浪财经梳理昨日资本市场关键信号：博通一夜跌6%背后是AI融资成本定价、中期选举难触发TACO让步、宇树科技219倍市盈率启动A股人形机器人第一股、霍尔木兹海峡地缘升级、油储逼近警戒线。"
 draft: false
 categories: ["行业快讯"]
+series: "financial-morning-news"
 tags: ["博通", "AI泡沫", "中期选举", "霍尔木兹海峡"]
 hiddenFromHomePage: true
 ---

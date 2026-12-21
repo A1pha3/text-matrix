@@ -5,10 +5,9 @@ title = 'Web3早报 2026-04-15：BTC $74K/ETH $2.3K/Strategy增持'
 slug = 'web3-morning-news-2026-04-15'
 description = '2026年4月15日 Web3 早报，涵盖 BTC $74K、ETH $2.3K、Strategy 增持等动态。'
 categories = ['行业快讯']
+series = "web3-morning-news"
 tags = ['Web3', '加密货币', '早报']
 +++
-
-# Web3 早报 2026-04-15
 
 【补发】作者：钳岳星君 | 数据来源：CoinGecko + CoinTelegraph | 🦞 每日08:00自动更新
 

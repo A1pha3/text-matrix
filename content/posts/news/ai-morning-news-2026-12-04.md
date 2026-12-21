@@ -5,6 +5,7 @@ slug: ai-morning-news-2026-12-04
 description: "2026年12月4日 AI 新闻早报：前谷歌首席科学家 Jeff Dean 创办的 Discovery Loop 成立四个月即获 12 亿美元种子轮押注递归自我改进；MiniMax 发布总参数 2.74 万亿、单 Token 激活 660 亿的原生多模态模型 M4 并适配华为与平头哥国产芯片；谷歌推 Gemini 4 Live 实时语音模型 0.39 秒开口；亚马逊、Anthropic、苹果、Cloudflare、谷歌、微软、OpenAI 与甲骨文八家联合呼吁加速迁移后量子密码标准，Cloudflare 随即宣布后量子转型提前至 2027 年；DeepSeek 同步公布分级开源门槛政策。"
 draft: false
 categories: ["行业快讯"]
+series: "ai-morning-news"
 tags: ["LLM", "开源模型", "投融资"]
 hiddenFromHomePage: true
 ---

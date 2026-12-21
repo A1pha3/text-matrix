@@ -11,8 +11,6 @@ topics: ["open-source-ai-tools"]
 tags: ["区块链", "智能合约", "Rust", "Web3"]
 ---
 
-# NEAR Protocol 核心节点指南
-
 ## §1 本文覆盖内容
 
 - NEAR Protocol 的定位与技术架构

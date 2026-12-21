@@ -5,6 +5,7 @@ slug: financial-morning-news-2026-08-20
 description: "2026年8月20日经济财经早报，聚焦美国联邦债务首破40万亿、财政部干预长债、美联储7月会议纪要偏鹰、A股科创50单日跌7%、黄金再创历史新高。"
 draft: false
 categories: ["行业快讯"]
+series: "financial-morning-news"
 tags: ["财经", "早报", "美债", "美联储", "A股"]
 hiddenFromHomePage: true
 ---

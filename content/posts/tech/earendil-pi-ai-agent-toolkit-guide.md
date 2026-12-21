@@ -12,8 +12,6 @@ tags = ['AI Agent', 'CLI', 'MCP', 'TypeScript']
 relatedPosts = ["/posts/tech/ai-agent/pi-mono-ai-agent-toolkit/"]
 +++
 
-# pi：65K+ Stars 全能 AI Agent 工具包，CLI+TUI+API+Slack 一站搞定
-
 > **目标读者**：希望统一 AI 工作流的开发者、需要在团队中部署 AI 助手的技术负责人
 > **预计阅读时间**：20-25 分钟
 > **前置知识**：Python 基础、了解 LLM API 调用、熟悉命令行操作

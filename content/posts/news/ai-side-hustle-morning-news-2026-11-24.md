@@ -5,6 +5,7 @@ slug: ai-side-hustle-morning-news-2026-11-24
 description: "2026年11月24日 AI 副业早报：开源本地读书听书软件语阅 Yuyue（Rust + 原生界面，免登录无广告无后台，EPUB/PDF/TXT/MOBI + Wi-Fi 传书 + NAS 直连 + 小说广播剧多角色配音 + 离线语音包）；Content Hive 用 Docker 镜像收集小红书抖音 B 站即刻 IG Threads X 的无水印内容跑在群晖 NAS 上；一位用户用 100 美元谷歌订阅换掉 Claude 与 Codex 并给出三个具体原因；一个 128 回复的'劝大家不要再开发了'帖子引发的独立开发者生存讨论；DeepSeek Flash 4.1 与 Claude/ChatGPT 的任务分工讨论。"
 draft: false
 categories: ["行业快讯"]
+series: "ai-side-hustle"
 tags: ["AI副业", "开源", "独立开发", "Rust", "订阅"]
 hiddenFromHomePage: true
 ---

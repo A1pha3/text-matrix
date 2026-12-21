@@ -11,8 +11,6 @@ topics: ["open-source-ai-tools"]
 tags: ["macOS", "Swift", "Parakeet", "Whisper"]
 ---
 
-# FluidVoice：macOS 上的本地语音转文字与命令模式，8 个 ASR 后端随便挑
-
 ## 学习目标
 
 读完本文，你应该能做到：

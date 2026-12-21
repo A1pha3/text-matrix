@@ -5,6 +5,7 @@ slug: ai-side-hustle-morning-news-2026-09-07
 description: "2026年9月7日 AI 副业早报，精选过去 24 小时内 AI Agent 基础设施负责人招聘、医药数据合伙人招募、独立开发者真实副业案例与 SaaS 推广痛点讨论。"
 draft: false
 categories: ["行业快讯"]
+series: "ai-side-hustle"
 tags: ["AI副业", "招聘", "V2EX", "独立开发", "Web3"]
 hiddenFromHomePage: true
 ---

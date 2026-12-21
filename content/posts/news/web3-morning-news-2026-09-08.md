@@ -5,6 +5,7 @@ slug: web3-morning-news-2026-09-08
 description: "2026年9月8日 Web3 早报：以太坊 EIP-8141 入列 Hegotá 升级、Solana 交易容量扩至三倍、星展花旗跑通首笔周末代币化跨境存款、Coldcard 窃案第三波资金转移、Hunter Biden 将发 LAPTOP 迷因币。"
 draft: false
 categories: ["行业快讯"]
+series: "web3-morning-news"
 tags: ["Web3", "以太坊", "Solana", "安全事件"]
 hiddenFromHomePage: true
 ---

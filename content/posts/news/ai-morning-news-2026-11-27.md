@@ -5,6 +5,7 @@ slug: ai-morning-news-2026-11-27
 description: "2026年11月27日 AI 新闻早报：瑞士联邦网络安全局通报过去几天发生五起网络攻击，攻击者使用 AI 智能体针对企业与关键基础设施运营方发起入侵，五起中四起得手，受害者包括电力、供水与通信服务供应商；腾讯生命科学实验室 AI for Science 研究以第一单位登上《Nature》主刊，用扩散生成模型加双目标强化学习研发 ORIDTP 平台实现高活性双靶点治疗性多肽从头设计，每轮实验仅需测试约 15 条多肽；黎曼猜想证明代码从约 1500 万行缩减至约 7.6 万行（减少约两个数量级），12 核 24GB 普通机器 1-2 小时可重建，但作者强调目前仅通过机器验证、尚无数学家完整通读也无配套论文；381 个 AI 智能体在 Lean 4 中直播攻关 P vs NP，11 月 22 日启动至 25 日已跑超一万次会话、验证通过 2400 多条引理；Sand.ai 发布 480B 视频模型 MAGI-2 登顶 Artificial Analysis 图生视频榜；华为 HarmonyOS 五大技术品牌在 2026 创新技术沟通会公开，鸿蒙终端设备数破亿；荷兰多家组织要求法院叫停 Meta 智能眼镜销售。"
 draft: false
 categories: ["行业快讯"]
+series: "ai-morning-news"
 tags: ["AI新闻", "AI 安全", "AI for Science", "数学证明", "AI Agent"]
 hiddenFromHomePage: true
 ---

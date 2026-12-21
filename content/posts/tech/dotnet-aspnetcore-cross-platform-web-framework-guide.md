@@ -12,8 +12,6 @@ tags: ["C#", ".NET", "跨平台"]
 description: "ASP.NET Core 是 .NET 生态的 Web 框架。本文拆解 ASP.NET Core 的 Kestrel 中间件管道、最小托管模型、与 Spring Boot 的对比、为何 38K stars 但学习曲线陡峭。"
 ---
 
-# ASP.NET Core 深度拆解：38K stars 背后的跨平台运行时与中间件演进
-
 ## 核心判断
 
 ASP.NET Core 是 .NET 生态对"跨平台 Web 框架"的回应——从 Windows-only 的 ASP.NET 4.x 演进为完全开源、跨平台（Linux/macOS/Windows）、模块化的现代框架。38K stars 来自 .NET 社区从"被迫绑定 IIS / Windows"到"可以跑在 Linux 容器"的转型需求。但 ASP.NET Core 的学习曲线至今依然陡峭：Kestrel 中间件管道、依赖注入容器、配置系统三层抽象，新手很难一次理顺。

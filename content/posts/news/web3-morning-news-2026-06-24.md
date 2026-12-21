@@ -5,6 +5,7 @@ slug: web3-morning-news-2026-06-24
 description: "2026年6月24日 Web3 早报，汇总过去 24 小时内 Meta 进军预测市场、以太坊基金会裁员重组、欧盟推进数字欧元立法、Ripple 拿下 MiCA 牌照、BIS 前高管改口支持稳定币等关键动态。"
 draft: false
 categories: ["行业快讯"]
+series: "web3-morning-news"
 tags: ["Web3", "加密货币", "BTC", "ETH", "监管"]
 hiddenFromHomePage: true
 ---

@@ -11,8 +11,6 @@ topics: ["coding-agent"]
 tags: ["AI Agent", "Rust", "终端", "开源"]
 ---
 
-# Warp：从终端模拟器长出来的 Agentic Development Environment
-
 Warp 的取舍一句话能说清：不把 AI 做成终端里的一个聊天框，而是把终端本身当成 agent 的载体。它把一个传统终端模拟器重写成 Rust 代码库，自研 UI 框架撑起两个前端，再让名叫 Oz 的 coding agent 直接参与这个仓库自己的 issue 和 PR 治理，全程在 [build.warp.dev](https://build.warp.dev) 上公开。
 
 [Warp](https://github.com/warpdotdev/warp)（[warpdotdev/warp](https://github.com/warpdotdev/warp)）是 2021 年启动的项目，2025/2026 年转型为官方描述的 **agentic development environment, born out of the terminal**。项目主页是 [warp.dev](https://warp.dev)。

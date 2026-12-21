@@ -14,8 +14,6 @@ source_key: "gh:openai/codex-plugin-cc"
 relatedPosts: ["/posts/tech/openai-codex-plugin-cc-claude-code-integration/"]
 ---
 
-# openai/codex-plugin-cc 项目指南：在 Claude Code 中调用 Codex 做代码评审与任务委派
-
 > 一句话定位：OpenAI 出品的 Claude Code 插件，把 Codex 作为"第二双眼睛"和"后台救援队"嵌进 Claude Code 工作流。
 
 ## 学习目标

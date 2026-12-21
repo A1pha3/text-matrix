@@ -12,8 +12,6 @@ tags: ["C++", "networking"]
 description: "Asio 是 C++ 异步网络与并发编程的事实标准库，Boost.Asio 与独立版 asio 共享同一份代码库。本文拆解其 io_context 调度模型、Proactor 模式、完成记号与 C++20 协程集成，并对比 libevent / libuv / Boost.Beast 的工程取舍。"
 ---
 
-# Asio C++ 库深度拆解：异步网络编程的事实标准
-
 ## 核心判断
 
 Asio 常被归进"网络库"，但它的设计重心是**通用的异步 I/O 调度框架**：`io_context` 负责把完成通知分发给你注册的 handler，TCP / UDP / 定时器 / 串口只是它支持的一类服务。这个框架比 C++ 标准协程早了近十年，却早早确定了"发起异步操作、完成时回调"的 API 形态，后来被 C++20 协程的原生语法承接。libtorrent、Ripple 的 rippled、ArangoDB、libbitcoin 都列在官方维护的使用者名单上；提到 C++ 服务端网络编程，绕不开它。

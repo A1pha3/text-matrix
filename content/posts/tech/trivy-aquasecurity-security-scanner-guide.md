@@ -10,8 +10,6 @@ topics: ["open-source-ai-tools"]
 tags: ["DevSecOps", "Kubernetes"]
 ---
 
-# Trivy 实战指南：Aqua Security 开源的「全能」安全扫描器
-
 ## 读完能做什么
 
 装好 Trivy，扫第一个容器镜像；按目标选对子命令，文件系统、Git 仓库、Kubernetes 集群各走各的路；导出 CycloneDX 或 SPDX 格式的 SBOM（软件物料清单）；把 Trivy 接进 CI 流水线和 K8s 集群。前置要求是熟悉命令行，了解容器和依赖管理的基本概念。

@@ -5,6 +5,7 @@ slug: ai-side-hustle-morning-news-2026-10-13
 description: "2026年10月13日 AI 副业早报：少数派密集发布独立开发者案例（自建 AI 产品经理工作台、跨端语音同步、两年再写老 App），量子位报道字节世界模型、智谱高速模型与 GPT-6 数学证明。"
 draft: false
 categories: ["行业快讯"]
+series: "ai-side-hustle"
 tags: ["AI副业", "独立开发", "少数派", "V2EX", "AI 工具"]
 hiddenFromHomePage: true
 ---

@@ -5,6 +5,7 @@ slug: ai-morning-news-2026-10-05
 description: "2026年10月5日 AI 新闻早报，精选过去 24 小时内模型进展、算力合作、人事动荡与行业动态，涵盖马斯克台积电谈判、何恺明团队 ARC 满分、OpenAI 安全团队离职潮等关键事件。"
 draft: false
 categories: ["行业快讯"]
+series: "ai-morning-news"
 tags: ["Terafab", "ARC-AGI", "FDE", "DeepSeek"]
 hiddenFromHomePage: true
 ---

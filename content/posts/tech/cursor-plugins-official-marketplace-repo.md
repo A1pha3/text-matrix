@@ -12,8 +12,6 @@ topics: ["coding-agent"]
 tags: ["Cursor", "插件", "MCP", "AI 编程", "AI Agent"]
 ---
 
-# Cursor 官方插件仓库：两级清单如何撑起一个 96 插件的市场
-
 ## 核心判断
 
 cursor/plugins 同时扮演两个角色：**插件规范**（schemas/ 下两份 JSON Schema 加一条 CI 流水线，定义什么是一份合法的插件）和**官方市场**（`.cursor-plugin/marketplace.json` 登记 96 个插件，从分支审查工具到 Gmail 集成）。Cursor 官方仓库描述里 "plugin specification and official plugins" 这个措辞，把两层都说全了。

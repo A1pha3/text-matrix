@@ -17,8 +17,6 @@ description: "基于 affaan-m/ECC 当前公开仓库状态，讲清这个项目�
 relatedPosts: ["/posts/tech/affaan-m-ecc-agent-harness-os-engineering-guide/"]
 ---
 
-# Everything Claude Code：从入门资料库到跨终端 Agent 工作流系统
-
 > 预计阅读时间：18 分钟 | 难度：⭐⭐⭐
 
 无论你最初是被"Everything Claude Code"这个名字吸引，还是已经在用 Claude Code 想找一套更完整的配置，都可能低估了这个仓库现在的样子。它早已不是一份"怎么装、怎么用"的资料合集，而是一套跨终端的 Agent 工作流系统——同一份 skills、hooks、rules，经过各自的适配层，能落到 Claude Code、Codex、Cursor、Gemini 等十几种 editing harness 上。

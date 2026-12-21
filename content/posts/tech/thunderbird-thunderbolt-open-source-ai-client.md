@@ -10,8 +10,6 @@ topics: ["open-source-ai-tools"]
 tags: ["开源", "跨平台", "本地部署"]
 ---
 
-# thunderbird/thunderbolt：Mozilla 邮件客户端的 AI 扩展，开源跨平台 AI 客户端
-
 Thunderbolt 是 Thunderbird 团队（Mozilla 体系下的开源邮件客户端，累计用户数千万）推出的开源 AI 客户端，目标定位是"可私有化部署、模型无关、跨平台"的企业级 AI 入口。它的核心主张写得很直白：Choose your models. Own your data. Eliminate vendor lock-in. 截至 2026 年 6 月，项目版本号到 `0.1.102`，仍在活跃开发中，官方 README 明确说明正在做安全审计，瞄准的是希望在自有机房里跑 AI 客户端的企业客户。
 
 这篇文章把 Thunderbolt 拆成三层来看：它和 Thunderbird 邮件客户端是什么关系、模型与部署架构怎么设计、以及当前阶段哪些边界还没收口。读完应该能判断它适不适合放进你团队的工具清单。

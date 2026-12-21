@@ -12,8 +12,6 @@ topics: ["coding-agent"]
 tags: ["Coding Agent", "AI 编程", "Rust", "CLI", "终端工具"]
 ---
 
-# ForgeCode 解读：Tailcall 团队转身之后，GraphQL 网关变成了终端 coding agent
-
 这篇文章写过一版完全不同的内容。原标题叫"Tailcall ForgeCode：19.3K Stars·API Gateway + GraphQL 平台"，通篇在讲一个 GraphQL 网关怎么配置——那些内容现在是双重错误的：数字是错的，项目本身也已经没了。2026-10-03 重新核查时，事实链是这样的：Tailcall 的 npm 包停在 2026-01-22 的 v1.6.14，GitHub 主仓库 `tailcallhq/tailcall` 已被删除（404，无重定向），官网 `tailcall.run` 301 到 `forgecode.dev`。团队把全部精力投给了一个新东西：ForgeCode（仓库名 `tailcallhq/forgecode`，二进制叫 `forge`），一个 Rust 写的终端 coding agent，当前 7,638 stars / 1,463 forks（2026-10-03 GitHub API 读数），最新版本 v2.14.0 发布于 2026-10-01。
 
 所以本文做两件事：给搜 Tailcall 进来的读者把停更时间线交代清楚；把 ForgeCode 按当前仓库的真实状态重新讲一遍。旧文里所有 TypeScript 配置示例已整体作废——Tailcall 的真实配置从来都是 GraphQL SDL 文件加 `@server`、`@http` 指令，`defineConfig` 那套 API 在它身上从未存在过。

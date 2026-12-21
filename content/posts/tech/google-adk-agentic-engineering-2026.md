@@ -10,8 +10,6 @@ tags: ["Google ADK", "AI Agent", "MCP", "Multi-Agent", "Python"]
 hiddenFromHomePage: false
 ---
 
-# Google ADK：把 Agentic Engineering 从零开始的五件事讲清楚
-
 ## 学习目标
 
 读完本文后，你应当能够：

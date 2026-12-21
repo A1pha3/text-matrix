@@ -11,8 +11,6 @@ tags: ["AI记忆", "知识图谱", "MCP"]
 draft: false
 ---
 
-# MemPalace：59.4k Stars 的开源 AI 记忆系统，96.6% R@5 零 API 调用
-
 ## 项目概述
 
 **MemPalace** 是由 Milla Jovovich 与 Ben Sigman 发起的开源 AI 记忆系统，核心思路是「基于记忆宫殿（Method of Loci）原理，让 AI 记住一切」。它不依赖云 API、不需要订阅、完全本地运行，在 LongMemEval（长程记忆评估基准）上以纯检索、零 LLM 的方式拿到 **96.6% R@5**。

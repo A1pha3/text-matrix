@@ -12,8 +12,6 @@ tags: ["LLM", "PyTorch", "深度学习"]
 relatedPosts: ["/posts/tech/llms-from-scratch-build-gpt-from-ground-up/"]
 ---
 
-# LLMs-from-Scratch：用 PyTorch 从零实现 ChatGPT 级大模型
-
 直接调用 `transformers`、Hugging Face 等现成库出结果很快，但模型的内部机制、权重从何而来、注意力如何计算，很多人说不清楚。
 
 **LLMs-from-scratch** 解决的就是这个问题。它是 Sebastian Raschka（《Python 机器学习》作者）著作《Build a Large Language Model (From Scratch)》的配套代码库，105,000+ Stars，GitHub 机器学习分类常年热门。这个仓库不依赖任何外部 LLM 库，全程使用 PyTorch，从张量、嵌入、位置编码开始，手把手实现一个完整可用的 GPT 类模型。

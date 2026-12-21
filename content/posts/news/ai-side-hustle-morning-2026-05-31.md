@@ -5,6 +5,7 @@ slug: ai-side-hustle-morning-2026-05-31
 description: "2026年5月31日 AI副业早报，精选过去24小时内值得关注的招聘、远程工作、外包与变现机会。"
 draft: false
 categories: ["行业快讯"]
+series: "ai-side-hustle"
 tags: ["AI副业", "招聘", "远程工作", "V2EX", "外包"]
 hiddenFromHomePage: true
 ---

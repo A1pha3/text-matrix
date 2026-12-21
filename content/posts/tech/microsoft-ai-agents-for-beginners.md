@@ -15,8 +15,6 @@ tags: ["AI Agent", "Microsoft"]
 relatedPosts: ["/posts/tech/ai-agents-for-beginners-microsoft-complete-guide/"]
 ---
 
-# Microsoft AI Agents for Beginners：一份被低估的工业范式 Agent 课
-
 GitHub 上挂着 "AI Agents for Beginners" 旗号的仓库很多，但多数本质上是 LangChain 教程或 AutoGen 例子包装。微软在 2025 年底推出、2026 年 7 月 14 日再次大改的 [ai-agents-for-beginners](https://github.com/microsoft/ai-agents-for-beginners) 不一样——它不是讲某个框架怎么用，而是用 18 节课给 Microsoft 的"工业范式 Agent 路线"画了一张工程地图：MAF（Microsoft Agent Framework）+ Microsoft Foundry Agent Service V2 + gpt-5-mini，三者钉死，整个生态向 Azure 收口。
 
 [仓库 README](https://github.com/microsoft/ai-agents-for-beginners) 直接点名："This course uses the following AI Agent frameworks and services from Microsoft: Microsoft Agent Framework (MAF) + Microsoft Foundry Agent Service V2"。这份判断决定了你读完 18 节课之后会被塑造出什么样的工程直觉——这是它最值得讨论、也最容易被低估的地方。

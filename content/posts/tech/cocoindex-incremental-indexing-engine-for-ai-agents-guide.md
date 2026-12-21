@@ -14,8 +14,6 @@ topics: ["ai-agent"]
 tags: ["AI Agent", "RAG", "向量搜索", "Python"]
 ---
 
-# CocoIndex：为 AI Agent 打造的增量索引引擎
-
 RAG 系统的数据会过时。代码在改、文档在更新、Slack 消息在涌入，而多数索引管道的应对方式是全量重跑——数据量一大，重跑就要以小时计，期间 Agent 拿到的一直是旧上下文。
 
 [CocoIndex](https://github.com/cocoindex-io/cocoindex) 改掉的就是"全量重跑"这个默认操作。代码变更时只重新处理变更文件，Python 转换函数升级时只重新执行输出依赖该函数的部分，其余全部走缓存。运维成本从 O(全量) 降到 O(变化量)——这个差值，随着语料规模增长只会越拉越大。

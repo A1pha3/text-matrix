@@ -5,6 +5,7 @@ slug: web3-morning-news-2026-08-23
 description: "2026年8月23日 Web3 早报：比特币现货守稳 7.7 万美元，ETF 单周净流入 26 亿美元创十月以来最强；Zcash 八年新高，Sandbox 跨链合约遭攻击。"
 draft: false
 categories: ["行业快讯"]
+series: "web3-morning-news"
 tags: ["Web3", "加密货币", "BTC", "ETF", "Zcash"]
 hiddenFromHomePage: true
 ---

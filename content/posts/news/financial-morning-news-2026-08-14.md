@@ -5,6 +5,7 @@ slug: financial-morning-news-2026-08-14
 description: "2026年8月14日经济财经早报，覆盖 8 月 13 日美股收盘、30 年期美债标售、闪迪/Workday/应用材料财报，以及无人机关税、Anthropic 上市传闻、KOSPI 技术性牛市等地缘与政策事件。"
 draft: false
 categories: ["行业快讯"]
+series: "financial-morning-news"
 tags: ["财经", "早报", "美股", "美债", "财报"]
 hiddenFromHomePage: true
 ---

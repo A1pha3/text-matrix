@@ -11,8 +11,6 @@ topics: ["open-source-ai-tools"]
 tags: ["Transformer", "深度学习", "GPU"]
 ---
 
-# Flash Attention：把注意力从 HBM 带宽瓶颈里捞出来
-
 面向大模型训练/推理工程师、CUDA 内核爱好者。前置知识：标准 Attention 公式、GPU 内存层级（SRAM/HBM）、PyTorch 基础。
 
 读完本文能说清：标准 Attention 在 HBM 带宽上的瓶颈位置；FA 用 tiling + online softmax 把 O(N²) 内存压到 O(N) 的机制；FA1/FA2/FA3/FA4 历代各自解决的瓶颈层次；在主流框架里正确启用 FA 并排查常见报错；读 benchmark 时区分"测的是什么"和"不能推出什么"；判断自己的场景是否适合用 FA，以及什么时候该换其他方案。

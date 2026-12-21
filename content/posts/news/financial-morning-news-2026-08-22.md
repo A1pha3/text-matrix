@@ -5,6 +5,7 @@ slug: financial-morning-news-2026-08-22
 description: "2026年8月22日经济财经早报，覆盖过去24小时美国债务与房贷市场、博通AI芯片融资、瑞士央行负利率选项及日本预算扩张等关键变化。"
 draft: false
 categories: ["行业快讯"]
+series: "financial-morning-news"
 tags: ["财经", "早报", "美债", "AI融资"]
 hiddenFromHomePage: true
 ---

@@ -5,6 +5,7 @@ slug: web3-morning-news-2026-08-29
 description: "2026年8月29日 Web3 早报：Solana 通货紧缩提案惊险过关、Bitwise Solana ETF 规模破 10 亿美元、美联储主席鹰派讲话压制 BTC 回落至 7.8 万下方。"
 draft: false
 categories: ["行业快讯"]
+series: "web3-morning-news"
 tags: ["Web3", "Solana", "BTC", "ETF", "稳定币"]
 hiddenFromHomePage: true
 ---

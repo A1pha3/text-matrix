@@ -13,8 +13,6 @@ description: "从 Custom 分支协议、DNA 三层提取、design.md 跨工具�
 authors: ["钳岳"]
 ---
 
-# Hallmark 深读：Custom 分支协议、DNA 提取与跨 AI 工具的设计传递
-
 ## 为什么再读一次 Hallmark
 
 Hallmark 是 Together AI 出品的设计 skill，安装在 Claude Code、Cursor、Codex 三大 AI 编程助手中，核心使命是让 AI 生成的网页「看起来像人做的，不像 AI 吐的」。关于它的 4 动词接口（默认创建 / `audit` / `redesign` / `study`）、57 条 slop-test 闸门、20 个 catalog 主题的基本架构，已有前文覆盖。

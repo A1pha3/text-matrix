@@ -5,6 +5,7 @@ slug: web3-morning-news-2026-06-05
 description: "2026年6月5日 Web3 早报：BTC 在 6.3 万美元附近企稳、Hyperliquid 因 Arthur Hayes 抛售回吐 10%、XRP 跌至四个月低点、ADA 跌破 0.20 美元、CFTC 跟随 SEC 取消 No-Deny 规则、Coinbase 联手 Better Home 推出代币化抵押贷款。"
 draft: false
 categories: ["行业快讯"]
+series: "web3-morning-news"
 tags: ["Web3", "BTC", "ETH", "SOL", "监管"]
 hiddenFromHomePage: true
 ---

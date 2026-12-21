@@ -11,7 +11,6 @@ categories: ["技术笔记"]
 topics: ["open-source-ai-tools"]
 tags: ["Modular", "AI基础设施"]
 ---
-# Modular 平台：Mojo 语言与 MAX 框架如何走到一起
 
 ## 核心判断
 

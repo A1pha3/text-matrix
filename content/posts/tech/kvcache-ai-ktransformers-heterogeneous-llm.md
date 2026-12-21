@@ -12,8 +12,6 @@ source_key: "gh:kvcache-ai/ktransformers"
 
 ---
 
-# KTransformers：让 CPU-GPU 异构推理跑超大 MoE 的实战框架
-
 ## 一句话判断
 
 KTransformers 解决的问题非常具体：MoE（Mixture of Experts，混合专家）模型总参数大到单张显卡装不下，但每次推理只激活其中一小部分专家。它把专家权重当作可以放置的资产——GPU 放高频激活的，CPU 内存放其余的——用 CPU 侧计算换显存容量，让 24GB 级消费显卡加一台大内存主机，也能跑起 DeepSeek-V3、GLM-5.3-flash、Kimi-K2.5 这个量级的模型。

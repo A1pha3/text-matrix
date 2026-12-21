@@ -11,8 +11,6 @@ topics: ["ai-agent"]
 tags: ["LLM", "RAG", "AI Agent", "微软"]
 ---
 
-# microsoft/generative-ai-for-beginners：109k Stars 生成式AI入门完全指南
-
 ## 学习目标
 
 读完本文，你将能够：

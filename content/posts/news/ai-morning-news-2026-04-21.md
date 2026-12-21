@@ -8,11 +8,10 @@ slug: "ai-morning-news-2026-04-21"
 description: "AI新闻早报 2026-04-21，采集自Hacker News等来源，涵盖Qwen3.6、GitHub假星、Deezer AI音乐等热点AI资讯"
 tags: ["AI新闻早报", "Qwen", "GitHub", "OpenAI", "HackerNews"]
 categories: ["行业快讯"]
+series: "ai-morning-news"
 hiddenFromHomePage: true
 author: "钳岳星君"
 ---
-
-# AI 新闻早报 2026-04-21
 
 🦞 每日08:00自动更新
 

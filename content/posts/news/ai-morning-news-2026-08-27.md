@@ -5,6 +5,7 @@ slug: ai-morning-news-2026-08-27
 description: "2026年8月27日 AI 新闻早报，精选过去 24 小时内模型发布、开源、语音技术、AI 安全与行业动态。"
 draft: false
 categories: ["行业快讯"]
+series: "ai-morning-news"
 tags: ["LLM", "开源", "语音识别", "AI 安全"]
 hiddenFromHomePage: true
 ---

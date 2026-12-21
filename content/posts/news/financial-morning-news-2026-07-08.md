@@ -5,6 +5,7 @@ slug: financial-morning-news-2026-07-08
 description: "2026年7月8日经济财经早报，汇总过去24小时美伊冲突升级引发美股大跌芯片重挫、霍尔木兹油轮遇袭推升油价、EIA猛砍油价预期、法债收益率飙升勒庞复出、浪潮信息业绩预增逾两倍等关键变化。"
 draft: false
 categories: ["行业快讯"]
+series: "financial-morning-news"
 tags: ["财经", "早报", "美股", "美伊冲突", "原油"]
 hiddenFromHomePage: true
 ---

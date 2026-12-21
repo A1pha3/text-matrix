@@ -5,6 +5,7 @@ slug: ai-side-hustle-morning-news-2026-09-18
 description: "2026年9月18日 AI 副业早报，覆盖过去 24 小时内 AI 招聘、量化策略、AI Native 团队与海外应用增长岗位。"
 draft: false
 categories: ["行业快讯"]
+series: "ai-side-hustle"
 tags: ["AI副业", "招聘", "V2EX", "量化", "Web3"]
 hiddenFromHomePage: true
 ---

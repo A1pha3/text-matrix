@@ -11,8 +11,6 @@ topics: ["open-source-ai-tools"]
 tags: ["Claude", "LLM", "Git"]
 ---
 
-# Repomix：把代码库压缩成 AI 可读的单一文件
-
 把一整个仓库扔给 ChatGPT 或 Claude 之前，你通常得手动挑文件、拼 prompt、算 Token。Repomix 把这个过程压缩成一条命令：扫描仓库 → 按规则筛选文件 → 打包成一份带 Token 计数的 XML/Markdown/JSON 输出，直接丢给模型。
 
 输入输出对照：

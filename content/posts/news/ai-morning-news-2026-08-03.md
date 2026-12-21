@@ -5,6 +5,7 @@ slug: ai-morning-news-2026-08-03
 description: "2026年8月3日 AI 新闻早报，汇总过去 24 小时内 World Labs 收购 SceniX、Anthropic 安全审查、Kimi K3 基础设施解析、OpenAI 前员工看空估值等关键动态。"
 draft: false
 categories: ["行业快讯"]
+series: "ai-morning-news"
 tags: ["世界模型", "AI 安全", "开源"]
 hiddenFromHomePage: true
 ---

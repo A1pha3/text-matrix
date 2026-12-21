@@ -12,8 +12,6 @@ tags: ["知识图谱", "RAG"]
 relatedPosts: ["/posts/tech/cognee-ai-agent-memory-knowledge-engine/"]
 ---
 
-# cognee：把知识图谱塞进 LLM 长期记忆的开源引擎怎么工作
-
 `cognee` 这个仓库真正解决的不是「让 LLM 记住对话」，而是**让 Agent 拥有一个可独立部署、可换数据库、可改 Schema 的长期记忆层**。24k+ Star、Apache-2.0、Python 1.2.2（2026-06-26 发布），它把传统 RAG 的「向量检索 → 文档片段」改写成「图谱实体 + 关系 + 嵌入」三元召回，并对外同时暴露 `add/cognify/search`（V1 任务流水线 API）与 `remember/recall/improve/forget`（V2 记忆语义 API）。理解它要先拆清它里面其实并行着三套互相独立但被同一份数据编织在一起的机制：任务流水线、知识图谱本体、以及多源召回路由。
 
 ## 系统地图

@@ -5,6 +5,7 @@ slug: web3-morning-news-2026-04-26
 description: "2026年4月26日Web3早报，汇总过去24小时内加密货币市场行情与区块链行业关键动态。"
 draft: false
 categories: ["行业快讯"]
+series: "web3-morning-news"
 tags: ["Web3", "比特币", "以太坊", "加密货币", "区块链"]
 hiddenFromHomePage: true
 ---

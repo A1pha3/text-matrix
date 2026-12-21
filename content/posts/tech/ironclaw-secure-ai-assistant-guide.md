@@ -11,8 +11,6 @@ topics: ["open-source-ai-tools"]
 tags: ["AI 助手", "WASM", "Rust", "PostgreSQL"]
 ---
 
-# IronClaw：安全私密个人 AI 助手
-
 ## §1 项目概述
 
 ### 1.1 什么是 IronClaw？

@@ -5,6 +5,7 @@ slug: web3-morning-news-2026-09-18
 description: "2026年9月18日 Web3 早报：SEC 推出创新豁免放行代币化股票上链交易，S&P Global 收购 OpenZeppelin，美国制裁伊朗交易所 BitBank，以太坊 Glamsterdam 升级完成预演。"
 draft: false
 categories: ["行业快讯"]
+series: "web3-morning-news"
 tags: ["Web3", "SEC", "代币化股票", "以太坊", "比特币"]
 hiddenFromHomePage: true
 ---

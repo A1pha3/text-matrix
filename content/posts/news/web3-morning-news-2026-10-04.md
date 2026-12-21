@@ -5,6 +5,7 @@ slug: web3-morning-news-2026-10-04
 description: "2026年10月4日 Web3 早报：比特币逼近1月以来高位、现货ETF九月净流入26.5亿美元、Blast L2宣布关停、以太坊基金会推出zkAPI、SEC发布托管新规提案。"
 draft: false
 categories: ["行业快讯"]
+series: "web3-morning-news"
 tags: ["Web3", "BTC", "ETH", "SEC"]
 hiddenFromHomePage: true
 ---

@@ -7,6 +7,7 @@ description: "每日AI副业与独立开发资讯，涵盖搞钱项目、远程�
 slug: ai-side-hustle-morning-2026-05-08
 tags: ["副业", "早报", "独立开发", "远程工作"]
 categories: ["行业快讯"]
+series: "ai-side-hustle"
 ---
 
 ## 💼 今日快讯

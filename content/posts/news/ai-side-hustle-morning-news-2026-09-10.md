@@ -5,6 +5,7 @@ slug: ai-side-hustle-morning-news-2026-09-10
 description: "2026年9月10日 AI 副业早报，整理过去 24 小时内 AI 招聘、创业运维、AI Agent 工程师等方向的高质量机会与真实案例。"
 draft: false
 categories: ["行业快讯"]
+series: "ai-side-hustle"
 tags: ["AI副业", "招聘", "V2EX", "AI工程师", "独立开发"]
 hiddenFromHomePage: true
 ---

@@ -5,11 +5,10 @@ slug: web3-morning-news-2026-09-24
 description: "BitMEX 运营 11 年后正式关闭交易；Blockchain.com 与纽交所签署 MOU 推代币化美股与 ETF；欧盟三大监管局警告量子计算威胁；BTC 现报 84,550 美元。"
 draft: false
 categories: ["行业快讯"]
+series: "web3-morning-news"
 tags: ["BitMEX", "代币化股票", "量子安全", "Zcash"]
 hiddenFromHomePage: true
 ---
-
-# Web3 早报（2026-09-24）
 
 > 覆盖时间窗口：9 月 23 日 08:00 — 9 月 24 日 08:00（GMT+8）。所有新闻均经原文页逐条核验，行情数据来自 CoinGecko API 实时接口。
 

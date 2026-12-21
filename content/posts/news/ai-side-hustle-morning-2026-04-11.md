@@ -5,11 +5,10 @@ slug: ai-side-hustle-morning-2026-04-11
 description: "每日AI副业、远程工作、独立开发者资讯精选。"
 draft: false
 categories: ["行业快讯"]
+series: "ai-side-hustle"
 tags: ["AI副业", "独立开发", "远程工作", "V2EX"]
 hiddenFromHomePage: true
 ---
-
-# AI 副业早报：2026 年 4 月 11 日
 
 🦞 每日08:30自动更新
 

@@ -10,8 +10,6 @@ aliases: ["/posts/tech/npo-near-packaged-optics-2026/"]
 hiddenFromHomePage: true
 ---
 
-# 光进铜退：224G 时代 NPO 为什么成了超节点的最优解
-
 2024 年 1 月，OIF 把 CEI-112G-XSR+ IA（Implementation Agreement，实现协议）写进规范：13dB 损耗预算，允许一个可分离互连（插座）。从那以后，NPO 在标准层面拿到了"可以独立封装、独立测试、独立更换"的正式身份。两年过去，2026 年的产业问题已经不再是 NPO 能不能做，而是 NPO 凭什么在 CPO 性能更好、可插拔生态更成熟的情况下，拿下超节点的 2027-2028 窗口。
 
 ## 一句话判断

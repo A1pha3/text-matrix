@@ -12,8 +12,6 @@ description: "GitHub 原生 Merge Queue 是官方提供的合并队列，本文�
 slug: github-merge-queue-automated-pr-merging-guide
 ---
 
-# GitHub 原生 Merge Queue 自动化合入完全指南
-
 合并队列不是为了解决"怎么合 PR"——那本来有按钮。它解决的是：多个 PR 同时就绪时，怎么让合入不再变成"每次都得手动排队等 CI、再手动解决新冲突"。GitHub 原生 Merge Queue 把这件事自动化：PR 通过分支保护检查后进入队列，系统把排在队首的若干 PR 和最新目标分支合并成一个临时提交、跑到这些 PR**合并后**的完整状态，再据此合入。
 
 这篇文章基于 [GitHub 官方文档](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/configuring-pull-request-merges/managing-a-merge-queue)，讲清无自带模板的配置链路：什么样的团队适合、怎么配分支保护才能让 CI 真正在 `merge_group` 事件下跑起来、哪些"功能"其实是第三方工具而不是 GitHub 原生。

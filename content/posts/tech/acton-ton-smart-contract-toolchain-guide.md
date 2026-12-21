@@ -11,8 +11,6 @@ topics: ["open-source-ai-tools"]
 tags: ["智能合约", "TypeScript"]
 ---
 
-# TON 智能合约开发工具链完全指南：从 FunC 编写到链上验证
-
 TON（The Open Network）生态的工具链正在换代：官方在 2026 年 5 月 11 日发布了 Acton v1.0（[github.com/ton-blockchain/acton](https://github.com/ton-blockchain/acton)），一个围绕 Tolk 语言构建的一体化开发平台，官方文档已把 Blueprint 归入 legacy 章节；而社区里大量存量教程和项目仍在使用 Blueprint 脚手架、FunC 语言、`@ton/sandbox`、`@ton/test-utils` 这套较老的 TypeScript 生态。两条链路各管一段，靠目录约定和 Node.js API 串起来，互相不冲突。本文用一个 Jetton（TON 上的代币标准，类似 ERC-20）代币合约作为线索，先走一遍 Blueprint + FunC 的老链路（脚手架、编写、编译、测试、调试、部署、验证），再说明什么时候适合切到 Acton + Tolk。
 
 ## 学习目标

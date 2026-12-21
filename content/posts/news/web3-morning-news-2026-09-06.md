@@ -5,6 +5,7 @@ slug: web3-morning-news-2026-09-06
 description: "2026年9月6日 Web3 早报，汇总过去 24 小时内主流币行情、稳定币研究、机构 ETF 持仓与钱包安全动态。"
 draft: false
 categories: ["行业快讯"]
+series: "web3-morning-news"
 tags: ["Web3", "加密货币", "BTC", "稳定币", "ETF"]
 hiddenFromHomePage: true
 ---

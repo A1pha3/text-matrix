@@ -10,8 +10,6 @@ tags: ["Python", "桌面应用", "B站"]
 description: "biliTickerBuy 是一个针对 B 站会员购票务的开源辅助工具,提供桌面端和 Web 界面,MIT 协议但官方明确仅供个人学习研究使用,严禁代抢和商业牟利。"
 ---
 
-# biliTickerBuy 项目导读:B 站会员购的开源辅助工具,定位、上手与边界
-
 ## 核心判断
 
 biliTickerBuy 是一个**针对 B 站会员购(B 站票务系统)的开源辅助工具**,GitHub 仓库 `mikumifa/biliTickerBuy`,3.7k+ stars、Python 编写、MIT 协议。

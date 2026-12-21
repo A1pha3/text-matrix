@@ -5,6 +5,7 @@ slug: web3-morning-news-2026-08-04
 description: "2026年8月4日 Web3 早报，Coldcard 硬件钱包漏洞持续发酵、BlackRock 推出两只代币化货币市场基金、Strategy 减持 1,638 枚 BTC。"
 draft: false
 categories: ["行业快讯"]
+series: "web3-morning-news"
 tags: ["Web3", "BTC", "ETH", "Coldcard", "监管"]
 hiddenFromHomePage: true
 ---

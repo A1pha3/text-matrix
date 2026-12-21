@@ -12,8 +12,6 @@ tags: ["Claude Code", "AI 编程", "gstack", "YC", "开发工具"]
 recommend: false
 ---
 
-# gstack：把 Claude Code 变成虚拟工程团队的 23 个专家技能
-
 2026 年 3 月，Andrej Karpathy 在 No Priors 播客里说了一句让整个科技圈震动的话：
 
 > "I don't think I've typed like a line of code probably since December."

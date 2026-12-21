@@ -5,6 +5,7 @@ slug: ai-side-hustle-morning-news-2026-05-14
 description: "2026年5月14日 AI 副业早报，精选过去 24 小时内招聘、项目、工具与真实赚钱机会。"
 draft: false
 categories: ["行业快讯"]
+series: "ai-side-hustle"
 tags: ["AI副业", "招聘", "远程工作", "外包"]
 hiddenFromHomePage: true
 ---

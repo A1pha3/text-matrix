@@ -10,7 +10,6 @@ categories: ["技术笔记"]
 topics: ["open-source-ai-tools"]
 tags: ["Rust"]
 ---
-# OpenLogi：用 Rust 重写 Logitech Options+ 的本地优先替代
 
 ## 核心判断
 

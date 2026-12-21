@@ -12,8 +12,6 @@ topics: ["open-source-ai-tools"]
 tags: ["TTS", "语音合成", "Qwen3"]
 ---
 
-# Faster Qwen3-TTS：用 CUDA Graph 把 Qwen3-TTS 压到实时
-
 Faster Qwen3-TTS 要解决的问题很具体：Qwen3-TTS 官方推理代码跑不到实时。它在 Jetson AGX Orin 上 RTF 只有约 0.18——生成 1 秒音频要等 5.7 秒。瓶颈不在模型本身，而在 Python 逐次启动 CUDA 内核的开销。这个项目用 `torch.cuda.CUDAGraph` 把整个解码步骤捕获进一张图统一重放，并配上 `transformers` 的静态 KV Cache，不改任何注意力层就拿到了实时性能。
 
 先读结论：

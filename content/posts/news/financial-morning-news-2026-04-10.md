@@ -5,12 +5,11 @@ lastmod: 2026-04-10T08:00:00+08:00
 draft: false
 tags: ["经济财经早报", "中东战争", "霍尔木兹", "石油", "美联储"]
 categories: ["行业快讯"]
+series: "financial-morning-news"
 hiddenFromHomePage: true
 slug: "financial-morning-news-2026-04-10"
 description: "经济财经早报：中东战争第40天停火受挫/沙特原油溢价19.5美元/中国国债避风港/碧桂园扭亏为盈"
 ---
-
-# 经济财经早报：2026 年 4 月 10 日
 
 🦞 每日08:00自动更新
 

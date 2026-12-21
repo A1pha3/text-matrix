@@ -11,8 +11,6 @@ topics: ["coding-agent"]
 tags: ["Claude Code", "Anthropic", "AI 编程", "CLI", "MCP"]
 ---
 
-# Anthropic Claude Code：官方 AI 编程 CLI 从入门到精通完全指南
-
 Claude Code 是 Anthropic 官方推出的终端编程助手，默认模型随账户类型而定：Pro 与 Team Standard 订阅默认 Sonnet，Max、Team Premium、Enterprise 和 API 账户默认 Opus，会话中用 `/model` 随时切换。它是一个在终端里运行的独立 CLI 工具，覆盖 IDE 插件和 Web 界面之外的第三条路径——打开终端，敲一行命令，让 AI 帮你读代码、改文件、跑测试、写提交信息。
 
 CLI 方式相比 IDE 插件的核心差异在**入口位置**：Vim、Emacs、nano、ssh 远程服务器，只要终端能跑，就能用 Claude Code。代价是交互全部通过对话驱动——没有图形化的 diff 面板和补全弹窗，文件引用靠 `@` 路径，多步任务靠多轮对话推进。

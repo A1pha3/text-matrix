@@ -5,6 +5,7 @@ slug: web3-morning-news-2026-09-12
 description: "CoinDesk 100 过去 24 小时普跌后企稳：BTC 回升至 7.7 万美元附近，ETH 反弹 7% 领跑主流币；CLARITY 法案修订版出炉，印度启动企业债代币化试点，渣打首次覆盖 Sky 看多五倍。"
 draft: false
 categories: ["行业快讯"]
+series: "web3-morning-news"
 tags: ["比特币", "以太坊", "CLARITY法案", "RWA", "预测市场"]
 hiddenFromHomePage: true
 ---

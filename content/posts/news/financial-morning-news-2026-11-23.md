@@ -5,6 +5,7 @@ slug: financial-morning-news-2026-11-23
 description: "2026年11月23日经济财经早报：美股三大指数齐跌，费城半导体指数单日重挫10.73%；CME定价美联储12月加息25个基点概率达91.4%；沪深北交易所融资保证金比例下限降至80%，理论释放近4000亿元增量资金；韩国启动股市稳定基金筹备；霍尔木兹海峡两艘油轮触雷起火。"
 draft: false
 categories: ["行业快讯"]
+series: "financial-morning-news"
 tags: ["美股", "美联储", "A股", "地缘政治", "大宗商品"]
 hiddenFromHomePage: true
 ---

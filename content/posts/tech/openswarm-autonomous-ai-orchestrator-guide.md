@@ -11,8 +11,6 @@ topics: ["coding-agent"]
 tags: ["AI Agent", "Claude Code", "Multi-Agent"]
 ---
 
-# OpenSwarm：基于 Claude Code 的自主式 AI Agent 编排框架完全指南
-
 > 项目地址：[unohee/OpenSwarm](https://github.com/unohee/OpenSwarm)
 >
 > 今日 Star：378（+0）| Forks：57 | License：MIT

@@ -12,8 +12,6 @@ slug: facebook-docusaurus-static-site-generator
 
 ---
 
-# facebook/docusaurus 深度解析：Meta 把文档站做成了 React 单页应用的脚手架
-
 把 Docusaurus 塞进"静态站点生成器"那一栏和 Hugo、Hexo、MkDocs 并列很容易。读完 v3.10 整个 monorepo（一个仓库里管理多个 npm 包）后，我更愿意把它归到另一类：**它是一个面向文档站的 React 应用脚手架**，SSG 只是它交付产物的形态。Markdown 文件只是数据源，真正撑起它的是 React 组件、MDX、插件生命周期和一套分层的主题系统。这篇文章想回答的不是"Docusaurus 是什么"，而是"它为什么这样设计，谁该用，谁不必用"。读完之后，你应该能落地回答四件事：四层架构各管什么、插件和主题为什么能各自演化而不互相依赖、一次构建的数据是怎么流动的、以及你自己的项目到底该不该选它。
 
 本文基于 **v3.10**（2026-04-07 发布，也是 v3.x 系列的收官版本）源码、`website/docs/` 全部 markdown 文档和 `packages/docusaurus` 的 CLI 实现撰写。仓库地址：[facebook/docusaurus](https://github.com/facebook/docusaurus)。

@@ -11,8 +11,6 @@ topics: ["ai-agent"]
 tags: ["Vercel", "AI Agent", "TypeScript", "workflow"]
 ---
 
-# Vercel Open Agents：在 Vercel 上自托管云端编码 Agent
-
 Open Agents 是 Vercel Labs 发布的一个开源参考应用，用来在 Vercel 上构建并运行**后台编码 Agent**。它把「从一个自然语言需求到一份代码改动」的完整链路打包好：Web 界面、Agent 运行时、沙箱编排、GitHub 集成，全部到位。部署之后，你给 Agent 下达任务，它就能在云端克隆仓库、改文件、跑命令、提交并推送，整个过程不需要你的电脑保持在线。
 
 官方对它的定位很明确：**这是一个拿来 Fork 再改造的模板，不是一个开箱即用的黑盒**。这也是它和 Devin、Bolt 这类托管平台最本质的区别。

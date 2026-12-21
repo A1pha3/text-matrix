@@ -5,12 +5,10 @@ slug: "web3-morning-news-2026-05-07"
 description: "2026年5月7日Web3早报：BTC $81103/ETH $2343/SOL $88.56/全球加密市场数据速览。"
 draft: false
 categories: ["行业快讯"]
+series: "web3-morning-news"
 tags: ["比特币", "以太坊", "Solana", "XRP", "ADA"]
 hiddenFromHomePage: true
 ---
-
-
-# Web3 早报：2026 年 5 月 7 日
 
 🦞 每日08:00自动更新
 

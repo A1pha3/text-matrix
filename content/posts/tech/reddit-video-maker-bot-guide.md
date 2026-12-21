@@ -12,8 +12,6 @@ description: "RedditVideoMakerBot 是一个开源的 Reddit 视频生成工具�
 draft: false
 ---
 
-# RedditVideoMakerBot：一键自动化 Reddit 内容视频生成工具
-
 ## 1. 本文覆盖
 
 - RedditVideoMakerBot 解决什么问题、怎么设计的

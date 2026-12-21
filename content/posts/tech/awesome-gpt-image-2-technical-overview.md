@@ -11,8 +11,6 @@ topics: ["open-source-ai-tools"]
 tags: ["OpenAI", "Prompt Engineering", "开源"]
 ---
 
-# Awesome GPT Image 2：17,700 条提示词背后的众包流水线
-
 Awesome GPT Image 2 把"提示词众包投稿"做成了流水线：GitHub Issue 收稿，Payload CMS 做单一数据源，TypeScript 脚本按调度生成 16 种语言 README，目前收录 17,700 条提示词。它真正值得看的不是提示词本身，而是这套"投稿 → 审核 → 同步 → 发布"的分工方式——三个环节靠标签和定时任务衔接，没有一个专职运维。本文拆解这三条机制，并给出可复用的提示词结构模板与采用建议。
 
 ## 目录

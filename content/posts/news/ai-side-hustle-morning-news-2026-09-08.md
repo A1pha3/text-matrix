@@ -5,6 +5,7 @@ slug: ai-side-hustle-morning-news-2026-09-08
 description: "2026年9月8日 AI 副业早报，汇总过去 24 小时内远程大模型岗位、AI Agent 创业机会与开源 ML 项目的可执行线索。"
 draft: false
 categories: ["行业快讯"]
+series: "ai-side-hustle"
 tags: ["AI副业", "远程招聘", "AIGC", "开源"]
 hiddenFromHomePage: true
 ---

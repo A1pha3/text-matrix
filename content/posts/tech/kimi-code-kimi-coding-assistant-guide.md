@@ -14,8 +14,6 @@ topics: ["coding-agent"]
 tags: ["AI 编程", "Kimi", "TypeScript", "AI Agent", "MCP"]
 ---
 
-# Kimi Code CLI：Moonshot AI 的终端 AI 编程助手架构解析
-
 ## 学习目标
 
 读完本文后，你应该能够：

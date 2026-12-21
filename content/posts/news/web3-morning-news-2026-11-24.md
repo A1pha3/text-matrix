@@ -5,6 +5,7 @@ slug: web3-morning-news-2026-11-24
 description: "2026年11月24日 Web3 早报：比特币 61145 美元（+0.65%）站上 61000 上方，SOL +2.84% 领涨；CFTC 明确加密资产可计入财务资源要求；DOJ 寻求 11.7 亿美元与 Binance 黑客相关 USDC，Circle 可能配合冻结；Grayscale 称比特币及主流山寨币看起来'超卖'；Grayscale 2 倍杠杆 Zcash ETF 首日暴跌 13%；CFTC 预测市场规则进入白宫审议；Sky 联合创始人考虑出售 SKY 偿债 7700 万美元；DeFi Development 连续 11 周增持 Solana；Bitmine 增持 7819 枚 ETH，Tom Lee 主张'硬通货'论；OKXICE 上线代币化证券交易场所（113 种资产）。"
 draft: false
 categories: ["行业快讯"]
+series: "web3-morning-news"
 tags: ["Web3", "比特币", "ETF", "监管"]
 hiddenFromHomePage: true
 ---

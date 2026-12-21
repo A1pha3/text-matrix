@@ -11,8 +11,6 @@ topics: ["coding-agent"]
 tags: ["Go", "AI Agent", "WebSocket"]
 ---
 
-# 用 weibo-ai-bridge 把微博私信接进 Claude、Codex、Hermes 或 Gemini
-
 你想在微博私信里直接聊天、让 AI 帮忙写东西或者回答粉丝提问，但 Claude Code 这类 Agent 只活在命令行里，微博用户够不到。`weibo-ai-bridge` 解决的就是这一段距离——它是开发者 [kangjinshan](https://github.com/kangjinshan) 开源的 Go 服务，架在微博开放平台和本地 Agent CLI 之间：私信从微博进来，路由给 Claude Code、Codex、Hermes 或 Gemini，Agent 的输出再流式地送回去。
 
 学完本文你可以：搭起这个桥接服务、把微博私信接给任意一种 Agent、理解每条私信如何流过五层组件，并能在连接断开或卡顿的时候定位问题。

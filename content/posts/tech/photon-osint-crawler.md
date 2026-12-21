@@ -11,8 +11,6 @@ topics: ["open-source-ai-tools"]
 tags: ["安全", "OSINT", "爬虫", "BugBounty", "信息收集"]
 ---
 
-# Photon：极速 OSINT 爬虫——域名发现、敏感信息提取与情报收集指南
-
 > **目标读者**：安全研究员、渗透测试工程师、Bug Bounty 猎人、对 OSINT 感兴趣的开发者
 > **预计阅读时间**：25-35 分钟
 > **前置知识**：Python 基础、HTTP 协议、网络爬虫概念

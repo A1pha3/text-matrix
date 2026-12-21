@@ -12,8 +12,6 @@ description: "BiliSummary 是一个桌面优先的 B 站视频 AI 摘要工具�
 draft: false
 ---
 
-# BiliSummary：把 B 站视频变成可检索的 Markdown 笔记
-
 BiliSummary 把"B 站视频 → 结构化 Markdown 笔记"这条链路做成了桌面应用。它优先读视频的 CC 字幕，拿不到字幕时下载音频做语音识别（ASR，Automatic Speech Recognition），再把文本交给大模型整理成摘要，落盘为 Markdown。README 给自己的定位是：
 
 > Desktop-first Bilibili summarizer with AI-generated Markdown output, favorites workflow, and unified browse/reading UX.

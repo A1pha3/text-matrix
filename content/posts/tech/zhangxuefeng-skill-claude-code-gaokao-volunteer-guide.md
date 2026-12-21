@@ -12,8 +12,6 @@ tags: ["Agent Skills", "Claude Code", "Prompt Engineering"]
 relatedPosts: ["/posts/tech/alchaincyf-zhangxuefeng-skill-agent-perspective-guide/"]
 ---
 
-# 张雪峰.skill：把一位高考志愿名师的认知框架打包成 Agent Skill
-
 > **类型**：典型 Agent Skill 项目解读（快速上手 + prompt/工具设计点评）
 > **适合读者**：在 Claude Code、Codex、Cursor、OpenClaw 等 AI 编程/对话工具里使用自定义 Skills 的工程师与产品经理；对「把人物认知蒸馏成 prompt」这件事感兴趣的从业者。
 > **本文立场**：纯技术视角，评测 SKILL.md 工程实现、prompt 设计、数据来源声明；**不替读者下任何高考/考研/职业规划建议**。

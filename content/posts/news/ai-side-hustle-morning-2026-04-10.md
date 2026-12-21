@@ -5,12 +5,11 @@ lastmod: 2026-04-10T08:00:00+08:00
 draft: false
 tags: ["AI副业早报", "V2EX", "远程工作", "AI工程师", "外包"]
 categories: ["行业快讯"]
+series: "ai-side-hustle"
 hiddenFromHomePage: true
 slug: "ai-side-hustle-morning-2026-04-10"
 description: "AI副业早报：V2EX热帖AI领域焦虑症/外包新机会/远程工作市场/AI全栈招聘年薪150万"
 ---
-
-# AI 副业早报：2026 年 4 月 10 日
 
 🦞 每日08:00自动更新
 

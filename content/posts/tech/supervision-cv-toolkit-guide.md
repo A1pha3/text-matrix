@@ -13,8 +13,6 @@ tags: ["计算机视觉", "Python", "开源"]
 relatedPosts: ["/posts/tech/supervision-computer-vision-toolbox/"]
 ---
 
-# Supervision：把「模型输出之后」的脏活收敛进一个 sv.Detections
-
 Supervision（[roboflow/supervision](https://github.com/roboflow/supervision)）解决的是计算机视觉工程里一个具体而反复出现的痛点：模型推理已经跑通，但不同模型的输出格式各不相同，后续的过滤、标注、计数、追踪、数据集转换全部要针对每种模型重写一遍。它用 `sv.Detections` 这个统一数据结构承接 Ultralytics、Transformers、MMDetection、Detectron2、Roboflow Inference 等来源的推理结果，把模型输出到业务逻辑之间的胶水代码收敛到一处。截至 2026 年 10 月初，最新版本 0.30.6（2026 年 9 月 29 日），Python >= 3.10，MIT 协议，约 5.1 万 star。
 
 ## 视觉技术栈中的定位

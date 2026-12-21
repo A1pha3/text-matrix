@@ -5,6 +5,7 @@ slug: ai-side-hustle-morning-news-2026-08-16
 description: "2026年8月16日 AI 副业早报，精选过去 24 小时内 AI 招聘与合作机会、独立开发者变现案例及可免费商用的开源模型资源。"
 draft: false
 categories: ["行业快讯"]
+series: "ai-side-hustle"
 tags: ["AI副业", "招聘", "独立开发", "V2EX", "Reddit"]
 hiddenFromHomePage: true
 ---

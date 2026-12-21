@@ -13,8 +13,6 @@ topics: ["coding-agent"]
 tags: ["C#", ".NET", "AI Agent", "Agent Skills", "微软"]
 ---
 
-# dotnet/skills：.NET 官方 AI 编码智能体技能库完全指南
-
 ## 学习目标
 
 完成本文阅读后，你将能够：

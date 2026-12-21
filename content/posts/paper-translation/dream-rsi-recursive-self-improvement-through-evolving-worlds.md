@@ -9,8 +9,6 @@ tags: ["AI Agent", "arxiv"]
 description: "Google/DeepMind 论文 Dream-RSI 的中文解读。把已完成发现历史重新概念化为 replay simulator，让 agent 在历史 discovery tree 上低成本评估替代探索策略；Lasso 节省约 162× agent 调用，GPU kernel 在 VGG16 上以 2.43× 更少生成达到同等性能。"
 ---
 
-# Dream-RSI：把发现历史变成可重放的沙盘，让 agent 的探索策略学会自我迭代
-
 > 原文：[arXiv:2609.14858](https://arxiv.org/abs/2609.14858) — Dream-RSI: Recursive Self-Improvement through Evolving Worlds（Google / Google DeepMind / 马里兰大学 / 弗吉尼亚大学，2026 年 9 月）
 
 ## 一句话判断

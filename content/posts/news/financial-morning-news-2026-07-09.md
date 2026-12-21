@@ -5,6 +5,7 @@ slug: financial-morning-news-2026-07-09
 description: "2026年7月9日经济财经早报，汇总过去 24 小时美股回调、美伊冲突升级、油价回升、美联储纪要偏鹰、央行连续 20 个月增持黄金等核心市场变化。"
 draft: false
 categories: ["行业快讯"]
+series: "financial-morning-news"
 tags: ["财经", "早报", "美股", "油价", "美联储"]
 hiddenFromHomePage: true
 ---

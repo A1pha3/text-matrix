@@ -5,6 +5,7 @@ slug: web3-morning-news-2026-11-07
 description: "美国财政部切断 MEXC Global 通道，涉 160 亿美元交易；财政部撤回加密监控 travel rule 提案；401(k) 配置加密货币最终规则送白宫审查；俄罗斯央行放行散户交易 BTC/ETH/USDT 于 11 月 17 日生效；Aave Labs 收购 Avon 团队补固定利率；Coinbase 开放以 PAX Gold 借贷 USDC。"
 draft: false
 categories: ["行业快讯"]
+series: "web3-morning-news"
 tags: ["监管", "比特币", "以太坊", "稳定币", "DeFi"]
 hiddenFromHomePage: true
 ---

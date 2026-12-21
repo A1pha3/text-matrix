@@ -12,8 +12,6 @@ topics: ["open-source-ai-tools"]
 tags: ["深度学习", "安全", "Google", "Python", "Rust"]
 ---
 
-# Magika 解读：Google 用几 MB 的专用模型替代 50 年的 magic bytes
-
 文件类型识别这活儿，`file` 命令背后的 libmagic 已经干了五十多年：拿文件开头几个字节去查魔数表。这套体系对 PNG、PDF 这类二进制格式一直够用，但在 text 文件上基本失灵——Python 脚本、JSON、YAML 的开头就是普通字符，没有魔数可查，把恶意脚本改个 `.jpg` 扩展名就能绕过大多数检查。
 
 Magika 是 Google 对这个问题的解法：把文件类型识别当成一个分类任务，用一个几 MB 的专用深度学习模型（当前默认 standard_v3_3，ONNX 格式 3.2 MB）替代魔数表。官方口径是约 1 亿样本、200+ 内容类型上训练，测试集平均精确率/召回率约 99%，模型加载后单文件推理约 5 毫秒（单 CPU）。它不是实验室项目——Gmail、Drive、Safe Browsing 用它把文件路由到对应的安全与内容策略扫描器，每周处理数千亿样本。

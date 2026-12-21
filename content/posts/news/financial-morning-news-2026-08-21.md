@@ -5,6 +5,7 @@ slug: financial-morning-news-2026-08-21
 description: "2026年8月21日经济财经早报，聚焦沃尔玛Q2同店销售创六年新低股价暴跌9%、贝森特干预一日游、30年期美债收益率重回5.27%、原油逼近94美元、比特币24h暴涨15%、阿里AI云利润释放期。"
 draft: false
 categories: ["行业快讯"]
+series: "financial-morning-news"
 tags: ["财经", "早报", "美股", "美债", "油价"]
 hiddenFromHomePage: true
 ---

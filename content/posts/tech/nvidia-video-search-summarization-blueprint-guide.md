@@ -12,8 +12,6 @@ tags = ['NVIDIA', '视频', 'AI Agent']
 relatedPosts = ["/posts/tech/nvidia-video-search-summarization-blueprint/"]
 +++
 
-# NVIDIA VSS：构建 GPU 加速的视觉智能体
-
 在视频数据爆发式增长的今天，如何让 AI 系统真正「看懂」视频，并按需检索、摘要、问答，已成为企业视觉智能化的关键需求。NVIDIA 给出的答案是 **Video Search and Summarization（VSS）**——一个面向视频搜索与摘要场景的 AI Blueprint（参考架构）。
 
 下面从架构设计、工作流、代码结构、部署实践四个维度拆解这个仓库。

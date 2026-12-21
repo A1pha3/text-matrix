@@ -11,8 +11,6 @@ topics: ["open-source-ai-tools"]
 tags: ["MCP", "RSS", "GitHub Actions"]
 ---
 
-# TrendRadar 拆解：热点聚合、AI 筛选与多渠道推送如何拼成一条零成本流水线
-
 ## 先给判断
 
 TrendRadar 不生产新闻，也不训练模型。它做的事是把三个现成件组装成一条流水线：数据来自 [newsnow](https://github.com/newsnext/newsnow) 项目的聚合 API，智能来自 LiteLLM 接入的任意大模型，托管来自 GitHub Actions 或 Docker——它自己专注的是中间那层分发逻辑：什么时间、按什么策略、把哪些新闻、发到哪个渠道。

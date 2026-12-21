@@ -11,8 +11,6 @@ topics: ["ai-agent"]
 tags: ["RAG", "LangGraph", "FastAPI"]
 ---
 
-# Mother of AI Project：7 周渐进式 RAG 教学，反 AI-first 潮流的「先 BM25 后向量」路线
-
 ## 这项目在回答什么
 
 `jamwithai/production-agentic-rag-course`（仓库 [jamwithai/production-agentic-rag-course](https://github.com/jamwithai/production-agentic-rag-course)）在 6.5K stars 的热度下，回答的不是"怎么搭 RAG"——它回答的是一个更根本的工程问题：**"RAG 应该从哪里开始？"**

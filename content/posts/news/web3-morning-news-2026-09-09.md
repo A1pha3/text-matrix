@@ -5,6 +5,7 @@ slug: web3-morning-news-2026-09-09
 description: "2026年9月9日 Web3 早报：Robinhood Chain 单日费用创 600 万美元纪录，Block 申请联邦信托银行牌照，Compound 开放机构专属借贷市场，代币化股票周末成交破 10 亿美元。"
 draft: false
 categories: ["行业快讯"]
+series: "web3-morning-news"
 tags: ["Web3", "加密货币", "BTC", "ETH", "Layer1"]
 hiddenFromHomePage: true
 ---

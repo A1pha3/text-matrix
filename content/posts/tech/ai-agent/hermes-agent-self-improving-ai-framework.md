@@ -20,8 +20,6 @@ tags: ["AI Agent", "Nous Research"]
 relatedPosts: ["/posts/tech/hermes-agent-nousresearch-self-improving-agent-guide/"]
 ---
 
-# Hermes Agent：自改进 AI Agent 框架
-
 大多数 AI Agent 有一个共同的短板：每次会话都是全新的开始。Agent 学会了一个新技能，会话结束后就丢了；用户反复解释同一套偏好，Agent 每次都得从头来。Hermes Agent 把从经验中学习写进了架构，不是停留在口号层面。
 
 它是 Nous Research 出品的自改进 AI Agent（self-improving AI agent）。官方对它的定位相当强硬：这是唯一一个自带学习循环的 Agent——从经验中创建技能、在使用中改进技能、主动提醒自己持久化知识、检索自己过去的对话，并在长期相处中逐步建立对用户的认知模型。

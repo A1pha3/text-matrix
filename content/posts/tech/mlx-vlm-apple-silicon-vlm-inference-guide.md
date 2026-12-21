@@ -11,8 +11,6 @@ topics: ["open-source-ai-tools"]
 tags: ["MLX", "Apple Silicon", "VLM", "本地AI"]
 ---
 
-# MLX-VLM：在 Apple Silicon 上运行与微调视觉语言模型
-
 想要在 Mac 上本地跑视觉语言模型（VLM），最顺手的入口是 [MLX-VLM](https://github.com/Blaizzy/mlx-vlm)。它把推理和微调都封装好了：读图、听音频、看视频、开一个 OpenAI 兼容的接口，或者用 LoRA 调一个自己的模型，都可以在这一个包里完成。它的价值来自底层 MLX 与 Apple Silicon 统一内存的配合——模型权重直接放在 GPU 可访问的内存里，省掉了 CPU 与 GPU 之间的搬运，让消费级 Mac 也能跑多模态模型。
 
 下面按“是什么 → 架构 → 能跑哪些模型 → 怎么用 → 进阶调优 → 部署”展开。

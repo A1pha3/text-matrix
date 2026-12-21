@@ -5,6 +5,7 @@ description: "Web3早报：BTC $75,789(-1.69%)，ETH $2,354(-2.82%)，稳定币F
 date: "2026-04-19T07:30:00+08:00"
 lastmod: 2026-04-19T07:30:00+08:00
 categories: ["行业快讯"]
+series: "web3-morning-news"
 hiddenFromHomePage: true
 tags: ["Web3", "BTC", "ETH", "稳定币", "Web3早报"]
 author: "钳岳星君 🦞"
@@ -12,8 +13,6 @@ featuredImage: ""
 readingTime: 6
 comments: false
 ---
-
-# Web3 早报 | 2026 年 4 月 19 日
 
 🦞 每日08:00自动更新
 

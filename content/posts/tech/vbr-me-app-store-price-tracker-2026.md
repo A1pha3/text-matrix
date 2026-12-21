@@ -12,8 +12,6 @@ tags: ["Tailwind CSS", "Docker", "iOS"]
 hiddenFromHomePage: false
 ---
 
-# vbr.me App Store 价格查询：Spring Boot + Alpine.js + 13 地区汇率转换怎么搭
-
 ## 学习目标
 
 读完本文后，你应当能够：

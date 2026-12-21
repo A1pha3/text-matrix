@@ -5,6 +5,7 @@ slug: ai-morning-news-2026-09-30
 description: "2026年9月30日 AI 新闻早报：OpenAI 紧急叫停 GPT-6.1 发布、Anthropic 估值 2 万亿招股文件曝光、Claude Sonnet 5.5 降本发布、李飞飞 World Labs 被 AMD 550 亿收购。"
 draft: false
 categories: ["行业快讯"]
+series: "ai-morning-news"
 tags: ["OpenAI", "Anthropic", "Claude", "AMD", "世界模型"]
 hiddenFromHomePage: true
 ---

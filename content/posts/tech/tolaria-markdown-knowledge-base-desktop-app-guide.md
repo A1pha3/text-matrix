@@ -12,8 +12,6 @@ topics = ["coding-agent"]
 tags = ["Tolaria", "Markdown", "知识库", "Tauri", "React"]
 +++
 
-# Tolaria 深度解析：19.9K Stars 的 Files-first / Git-first 桌面 markdown 知识库，10,000+ 笔记的 second brain 怎么管
-
 Tolaria 解决的不是「又一个笔记应用」，而是一个形态问题：**同一个笔记库，人要顺手，AI agent 也要能读能改**。它的答案是让 vault 退回到最没有信息损耗的形态——普通 `.md` 文件加 YAML frontmatter，再加一个 git 仓库——然后所有「智能」都建立在这层约定之上。这是 [refactoringhq/tolaria](https://github.com/refactoringhq/tolaria)（Luca Roncín，[refactoring.fm](https://refactoring.fm/) 作者）2026-02-14 建仓后交出的答卷：6 月初冲进 GitHub Trending 当日榜，截至 2026-09-30 已有 19,936 颗星、1,386 个 fork，AGPL-3.0 开源。
 
 作者自己就是第一个重度用户：一个 10,000+ 笔记的工作区，装着 Refactoring 的写作素材和大量个人日志，每天用它运转自己的生活。README 里的原则一条叫 "Built from real use"——每个功能都来自一个真实遇到的问题，这句话在 Tolaria 身上不是营销话术，后文的架构选择能看出来。

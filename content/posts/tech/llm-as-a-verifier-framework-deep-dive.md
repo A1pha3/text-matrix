@@ -11,8 +11,6 @@ github_repo: "llm-as-a-verifier/llm-as-a-verifier"
 source_key: "gh:llm-as-a-verifier/llm-as-a-verifier"
 ---
 
-# LLM-as-a-Verifier：当打分从离散分类升级成概率分布，agent 验证发生了什么
-
 `llm-as-a-verifier/llm-as-a-verifier` 是 2026-04 在 GitHub 上线、2026-07-07 上 arXiv (2607.05391) 的开源框架，2026-08-14 发布 0.2.0 版本，目前 2.9k stars / 230 forks / MIT / Python。它的核心是用同一套「打分 token 的概率分布」在四个完全不同的 agent benchmark 上拿到 SOTA——同一行代码既能给 GPT-5.5 选轨迹，又能给机器人 SAC 和数学 GRPO 当奖励信号。
 
 一句话定位：

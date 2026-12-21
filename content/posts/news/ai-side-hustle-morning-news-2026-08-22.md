@@ -5,6 +5,7 @@ slug: ai-side-hustle-morning-news-2026-08-22
 description: "2026年8月22日 AI 副业早报，精选过去 24 小时内 Claude API 号池、海外 AI 公司 Forward Deployed Engineer、外资银行 Tech PM 等招聘需求与 Reddit 独立开发者项目机会。"
 draft: false
 categories: ["行业快讯"]
+series: "ai-side-hustle"
 tags: ["AI副业", "招聘", "V2EX", "Claude", "Forward Deployed Engineer"]
 hiddenFromHomePage: true
 ---

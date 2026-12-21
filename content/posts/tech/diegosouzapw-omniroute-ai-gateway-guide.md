@@ -11,8 +11,6 @@ topics: ["coding-agent"]
 tags: ["Claude Code", "OpenAI Codex", "MCP"]
 ---
 
-# diegosouzapw/OmniRoute：聚合 236 家 AI 提供商的免费 AI 网关深度拆解
-
 ## 学习目标
 
 读完这篇文章，你应该能够：

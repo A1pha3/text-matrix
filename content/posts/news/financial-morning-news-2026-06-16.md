@@ -5,6 +5,7 @@ slug: financial-morning-news-2026-06-16
 description: "2026年6月16日经济财经早报，汇总美伊谅解备忘录19日正式签署、霍尔木兹海峡通行费分歧、纳指大涨3%道指新高、SpaceX IPO募资857亿美元、英伟达250亿美元公司债、IMF高度警惕等过去24小时关键市场变化。"
 draft: false
 categories: ["行业快讯"]
+series: "financial-morning-news"
 tags: ["财经", "早报", "美伊协议", "SpaceX", "英伟达"]
 hiddenFromHomePage: true
 ---

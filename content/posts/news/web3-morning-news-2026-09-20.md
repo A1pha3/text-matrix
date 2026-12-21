@@ -5,6 +5,7 @@ slug: web3-morning-news-2026-09-20
 description: "2026年9月20日 Web3 早报：SEC 推代幣化股票創新豁免並研議美股全天候交易，CLARITY 法案程序表決未過，Robinhood Chain 費用下滑，Zcash ETF 單週吸金居冠。"
 draft: false
 categories: ["行业快讯"]
+series: "web3-morning-news"
 tags: ["Web3", "SEC", "代币化证券", "ETF", "XRP"]
 hiddenFromHomePage: true
 ---

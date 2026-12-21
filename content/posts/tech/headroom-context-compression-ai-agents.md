@@ -14,8 +14,6 @@ aliases:
   - "/posts/headroom-context-compression-ai-agents"
 ---
 
-# headroom：AI Agent 的 Context 压缩层，把 92% 的 Token 在到达 LLM 之前拦下来
-
 ## 学习目标
 
 读完本文后，你应该能够：

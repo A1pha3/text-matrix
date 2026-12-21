@@ -5,6 +5,7 @@ slug: web3-morning-news-2026-08-10
 description: "2026年8月10日 Web3 早报，主流币价小幅企稳，美国现货比特币 ETF 单周吸金 8.53 亿美元，BIP-110 分叉仅挖两区块即停摆。"
 draft: false
 categories: ["行业快讯"]
+series: "web3-morning-news"
 tags: ["Web3", "BTC", "ETH", "监管", "ETF"]
 hiddenFromHomePage: true
 ---

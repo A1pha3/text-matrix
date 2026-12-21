@@ -5,6 +5,7 @@ slug: web3-morning-news-2026-10-08
 description: "2026年10月8日 Web3 早报：比特币跌破 8.3 万美元后企稳，Grayscale 称 ETF 市场进入新阶段，Moody's 首次为稳定币协议评级，Polygon 打通 TRON 940 亿美元稳定币生态，TOKEN2049 传来 Bitmine 停买与 Orca 合并消息。"
 draft: false
 categories: ["行业快讯"]
+series: "web3-morning-news"
 tags: ["Web3", "加密货币", "BTC", "ETF", "稳定币"]
 hiddenFromHomePage: true
 ---

@@ -12,8 +12,6 @@ topics: ["open-source-ai-tools"]
 tags: ["DeepMind", "机器学习", "JAX"]
 ---
 
-# WeatherNext 2：Google DeepMind 开源气象预报模型家族解析
-
 先给判断：这个仓库的价值不在"又一个 AI 模型"，而在于它是 DeepMind 气象预报三代技术路线（图神经网络、扩散模型、FGN）的合集发布口——模型代码、预训练权重、论文、免费数据通道一次性给齐。对多数读者来说，正确的打开方式甚至不是跑模型，而是直接消费它每日更新的预报数据。
 
 `google-deepmind/weathernext` 是 DeepMind 官方维护的 Python（JAX）仓库，Apache 2.0（代码与 Colab）+ CC BY 4.0（其余材料）双许可。仓库明确定位为研究代码：不保证 API 稳定，建议锁定具体 release 安装。

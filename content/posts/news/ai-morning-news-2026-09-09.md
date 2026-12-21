@@ -5,6 +5,7 @@ slug: ai-morning-news-2026-09-09
 description: "2026年9月9日 AI 新闻早报：OpenAI 发布 ChatGPT Images 2.5、DeepSeek flash 系列降价、Perplexity 基于 Qwen3.8 打造本地 Agent、基元律动发布 NeoHorse、深度智控完成 B+ 轮融资等。"
 draft: false
 categories: ["行业快讯"]
+series: "ai-morning-news"
 tags: ["OpenAI", "DeepSeek", "AI Agent", "开源模型"]
 hiddenFromHomePage: true
 ---

@@ -12,8 +12,6 @@ topics: ["coding-agent"]
 tags: ["GitHub", "Copilot", "CLI", "编程助手"]
 ---
 
-# GitHub Copilot CLI：将 Copilot 编码能力带入终端
-
 把网页端的 Copilot coding agent 搬进本地终端，是 GitHub Copilot CLI 唯一要做的事。它不是代码补全工具，而是一个在终端里跑的编码代理：读你的仓库、改代码、跑命令、提交 PR，每一步先给你看，批准了才动。这款工具 2026 年 2 月底正式 GA，到本文更新时已迭代到 v1.0.88，官方仓库积累了 11,195 Stars、1,935 Forks（2026-09-24 口径）。
 
 判断要不要用它，其实就一条：你的工作是否长在 GitHub 生态里。是，它值得认真试；不是，Claude Code 或 Codex CLI 可能更对味。

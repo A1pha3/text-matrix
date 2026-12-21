@@ -14,8 +14,6 @@ tags: ["Ollama", "RAG"]
 relatedPosts: ["/posts/tech/project-nomad-offline-knowledge-ai-server-guide/"]
 ---
 
-# Project N.O.M.A.D.：离线优先的 AI 知识与教育服务器使用指南
-
 > **目标读者**：希望构建离线 AI 知识库、在无网络环境下使用 AI 教育资源、或者需要自托管 AI 工具的开发者与研究者
 > **核心问题**：如何构建一个完全离线、无遥测、可以离线使用 Wikipedia/Khan Academy/AI 聊天/地图的"生存服务器"？
 > **难度**：⭐⭐⭐（中级偏高）

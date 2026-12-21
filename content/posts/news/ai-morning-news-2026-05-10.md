@@ -5,11 +5,10 @@ slug: "ai-morning-news-2026-05-10"
 description: "2026年5月10日AI行业新闻早报：Kimi、阶跃星辰45亿美金刷新融资纪录，苹果CarPlay接入Grok，字节跳动AI基础设施支出增加25%，AMD英特尔美光飙升，英伟达光环渐褪等热点解读。"
 draft: false
 categories: ["行业快讯"]
+series: "ai-morning-news"
 tags: ["字节跳动", "Kimi", "苹果", "Grok", "英伟达"]
 hiddenFromHomePage: true
 ---
-
-# AI 新闻早报（2026-05-10）
 
 > 数据采集时间：2026-05-10 08:00 | 来源：WallstreetCN、新浪财经
 > 🦞 每日08:00自动更新

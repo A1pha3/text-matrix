@@ -12,8 +12,6 @@ topics: ["open-source-ai-tools"]
 tags: ["Kubernetes", "供应链安全"]
 ---
 
-# Harbor 复核：Notary 和 ChartMuseum 已成历史，签名、图表、缓存三条链路全换了方案
-
 Harbor 真正解决的不是「存镜像」——Docker Hub 和云厂商的 ECR / ACR 都能存镜像。Harbor 解决的是：当组织需要自建一套镜像仓库，同时要合规、要权限隔离、要跨数据中心同步、要漏洞扫描和镜像签名这条完整链路时，怎么把这些需求组装成一个可运维的系统。
 
 但如果你读过 2023 年之前的 Harbor 教程，直接照着现在的版本操作会处处碰壁：安装参数 `--with-notary` 和 `--with-chartmuseum` 从 v2.9.0 / v2.8.0 起就已移除，传入直接报错；镜像签名从 Notary 换成了 Cosign 和 Notation；Helm Chart 不再走 ChartMuseum 协议，而是以 OCI 产物形式存储；v2.15 起内置缓存后端从 Redis 换成了 Valkey。官方 README 的功能列表甚至把 Notary 宣传到了 v2.15.2——发布时打包的那份 README 里这一行还在，后来才从 main 分支删掉。文档滞后于代码，是查旧教程时最容易踩的坑。

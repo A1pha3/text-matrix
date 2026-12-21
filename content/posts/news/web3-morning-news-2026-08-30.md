@@ -5,6 +5,7 @@ slug: web3-morning-news-2026-08-30
 description: "2026年8月30日 Web3 早报：Fogo 链遭攻击停链、Cosmos 六链黑客复盘、CFTC 罚单落地、沉睡比特币移动、比特大陆发新品，以及非农前的宏观预期。"
 draft: false
 categories: ["行业快讯"]
+series: "web3-morning-news"
 tags: ["Web3", "加密货币", "BTC", "安全事件", "Layer1"]
 hiddenFromHomePage: true
 ---

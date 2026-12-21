@@ -14,8 +14,6 @@ description: "从 Anthropic 两代长时运行 Harness 到 Karpathy 的 AutoRese
 relatedPosts: ["/posts/tech/ai-agent/autoresearch-ai-autonomous-research-guide/"]
 ---
 
-# AI 编程 Agent 的 Harness 设计：如何让大模型更稳定地产出高质量代码
-
 > 预计阅读时间：25 分钟 | 难度：⭐⭐⭐⭐
 
 单靠把模型放进一个循环里，并不能稳定产出高质量应用。决定上限的往往不是模型会不会写代码，而是系统能不能持续完成三件事：把任务拆对、把进度交清、把结果验真。

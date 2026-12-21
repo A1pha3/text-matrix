@@ -11,8 +11,6 @@ topics: ["coding-agent"]
 tags: ["Claude Code", "Cursor", "Token 优化", "API网关"]
 ---
 
-# 9Router：给 AI 编程工具套一层免费用量的路由
-
 AI 编程工具烧钱的方式就那么几种：工具调用的输出占 Token、订阅额度每个月清零、主模型宕机或限流时工作停下来。9Router 把这三件事都收进一个本地运行的代理层，让 CLI 工具始终以为自己在跟同一个后端对话。
 
 它和 OpenRouter、One API、LiteLLM 这类网关分工不同：通用网关忙着把请求拆给多家 API，9Router 负责把已有额度用干净——订阅、廉价、免费三层自上而下自动降级，加上 RTK 对工具输出的压缩。官方口径覆盖 40+ 供应商、100+ 模型，Claude Code、Codex、Cursor、Cline、OpenClaw、Antigravity 这些 CLI 工具都在支持列表里。项目本身 MIT 协议，npm 包 `9router` 当前版本 0.5.x，GitHub 上 27k stars。

@@ -12,8 +12,6 @@ topics: ["coding-agent"]
 tags: ["Android", "Claude Code", "安全研究"]
 ---
 
-# Android 逆向工程 Skill：把 APK 反编译和 API 提取压缩成一句话
-
 > **快速信息卡** |
 > Stars: 7.9K+ |
 > Forks: 897+ |

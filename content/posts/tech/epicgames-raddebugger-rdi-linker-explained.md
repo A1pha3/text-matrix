@@ -11,8 +11,6 @@ source_key: "gh:EpicGames/raddebugger"
 slug : epicgames-raddebugger-rdi-linker-explained
 ---
 
-# EpicGames/raddebugger 技术解读：一个调试器为什么自己造了调试信息格式和链接器
-
 **核心判断**：RAD Debugger 不是一个"又一个调试器 UI"，而是一次对调试工具链的结构性重构——它同时做调试器、自定义调试信息格式（RDI）和链接器（RAD Linker）三件事，每一件都在解 PDB 时代的具体痛点。这个"三件套"的架构关系，才是理解这个项目的关键。
 
 - 仓库：[EpicGames/raddebugger](https://github.com/EpicGames/raddebugger)

@@ -11,8 +11,6 @@ topics: ["open-source-ai-tools"]
 tags: ["GPU", "深度学习", "LLM"]
 ---
 
-# Unsloth：本地 LLM 训练与推理加速平台
-
 在消费级 GPU 上微调大模型，第一道坎永远是显存。全量微调 7B 模型要几十 GB 显存，大部分个人电脑没有这张卡。Unsloth 解决的就是这个问题：不换硬件，用 4-bit 量化把训练显存压到原来的三成，用自研 Triton 内核把速度提两倍。官方口径是 2 倍训练加速、70% 显存节省，不损失精度。
 
 Unsloth 在 2023 年底以微调加速库开源，2026 年 3 月发布 Studio 之后升级为本地 AI 工作台。截至 2026 年 9 月，GitHub 星标约 7.6 万。它现在有三个入口：桌面应用 Unsloth Desktop、Web 界面 Unsloth Studio、Python 库 Unsloth Core，底层共享同一套加速内核。

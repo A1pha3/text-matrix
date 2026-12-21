@@ -12,8 +12,6 @@ tags: ["AI Agent", "LLM", "工程实践", "上下文工程", "Python"]
 relatedPosts: ["/posts/tech/12-factor-agents-production-llm-guide/"]
 ---
 
-# 12-Factor Agents：把 LLM 应用从 Demo 拉进生产线的工程原则
-
 ## 核心判断
 
 HumanLayer 联合创始人 Dex Horthy 访谈了至少 100 位 SaaS 构建者（多数是技术背景的创始人），得出一条规律：**真正交付到生产的 LLM 软件，绝大多数是传统软件里嵌入 LLM 步骤的混合体，不是纯 Agent。**

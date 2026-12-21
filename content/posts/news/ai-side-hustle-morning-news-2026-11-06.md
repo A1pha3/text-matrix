@@ -5,6 +5,7 @@ slug: ai-side-hustle-morning-news-2026-11-06
 description: "2026年11月6日 AI副业早报，精选过去24小时 AI 相关招聘、副业项目与产品机会：远程 AI 工作流工程师 25-38K、北京超数智能 Harness 团队招资深架构、AI 时代的 Dropbox Hipo Hipo 招产品设计师与全栈、联想超节点 AI Infra 岗位，以及 Reddit 上可中断的历史播客生成器、58,000 份美国 WARN 裁员通知数据库等独立项目。"
 draft: false
 categories: ["行业快讯"]
+series: "ai-side-hustle"
 tags: ["AI副业", "AI Agent", "远程工作", "独立开发", "创业"]
 hiddenFromHomePage: true
 ---

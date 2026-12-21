@@ -12,8 +12,6 @@ tags: ["Rust", "OpenStreetMap", "Minecraft", "GIS"]
 relatedPosts: ["/posts/tech/arnis-real-world-to-minecraft-2026/"]
 ---
 
-# Arnis：用 OpenStreetMap 把真实城市搬进 Minecraft
-
 Arnis 把 OpenStreetMap（OSM）的矢量地理数据转换成 Minecraft 方块世界。它读入 `building`、`highway`、`waterway` 等标签，叠上卫星高程和 ESA WorldCover 地表分类，生成可进入、可踩、可挖的世界，输出同时覆盖 Java 版（1.17+）、Bedrock 版和 Luanti（Minetest）。仓库用 Rust 写成，提供 Tauri 图形界面和无 GUI 的命令行两条入口，桌面探索和服务器批量生成都能覆盖。
 
 项目由 Louis Erbkamm（louis-e）于 2022 年发起，2024 年 12 月出圈后持续高频迭代。截至 2026-09-18，已有约 18,000 Stars、1,500 Forks、63 位贡献者，最新版本是 2026-09-09 发布的 v3.2.0「Horizon Update」。迭代速度意味着参数会变——本文所有命令和参数都对照 v3.2.0 的 `src/args.rs` 核实过，版本更迭后请以仓库 README 和 `--help` 输出为准。

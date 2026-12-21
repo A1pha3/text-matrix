@@ -5,6 +5,7 @@ slug: web3-morning-news-2026-08-26
 description: "2026年8月26日 Web3 早报，汇总 BTC/ETH/SOL 行情、LayerZero 发布 ATLAS 交易所基础设施 ZRO 涨16%、Galaxy 推出加密抵押信贷、Grayscale 上线首个 Zcash ETF、Cosmos EVM 共享漏洞三链被盗等关键事件。"
 draft: false
 categories: ["行业快讯"]
+series: "web3-morning-news"
 tags: ["Web3", "BTC", "ETH", "监管"]
 hiddenFromHomePage: true
 ---

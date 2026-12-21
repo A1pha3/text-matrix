@@ -15,8 +15,6 @@ slug: cal-diy-self-hosted-calendar-booking-guide
 relatedPosts: ["/posts/tech/cal-diy-self-hosted-calendar-guide/"]
 ---
 
-# Cal.diy：把 Cal.com 开源社区版部署到自己的服务器
-
 先给结论：Cal.diy 是 Cal.com 官方拆分出来的开源社区版（官网原话："Cal.diy is the new open source community edition which was spun out of Cal.com"），整仓 MIT 许可，删掉了 Cal.com 的全部企业功能。它适合想把自己的预约数据留在自己服务器上的个人用户；官方 README 同时警告它"strictly recommended for personal, non-production use"（严格建议个人非生产用途），商业场景应该用 Cal.com 本身。
 
 如果你正在找"Calendly 开源替代"，这篇文章覆盖三件事：Cal.diy 和 Cal.com 的准确关系与功能边界；按官方仓库走一遍 Docker Compose 部署、日历/视频集成和日常运维；以及拿它和 Cal.com Cloud、Calendly 比较时怎么选。文中所有命令、环境变量和功能清单按 cal.diy v6.2.0（2026-03-01 发布）与主分支 2026-09-29 状态核实。

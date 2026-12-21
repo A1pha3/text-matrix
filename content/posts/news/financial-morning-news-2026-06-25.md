@@ -5,6 +5,7 @@ slug: financial-morning-news-2026-06-25
 description: "2026年6月25日经济财经早报，覆盖昨夜今晨全球股市、汇市、商品与政策要闻，包含美股三连跌后盘后芯片股大反弹、美光营收暴增346%、黄金破4000美元、WTI跌破70美元、贝森特美元霸权论、亚马逊Prime Day消费降16%、日本2.3万亿美元投资计划、宁德时代钠电池提速等关键数据。"
 draft: false
 categories: ["行业快讯"]
+series: "financial-morning-news"
 tags: ["财经", "早报", "美股", "美联储", "黄金"]
 hiddenFromHomePage: true
 ---

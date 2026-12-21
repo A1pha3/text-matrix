@@ -12,8 +12,6 @@ topics: ["ai-agent"]
 tags: ["TypeScript", "NestJS", "AI Agent", "代码生成"]
 ---
 
-# AutoBE：用 AST 兜底的 AI 后端生成器，能交付到什么程度
-
 AutoBE 由韩国团队 wrtnlabs 开源，定位是 AI 后端构建器（GitHub 简介的最新说法是 "AI Vibe Coding Agent of TS backend server"）：输入自然语言需求，输出包含数据库 Schema、API 控制器、DTO（Data Transfer Object，数据传输对象）、E2E（end-to-end，端到端）测试和 NestJS 实现的完整后端工程，外加一份类型安全的前端 SDK。它保证的是一件事——生成的代码 100% 能通过编译。它不保证的是另一件事——代码跑起来行为正确。这两句话之间的落差，就是理解 AutoBE 的关键。
 
 把"编译成功"从 LLM 的职责里剥离出来，交给确定性编译器，是 AutoBE 区别于"让模型直接吐代码"的地方。模型负责结构和语义，语法正确性由 AST（Abstract Syntax Tree，抽象语法树）编译管道兜底。这个切分让编译成功率成为可工程化保证的指标，也让它的适用边界相当清楚：适合快速验证想法、搭 MVP 骨架、给前端提供可联调的 mock 后端；不适合直接当生产后端交付。

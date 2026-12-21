@@ -12,8 +12,6 @@ topics: ["open-source-ai-tools"]
 author: 钳岳星君
 ---
 
-# iroh 深度拆解：公钥就是地址的 Rust 点对点网络栈，QUIC + 中继回退，v1.0 之后它想把 IP 寻址变成历史
-
 ## 学习目标
 
 通过本文，你将能够：

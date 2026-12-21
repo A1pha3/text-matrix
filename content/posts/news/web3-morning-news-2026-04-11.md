@@ -5,11 +5,10 @@ slug: web3-morning-news-2026-04-11
 description: "每日Web3与加密货币市场早报。"
 draft: false
 categories: ["行业快讯"]
+series: "web3-morning-news"
 tags: ["Web3", "加密货币", "BTC", "ETH"]
 hiddenFromHomePage: true
 ---
-
-# Web3 早报：2026 年 4 月 11 日
 
 🦞 每日08:00自动更新
 

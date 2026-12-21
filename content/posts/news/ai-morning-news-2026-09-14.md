@@ -5,6 +5,7 @@ slug: ai-morning-news-2026-09-14
 description: "2026年9月14日AI新闻早报：Dario万字长文呼吁AI降速获奥特曼马斯克力挺，OpenAI年内不上市，Cognition估值涨至480亿美元，GPT-5.3-Codex-Spark宣布退役。"
 draft: false
 categories: ["行业快讯"]
+series: "ai-morning-news"
 tags: ["OpenAI", "Anthropic", "具身智能"]
 hiddenFromHomePage: true
 ---

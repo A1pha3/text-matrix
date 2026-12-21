@@ -13,8 +13,6 @@ tags: ["OSINT", "网络安全", "开源", "社交媒体", "信息收集"]
 relatedPosts: ["/posts/tech/tools/sherlock-social-media-osint-tool/"]
 ---
 
-# Sherlock：一个用户名，排查 400+ 社交网络账户
-
 手里有一个用户名，想知道它在多少个社交平台上被注册过——Sherlock 干的就是这件事。输入一个名字，它并发请求四百多个站点的用户页，把能确认存在的账户列出来。在 OSINT（Open Source Intelligence，开源情报）的信息收集流程里，这一步叫用户名枚举：很多人在多个平台复用同一个用户名，顺着这个名字往往能拼出一个人的在线足迹。
 
 项目由 Siddharth Dushantha 于 2018 年 12 月创建，MIT 协议，现在由 Sherlock Project 组织维护（Paul Pfeister、Matheus Felipe、Sondre Karlsen Dyrnes），GitHub 上 93,000+ star（2026-10 查询），PyPI 最新版本 0.16.2。它是命令行工具，不查内容、不登录、不绕过任何认证——只回答"这个用户名在某平台是否被占用"。

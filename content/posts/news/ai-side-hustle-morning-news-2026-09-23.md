@@ -5,6 +5,7 @@ slug: ai-side-hustle-morning-news-2026-09-23
 description: "2026年9月23日 AI 副业早报，精选过去 24 小时内 AI 招聘、独立开发与 AI 产品上新的真实机会。"
 draft: false
 categories: ["行业快讯"]
+series: "ai-side-hustle"
 tags: ["AI副业", "招聘", "赚钱", "V2EX"]
 hiddenFromHomePage: true
 ---

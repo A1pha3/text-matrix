@@ -11,8 +11,6 @@ source_key: "gh:lightningpixel/modly"
 slug: modly-local-ai-image-to-3d
 ---
 
-# Modly：一张照片变 3D 模型，全程跑在你自己的 GPU 上
-
 [Modly](https://github.com/lightningpixel/modly) 是一个本地运行的图像转 3D 网格桌面应用：丢进去一张照片，出来一个可以导出的 3D 网格模型，中间所有 AI 推理都发生在你自己的 GPU 上——不联网上传、不按次付费、不看服务商脸色。
 
 桌面端用 TypeScript 写的 Electron 壳，后端是承载模型推理的 Python（FastAPI）服务，支持 Windows、Linux 和 Apple Silicon macOS 三个平台。截至 2026 年 8 月，项目已有 6,700+ star、650+ fork（派生仓库），并保持高频更新。

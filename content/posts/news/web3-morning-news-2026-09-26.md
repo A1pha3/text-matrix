@@ -5,6 +5,7 @@ slug: web3-morning-news-2026-09-26
 description: "2026年9月26日 Web3 早报：Bitget 3.5 亿美元被盗资金追踪指向 Lazarus，Magic Eden 漏洞白帽救援，KelpDAO 起诉 LayerZero，SEC 加密倡导者 Peirce 将离任，Solana Alpenglow 进入公测。"
 draft: false
 categories: ["行业快讯"]
+series: "web3-morning-news"
 tags: ["Web3", "BTC", "ETH", "安全事件", "监管"]
 hiddenFromHomePage: true
 ---

@@ -5,6 +5,7 @@ slug: financial-morning-news-2026-08-09
 description: "伯克希尔Q2净利润翻倍、百亿美元建仓谷歌；美国7月非农意外转负重创加息预期；黄金创七个月最佳单周；霍尔木兹复航现曙光油价回落。"
 draft: false
 categories: ["行业快讯"]
+series: "financial-morning-news"
 tags: ["伯克希尔", "非农数据", "黄金", "霍尔木兹海峡", "美联储"]
 hiddenFromHomePage: true
 ---

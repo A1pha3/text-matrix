@@ -12,8 +12,6 @@ tags: ["Pydantic AI", "AI Agent", "Python"]
 description: "Pydantic AI 是 Pydantic 团队推出的类型安全 Agent 框架：用 Pydantic Model 定义输出、用函数签名定义工具、用 Capability 组装一切，同一个 Agent 能跑在终端、语音通话和 Temporal 工作流里。本文从源码拆解它的三大抽象与工程取舍。"
 ---
 
-# Pydantic AI 深度解析：当验证之王决定教会 Agent 说话带类型
-
 ## 核心判断
 
 在 Agent 框架多如牛毛的 2026 年，Pydantic AI（GitHub 两万余 star，v2.45.0，MIT 协议）押注的不是"功能最多"，而是一个看似朴素的命题：**LLM 应用从原型到生产的距离，本质上是"无类型"到"有类型"的距离。**

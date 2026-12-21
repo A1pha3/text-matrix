@@ -12,8 +12,6 @@ topics: ["open-source-ai-tools"]
 tags: ["DiT", "多模态", "扩散模型", "视频生成"]
 ---
 
-# LTX-2 音视频联合 DiT 拆解：单模型直出同步音视频
-
 `Lightricks/LTX-2` 的定位写在 README 第一句：*"the first DiT-based audio-video foundation model that contains all core capabilities of modern video generation in one model"*。市面上多数方案是"先出无声视频、再用别的模型配音"，两个模型各画各的时间线，口型和动作对不上靠后处理补救。LTX-2 把音频和视频放进同一个 DiT 骨干里联合去噪，声音和画面共享同一条时间轴，这是它与两阶段拼接方案的本质区别。
 
 这篇文章拆四件事：双流架构怎么组织（论文口径）、推理管线怎么选（仓库现状）、显存和速度怎么省（文档口径）、商用边界在哪（许可原文）。文中 GitHub 读数与仓库结构核对至 2026-10-03 的 main 分支；正文另注明 LTX-2.3（本文初稿时的推荐模型）与 LTX-2.5（当前推荐模型）的差异，两代权重文件不通用。

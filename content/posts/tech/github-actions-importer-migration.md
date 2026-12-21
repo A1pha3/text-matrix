@@ -11,8 +11,6 @@ topics = ["open-source-ai-tools"]
 tags = ['GitHub', 'DevOps', 'CI/CD', '工具']
 +++
 
-# GitHub Actions Importer：自动化迁移 CI/CD 到 GitHub Actions
-
 > Jenkins、Travis CI、CircleCI、GitLab CI……每个平台都有自己的一套 CI/CD 配置。GitHub Actions Importer 把这个迁移过程自动化——自动转换流水线、验证转换结果、按计划推进迁移。
 
 > **目标读者**：DevOps 工程师、CI/CD 维护者、准备从其他平台迁移到 GitHub Actions 的团队

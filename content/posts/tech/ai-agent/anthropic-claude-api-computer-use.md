@@ -14,8 +14,6 @@ github_repo: "anthropics/claude-quickstarts"
 source_key: "gh:anthropics/claude-quickstarts"
 ---
 
-# Claude API 基础专题（六）：Claude Code 与 Computer Use
-
 > 预计阅读时间：45 分钟 | 难度：⭐⭐⭐⭐
 
 ---

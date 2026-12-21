@@ -11,8 +11,6 @@ topics: ["ai-agent"]
 tags: ["Google", "AI Agent", "Kubernetes", "Go", "开源"]
 ---
 
-# google/ax：把自治智能体当成一种工作负载来编排
-
 > **目标读者**：平台工程师、智能体基础设施团队、需要在集群规模上跑自治任务的技术决策者
 > **文章形态**：原理拆解 / 架构分析
 > **证据来源**：google/ax 仓库 README、DESIGN.md、docs/ 与 GitHub Releases API（2026-12-11 取证），版本 v0.4.0；文中数字与命令均来自当时的一手资料

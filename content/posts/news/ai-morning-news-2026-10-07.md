@@ -5,6 +5,7 @@ slug: ai-morning-news-2026-10-07
 description: "2026年10月7日AI新闻早报：Mistral Large 4开源预览、OpenAI启动28天连续交付与欧盟水印合规、Anthropic扩展网络安全验证计划、Google发布EmbeddingGemma 2、陶哲轩公开表达AI数学担忧。"
 draft: false
 categories: ["行业快讯"]
+series: "ai-morning-news"
 tags: ["Mistral", "OpenAI", "Anthropic", "Google", "开源模型"]
 hiddenFromHomePage: true
 ---

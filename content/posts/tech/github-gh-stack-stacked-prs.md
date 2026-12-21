@@ -13,8 +13,6 @@ keywords: ["gh-stack", "Stacked PRs", "堆叠式 PR", "级联 rebase", "GitHub C
 toc: true
 ---
 
-# gh-stack：GitHub 官方 Stacked PRs CLI 扩展
-
 ## 一句话判断
 
 `github/gh-stack` 是 GitHub 官方对 Stacked PRs 工作流的工程化实现：一条 `gh` 子命令接管建栈、级联 rebase、批量推送、创建 PR 和层间导航，并配套 `gh-stack` 技能，让 AI 代理也学会"把大改动拆成一串小 PR"。它不是又一款第三方栈式评审工具，而是 GitHub 把这套工作流收进平台的第一步——栈在 GitHub 上是一等公民，分支保护和 merge queue 都认识它。

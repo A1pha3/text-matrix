@@ -10,8 +10,6 @@ tags: ["Cursor", "Claude", "Design System"]
 author: "text-matrix"
 ---
 
-# MotionSites 评测：89 个 prompt 的 AI 网站设计库，是真省时间还是智商税
-
 > **写在前面**：MotionSites 不是开源项目，也不是另一个 AI 网站生成器。它是一套**预制 prompt + 设计片段**的订阅库，喂给 Lovable、Bolt、Cursor、Claude 这些 AI 网站生成器使用。本文要回答的核心问题是：**这套东西解决了 AI 网站生成的哪个真实痛点，$349 终身制值不值，哪些用户该买，哪些应该跳过。**
 
 ## 三件判断，先放在前面

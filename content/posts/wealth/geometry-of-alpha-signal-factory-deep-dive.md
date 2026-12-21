@@ -9,8 +9,6 @@ slug: "geometry-of-alpha-signal-factory-deep-dive"
 hiddenFromHomePage: true
 ---
 
-# 弱信号聚合的几何学：从 √N 定律到正交化工厂
-
 > 从几何直觉推到代数，把方法论落到真实窗口期
 
 ## 开篇：一个反向直觉

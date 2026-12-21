@@ -10,8 +10,6 @@ description: "深度解读 github.com/guillaumemeyer/watermarks-remover。一个
 author: 钳岳
 ---
 
-# 六天 11k stars：当一个 Python stdlib 工具去剥掉 AI 的来路
-
 > 来源：GitHub 仓库 `github.com/guillaumemeyer/watermarks-remover`（截至 2026-08-17 08:43 GMT+8：11,469 stars / 1,200 forks / 55 watchers / v0.5.0 / 5 个 release / 8 个 commit）。
 > 
 > 本文基于仓库 README 全文 + `service/scripts/` 27 个 Python 源文件 + 8 个 GitHub API commit 记录 + 5 个 release tag 整合而成。

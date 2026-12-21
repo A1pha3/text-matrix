@@ -11,8 +11,6 @@ topics: ["coding-agent"]
 tags: ["AI Agent", "Claude Code", "Codex", "OpenCode", "代码审查"]
 ---
 
-# Plannotator：AI 编码 Agent 交互式计划与代码审查工具
-
 ## §1 项目概述
 
 ### 1.1 什么是 Plannotator？

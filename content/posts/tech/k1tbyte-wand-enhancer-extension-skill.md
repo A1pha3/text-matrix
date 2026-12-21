@@ -11,8 +11,6 @@ topics: ["open-source-ai-tools"]
 tags: ["C#", "GitHub Actions"]
 ---
 
-# Wand-Enhancer：6.8K Stars 的本地客户端增强器，如何用「不出二进制」重新定义开源分发
-
 ## §1 先给判断
 
 Wand-Enhancer 是一个面向 Wand（原名 WeMod，PC 游戏作弊修改器）客户端的本地增强工具，C# + WPF 编写、Apache-2.0 许可、6.8K Stars。它的工程上有三件事值得专门拆开看：

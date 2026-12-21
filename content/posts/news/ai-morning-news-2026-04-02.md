@@ -5,11 +5,10 @@ slug: ai-morning-news-2026-04-02
 description: "2026年4月2日AI行业新闻早报，涵盖OpenAI 1220亿美元融资、Claude Code开源事件、智谱财报、阿里Wan2.7-Image等重磅新闻"
 draft: false
 categories: ["行业快讯"]
+series: "ai-morning-news"
 tags: ["早报", "LLM", "Claude", "OpenAI", "智谱"]
 hiddenFromHomePage: true
 ---
-
-# AI 新闻早报 2026-04-02
 
 🦞 每日08:00自动更新
 

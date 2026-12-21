@@ -5,6 +5,7 @@ slug: web3-morning-news-2026-10-03
 description: "2026年10月3日 Web3 早报，汇总过去 24 小时内主流币价格、监管动态、机构动作与链上安全事件。"
 draft: false
 categories: ["行业快讯"]
+series: "web3-morning-news"
 tags: ["Web3", "加密货币", "BTC", "ETH", "监管"]
 hiddenFromHomePage: true
 ---

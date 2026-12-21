@@ -15,8 +15,6 @@ project_page: "https://theseus-labs-rsi.github.io/"
 source_key: "gh:theseus-labs-rsi/awesome-rsi"
 ---
 
-# 人类造出的最后一个 AI：通向真正的递归自我改进
-
 > 来源：arXiv 2609.11873v2（v1 2026-09-10 提交，v2 2026-09-15 修订，本文按 v2 口径撰写）— Yi Duan, Ying Liu, Zirui Tang, Haodong Chen, Jun Zhou 等 35 位作者，上海交通大学 / 清华 / 字节跳动 / ModelBest / 小红书 / 腾讯混元 / Agent-Native Research Lab / 上海 AI Lab / Humanlaya / Theseus Labs 等机构联合署名。
 >
 > 论文 79 页，13 张主表 + 18 张图，覆盖 210+ 篇参考文献与数十套工业系统。论文脚注给出的两个官方入口：[项目页](https://theseus-labs-rsi.github.io/)与 [awesome-rsi 仓库](https://github.com/theseus-labs-rsi/awesome-rsi)。本文为该综述的深度中文化 + 路线图解读。

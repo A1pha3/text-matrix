@@ -11,8 +11,6 @@ topics: ["open-source-ai-tools"]
 tags: ["Awesome List", "机器学习", "深度学习", "课程"]
 ---
 
-# awesome-artificial-intelligence 指南：一份走过 11 年的 AI 学习资源精选清单
-
 `owainlewis/awesome-artificial-intelligence` 是 awesome-list 浪潮里最早一批 AI 方向的精选清单，2015 年创建，截至 2026 年仍在 GitHub 上维护。当其他同类 awesome 仓库因为信息失修而变成"死链集合"时，这个仓库仍然在按节奏更新——2025 年 8 月还做了一次大改版（commit message: "Revamped this for 2025"）。它最值得读的信号是：**一份 awesome-list 能不能长期用，取决于维护者的筛选标准是否仍然有效，而不是收录条目的数量**。
 
 文章先拆这份清单在 2025 改版后的分类逻辑，再讲它和"新版本 awesome-ai"（如 awesome-generative-ai、awesome-llm）的边界差异，最后给出"怎么用这份清单"的具体路径和推荐资源。

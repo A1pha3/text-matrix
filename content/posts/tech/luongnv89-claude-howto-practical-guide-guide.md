@@ -12,8 +12,6 @@ tags: ["Claude Code", "AI Agent", "教程", "MCP"]
 relatedPosts: ["/posts/tech/ai-agent/claude-howto-master-guide/"]
 ---
 
-# Claude-Howto 实战指南：一份跟着 Claude Code 节奏同步更新的视觉化教程
-
 ## 核心判断
 
 `luongnv89/claude-howto`（仓库 [luongnv89/claude-howto](https://github.com/luongnv89/claude-howto)）是 GitHub Trending 上常年挂在榜单前列的 Claude Code 中文实战教程仓库——当前版本 v2.1.160（2026-06-02），Stars 38.7k、Forks 4.6k，已经与 Claude Code 主线版本同步到 2.1+。

@@ -5,6 +5,7 @@ slug: financial-morning-news-2026-05-29
 description: "2026年5月29日经济财经早报，汇总过去24小时内美股财报、AI基础设施融资、美伊局势、市场行情与宏观数据的重要变化。"
 draft: false
 categories: ["行业快讯"]
+series: "financial-morning-news"
 tags: ["财经", "早报", "美股", "美伊局势", "市场"]
 hiddenFromHomePage: true
 ---

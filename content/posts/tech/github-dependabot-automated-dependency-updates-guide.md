@@ -11,8 +11,6 @@ topics = ["open-source-ai-tools"]
 tags = ['GitHub', 'DevOps', '教程', '依赖管理']
 +++
 
-# GitHub Dependabot：自动化依赖更新
-
 第三方依赖是漏洞的主要入口，手动追踪更新既耗时又容易遗漏——Log4Shell 爆发时，不少项目就栽在一个长期没人更新的 log4j 老版本上。
 
 Dependabot（[github.com/apps/dependabot](https://github.com/apps/dependabot)）是 GitHub 内置的依赖更新工具，2019 年被 GitHub 收购后成为平台原生功能。它以 Pull Request（PR）的形式自动提交更新：安全补丁和版本迭代都走可审查的 PR 流程，而不是让你盯着 CVE 公告手动改版本号。

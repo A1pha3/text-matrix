@@ -12,8 +12,6 @@ source_key: "gh:Canner/WrenAI"
 
 ---
 
-# WrenAI：让 AI Agent 真正可信任的 GenBI Context Layer
-
 ## 一句话判断
 
 Agent 写 SQL 的瓶颈早就不是语法，而是它不知道 `net_revenue` 和 `gross_revenue` 差在哪、`status = 4` 是什么意思、哪两张表可以 join。WrenAI 把这些业务含义做成一层**可审查、可版本化的 context layer**——语义模型（MDL）、业务规则（`knowledge/rules/`）、已验证的 NL→SQL 样例（`knowledge/sql/`）全部是 Git 里的 YAML 和 Markdown 文件，SQL 生成前后各有一道校验关卡。README 对它的定位一句话：open-source GenBI for AI agents——不是再造一个聊天 BI，而是给 Claude Code、Cursor、MCP client 这些已有的 Agent 当底座。

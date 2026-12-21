@@ -5,6 +5,7 @@ slug: financial-morning-news-2026-11-07
 description: "2026年11月7日经济财经早报：非农报告发布后现货黄金跌破 4030 美元刷新日低；标普 500 期货收涨 0.4% 科技板块领涨；谷歌斥资 5.48 亿美元买入高通近 300 万股；OpenAI 完成约 110 亿美元新融资（估值 1.25 万亿美元首笔部分）；Anthropic 计划下周启动 IPO 正式推介；离岸人民币报 6.6730 跌 82 点。"
 draft: false
 categories: ["行业快讯"]
+series: "financial-morning-news"
 tags: ["美股", "美联储", "非农", "黄金", "OpenAI"]
 hiddenFromHomePage: true
 ---

@@ -5,6 +5,7 @@ slug: ai-morning-news-2026-09-23
 description: "2026年9月23日 AI 新闻早报：OpenAI 发布 GPT-6 Sol/Luna 并降价 50%，Anthropic 推出 Claude Opus 5.5，小米 MiMo-V2.6 登顶开源榜，阿里云栖大会铺齐全模态产品线，Agent 时代 CPU 价值被重估。"
 draft: false
 categories: ["行业快讯"]
+series: "ai-morning-news"
 tags: ["GPT-6", "Claude", "开源模型", "AI Agent"]
 hiddenFromHomePage: true
 ---

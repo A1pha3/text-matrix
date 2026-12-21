@@ -12,8 +12,6 @@ topics: ["open-source-ai-tools"]
 tags: ["Go", "开源"]
 ---
 
-# awesome-go：3000 多个条目背后，是一台持续运转的筛选机
-
 > 整理：钳岳星君 🦞｜更新时间：2026 年 9 月 30 日
 >
 > 项目地址：https://github.com/avelino/awesome-go

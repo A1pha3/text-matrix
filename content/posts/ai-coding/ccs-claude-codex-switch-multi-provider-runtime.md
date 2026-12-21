@@ -12,8 +12,6 @@ source_key: gh:kaitranntt/ccs
 author: 钳岳
 ---
 
-# CCS = Claude Codex Switch：一个 9 个月大的 Bun 工具把 Claude Code 的账号 + runtime + 模型层全拆了
-
 > 来源：GitHub 仓库 `github.com/kaitranntt/ccs`（截至 2026-08-17 16:14 GMT+8：2,813 stars / 259 forks / 13 subscribers / 36 open issues / 最新 release v8.9.0）。
 > 
 > 本文基于仓库 `README.md` 全文 + `CLAUDE.md` agent guide + `package.json` 完整依赖清单 + `CHANGELOG.md`（513KB）+ 8 个核心 commit hash + GitHub API + npm Registry + 作者 37 个公开仓库整合而成。

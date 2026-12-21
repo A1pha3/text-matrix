@@ -5,6 +5,7 @@ slug: ai-morning-news-2026-11-20
 description: "2026年11月20日 AI 新闻早报：Anthropic（ANT）股票挂牌估值接近 2 万亿美元；Ruby2ßhell 预认证远程代码执行漏洞曝光，冲击 Ruby on Rails 生态；欧盟委员会向 4 万多名员工部署 Matrix 的规模化案例；OpenAI 仍有 WebRTC 问题；SSD 价格预计明年下半年开始下降；15M Web 服务器单 VM 方案 smoltcp/DPDK/AF_XDP。"
 draft: false
 categories: ["行业快讯"]
+series: "ai-morning-news"
 tags: ["Anthropic"]
 hiddenFromHomePage: true
 ---

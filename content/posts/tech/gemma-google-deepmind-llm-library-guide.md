@@ -12,8 +12,6 @@ topics: ["open-source-ai-tools"]
 tags: ["Gemma", "Google", "DeepMind", "LLM", "JAX"]
 ---
 
-# Gemma 解读：Google DeepMind 的开源模型家族与官方 JAX 库
-
 先说清这个仓库是什么：`google-deepmind/gemma` 不是模型本身，而是 Gemma 开源权重模型的**官方 JAX 库**——README 原话是 "A JAX library to use and fine-tune Gemma"。它解决的问题是：在 JAX/TPU 技术栈里，用与 DeepMind 同源的实现去推理和微调 Gemma，而不是自己对着模型卡重写 transformer。但它不是使用 Gemma 的唯一路径，也不一定是大多数应用开发者的最短路径——Hugging Face `transformers`、llama.cpp、LiteRT 各有各的位置。选型判断放在文末。
 
 截至 2026-10-09 复核：仓库 5,774 stars、1,032 forks、36 位贡献者，Apache-2.0（代码许可，权重许可另说，见下文），最新 release v4.0.1（2026-05-20），代码以 Python 为主（68.3%），Jupyter Notebook 占 31.6%。

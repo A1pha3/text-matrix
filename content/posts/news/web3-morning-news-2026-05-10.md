@@ -5,6 +5,7 @@ slug: "web3-morning-news-2026-05-10"
 description: "2026年5月10日 Web3 早报：BTC $80,772/ETH $2,326/SOL $93.33，市场整体横盘整理，24h波动均不足1%。"
 draft: false
 categories: ["行业快讯"]
+series: "web3-morning-news"
 tags: ["Web3", "BTC", "ETH", "SOL", "Hyperliquid"]
 hiddenFromHomePage: true
 ---

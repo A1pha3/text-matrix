@@ -5,6 +5,7 @@ slug: web3-morning-news-2026-06-23
 description: "2026年6月23日 Web3 早报，汇总过去 24 小时内 Franklin Templeton 推出加密专属部门、ICE 与 OKX 联合成立 TradFi-Crypto 合资公司、Strategy 加仓 520 BTC、英国央行发布系统重要性稳定币新规等关键动态。"
 draft: false
 categories: ["行业快讯"]
+series: "web3-morning-news"
 tags: ["Web3", "加密货币", "BTC", "ETH", "监管"]
 hiddenFromHomePage: true
 ---

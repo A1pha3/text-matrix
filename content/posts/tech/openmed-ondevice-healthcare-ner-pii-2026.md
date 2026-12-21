@@ -11,8 +11,6 @@ topics = ["open-source-ai-tools"]
 tags = ['Swift', 'iOS']
 +++
 
-# openmed 深度拆解：1000+ 本地医疗 NER 模型 + HIPAA 级 PII 反识别，把临床 NLP 装进 iPhone 的 Apache-2.0 全栈方案
-
 > **目标读者**：在医疗 / 保险 / 律所 / EHR 集成场景做 NLP 工程的 Python / iOS 工程师与解决方案架构师
 > **核心问题**：临床文本里的疾病 / 药物 / 解剖结构识别和 HIPAA 18 项标识符脱敏，能不能**完全在本地完成**、不向任何云端发请求？最好还能**装进 iPhone** 用 Swift 直接调？
 > **难度**：⭐⭐⭐（中级；需要懂 NER / 命名实体识别、Python 包结构、MLX 概念）

@@ -12,8 +12,6 @@ tags: ["Local-First", "Electron", "AI Agent", "Google ADK", "Monorepo"]
 hiddenFromHomePage: false
 ---
 
-# Maka：把 AI Agent 的执行、记忆和凭据真正留在本地
-
 ## 学习目标
 
 读完本文后，你应当能够：

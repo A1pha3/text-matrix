@@ -12,8 +12,6 @@ topics: ["coding-agent"]
 tags: ["AI 编程", "Claude Code", "工作流", "上下文工程", "Spec-Driven Development"]
 ---
 
-# GSD Core：用五步循环和文件化状态，治住 AI 编程的 context rot
-
 ## 先给判断
 
 GSD Core（前身 get-shit-done-redux，下文简称 GSD）解决的不是"怎么让 AI 写出第一版代码"，而是"怎么让 AI 在多轮开发里持续交付可验收的结果"。

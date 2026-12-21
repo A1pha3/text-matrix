@@ -5,6 +5,7 @@ slug: financial-morning-news-2026-08-15
 description: "2026年8月15日经济财经早报，覆盖 8 月 14 日美国 7 月零售销售环比 -0.6%、密歇根消费者信心回落、伯克希尔大幅增持谷歌并新进 Capital One、美联储暂停 RMP 购债，以及日本央行 9 月加息预期、欧洲长债收益率齐创新高、SK 海力士警示 2027 年供应缺口。"
 draft: false
 categories: ["行业快讯"]
+series: "financial-morning-news"
 tags: ["财经", "早报", "美股", "美债", "财报"]
 hiddenFromHomePage: true
 ---

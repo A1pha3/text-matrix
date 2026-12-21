@@ -14,8 +14,6 @@ draft: false
 relatedPosts: ["/posts/tech/tools/paddleocr-ocr-document-ai-engine-guide/"]
 ---
 
-# PaddleOCR：PDF 和图片转结构化数据的 AI 工具
-
 > **学习目标**：读完本文后，你将能够：
 > - 理解 PaddleOCR 的核心功能和技术优势
 > - 掌握 PaddleOCR 的安装和基本使用

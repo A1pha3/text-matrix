@@ -5,11 +5,11 @@ slug: "ai-morning-news-2026-04-05"
 description: "汇总4月5日AI大模型、具身智能、程序员职业风险及Hacker News热点等最新动态与核心事件解读。"
 draft: false
 categories: ["行业快讯"]
+series: "ai-morning-news"
 tags: ["LLM", "具身智能", "HackerNews"]
 hiddenFromHomePage: true
 ---
 
-# AI 新闻早报：2026 年 4 月 5 日
 🦞 每日08:00自动更新
 
 ---

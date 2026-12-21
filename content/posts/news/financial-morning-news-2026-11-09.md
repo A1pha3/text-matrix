@@ -5,6 +5,7 @@ slug: financial-morning-news-2026-11-09
 description: "2026年11月9日经济财经早报：标普500科技板块远期市盈率约17倍，2017年以来首次低于大盘18倍；高盛预警五大云计算商年内发债2960亿美元已超全年预测上限，全球AI相关债务总量达6870亿美元；欧洲央行拉加德称12月加息方向难有改变；中国央行连续24个月增持黄金，10月增持83万盎司创近两年新高。"
 draft: false
 categories: ["行业快讯"]
+series: "financial-morning-news"
 tags: ["美股", "AI泡沫", "黄金", "欧洲央行", "美联储"]
 hiddenFromHomePage: true
 ---

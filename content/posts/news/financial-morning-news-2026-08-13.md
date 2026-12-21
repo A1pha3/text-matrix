@@ -5,6 +5,7 @@ slug: financial-morning-news-2026-08-13
 description: "2026年8月13日经济财经早报，汇总过去24小时美股温和CPI后的市场反应、AI光通信财报、10年期美债拍卖创2007年以来最高收益率，及OPEC连续第四个月下调需求预期。"
 draft: false
 categories: ["行业快讯"]
+series: "financial-morning-news"
 tags: ["财经", "早报", "美股", "美债"]
 hiddenFromHomePage: true
 ---

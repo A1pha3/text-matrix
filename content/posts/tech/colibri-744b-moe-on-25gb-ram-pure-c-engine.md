@@ -10,8 +10,6 @@ topics: ["open-source-ai-tools"]
 tags: ["GLM-5.2", "MoE", "vLLM"]
 ---
 
-# colibrì 引擎拆解：在 25 GB RAM 上跑 744B MoE 模型，纯 C 实现，比 vLLM-Moet 快 2.5 倍
-
 **[colibrì](https://github.com/JustVugg/colibri)** 把"小内存跑大模型"做到了工程极限：纯 C + OpenMP + AVX2/NEON，引擎本体零依赖，单个 `c/colibri.c` 加一组共享头文件，就能在 12 核 + 25 GB RAM 的开发机上跑 744B 参数的 GLM-5.2——一个 MoE（混合专家模型），每个 token（词元）只激活约 40B 参数。
 
 在 6× RTX 5090 满配机器上，全部 expert 驻留后单请求解码 6.28-6.84 tok/s，比同机 vLLM-Moet TP4 的 2.3-2.7 tok/s 快约 2.5 倍——这是 2026 年 7 月 12 日的[作者实验记录](https://github.com/JustVugg/colibri/blob/main/docs/experiments/glm52-6x5090-2026-07-12.md)，到 10 月，官方口径在叠加选择性 NUMA 优化后已推进到 9.0-9.2 tok/s，后文交代来龙去脉。数字先摆在这里，下文逐个核对它们的来源和适用边界。

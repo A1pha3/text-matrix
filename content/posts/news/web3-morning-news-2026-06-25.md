@@ -5,6 +5,7 @@ slug: web3-morning-news-2026-06-25
 description: "2026年6月25日 Web3 早报，汇总过去 24 小时内 BTC 跌破 6 万美元、Rainbow Chart 进入死区、Kalshi 估值 400 亿、Strategy 分红储备告急、以太坊基金会动荡引发机构看涨、Aave 2030 看高至 3500 美元、Binance 撤回希腊 MiCA 申请等关键动态。"
 draft: false
 categories: ["行业快讯"]
+series: "web3-morning-news"
 tags: ["Web3", "加密货币", "BTC", "ETH", "MiCA"]
 hiddenFromHomePage: true
 ---

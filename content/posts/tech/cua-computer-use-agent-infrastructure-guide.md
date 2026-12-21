@@ -15,8 +15,6 @@ tags: ["AI Agent", "Computer Use", "沙箱", "Benchmark", "macOS"]
 relatedPosts: ["/posts/tech/trycua-cua-open-source-computer-use-agents/"]
 ---
 
-# Cua:给 AI Agent 一台能用的电脑——操控、沙箱与基准的开源基础设施
-
 让 Agent 操作图形界面,难点从来不在「截一张图给模型看」,而在三件工程事:点击和输入怎么在后台落到正确的窗口上、任务跑在哪个可复现的环境里、做得好不好用什么标准衡量。trycua/cua(2026-10-04 读数:27.9k stars,MIT 为主)把这三件事拆成了可以单独接入的组件:Cua Driver 管操控,cua 沙箱与 Cua Spaces 管执行环境,Cua Bench 管评估与训练数据,另有 CUA-S1 探索计算机使用专用的决策小模型。
 
 README 把这背后的理念称为 Computer-Use 2.0:Agent 在同一个任务里自由穿行于写代码、调 API、点图形界面之间,图形界面只是出口之一。Cua 提供的就是那个「电脑」层——你带自己的 Agent 和模型,它负责输入、捕获、隔离和度量。

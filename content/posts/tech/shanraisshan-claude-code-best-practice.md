@@ -12,8 +12,6 @@ tags: ["AI Agent", "Claude Code", "Agent Skills", "Subagent"]
 relatedPosts: ["/posts/tech/ai-agent/claude-code-best-practice-guide/"]
 ---
 
-# 拆解 13k Star 的 claude-code-best-practice：一套 Command → Agent → Skill 的编排内功
-
 一个 README 只有 599 行的仓库，挂上 GitHub Trending 第一名，日均涨 220 个 star，总量冲破 13k——shanraisshan/claude-code-best-practice 做到了。榜单上从来不缺 awesome 清单，但清单的命运大多是被收藏夹吃灰。这个仓库不一样：83 条 tips 按开发生命周期排成一条流水线，13 个第三方 workflow 摆成一张横向坐标系，8 个 best-practice 文档（settings 那篇就写了 1401 行）加 6 个 implementation 文档垫底，最上面是一套 Command → Agent → Skill 的三层编排，配一个 clone 下来一条命令就能跑通的 weather 演示。
 
 我花了一个下午把它从头到尾拆了一遍，又花了另一个下午对着自己项目的 `.claude/` 目录查漏补缺。结论是：它值 13k star，但值的原因和多数人想的不一样。它的贡献不是"收集"，而是把 Claude Code 时代一个模糊的工程直觉——提示词要分层、知识要沉淀——落成了有名字、有目录结构、有执行协议的架构。收集资源谁都会做，给一个领域立下"东西该放哪一层"的规矩，做的人就少了。

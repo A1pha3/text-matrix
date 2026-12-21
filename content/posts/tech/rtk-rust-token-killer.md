@@ -12,8 +12,6 @@ tags: ["Rust", "CLI", "Token", "Claude Code", "LLM"]
 relatedPosts: ["/posts/tech/rtk-rust-cli-proxy-token-optimization/"]
 ---
 
-# RTK：Rust 写的高性能 CLI 代理，Claude Code 场景节省 80% Token
-
 一个 Claude Code 会话（30 分钟）里，开发者的 shell 命令会消耗约 118,000 tokens。用了 RTK，同样的操作只消耗约 23,900 tokens，节省 **80%**。
 
 这就是 RTK（Rust Token Killer）做的事。

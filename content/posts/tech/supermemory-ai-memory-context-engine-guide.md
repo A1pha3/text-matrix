@@ -12,8 +12,6 @@ topics: ["ai-agent"]
 tags: ["AI记忆", "RAG", "MCP", "自托管"]
 ---
 
-# Supermemory：AI 时代的记忆与上下文引擎完全指南
-
 几乎所有 AI 工具——ChatGPT、Claude、Cursor——在每次新对话时都会"失忆"，用户不得不反复解释自己的偏好、正在做的项目和过往讨论的背景。Supermemory 解决的就是这件事：让 AI 在跨会话中积累、检索和利用个人上下文。
 
 按官方 README 的说法，它是一个"面向 AI 的记忆与上下文引擎"（memory and context engine），背后是一个围绕该引擎打造插件和工具的研究团队。这个定位值得注意——它做的基础设施，而不是聊天插件；接入方既可以是 Claude Code、Cursor 这类工具的用户，也可以是需要记忆能力的 Agent 开发者，还能在 2026 年 7 月之后把它完整跑在自己机器上。

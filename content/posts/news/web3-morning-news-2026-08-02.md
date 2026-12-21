@@ -5,6 +5,7 @@ slug: web3-morning-news-2026-08-02
 description: "2026年8月2日 Web3 早报：Coldcard 冷钱包漏洞攻击扩大至 4500 个地址、损失近 8900 万美元，俄罗斯禁止莫斯科地区加密挖矿，SEC 复审纳斯达克比特币期权。"
 draft: false
 categories: ["行业快讯"]
+series: "web3-morning-news"
 tags: ["Web3", "BTC", "ETH", "Coldcard", "监管"]
 hiddenFromHomePage: true
 ---

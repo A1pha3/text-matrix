@@ -5,6 +5,7 @@ slug: web3-morning-news-2026-09-13
 description: "2026913日Web3早报：Revolut遭遇假政府域名钓鱼致客户KYC与比特币交易数据泄露，CryptoQuant称比特币需突破81700美元确认新牛市，英国改革党24小时获9700万美元加密捐款。"
 draft: false
 categories: ["行业快讯"]
+series: "web3-morning-news"
 tags: ["Web3", "比特币", "安全事件", "稳定币", "监管"]
 hiddenFromHomePage: true
 ---

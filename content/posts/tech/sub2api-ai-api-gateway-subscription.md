@@ -11,8 +11,6 @@ topics: ["coding-agent"]
 tags: ["Claude Code", "开源"]
 ---
 
-# Sub2API：一个把订阅配额变成可分发 API Key 的开源网关
-
 > **核心判断**：Sub2API 解决的是**多用户共享订阅配额时的鉴权、计费和调度问题**，中转代理只是它的外层形态。
 
 ---

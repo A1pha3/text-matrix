@@ -12,8 +12,6 @@ tags: ["Claude Code", "Cursor", "OpenCode", "设计系统"]
 relatedPosts: ["/posts/tech/pbakaus-impeccable-frontend-design-skill/"]
 ---
 
-# Impeccable：AI 前端设计技能套件完全指南
-
 ## §1 学习目标
 
 完成本文档后，你将能够：

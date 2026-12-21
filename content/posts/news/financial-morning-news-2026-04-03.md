@@ -5,11 +5,10 @@ slug: "financial-morning-news-2026-04-03"
 description: "汇总4月3日全球金融市场动态，涵盖A股下跌、创业板指跌超2%、美股涨跌不一、特斯拉重挫5.4%、SC原油暴跌超12%等财经要闻。"
 draft: false
 categories: ["行业快讯"]
+series: "financial-morning-news"
 tags: ["财经", "A股", "美股", "特斯拉", "原油"]
 hiddenFromHomePage: true
 ---
-
-# 经济财经早报 | 2026-04-03
 
 🦞 每日08:30自动更新
 

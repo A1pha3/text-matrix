@@ -11,8 +11,6 @@ topics: ["coding-agent"]
 tags: ["AI Agent", "浏览器自动化", "Rust", "OpenClaw", "Claude Code"]
 ---
 
-# AutoCLI Skill：AI Agent 多平台浏览器自动化工具
-
 ## 一句话判断
 
 AutoCLI Skill 把"AI Agent 操控 55 个站点、333 条命令"这件事压成一个 4.7MB 的 Rust 二进制加一个 Chrome 扩展，靠复用浏览器已有登录态绕开 OAuth 与 API Key 申请，代价是 Chrome 必须保持运行并登录目标平台、且依赖平台前端结构稳定。它适合个人开发者快速搭建跨平台信息流助手，不适合做生产级多租户服务；另外仓库主分支与 release 都停在 2026 年 4 月下旬（2026-10-01 复核），选型时要把这点计入。

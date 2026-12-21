@@ -10,8 +10,6 @@ tags: ["DevOps"]
 description: "Terraform 用声明式 HCL 配置 + provider 插件架构 + 状态文件(state file)把多云基础设施编排统一在一个工具里。本文拆解其核心机制、状态管理与锁、provider 生态、模块体系,以及与 Pulumi/CDK/OpenTofu 的工程取舍。"
 ---
 
-# Terraform 深度拆解:基础设施即代码的事实标准
-
 ## 核心判断
 
 Terraform 成为 IaC(基础设施即代码)的事实标准,不是因为"声明式配置"——CloudFormation、Pulumi、CDK 都能声明式。它赢在**三件事的组合**:

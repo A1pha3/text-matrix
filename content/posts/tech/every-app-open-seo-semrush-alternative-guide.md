@@ -11,8 +11,6 @@ topics: ["coding-agent"]
 tags: ["SEO", "MCP", "AI Agent", "TypeScript", "开源"]
 ---
 
-# OpenSEO：把 Semrush/Ahrefs 装进 MCP 里的开源平替
-
 ## 学习目标
 
 读完本文你将能够：

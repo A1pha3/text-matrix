@@ -5,6 +5,7 @@ slug: financial-morning-news-2026-10-05
 description: "2026年10月5日经济财经早报，汇总过去24小时全球市场行情、OPEC+产量决策、油价与黄金走势、白宫AI监管与中美经贸动态。"
 draft: false
 categories: ["行业快讯"]
+series: "financial-morning-news"
 tags: ["财经", "美股", "原油", "黄金"]
 hiddenFromHomePage: true
 ---

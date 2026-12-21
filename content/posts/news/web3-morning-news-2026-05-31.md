@@ -5,6 +5,7 @@ slug: web3-morning-news-2026-05-31
 description: "2026年5月31日 Web3 早报，汇总过去 24 小时内主流加密货币价格走势、监管动态与链上安全事件。"
 draft: false
 categories: ["行业快讯"]
+series: "web3-morning-news"
 tags: ["Web3", "BTC", "ETH", "SOL", "监管"]
 hiddenFromHomePage: true
 ---

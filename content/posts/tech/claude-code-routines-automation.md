@@ -13,8 +13,6 @@ tags: ["Claude Code", "AI Agent", "自动化", "GitHub", "DevOps"]
 relatedPosts: ["/posts/tech/anthropics-claude-code_official_cli_guide/"]
 ---
 
-# Claude Code Routines：用三种触发器把 Claude Code 变成云端无人值守 Agent
-
 Routines 把 Claude Code 从终端里陪你干活的助手，改成一份随时能被唤醒的云端配置。它处于研究预览阶段，行为、限制和 API 都可能变，但核心思路已经定型：你定义好 Prompt、仓库和连接器，剩下的交给 Anthropic 托管的云端，电脑关机它也照跑。
 
 一个 Routine 就是一份保存好的配置：一段 Prompt、一个或多个 GitHub 仓库、一组连接器。它可以挂一个或同时挂多个触发器——定时、API、GitHub 事件。三种触发器的驱动方式完全不同，先分清它们各自管什么，再看配置才顺。

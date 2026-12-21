@@ -11,8 +11,6 @@ topics: ["open-source-ai-tools"]
 tags: ["Whisper", "Parakeet", "macOS", "Swift"]
 ---
 
-# OpenSuperWhisper 深度拆解：macOS 原生 Whisper 实时听写应用，全球键 + 麦克风选择 + 亚洲语种自动校正
-
 **OpenSuperWhisper 把 Whisper.cpp + Parakeet 双引擎塞进了一个 50 MB 不到的 macOS 原生应用，全局快捷键按住即说。它是 Wispr Flow / MacWhisper 的开源替代品，但对亚洲语种特别友好。**
 
 macOS 上做实时语音转文字的开源应用不多——主流是 MacWhisper（闭源付费 + 免费版）、Whisper Playground、Apple 自带听写（依赖网络）。OpenSuperWhisper 的切入点很垂直：**macOS 原生 + 全局快捷键 + 多麦克风 + 亚洲语种自动校正**。

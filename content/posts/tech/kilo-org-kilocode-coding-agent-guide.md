@@ -12,8 +12,6 @@ topics: ["coding-agent"]
 tags: ["AI 编程", "MCP", "VS Code", "CLI", "开源"]
 ---
 
-# Kilo Code 解读：五个入口一个 Agent，500+ 模型任务中途可换
-
 大多数 AI 编码工具会替你做三个决定：在哪个环境里跑、用哪家的模型、按谁的价目表付费。`Kilo-Org/kilocode` 把这三个决定全部摊开给用户——入口横跨 VS Code、JetBrains、终端和网页，模型列表 500+ 且支持在任务执行到一半时切换，账单按模型 provider 的实价走、不抽成。README 用一句话概括自己的定位："open source with open pricing"。
 
 [项目地址：Kilo-Org/kilocode](https://github.com/Kilo-Org/kilocode)，TypeScript 编写，MIT 协议，GitHub API 于 2026-10-02 验证：27,472 Stars、3,223 Forks，CLI 最新版 7.8.3（2026-10-01 发布，npm 上累计 248 个版本，发版频率接近日更）。

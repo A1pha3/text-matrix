@@ -12,8 +12,6 @@ tags: ["OCR", "RAG"]
 description: "深度解析 PaddleOCR (74k Stars)：百度飞桨开源的全球领先OCR工具包和文档AI引擎，支持PDF/图像转JSON/Markdown、PaddleOCR-VL-1.5 (0.9B VLM, 94.5%准确率)、PP-StructureV3表格识别、PP-OCRv5（100+语言），深度集成Dify、RAGFlow、Cherry Studio等主流RAG和Agent平台，采用Python+C++技术栈，支持TensorRT/ONNX高性能推理。"
 ---
 
-# PaddleOCR：全球领先 OCR 工具包与文档 AI 引擎使用指南
-
 ## §1 学习目标
 
 完成本文档后，你将能够：

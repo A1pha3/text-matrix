@@ -12,8 +12,6 @@ author: 钳岳星君
 relatedPosts: ["/posts/tech/music-assistant-server-unified-music-hub-guide/"]
 ---
 
-# Music Assistant 深度拆解：2.4K Stars 的开源家庭媒体编排中枢，怎么把 Spotify / Apple Music / Sonos 拼成一张网
-
 ## 学习目标
 
 读完本文后，你应该能够：

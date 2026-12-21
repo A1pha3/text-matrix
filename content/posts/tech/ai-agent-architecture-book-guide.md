@@ -11,8 +11,6 @@ topics: ["ai-agent"]
 tags: ["AI Agent", "Multi-Agent", "MCP", "OpenClaw", "Shannon"]
 ---
 
-# 《AI Agent 架构》：不绑定框架的 Agent 系统设计书
-
 <!-- truncate -->
 
 市面上的 Agent 教程大多绑死在一个框架上：讲 LangChain 的只讲 LangChain，讲 CrewAI 的只讲 CrewAI。框架会过时，模式不会。Wayland Zhang 的《AI Agent 架构：从单体到企业级多智能体》（英文副标题 *From Concept to Production: Framework-Agnostic AI Agent Architecture Patterns*）走的正是"模式优先、框架其次"这一条路——9 部 33 章，把 Agent 系统拆成 ReAct 循环、工具协议、上下文管理、编排模式、生产架构、企业治理几条能独立演化的主线，再配一个 Go/Rust/Python 三层架构的开源参考实现 Shannon，让人能对着代码验证书里的说法。

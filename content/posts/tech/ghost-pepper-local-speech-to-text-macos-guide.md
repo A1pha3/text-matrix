@@ -12,8 +12,6 @@ tags: ["macOS", "语音识别", "Whisper", "本地AI", "Qwen"]
 draft: false
 ---
 
-# Ghost Pepper：3.2k Stars 本地语音转文字
-
 在 Mac 上按住 Control 键说话，松手，清理好的文字已经落在光标处——全程没有一段音频离开这台电脑。这是 Ghost Pepper 官方自述里的第一句话：100% private on-device voice models。它把 WhisperKit 语音识别和一个本地 Qwen 清理模型塞进菜单栏，从 v2.1 起又长出了第二条产品线——本地会议转录，带说话人识别、AI 摘要和跨会议问答。
 
 本文按 v2.4.4（2026-07-27 发布）的口径，按「装、用、管」的顺序拆解：如何安装并跑通第一次听写，两条功能线各自怎么工作，隐私边界在哪里，以及什么人适合用它。

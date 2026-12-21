@@ -13,8 +13,6 @@ github_repo: getzola/zola
 source_key: gh:getzola/zola
 ---
 
-# 嫌 Hugo 模板烂就自己写一个：Zola 十年将至，Rust 单二进制 SSG 的全部家底
-
 > 来源：GitHub 仓库 `github.com/getzola/zola`（截至 2026-09-28：17,473 stars / 1,188 forks / 97 watchers / 最新 release v0.23.6 / 仓库创建于 2016-12-06，已运行 9 年 10 个月）。
 >
 > 本文基于仓库 `README.md` 全文 + `Cargo.toml` 完整依赖清单 + 12 个 `components/` workspace crate + 核心版本 tag 与 commit hash + GitHub API 整合而成；2026-09-28 复核并刷新全部时点读数，初稿口径为 2026-08-17。

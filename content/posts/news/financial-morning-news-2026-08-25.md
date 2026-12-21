@@ -5,6 +5,7 @@ slug: financial-morning-news-2026-08-25
 description: "2026年8月25日经济财经早报，覆盖美股/美债/原油/黄金行情、贝森特TGA万亿美元买债计划、华尔街对长端收益率分歧、伊朗二级制裁扩张、特朗普对加拿大50%关税、OECD二季度G7经济数据与昨日今晨重要财经动态。"
 draft: false
 categories: ["行业快讯"]
+series: "financial-morning-news"
 tags: ["财经", "早报", "美股", "美债", "黄金"]
 hiddenFromHomePage: true
 ---

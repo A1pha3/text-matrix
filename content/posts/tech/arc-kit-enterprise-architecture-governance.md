@@ -12,8 +12,6 @@ topics: ["open-source-ai-tools"]
 tags: ["企业架构", "AI 工具"]
 ---
 
-# ArcKit：把企业架构治理搬进 Git 仓库和 AI 编程助手
-
 > **数据时效**：本文 Star/Fork/版本号等数据截至 2026-09-29（v6.16.4）。ArcKit 发版频繁，引用前请以 [GitHub 仓库](https://github.com/tractorjuice/arc-kit)当前数据为准。完整取径说明见文末「资料口径说明」。
 
 ## 一句话判断

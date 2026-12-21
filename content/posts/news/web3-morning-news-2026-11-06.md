@@ -5,6 +5,7 @@ slug: web3-morning-news-2026-11-06
 description: "BTC 跌破 7.61 万美元、ETH 跌至 2239 美元，全网 24 小时爆仓 10.3 亿美元；Base 主网部署 Denim 升级实现 200ms 出块；Hyperliquid Strategies 申请 CFTC FCM 注册；希腊议会通过对加密收益征税 10%；SEC 加密经纪商规则进入白宫审查。"
 draft: false
 categories: ["行业快讯"]
+series: "web3-morning-news"
 tags: ["比特币", "监管", "ETF", "以太坊"]
 hiddenFromHomePage: true
 ---

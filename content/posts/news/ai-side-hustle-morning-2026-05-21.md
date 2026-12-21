@@ -5,6 +5,7 @@ slug: ai-side-hustle-morning-2026-05-21
 description: "2026年5月21日 AI副业早报，精选过去24小时内AI招聘、外包机会与独立开发赚钱案例。"
 draft: false
 categories: ["行业快讯"]
+series: "ai-side-hustle"
 tags: ["AI副业", "招聘", "外包", "独立开发", "DeepSeek"]
 hiddenFromHomePage: true
 ---

@@ -5,6 +5,7 @@ slug: web3-morning-news-2026-06-20
 description: "2026年6月20日 Web3 早报，BTC 收复 $63.5K 走出 Juneteenth 弱势、ETH 报 $1,709 横盘、AVAX/XLM 24h 跌 6-7%；WhiteBIT 获奥地利 MiCA 牌照、Kalshi 启动 IPO 早期谈判、Charles Schwab 联手 Cboe 入局 S&P 500 预测市场、CFTC 永久封禁 Celsius 创始人 Mashinsky。"
 draft: false
 categories: ["行业快讯"]
+series: "web3-morning-news"
 tags: ["Web3", "BTC", "ETH", "监管", "预测市场"]
 hiddenFromHomePage: true
 ---

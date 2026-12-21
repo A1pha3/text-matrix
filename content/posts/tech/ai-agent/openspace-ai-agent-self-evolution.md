@@ -15,8 +15,6 @@ topics: ["ai-agent"]
 tags: ["AI Agent", "Agent Skills"]
 ---
 
-# OpenSpace：为什么 AI Agent 需要记忆，以及它如何实现自我进化
-
 > 预计阅读时间：25 分钟 | 难度：⭐⭐⭐⭐
 
 ---

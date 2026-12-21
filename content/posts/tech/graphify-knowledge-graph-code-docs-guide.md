@@ -11,8 +11,6 @@ topics: ["open-source-ai-tools"]
 tags: ["知识图谱", "Python", "开源"]
 ---
 
-# Graphify：将任意文件夹转化为可查询的知识图谱
-
 > Graphify 是一个由 Python 驱动、本地运行的 AI 编码助手技能，能将代码、文档、PDF、图片甚至视频转化为可查询的知识图谱。Apache-2.0 许可证、Python 3.10+ 即可运行，无需 Neo4j、无需服务器。在 Karpathy 的混合语料（52 个文件）测试中，每个查询的 token 消耗比直接读取原始文件降低 **71.5 倍**。
 
 <!--more-->

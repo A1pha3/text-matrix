@@ -5,6 +5,7 @@ slug: web3-morning-news-2026-07-17
 description: "2026年7月17日 Web3 早报，汇总过去 24 小时内 BTC/ETH 价格回调、机构 4 亿美元入局 Crypto.com、Visa 推稳定币平台、参议院否决 SBF 特赦等关键变化。"
 draft: false
 categories: ["行业快讯"]
+series: "web3-morning-news"
 tags: ["Web3", "加密货币", "BTC", "ETH", "稳定币"]
 hiddenFromHomePage: true
 ---

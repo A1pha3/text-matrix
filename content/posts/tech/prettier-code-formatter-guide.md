@@ -12,8 +12,6 @@ topics: ["open-source-ai-tools"]
 tags: ["代码格式化", "JavaScript", "TypeScript", "前端"]
 ---
 
-# Prettier 深度拆解：一条打印流水线终结团队格式之争
-
 ## 核心判断
 
 Prettier 做的事情是让"代码长什么样"不再是一个需要讨论的问题。它 2017 年 1 月由 James Long 发布第一版，把 Philip Wadler《A prettier printer》提出的 pretty-printing 算法搬进 JavaScript 生态：解析成 AST（抽象语法树），翻译成一串打印指令，再按行宽限制重新打印出来。因为只动空白、换行和标点风格，输出与输入语义等价。

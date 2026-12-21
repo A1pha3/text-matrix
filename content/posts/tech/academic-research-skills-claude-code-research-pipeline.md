@@ -13,8 +13,6 @@ topics: ["coding-agent"]
 tags: ["Claude Code", "Python"]
 ---
 
-# academic-research-skills：一套把「AI 辅助学术写作」做成可审计流水线的开源框架
-
 ## 学习目标
 
 读完本文后，你应当能够：

@@ -11,8 +11,6 @@ topics: ["open-source-ai-tools"]
 tags: ["JSON", "命令行工具", "Shell", "C语言"]
 ---
 
-# jq 深度拆解：把 JSON 变成管道里的一道流
-
 ## 核心判断
 
 jq 把 JSON 当流来过滤，而不是当文档来编程。官方 README 的自我定位是 "a lightweight and flexible command-line JSON processor akin to sed, awk, grep and friends"——sed、awk、grep 怎么处理文本，jq 就怎么处理 JSON。这句话里藏着它的全部设计：jq 程序不是脚本，而是一个过滤器（filter），对输入流里的每个值求值，结果连成输出流，继续喂给下一个命令。

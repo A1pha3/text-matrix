@@ -11,8 +11,6 @@ topics: ["open-source-ai-tools"]
 tags: ["机器学习", "Python", "算法"]
 ---
 
-# Simple ML Code：机器学习入门实战教程
-
 > Datawhale 出品的机器学习实战教程，从理论到代码，六大算法全覆盖
 
 **覆盖范围**

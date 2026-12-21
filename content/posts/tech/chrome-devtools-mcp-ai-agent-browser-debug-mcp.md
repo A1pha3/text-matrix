@@ -12,8 +12,6 @@ tags: ["MCP", "Chrome DevTools", "AI Agent"]
 relatedPosts: ["/posts/tech/chrome-devtools-mcp-ai-coding-agents-guide/"]
 ---
 
-# chrome-devtools-mcp：把 Chrome DevTools 完整能力切给 Coding Agent
-
 ## 它到底解决什么问题
 
 chrome-devtools-mcp（仓库 `ChromeDevTools/chrome-devtools-mcp`）要接近一个目标：让 Coding Agent 像一个熟练的前端工程师一样使用 Chrome DevTools。它把 DevTools 的能力拆成多个工具组，按 MCP 协议暴露给 Claude Code、Cursor、Copilot 等客户端。以 2026-09 发布的 v1.9.0 为口径，官方工具参考列出 58 个工具，分属 11 组——除了点击、填表、导航这些基础动作，还覆盖性能 trace、堆快照 diff、Lighthouse 审计、扩展管理，以及 Progressive Web Apps（PWA）的安装与启动。默认配置只激活其中 30 个，其余要靠启动参数逐组打开；这个数字也会随版本演进，要用精确清单，以官方 tool-reference 为准。它自己也是拿 Puppeteer 当自动化基座（动作自带等待、结果可靠），和"拿 Puppeteer 给 Agent 写一层薄 wrapper"的真正差别在于：性能 trace、堆快照这些 DevTools 高级能力，MCP 协议一次绑定就能调用，不用自己维护一份 trace 解析脚本。

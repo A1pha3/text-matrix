@@ -11,8 +11,6 @@ topics: ["ai-agent"]
 tags: ["Tauri", "Rust", "AI Agent", "终端"]
 ---
 
-# Terax 深度拆解：终端优先 + AI 原生的轻量级开发工作台，Tauri 2 + Rust + WebGL 渲染
-
 **Terax 用 7-8 MB 的安装包把"原生终端 + 代码编辑器 + 源码管理 + Web 预览 + Agentic AI"装进了一个 Tauri 2 桌面应用。它是 Cursor/Windsurf 的终端优先替代品，但不是又一个 Cursor。**
 
 市面上的 AI IDE（Cursor、Windsurf、Zed、Trae）大多数走"VS Code 改造"路径——拿 VS Code 内核加 AI 插件。Terax 反过来走"终端优先"路线：原生 PTY 后端 + WebGL 渲染 + AI 侧栏 + 多 tab 编辑器。它想做的是**"对终端党友好"的 AI 编程工具**——把 Web 渲染的代码编辑器、终端、Git 工具、AI 助手整合在一个 7-8 MB 的桌面应用里。

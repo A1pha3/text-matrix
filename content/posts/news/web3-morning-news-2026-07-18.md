@@ -5,6 +5,7 @@ slug: web3-morning-news-2026-07-18
 description: "2026年7月18日 Web3 早报，汇总过去 24 小时内加密货币价格、监管、机构与链上生态动态，含 FTX 9 亿美元债权人分配、ECB 稳定币警告、Citadel 入股 Crypto.com 等关键事件。"
 draft: false
 categories: ["行业快讯"]
+series: "web3-morning-news"
 tags: ["Web3", "BTC", "ETH", "监管", "机构"]
 hiddenFromHomePage: true
 ---

@@ -5,6 +5,7 @@ slug: web3-morning-news-2026-10-02
 description: "2026年10月2日 Web3 早报：SEC 拟允许投资顾问自托管加密资产，NEAR Intents 遭 380 万美元漏洞攻击，花旗上调比特币目标价至 11.3 万美元，劳埃德与 Visa 完成 USDC 跨境结算试点。"
 draft: false
 categories: ["行业快讯"]
+series: "web3-morning-news"
 tags: ["Web3", "BTC", "SEC"]
 hiddenFromHomePage: true
 ---

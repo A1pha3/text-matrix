@@ -11,8 +11,6 @@ topics: ["coding-agent"]
 tags: ["AI Agent", "Multi-Agent", "tmux", "Claude Code"]
 ---
 
-# OpenRig：把 Claude Code 与 Codex 编成一支常驻团队的 tmux 编排器
-
 用 AI 编程代理干活的人，大多经历过同一个终局：屏幕上散落七八个终端窗口，每个跑着一个 Claude Code 或 Codex 会话，谁在做什么、上次聊到哪、重启后怎么恢复，全靠记忆和翻屏。OpenRig 对此有一句精准的口号——"A harness wraps a model. A rig wraps your harnesses."（一个 harness 包裹一个模型，一个 rig 包裹你的所有 harness）。
 
 OpenRig 是一个开源（Apache 2.0）的多智能体编排系统，约 4.9 千 Star，TypeScript 编写。它不造新模型也不替代 Claude Code/Codex，而是把这些现成的编程代理**组织成一支常驻团队**：有角色分工、有稳定地址、有共享上下文、可快照恢复。

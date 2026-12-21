@@ -5,6 +5,7 @@ slug: web3-morning-news-2026-06-27
 description: "2026年6月27日 Web3 早报，汇总过去 24 小时内 BTC 自 $58K 反弹至 $60K、Strategy $130 亿浮亏超数百币市值、Sharplink 8 个月后首购 ETH、SEC+CFTC 联合组合保证金咨询、Spain MiCA 无延期等关键动态。"
 draft: false
 categories: ["行业快讯"]
+series: "web3-morning-news"
 tags: ["Web3", "BTC", "ETH", "MiCA", "Strategy"]
 hiddenFromHomePage: true
 ---

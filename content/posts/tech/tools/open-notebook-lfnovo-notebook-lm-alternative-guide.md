@@ -14,8 +14,6 @@ tags: ["NotebookLM", "RAG", "开源", "本地优先"]
 relatedPosts: ["/posts/tech/open-notebook-lfnovo-ai-research-notebook-guide/"]
 ---
 
-# Open Notebook 实战指南：开源版 NotebookLM，18+ 模型 + 1-4 说话人播客的本地知识工作台
-
 > **学习目标**：读完本文后，你将能够：
 > - 理解 Open Notebook 的核心价值和定位
 > - 掌握 Open Notebook 的快速部署和基本使用

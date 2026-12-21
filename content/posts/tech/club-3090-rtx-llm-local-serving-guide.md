@@ -12,8 +12,6 @@ topics: ["open-source-ai-tools"]
 tags: ["vLLM", "llama.cpp", "LLM", "Qwen", "本地部署"]
 ---
 
-# RTX 3090 本地运行 LLM 实战：vLLM 与 llama.cpp 双引擎对比
-
 ## 前言
 
 在消费级显卡上跑一个 27B 参数、支持 26 万 token 上下文的多模态模型，几年前还需要专业卡集群，今天一张二手 RTX 3090 就够了。差距不是靠某一篇论文拉开的，而是量化方法、推理引擎和大量踩坑补丁一点点垒出来的。

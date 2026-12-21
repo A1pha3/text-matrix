@@ -11,8 +11,6 @@ topics: ["coding-agent"]
 tags: ["T3 Code", "AI Agent", "Claude Code", "Codex", "Cursor"]
 ---
 
-# T3 Code：Theo 的 Agent 控制台，远程驾驭 Claude Code 与 Codex
-
 不少 AI 编程 agent（智能体）都有一个不足：它们跑在你电脑的终端里，你就得坐在终端前。Claude Code 在跑一个跨文件重构时，你出去吃顿饭，回来发现它停在某个审批点等你——这半小时本不必守在屏幕前。T3 Code 解决了这个问题：agent 的进程仍在你的机器上，操控面搬到手机、浏览器和桌面，人不必守在电脑前。
 
 T3 Code 是 agent 套壳，它不跑模型、不做代码生成，只管理你已安装并认证的 agent 进程。你可以坐在沙发上，偶尔低头看一眼进度，随手指挥 agent 干活。

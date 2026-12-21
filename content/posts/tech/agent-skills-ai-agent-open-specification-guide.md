@@ -12,8 +12,6 @@ topics: ["ai-agent"]
 tags: ["AI Agent", "Anthropic"]
 ---
 
-# Agent Skills：AI Agent 能力扩展开放规范完全指南
-
 Agent Skills 解决的是工具数量增长后上下文被挤占、同一能力跨平台重写两个问题。它把"启动时全量加载工具描述"改成"按需发现并激活"，Agent 启动时只承担元数据开销，未激活的 Skill 始终只占约 50-100 token。这个格式由 Anthropic 于 2025 年 10 月在 Claude 产品线落地，同年 12 月 18 日作为开放标准发布，现在由 agentskills.io 承载规范与文档。
 
 ## 目录

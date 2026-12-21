@@ -13,8 +13,6 @@ tags: ["Claude Code", "AI 编程", "Claude", "AI Agent", "Python"]
 description: "深度解析 Claude Code Telegram Bot（2.8k Stars，v1.7.0）：通过 Telegram 远程访问 Claude Code，支持智能体模式和经典终端模式，提供自然语言代码交互、会话持久化、Webhook 自动化、多层安全防护等 23 项功能特性，并给出部署建议与安全边界。"
 ---
 
-# Claude Code Telegram Bot：远程访问 AI 编程助手的完全指南
-
 > 预计阅读时间：25 分钟 | 难度：⭐⭐⭐
 
 Claude Code 的能力一直在变强，但它的入口始终是那台装着终端的机器。这个项目（[overwirehq/claude-code-telegram](https://github.com/overwirehq/claude-code-telegram)）把入口搬进 Telegram：Claude Code 变成一个联系人，加错误处理、跑测试、查 issue、克隆仓库，都在对话里完成。它解决的不是"AI 编程不够好"，而是"人必须在电脑前"。

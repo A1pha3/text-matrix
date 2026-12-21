@@ -5,6 +5,7 @@ slug: web3-morning-news-2026-10-01
 description: "2026年10月1日 Web3 早报：比特币三季度创 2024 年以来最佳表现，CFTC 与各州争夺预测市场监管权，Stripe 发币 OUSD，Base 上线 Cobalt 升级。"
 draft: false
 categories: ["行业快讯"]
+series: "web3-morning-news"
 tags: ["Web3", "加密货币", "BTC", "ETH", "监管"]
 hiddenFromHomePage: true
 ---

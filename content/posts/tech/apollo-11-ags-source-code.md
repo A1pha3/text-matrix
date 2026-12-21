@@ -11,8 +11,6 @@ topics: ["open-source-ai-tools"]
 tags: ["汇编"]
 ---
 
-# Apollo-11：阿波罗 11 号制导计算机源码探秘——人类登月的编程遗产
-
 GitHub 仓库 [chrislgarry/Apollo-11](https://github.com/chrislgarry/Apollo-11) 保存了 1969 年人类登月时阿波罗制导计算机（AGC）的源码，截至 2026 年 9 月累计约 72,400 Stars、8,000 Forks，语言标记为 Assembly。它其实是 Virtual AGC 项目的成果：Paul Fjeld 把 MIT 博物馆收藏的打印稿逐页数字化，Ron Burkey 等人在 2009 年前后转录成文本——源码文件头的致谢写明了这一点。Chris Garry 在 2014 年 4 月把这些文件传上 GitHub，此后仓库只剩 README 翻译一类的零星维护（最近一次提交在 2026 年 7 月），飞行代码本身早已封版。
 
 这份代码以 AGC 汇编写成，包含 Comanche055（指令舱）和 Luminary099（月球舱）两套程序，各约 6.5 万行、合计约 13 万行（含注释与空行）。它的价值不在怀旧，而在把"优先级调度、故障恢复、实时中断"三件事放进同一台飞行计算机，并且真的飞到了月球。在 4KB RAM、85K IPS 的约束下，工程师必须决定哪些任务要毫秒级响应、哪些可以丢弃、哪些重启后必须接着跑。这套取舍至今仍是嵌入式与航天软件的底色。

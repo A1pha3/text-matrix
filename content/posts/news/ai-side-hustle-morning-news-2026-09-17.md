@@ -5,6 +5,7 @@ slug: ai-side-hustle-morning-news-2026-09-17
 description: "过去 24h AI 副业与远程招聘动态：V2EX 出现 AI 产品总监、Web3 AI Native 团队、出海 App 增长负责人、远程安全攻防、区块链节点运维等岗位。"
 draft: false
 categories: ["行业快讯"]
+series: "ai-side-hustle"
 tags: ["AI副业", "远程招聘", "V2EX", "Web3", "AI Agent"]
 hiddenFromHomePage: true
 ---

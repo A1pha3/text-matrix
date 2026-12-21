@@ -5,6 +5,7 @@ slug: web3-morning-news-2026-09-23
 description: "2026年9月23日 Web3 早报，汇总过去 24 小时内加密货币价格、监管政策、机构动态与链上生态：币安入股 Circle、Coinbase 固定利率 BTC 借贷、CME 新增期货合约等。"
 draft: false
 categories: ["行业快讯"]
+series: "web3-morning-news"
 tags: ["Web3", "BTC", "ETH", "稳定币", "监管"]
 hiddenFromHomePage: true
 ---

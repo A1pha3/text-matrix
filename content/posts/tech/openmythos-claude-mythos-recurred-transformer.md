@@ -11,8 +11,6 @@ topics: ["open-source-ai-tools"]
 tags: ["Claude", "Anthropic", "PyTorch", "MoE"]
 ---
 
-# OpenMythos：开源复现 Claude Mythos 架构，Looped Transformer 如何让大模型学会"深度思考"
-
 ## 本文覆盖范围
 
 - **Recurrent-Depth Transformer（RDT）** 与传统深度 Transformer 的区别，以及它为何能让模型在单次前向传播中完成多步推理

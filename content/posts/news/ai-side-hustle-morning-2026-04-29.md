@@ -5,13 +5,12 @@ lastmod: 2026-04-29T08:00:00+08:00
 draft: false
 tags: ["AI副业", "招聘", "赚钱", "V2EX", "远程工作"]
 categories: ["行业快讯"]
+series: "ai-side-hustle"
 hiddenFromHomePage: true
 description: "每日AI副业、招聘与赚钱机会速递，精选过去24小时内高质量独立项目、外包机会与求职招聘。"
 slug: ai-side-hustle-morning-2026-04-29
 author: ""
 ---
-
-# AI 副业早报 | 2026 年 4 月 29 日
 
 🦞 每日08:30自动更新 | 数据窗口：2026年4月28日08:00 - 2026年4月29日08:00
 

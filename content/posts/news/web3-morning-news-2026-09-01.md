@@ -5,6 +5,7 @@ slug: web3-morning-news-2026-09-01
 description: "2026年9月1日 Web3 早报：Strategy 恢复比特币买入、Hyperliquid 洽谈 Kraken 母公司入美、ICE 携手 tZERO 布局代币化证券，附主流币行情与安全风险提示。"
 draft: false
 categories: ["行业快讯"]
+series: "web3-morning-news"
 tags: ["Web3", "加密货币", "BTC", "ETH", "Solana"]
 hiddenFromHomePage: true
 ---

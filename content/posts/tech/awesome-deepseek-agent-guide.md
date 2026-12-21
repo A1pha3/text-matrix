@@ -11,8 +11,6 @@ topics: ["coding-agent"]
 tags: ["DeepSeek", "AI 编程", "Claude Code", "Agent Skills", "OpenClaw"]
 ---
 
-# Awesome DeepSeek Agent：23 款主流 AI 编程助手接入 DeepSeek 模型完整指南
-
 awesome-deepseek-agent 仓库把 23 款 AI 编程助手接 DeepSeek-V4 的方式收敛成三种接入模式：Anthropic 兼容、OpenAI 兼容、模型直连。已经用 Claude Code 的开发者改几个环境变量就能切换；从零开始的人选 Reasonix 或 Deep Code 走向导；要接飞书、微信的人看 OpenClaw 或 AstrBot。本文按这三种模式拆解配置步骤，并给出按场景和接入难度排序的选型建议。
 
 ## 目录

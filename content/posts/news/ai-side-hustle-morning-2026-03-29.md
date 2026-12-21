@@ -5,11 +5,10 @@ slug: "ai-side-hustle-morning-2026-03-29"
 description: "2026年3月29日AI副业早报：汇总V2EX网友真实AI赚钱案例、远程工作机会、创业组队、外包接单等AI副业情报。"
 draft: false
 categories: ["行业快讯"]
+series: "ai-side-hustle"
 tags: ["AI副业", "独立开发", "远程工作", "变现", "外包"]
 hiddenFromHomePage: true
 ---
-
-# AI 副业早报（2026-03-29）
 
 > 数据采集时间：2026-03-29 18:00 | 来源：V2EX（https://www.v2ex.com/）
 > 🦞 每日08:00自动更新

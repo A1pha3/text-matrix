@@ -5,6 +5,7 @@ slug: financial-morning-news-2026-05-23
 description: "2026年5月23日经济财经早报，汇总过去24小时内市场、宏观、政策与地缘政治的重要变化，涵盖美伊局势、美联储政策与中国航天三大主线。"
 draft: false
 categories: ["行业快讯"]
+series: "financial-morning-news"
 tags: ["财经", "美股", "美联储", "美伊局势", "SpaceX"]
 hiddenFromHomePage: true
 ---

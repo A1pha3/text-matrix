@@ -5,6 +5,7 @@ slug: financial-morning-news-2026-04-28
 description: "2026年4月28日经济财经早报，涵盖美联储权力交接、英伟达股价创新高、全球市场新高、伊朗局势等重大事件。"
 draft: false
 categories: ["行业快讯"]
+series: "financial-morning-news"
 tags: ["财经", "美联储", "英伟达", "美股", "地缘政治"]
 hiddenFromHomePage: true
 ---

@@ -12,8 +12,6 @@ github_repo: "huggingface/speech-to-speech"
 source_key: "gh:huggingface/speech-to-speech"
 ---
 
-# speech-to-speech：一个能本地化的 OpenAI Realtime 兼容语音 Agent
-
 OpenAI 的 Realtime API 把"语音对话"做成了单端连接调用——但 VAD、STT、LLM、TTS 全部绑死在 OpenAI 一侧，定价、隐私、定制都受限于供应商。Hugging Face 的 `speech-to-speech`（13.4k stars / Apache 2.0，2026-10-03 读数）把这条管线开源了出来：对外说的是 OpenAI Realtime 协议，对内每一环节都能换成自己选的模型。它已经在 Reachy Mini 机器人上作为对话后端跑了数千台生产实例——README 原话是 "thousands of Reachy Mini robots"。
 
 本文拆它的四段模块化设计、本地部署路径，以及"兼容 OpenAI Realtime"这句宣传的准确含义。

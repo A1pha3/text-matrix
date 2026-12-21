@@ -12,8 +12,6 @@ topics: ["coding-agent"]
 tags: ["ChatGPT", "Prompt Engineering", "开源", "MCP"]
 ---
 
-# prompts.chat 解读：17 万 Star 开源提示词库怎么用
-
 ## 它是什么
 
 [prompts.chat](https://prompts.chat) 前身是 **Awesome ChatGPT Prompts**，仓库创建于 2022 年 12 月 5 日，是提示词工程领域最早的开源集合之一。作者 Fatih Kadir Akın（GitHub 用户名 [f](https://github.com/f)）是 WordPress/Automattic 的开发者布道师，也是 GitHub Stars 项目成员。截至 2026 年 9 月 23 日，仓库有 170,992 个 Star、约 2.2 万个 Fork（GitHub API 实测），README 自称"全球最大的开源提示词库"。

@@ -9,8 +9,6 @@ topics: ["ai-agent"]
 tags: ["AI Agent"]
 ---
 
-# mathVideoMaker：当 AI 不会看图，怎么稳定产出数学讲解视频与交互网页
-
 ## 核心判断
 
 `mathVideoMaker`（仓库 [GordenSun/mathVideoMaker](https://github.com/GordenSun/mathVideoMaker)）在发布 3 天内拿到 149 颗星，热度来自一个被很多人忽略的工程问题：**当一个 AI Agent 看不到自己渲染出来的画面，它怎么保证做出来的数学讲解视频能看？**

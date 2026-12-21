@@ -5,6 +5,7 @@ slug: ai-morning-news-2026-12-09
 description: "2026年12月9日 AI 早报：Searchlight Cyber 研究员借助 Codex 与 OpenAI Daybreak 模型在 Windows 平台 .NET 中发现代号 NemesIIS 的严重漏洞，涉及 Exchange Server 与 SharePoint Server 共用软件的一系列逻辑缺陷，测试环境下攻击者无需登录即可在 Exchange 上远程执行代码；谷歌推出 Nano Banana 3 图像模型，支持一键隔离对象、把任意图像拆成独立图层、十六进制色号重着色、透明背景导出与可编辑 SVG；亚马逊印第安纳州数据中心所需的五台变压器单趟运输总重约 363 吨，是美国合法卡车上限的十倍，因桥梁承重问题被推迟；卡巴斯基《2026 年安全公告》显示日均发现 52.2 万个新恶意文件，伪装成 ChatGPT、Claude、DeepSeek、Gemini 的仿冒攻击同比增长至 3 倍；Suno 公开支持 YouTube 限制 AI 生成音乐参与 Premium 分成引发用户反弹；日本计划到 2031 财年建成 10GW AI 数据中心并在 2035 财年翻倍。"
 draft: false
 categories: ["行业快讯"]
+series: "ai-morning-news"
 tags: ["OpenAI", "谷歌", "网络安全", "数据中心"]
 hiddenFromHomePage: true
 ---

@@ -5,6 +5,7 @@ slug: web3-morning-news-2026-06-30
 description: "2026年6月30日 Web3 早报，主流币企稳修复，监管节奏密集：英国 FCA 2027 授权截止、德国 MiCA 牌照领跑、Galaxy 下调 CLARITY Act 过关概率至 50%、BNY 接入 USDC 铸造赎回。"
 draft: false
 categories: ["行业快讯"]
+series: "web3-morning-news"
 tags: ["Web3", "BTC", "ETH", "监管", "机构"]
 hiddenFromHomePage: true
 ---

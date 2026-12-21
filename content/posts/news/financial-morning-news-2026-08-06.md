@@ -5,6 +5,7 @@ slug: financial-morning-news-2026-08-06
 description: "2026年8月6日经济财经早报，覆盖美股三大指数回调、SpaceX拖累科技板块、黄金原油行情、美联储理事Cook加息立场、闪迪西部数据财报、微软AI业务对OpenAI依赖度，以及伊朗披露霍尔木兹海峡新方案。"
 draft: false
 categories: ["行业快讯"]
+series: "financial-morning-news"
 tags: ["财经", "早报", "美股", "财报", "美联储"]
 hiddenFromHomePage: true
 ---

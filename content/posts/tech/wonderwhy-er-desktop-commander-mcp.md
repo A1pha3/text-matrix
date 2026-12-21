@@ -11,8 +11,6 @@ topics: ["coding-agent"]
 description: "拆解 wonderwhy-er/DesktopCommanderMCP——让 Claude Desktop / Cursor / ChatGPT 通过 MCP 接管本地终端、进程会话、文件搜索与 diff 编辑、Excel / PDF / DOCX 操作的 MCP 服务器，含 26 个工具全表、安装方式、安全模型与采用建议。本文按 2026-09-29 的 v0.2.52 核实。"
 ---
 
-# Desktop Commander：把 AI 从聊天接到本地终端与文件系统
-
 Claude Desktop 会聊天，也能读写你授权的目录，但它开不了终端。"改代码 → 跑测试 → 看报错 → 再改"这个循环，在官方能力表里恰好断在中间一环。DesktopCommanderMCP 补的就是这一环：一个 MCP（Model Context Protocol）服务器，把终端执行、进程会话、全盘文件搜索、diff 编辑和 Office 文档解析打包成 26 个工具，`npx` 一行装进 Claude Desktop，AI 从此能自己跑 `npm test`、看输出、改文件、再跑一次。
 
 这个项目值得看的不是功能清单，而是两件事。一是它怎么把"跑任意命令"这种危险能力做成 AI 可用的接口——长进程拆成会话、输出分页防上下文溢出、搜索走异步任务。二是它的文档对自身危险性少有地诚实：SECURITY.md 开篇就说明内置限制"能减少误操作，但不是安全边界"，真正能隔离风险的只有 Docker / 虚拟机。

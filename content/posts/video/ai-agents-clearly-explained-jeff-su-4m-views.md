@@ -10,8 +10,6 @@ topics: ["ai-agent"]
 tags: ["AI Agent", "LLM", "RAG", "工作流"]
 ---
 
-# AI Agents 是什么？Jeff Su 超 400 万播放视频深度拆解
-
 > 2025 年 4 月，Jeff Su 在 YouTube 发布了 [AI Agents Clearly Explained](https://www.youtube.com/watch?v=FwOTs4UxQS4)，截至 2026 年 9 月播放量约 489 万。以下基于该视频及配套文章，拆解 AI Agent 的三层进化路径。
 
 ---

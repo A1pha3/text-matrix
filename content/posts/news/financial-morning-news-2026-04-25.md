@@ -5,6 +5,7 @@ slug: financial-morning-news-2026-04-25
 description: "2026年4月25日经济财经早报，汇总过去24小时内全球市场、地缘政治、大宗商品与货币政策的重要变化。"
 draft: false
 categories: ["行业快讯"]
+series: "financial-morning-news"
 tags: ["美股", "原油", "黄金", "美联储", "美伊谈判"]
 hiddenFromHomePage: true
 ---

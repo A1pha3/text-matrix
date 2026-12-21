@@ -5,6 +5,7 @@ slug: financial-morning-news-2026-09-10
 description: "2026年9月10日经济财经早报，汇总过去24小时全球市场行情、美债收益率破高、布伦特原油重上百美元、黄金ETF创历史第二大月度流入、铜价刷新纪录等关键变化。"
 draft: false
 categories: ["行业快讯"]
+series: "financial-morning-news"
 tags: ["财经", "早报", "美股", "美债", "大宗商品"]
 hiddenFromHomePage: true
 ---

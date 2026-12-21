@@ -12,8 +12,6 @@ tags: ["JavaScript", "Bun", "Rust", "Node.js", "TypeScript"]
 relatedPosts: ["/posts/tech/bun-javascript-runtime-all-in-one/"]
 ---
 
-# Bun 拆解：96K Stars 的 all-in-one JavaScript 工具链，如何把运行时、打包器、测试器、包管理器压进一个二进制
-
 Bun 把运行时、打包器、测试运行器、包管理器四件事压进同一个二进制。合并的收益不只是少装几个工具：一个典型的 Node.js 项目要同时追 `node` + `esbuild` + `jest` + `npm`（或 pnpm）四套版本和配置，报错栈跨工具、升级节奏对不齐；现在只剩一个版本号要看。代价同样清楚——Node.js 兼容性不是 100%，迁移前得先过一遍自己的代码。
 
 本文以 2026 年 5 月的稳定版 v1.3.14 为基线，2026 年 9 月按官方博客与文档复核。这几个月 Bun 变化不小：2025 年 12 月被 Anthropic 收购，2026 年 7 月宣布用 Rust 重写核心，8 月的 v1.4 起正式以 Rust 交付。时间线在文中相应位置都有标注；性能与兼容性结论以 v1.3.14 时代的一手数据为准，读到时请结合自己拿到的版本判断。

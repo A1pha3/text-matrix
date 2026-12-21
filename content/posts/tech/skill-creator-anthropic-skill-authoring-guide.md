@@ -12,8 +12,6 @@ tags: ["Claude Code", "AI Agent", "Agent Skills", "Anthropic", "工作流自动�
 relatedPosts: ["/posts/tech/anthropics-skills-18-skills-full-stack-guide/"]
 ---
 
-# Skill Creator：Anthropic 出品的 AI Agent 技能开发框架完全指南
-
 > 项目地址：[anthropics/skills - skill-creator](https://github.com/anthropics/skills/tree/main/skills/skill-creator)
 >
 > 定位：用于创建、改进和评估 AI Agent 技能的系统化框架

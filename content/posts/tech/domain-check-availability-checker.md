@@ -13,8 +13,6 @@ tags: ["域名", "Rust", "MCP"]
 relatedPosts: ["/posts/tech/domain-check-universal-domain-checker-guide/"]
 ---
 
-# domain-check 上手：从一条命令到 CI 与 AI Agent
-
 给新产品起名的那天，你大概会在注册商的搜索框里重复这样的动作：输入 `myapp`，看 `.com` 被占了，换 `myapphq`，再看 `.io`，再换。要查的名字和 TLD 一多，这个循环就是纯粹的体力活。`domain-check` 把它压成一条命令：Rust 写的 CLI 工具，一个基础名跨 1,200+ TLD 一次查完，RDAP 优先、WHOIS 自动兜底，默认 20 路并发，结果实时流式输出。
 
 它的边界同样清楚：只判断"这个名字在这些 TLD 下有没有被注册"，不做子域名发现，不查历史记录，也不会替你下单。想要 `example.com` 下的子域名，用 `subfinder`；查注册变更历史，用 DomainTools 这类商业服务。

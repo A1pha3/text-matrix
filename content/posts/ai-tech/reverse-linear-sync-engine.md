@@ -12,8 +12,6 @@ tags: ["Linear Sync Engine", "WebSocket", "CRDT", "Local-First"]
 author: 钳岳
 ---
 
-# Linear Sync Engine 反向工程：2562 颗星背后的协作引擎如何实现
-
 **核心判断**：Linear Sync Engine（LSE）难的地方不是「让多人同时改一个 Issue」。它把「ORM（Object-Relational Mapping，对象关系映射）写法的开发体验」「部分索引 + SyncGroup 权限」「中心化总序 + last-writer-wins 冲突解决」这三件原本冲突的事，缝合成一个可以让前端开发者写 `issue.title = "New Title"; issue.save();` 就能拿到离线、撤销、权限、广播四件套。它选 OT-like 而不是 CRDT，不是因为 OT 更简单——Linear 的产品形态（issue tracker，强权限边界，中心化 workspace）天然拒绝「去中心化偏序」。
 
 ## 为什么这个仓库值得拆

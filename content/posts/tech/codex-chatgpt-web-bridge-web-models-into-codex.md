@@ -11,8 +11,6 @@ topics: ["coding-agent"]
 tags: ["Codex", "ChatGPT", "浏览器自动化", "MCP"]
 ---
 
-# codex-chatgpt-web：把 ChatGPT 网页版塞进 Codex 模型选择器的非官方桥接器
-
 先给判断：这个项目赌的是一个很具体的缝隙——OpenAI 的 ChatGPT 订阅（尤其 Pro）与 Codex 的配额是两本账，很多用户网页版额度用不完、Codex 配额却总不够。codex-chatgpt-web 用浏览器自动化把网页版 ChatGPT 包装成 Codex 模型选择器里的一个"本地模型"，让两本账并成一本用。它 12,000+ Stars、953 Forks（TypeScript），同时登上 GitHub monthly 趋势榜，最新版本 v6.1.2。但它是**非官方工具**，走的是 UI 自动化而不是 API，这决定了它的全部优点和全部风险都来自同一个事实：它在模拟人。
 
 ## 三种运行模式：自动化程度换安全性

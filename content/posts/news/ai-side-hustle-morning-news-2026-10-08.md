@@ -5,6 +5,7 @@ slug: ai-side-hustle-morning-news-2026-10-08
 description: "2026年10月8日 AI 副业早报，精选过去 24 小时 Claude 创业扶持 12 个月免费额度、Product Hunt 上的本地代码 Agent、AI 邮箱解析开源工具、SaaS 立项复盘与可借鉴变现思路。"
 draft: false
 categories: ["行业快讯"]
+series: "ai-side-hustle"
 tags: ["AI副业", "独立开发", "Claude", "开源", "Product Hunt"]
 hiddenFromHomePage: true
 ---

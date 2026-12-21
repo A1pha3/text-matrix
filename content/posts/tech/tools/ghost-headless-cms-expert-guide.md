@@ -13,8 +13,6 @@ description: "Ghost 是专注专业出版的开源 Headless CMS。本文从架�
 relatedPosts: ["/posts/tech/ghostcms-open-source-publishing-platform-guide/"]
 ---
 
-# Ghost：开源 Headless CMS 技术指南
-
 Ghost 是一个把内容管理、邮件群发和会员订阅做进同一个产品的开源平台，代码基于 Node.js，以 MIT 许可证发布。它常被拿来和 WordPress 或 Substack 比较，但定位不同：它既不靠插件生态堆能力，也不锁死在第三方托管上，而是把"发布 + 邮件 + 变现"这段最常用的链路做扎实，剩下来的交给 API 和主题。
 
 ---

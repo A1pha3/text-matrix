@@ -14,8 +14,6 @@ topics: ["ai-agent"]
 tags: ["AI Agent", "DevOps", "Kubernetes", "开源", "Python"]
 ---
 
-# OpenSRE：开源 AI SRE Agent 框架，连接 60+ 工具自动调查生产事故
-
 OpenSRE 想做的不只是再给你一个监控面板，而是把"事故调查"本身做成一套可在真实基础设施上训练、评估的 Agent 环境。它默认只调查、不操作，输出带证据的 RCA 报告，把误操作风险挡在工作流之外。
 
 它连接 60+ 工具，覆盖可观测性、基础设施、数据库、事件管理多个环节；采用 Apache 2.0 协议，GitHub 3.3k stars，可以在你自己的基础设施上跑。

@@ -12,8 +12,6 @@ tags: ["AI Agent", "Codex", "Claude Code", "Cursor", "自动化"]
 relatedPosts: ["/posts/tech/affaan-m-ecc-agent-harness-os-engineering-guide/"]
 ---
 
-# ECC：跨 Codex / Claude Code / Cursor 的多 harness Agent 性能优化系统
-
 ECC（EveryCoding's Companion）解决一个具体问题：agent 每完成一次工作，如何让下一次工作的上下文负担更轻，而不是每多一次工作就多一份上下文债务。
 
 Claude Code 的多数第三方插件停留在 prompt 模板和 slash command 层面——工作完成、代码提交后，下一轮会话从零开始。ECC 在四个层面做了补充：hooks 在每次文件写入后自动格式化并校验，Stop hook 扫描修改文件里的残留 `console.log`，session 结束后把反复出现的执行模式提取成可复用 skill，跨 session 的 context 记忆写入 SQLite state store。这些机制在仓库的 hooks、skills、contexts 目录里都有对应实现，可以逐个检查。

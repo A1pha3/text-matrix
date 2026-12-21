@@ -12,8 +12,6 @@ github_repo: pageman/sutskever-30-implementations
 source_key: gh:pageman/sutskever-30-implementations
 ---
 
-# 30 篇论文 + 30 个 Jupyter = 深度学习 90% 的家底：拆解 Sutskever 阅读清单的 NumPy 完整复刻
-
 > 来源：GitHub 仓库 `github.com/pageman/sutskever-30-implementations`（截至 2026-08-18 16:55 GMT+8；GitHub API 限流 / 仓库 stats 暂不可读；以 README 全文 542 行为事实源）。
 >
 > 本文基于 README 全文 + 30 个 ipynb 命名清单 + Featured Implementations 28 篇深度点评 + Latest Additions（2025-12 一口气补 21 篇）+ Quick Reference（按实现时长分三档）+ Learning Path（4 阶轨道）+ Key Insights（架构演进 / 核心机制 / 训练洞察 / 理论根基）+ Implementation Philosophy（NumPy-only + Synthetic Data）+ 外部资源（Ilya Sutskever 推荐阅读清单 / Aman's AI Journal / The Annotated Transformer / Karpathy 博客 / Stanford CS231n + CS224n + MIT 6.S191）共 11 类信源整合而成。

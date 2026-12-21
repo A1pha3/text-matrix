@@ -14,8 +14,6 @@ topics: ["coding-agent"]
 tags: ["AI Agent", "Claude Code", "浏览器自动化", "开源"]
 ---
 
-# Browserbase Skills：让 Claude Code 拥有浏览器自动化能力
-
 AI agent 操作浏览器，真正卡住任务的往往不是"会不会点按钮"，而是三类工程问题：目标站点有 bot 检测，自动化指纹一眼就被识别；任务需要登录态，而 agent 每次都从干净会话开始；跑挂之后没有证据可查，只能重试碰运气。[Browserbase Skills](https://github.com/browserbase/skills) 的解法是把这三件事交给平台侧——本仓库给 Claude Code 装上一组技能和统一 CLI（`browse`），简单站点走本地 Chrome，有防护的站点切 Browserbase 云端会话，反爬、CAPTCHA、住宅代理、会话持久化都是平台能力。仓库自我定位是 "Browserbase's official collection of agent skills to access the web"。
 
 它的价值取决于你是否需要"protected 站点"这层能力。如果你的目标页面用 `curl` 就能拿到，这套东西是杀鸡用牛刀；如果你要长期维护一批需要登录、有 Cloudflare 防护的自动化任务，它把"每次挂了从零调"变成"有层级地兜底"。

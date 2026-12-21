@@ -12,8 +12,6 @@ topics: ["ai-agent"]
 tags: ["FastAPI", "TTS", "Whisper"]
 ---
 
-# MoneyPrinterTurbo：把 5 个服务模块装成一条命令的 AI 短视频工厂
-
 > **数据来源**：本文依据 [harry0703/MoneyPrinterTurbo](https://github.com/harry0703/MoneyPrinterTurbo) main 分支的 README、`config.example.toml`、`cli.py`、`app/services/` 源码与 GitHub Releases 记录整理，关键数据核验于 2026-10-03（详细出处见文末事实核验表）。文中不带出处标注的耗时数字一律不写——推理速度取决于你的网络、模型和机器，任何"实测 X 秒"离开具体环境都没有意义。
 
 ## 学习目标

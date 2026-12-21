@@ -13,8 +13,6 @@ tags: ["Multi-Agent", "OpenClaw", "Docker"]
 description: "深度解析 ChatDev 2.0 DevAll (34.3k Stars)：OpenBMB 开源的零代码多智能体编排平台，支持通过简单 YAML 配置构建数据可视化、3D 生成、游戏开发、深度研究等工作流，采用 FastAPI + Vue 3 技术栈，提供 Python SDK 和 OpenClaw 集成，支持 Docker 一键部署。"
 ---
 
-# ChatDev 2.0 (DevAll)：把多智能体协作搬进 YAML 的零代码平台
-
 > ChatDev 2.0 真正解决的问题不是"又一个多智能体框架"——它把智能体协作从代码层抽到配置层，让非开发者也能用 YAML 定义工作流、用 Web 控制台拖拽编排，同时保留 Python SDK 给需要批量和定制的场景。本文从平台设计出发，拆解它的编排模型、工作流机制和扩展方式，最后给出什么时候该用它、什么时候不该用的判断。
 
 这篇文章回答四个问题：

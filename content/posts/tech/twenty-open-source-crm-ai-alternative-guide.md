@@ -12,8 +12,6 @@ tags = ['开源', 'TypeScript', 'CRM']
 relatedPosts = ["/posts/tech/tools/twenty-open-source-crm-guide/"]
 +++
 
-# Twenty：Salesforce 的开源替代
-
 ## 一、学习目标
 
 读完本文，你应该能够：

@@ -11,8 +11,6 @@ topics: ["open-source-ai-tools"]
 tags: ["自托管", "加密货币", "Docker", "Next.js", "PostgreSQL"]
 ---
 
-# TaxHacker：自托管 AI 会计应用完全指南
-
 ## §1 这篇文章覆盖什么
 
 - TaxHacker 的定位：自托管 AI 会计，面向自由职业者和独立开发者

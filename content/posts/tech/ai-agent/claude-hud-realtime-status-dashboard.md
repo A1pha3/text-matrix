@@ -14,8 +14,6 @@ topics: ["coding-agent"]
 tags: ["Claude Code", "AI 编程", "终端工具"]
 ---
 
-# Claude HUD：实时显示 Claude Code 状态的智能仪表盘
-
 > 预计阅读时间：20 分钟 | 难度：⭐⭐
 
 用 Claude Code 干活的人大多遇到过同一个尴尬：AI 在终端里安静地跑着，你看不到上下文还剩多少、它正在读哪个文件、子智能体跑到哪一步——直到会话突然被压缩或打断，才发现上下文早就满了。**Claude HUD 把这些状态搬到了终端输入框下方，常驻显示**。它不发明新协议、不依赖 tmux，只在 Claude Code 原生 statusline API 上做了一层精细的渲染，属于典型的"小工具解决真问题"。

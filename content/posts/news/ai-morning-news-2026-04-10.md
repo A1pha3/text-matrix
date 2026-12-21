@@ -5,12 +5,11 @@ lastmod: 2026-04-10T08:00:00+08:00
 draft: false
 tags: ["AI新闻早报", "DeepMind", "AGI", "Claude", "OpenClaw"]
 categories: ["行业快讯"]
+series: "ai-morning-news"
 hiddenFromHomePage: true
 slug: "ai-morning-news-2026-04-10"
 description: "AI新闻早报：DeepMind创始人称AGI或5年内实现（规模是工业革命10倍），六大国有银行1300亿AI投资，Claude Opus 4.6差评如潮，$5养个AI打工人"
 ---
-
-# AI 新闻早报：2026 年 4 月 10 日
 
 🦞 每日08:00自动更新
 

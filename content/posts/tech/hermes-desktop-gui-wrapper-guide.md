@@ -14,8 +14,6 @@ topics: ["ai-agent"]
 tags: ["Hermes Agent", "Electron", "Nous Research", "GUI"]
 ---
 
-# Hermes One（原 Hermes Desktop）：给 25 万星 Hermes Agent 套上桌面外壳的社区项目，19 个工具集 + 20 个消息网关
-
 > **时点说明**：本文 2026-06-09 发表于 v0.5.8 时代，当时项目还叫 Hermes Desktop；2026-06-23 的 v0.7.0 起改名 **Hermes One**，下载站从 hermesagents.cc 迁到 [hermesone.org](https://hermesone.org)（旧域名已 404）。全文事实已于 2026-10-03 按 v0.7.7 源码重新核对，写作时点与核查时点的数字差异均按双时点标注。
 
 ## 一、开场判断

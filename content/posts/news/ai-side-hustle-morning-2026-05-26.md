@@ -5,6 +5,7 @@ slug: ai-side-hustle-morning-2026-05-26
 description: "2026年5月26日 AI副业早报，精选过去24小时内来自V2EX社区的真实招聘、外包接单与赚钱机会。"
 draft: false
 categories: ["行业快讯"]
+series: "ai-side-hustle"
 tags: ["AI副业", "招聘", "接单", "V2EX", "外包"]
 hiddenFromHomePage: true
 ---

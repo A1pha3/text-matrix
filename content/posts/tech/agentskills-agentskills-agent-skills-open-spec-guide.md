@@ -14,8 +14,6 @@ source_key: "gh:agentskills/agentskills"
 relatedPosts: ["/posts/tech/agent-skills-ai-agent-open-specification-guide/"]
 ---
 
-# agentskills/agentskills 原理拆解：Agent Skills 开放规范是怎么设计的
-
 ## 学习目标
 
 读完本文后，你应该能够：

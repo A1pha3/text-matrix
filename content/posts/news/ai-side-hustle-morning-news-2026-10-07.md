@@ -5,6 +5,7 @@ slug: ai-side-hustle-morning-news-2026-10-07
 description: "2026年10月7日 AI 副业早报，精选过去 24 小时 Product Hunt 上的 AI 视频精修、iOS App 工厂、AI 客服本地化、云桌面代理团队等独立开发新品。"
 draft: false
 categories: ["行业快讯"]
+series: "ai-side-hustle"
 tags: ["AI副业", "独立开发", "Product Hunt", "AI 工具"]
 hiddenFromHomePage: true
 ---

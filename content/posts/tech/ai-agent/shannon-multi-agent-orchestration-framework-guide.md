@@ -13,8 +13,6 @@ tags: ["Shannon", "Multi-Agent"]
 description: "Shannon 把多智能体编排从原型推到生产：Temporal 工作流保证可回放、WASI 沙箱隔离代码执行、硬性 Token 预算防止成本失控，10+ LLM 提供商，MIT 许可证。"
 ---
 
-# Shannon：把多智能体编排推到生产环境
-
 Shannon 做的事超出了在多个模型之间做路由。它用 Temporal 工作流引擎把每次执行变成可回放的记录，用 WASI 沙箱把代码执行锁在隔离环境里，再用硬性 Token 预算把成本钉在可控范围。它和 LangChain 这类原型框架的区别在哪、什么场景值得引入你的基础设施，是这篇文章要回答的问题。
 
 ---

@@ -13,8 +13,6 @@ tags: ["Tauri", "MCP", "端到端加密", "自托管"]
 relatedPosts: ["/posts/tech/thunderbird-thunderbolt-open-source-ai-client/"]
 ---
 
-# Thunderbolt：Mozilla 系开源 AI 客户端，发布半年后的真实进度与采用边界
-
 > 本文首发于 2026-04-19，即 Thunderbolt 公开发布当周。半年里版本号从 0.1.x 早期走到 v0.1.134（2026-09-29 发布），stars 从发布当天的 1,808（Wayback 2026-04-19 快照）涨到 4,771（2026-10-03 GitHub API 读数），架构和功能边界都有实质变化。文中数据以 2026-10-03 的仓库 HEAD 为准；涉及发表时点与现状差异之处，均按双时点标注。
 
 Thunderbolt 解决的问题很具体：企业想把 AI 客户端放在自己的服务器上，数据不出门，模型随便换，客户端还不能只做一个网页壳。它给出的答案是三件东西——一个跑在 Tauri 2 上的跨平台客户端（web、macOS、Windows、Linux、iOS、Android 共用一套 React 代码）、一套可自托管的后端（Bun + PostgreSQL + PowerSync + Keycloak），以及一个同名的终端编码智能体 CLI。口号写在仓库描述里："AI You Control: Choose your models. Own your data. Eliminate vendor lock-in."

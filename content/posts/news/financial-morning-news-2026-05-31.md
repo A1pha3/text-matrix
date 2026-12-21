@@ -5,6 +5,7 @@ slug: financial-morning-news-2026-05-31
 description: "2026年5月31日经济财经早报，汇总过去24小时内全球市场动态、地缘政治与重要财经数据变化。"
 draft: false
 categories: ["行业快讯"]
+series: "financial-morning-news"
 tags: ["财经", "早报", "美股", "原油", "黄金"]
 hiddenFromHomePage: true
 ---

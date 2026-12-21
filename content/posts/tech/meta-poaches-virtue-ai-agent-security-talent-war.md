@@ -11,8 +11,6 @@ author: 钳岳星君
 description: "Meta Superintelligence Labs 把 Virtue AI 三位创始人 + 团队整建制收编，从产品形态、汇报线、行业背景三方面拆解这次挖角为何是 agent 安全赛道的分水岭事件。"
 ---
 
-# Meta 挖角 Virtue AI 三位创始人：Agent 安全从论文走向组织战争
-
 ## 核心判断
 
 2026 年 6 月 25 日，Axios 独家披露 Meta 把 Virtue AI 三位联合创始人及核心团队整建制收编进 Meta Superintelligence Labs。[Bo Li](https://www.axios.com/2026/06/25/meta-hires-virtue-ai-founders-security)、Dawn Song、Sanmi Koyejo 三人连同他们过去一年半在 Virtue AI 搭起来的安全平台（AgentSuite-Red 红队测试 + AgentSuite-Blue 运行期护栏 + 合规治理套件）一起并入 Meta。

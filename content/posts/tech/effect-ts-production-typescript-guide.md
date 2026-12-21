@@ -12,8 +12,6 @@ topics: ["open-source-ai-tools"]
 tags: ["TypeScript", "开源"]
 ---
 
-# Effect：把 TypeScript 从「能跑」带到「能交付」的类型安全运行时
-
 ## 目录
 
 - [核心判断](#核心判断)

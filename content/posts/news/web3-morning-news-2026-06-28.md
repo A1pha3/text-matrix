@@ -5,6 +5,7 @@ slug: web3-morning-news-2026-06-28
 description: "2026年6月28日 Web3 早报，汇总过去 24 小时内 Coinbase/OKX 抢食 Binance 4.5 亿欧盟用户、Tether $230 亿黄金库存开做金银抵押贷款、DOGE/HYPE 周线领跌、Polymarket 黑客损失上调至 $310 万、CZ 反思 2026 加密寒冬、Strategy 估值首次跌破 BTC 持仓等关键动态。"
 draft: false
 categories: ["行业快讯"]
+series: "web3-morning-news"
 tags: ["Web3", "BTC", "ETH", "Binance", "MiCA"]
 hiddenFromHomePage: true
 ---

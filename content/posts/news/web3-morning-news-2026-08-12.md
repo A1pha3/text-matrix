@@ -5,6 +5,7 @@ slug: web3-morning-news-2026-08-12
 description: "2026年8月12日 Web3 早报：BTC 在 63,000 美元附近横盘等待 CPI 数据，CFTC 下令 Kalshi 继续运营，Coinbase 获阿布扎比代币化证券牌照，Ravencoin 面临四天回滚。"
 draft: false
 categories: ["行业快讯"]
+series: "web3-morning-news"
 tags: ["Web3", "BTC", "CFTC", "Coinbase", "代币化"]
 hiddenFromHomePage: true
 ---

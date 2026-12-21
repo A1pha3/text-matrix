@@ -12,8 +12,6 @@ topics: ["open-source-ai-tools"]
 tags: ["Cloudflare", "TypeScript", "自托管", "开源"]
 ---
 
-# Cloudflare 临时邮箱部署指南：零成本自建收发件服务
-
 ## 先给判断
 
 [dreamhunter2333/cloudflare_temp_email](https://github.com/dreamhunter2333/cloudflare_temp_email) 是一个跑在 Cloudflare 免费套餐上的临时邮箱系统：收件靠 Email Routing 转发进 Worker，邮件存 D1（SQLite），前端是 Vue 3 单页应用，验证码提取默认在 Worker 内用本地规则完成，一分钱不花也能跑起来。项目 2023 年 8 月建仓，截至 2026-10-02 已有 11,893 stars、694 次提交、33 位贡献者，最新版本 v1.12.0（2026-09-13），仍在高频迭代。

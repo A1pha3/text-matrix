@@ -14,8 +14,6 @@ tags: ["Playwright", "Puppeteer"]
 relatedPosts: ["/posts/tech/cloakbrowser-stealth-chromium-browser/"]
 ---
 
-# CloakBrowser：C++ 源码级指纹修改的隐形 Chromium，零配置 0.9 reCAPTCHA v3
-
 ## 读完这篇文章你会知道
 
 - CloakBrowser 的项目定位和技术原理

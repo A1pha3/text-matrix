@@ -5,6 +5,7 @@ slug: web3-morning-news-2026-07-19
 description: "2026年7月19日 Web3 早报，汇总过去 24 小时内加密货币价格、监管、机构与链上生态动态，含法国 ANJ 封禁 Polymarket、DOG Mode 比特币治理争论、特朗普瞄准巴西支付系统等关键事件。"
 draft: false
 categories: ["行业快讯"]
+series: "web3-morning-news"
 tags: ["Web3", "BTC", "ETH", "监管", "Polymarket"]
 hiddenFromHomePage: true
 ---

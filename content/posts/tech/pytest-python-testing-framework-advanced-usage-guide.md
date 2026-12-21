@@ -11,8 +11,6 @@ topics: ["open-source-ai-tools"]
 tags: ["Python", "测试框架"]
 ---
 
-# pytest：Python 测试框架的事实标准，从 assert 反射到 fixture 体系
-
 > pytest 的入门门槛很低，一个 `assert` 就能写测试。但真正让它难以替代的是 fixture 体系、parametrize、conftest.py 加上 2100 多个插件——从一行 demo 到上万条用例的测试工程都能撑住。新手常把它当 unittest 替代品，老手把它当测试编排框架，两种用法并不冲突。
 
 **这篇文档按"先会跑、再拆机制、后避坑"的顺序展开。** 读完你会得到三样东西：一是能独立装好 pytest 并把第一个用例跑通（含常见 CLI 参数的用途）；二是能说清 fixture、parametrize、conftest.py、marker 四套机制各自解决什么问题、彼此怎么配合，而不是只背 API；三是能看懂一个完整项目的测试是怎么被组织起来的，并知道测试变慢、用例互相污染时该往哪儿查。前四章适合初次上手的人从头读，第五章开始进入机制，已有基础的人可以直接跳到对应章节。

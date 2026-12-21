@@ -12,8 +12,6 @@ topics: ["ai-agent"]
 tags: ["LLM", "Rust", "NVIDIA"]
 ---
 
-# Switchyard：让编码智能体无缝对接开源模型的 LLM 路由代理
-
 **核心判断**：编码智能体每一次模型调用，其实都在回答一个没有被问出口的问题——这步该用贵模型还是便宜模型。读代码、探索方案的时候需要强模型兜底；连续改文件、跑测试的机械阶段，高效模型就够。Switchyard 做的就是把这个判断从智能体手里接过来：它坐在客户端和模型后端之间，按路由算法给每个请求挑模型，顺手把 OpenAI 与 Anthropic 两种 API 格式互相翻译，让 Claude Code、Codex 这类只会说"母语"的智能体可以直接跑在 vLLM、NVIDIA NIM、Ollama 或任何 OpenAI 兼容端点上。项目是纯 Rust，Apache-2.0，2026 年 5 月 19 日开源，最新版 v0.3.0（2026-09-22 发布），2026 年 10 月初约 3,250 stars。
 
 **给读过旧版介绍的读者**：v0.3.0 是一次破坏性升级。此前的 `switchyard launch claude` 一键启动器、`switchyard serve` Python 服务端、YAML 路由配置，在 0.3.0 里全部删除，官方要求改用独立 Rust 代理直接对接客户端。本文全部按 v0.3.0 之后的形态写。

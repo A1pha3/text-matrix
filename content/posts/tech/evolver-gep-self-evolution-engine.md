@@ -12,8 +12,6 @@ tags: ["AI Agent", "自进化", "JavaScript", "Node.js"]
 relatedPosts: ["/posts/tech/evomap-evolver-self-evolution-engine-guide/"]
 ---
 
-# Evolver：GEP 基因组进化协议——让 AI Agent 实现自进化
-
 > **目标读者**：AI Agent 开发者、Prompt 工程师、对 AI 自我进化感兴趣的研究者
 > **前置知识**：JavaScript/Node.js 基础、对 AI Agent 概念有了解
 > **技术栈**：Node.js 18+ / GEP Protocol / A2A Hub

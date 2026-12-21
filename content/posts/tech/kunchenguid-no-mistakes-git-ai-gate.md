@@ -11,8 +11,6 @@ topics: ["coding-agent"]
 tags: ["Git", "AI Agent", "Code Review", "Go", "Coding Agent"]
 ---
 
-# no-mistakes：在 git push 之前插入 AI 评审闸门，Code Agent 时代的代码质量门
-
 > **阅读时间**：约 14 分钟
 >
 > **适用读者**：Coding Agent 重度用户、想给 AI 生成的代码"加一道安检"的工程师、CI/CD 折腾爱好者

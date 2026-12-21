@@ -5,6 +5,7 @@ slug: ai-side-hustle-morning-news-2026-10-03
 description: "2026年10月3日 AI 副业早报，精选过去 24 小时内海外社区招聘、AI 编程副业项目与工具变现机会，含远程岗位、MCP 项目管理与 Product Hunt 新品。"
 draft: false
 categories: ["行业快讯"]
+series: "ai-side-hustle"
 tags: ["AI副业", "赚钱", "独立开发", "Product Hunt"]
 hiddenFromHomePage: true
 ---

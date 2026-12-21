@@ -5,6 +5,7 @@ slug: financial-morning-news-2026-08-11
 description: "2026年8月11日经济财经早报，覆盖英伟达5000亿美元AI基建联合融资、英特尔150亿美元增发、美国战略油储跌破3亿桶、霍尔木兹海峡僵局推升天然气与原油、日元回吐干预涨幅、人民币创三年半新高等关键市场信号。"
 draft: false
 categories: ["行业快讯"]
+series: "financial-morning-news"
 tags: ["财经", "早报", "英伟达", "原油", "人民币"]
 hiddenFromHomePage: true
 ---

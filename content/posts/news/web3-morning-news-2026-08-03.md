@@ -5,6 +5,7 @@ slug: web3-morning-news-2026-08-03
 description: "2026年8月3日 Web3 早报：Coldcard 漏洞引发 BTC 回流交易所、Trump Media 再转 2628 枚 BTC 累计亏损 5.55 亿美元、加密永续合约反向渗透华尔街、Spark 转型稳定币基础设施。"
 draft: false
 categories: ["行业快讯"]
+series: "web3-morning-news"
 tags: ["Web3", "BTC", "Coldcard", "永续合约", "稳定币"]
 hiddenFromHomePage: true
 ---

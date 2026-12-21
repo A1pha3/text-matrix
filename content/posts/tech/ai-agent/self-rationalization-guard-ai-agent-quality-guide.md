@@ -13,8 +13,6 @@ tags: ["AI Agent", "OpenClaw", "Claude Code"]
 description: "解读 self-rationalization-guard 技能：从 Claude Code 泄露源码中提取的自我合理化防护模式，用四维借口表、三个红灯信号和完成前自查清单反制 AI Agent 的偷懒与自我欺骗。"
 ---
 
-# Self-Rationalization Guard：AI Agent 自我合理化防护完全指南
-
 > 预计阅读时间：20 分钟 | 难度：⭐⭐⭐
 
 ---

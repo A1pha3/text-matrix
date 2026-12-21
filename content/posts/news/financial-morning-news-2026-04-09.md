@@ -5,11 +5,10 @@ slug: "financial-morning-news-2026-04-09"
 description: "经济财经早报汇集全球金融市场最新动态，涵盖外汇、股票、大宗商品等市场行情与重大财经新闻。"
 draft: false
 categories: ["行业快讯"]
+series: "financial-morning-news"
 tags: ["经济", "金融", "市场", "华尔街见闻"]
 hiddenFromHomePage: true
 ---
-
-# 经济财经早报 2026-04-09
 
 ## 📊 市场行情
 

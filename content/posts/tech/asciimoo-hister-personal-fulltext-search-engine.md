@@ -15,8 +15,6 @@ description: "Searx 作者 Adam Tauber 的新作 Hister：一个跑在本地的�
 keywords: ["hister", "asciimoo", "Adam Tauber", "Searx", "全文检索", "个人搜索引擎", "MCP", "浏览器历史索引", "隐私优先", "语义检索"]
 ---
 
-# Hister：把你看过的一切变成可检索的私有搜索引擎
-
 > 浏览器历史记录只记标题和 URL，等你真正想找"上周读过的那段内容"时，它毫无用处。Hister 的答案很直接：把页面的**正文全文**索引进你自己的搜索引擎。
 
 [Hister](https://github.com/asciimoo/hister) 自称 "Your own search engine"——你自己的搜索引擎。它索引你访问过的网页和本地文件的**完整内容**（而不只是标题和链接），然后让你从 Web 界面、终端 TUI/命令行，或通过 MCP（Model Context Protocol，模型上下文协议）连接的 AI 助手三种方式检索这些内容。

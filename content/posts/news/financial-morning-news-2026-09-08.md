@@ -5,6 +5,7 @@ slug: financial-morning-news-2026-09-08
 description: "2026年9月8日经济财经早报，汇总过去 24 小时内全球市场、地缘政治与大宗商品的核心变化：美股休市油价飙至六周新高、伦铜创历史新高、美加关税冲突升级、OPEC+维持配额、中国央行连续 22 个月增持黄金。"
 draft: false
 categories: ["行业快讯"]
+series: "financial-morning-news"
 tags: ["财经", "早报", "美股", "大宗商品", "地缘政治"]
 hiddenFromHomePage: true
 ---

@@ -12,8 +12,6 @@ topics: ["coding-agent"]
 tags: ["Docker", "Git"]
 ---
 
-# 像管理开发者一样管理 AI 编程 Agent：yolobox 深度指南
-
 AI 编程 Agent 已经能帮你写代码、修 Bug、做重构。但当多个 Agent 同时运行时，Git 冲突、Docker 容器互相践踏、文件系统乱成一锅粥的问题会依次浮现。
 
 本文整理自 Finbarr Taylor 的个人实践（原文见文末），介绍如何用 **yolobox** 把 AI 编程 Agent 当作真实开发者对待：给每个 Agent 一个完整的工作目录、独立的运行时环境、自己的 Git 分支和独立的 URL 入口。

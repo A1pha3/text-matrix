@@ -12,8 +12,6 @@ source_key: "gh:tirth8205/code-review-graph"
 
 ---
 
-# code-review-graph：把 Code Review 的上下文收缩成一张本地代码图
-
 ## 一句话判断
 
 code-review-graph（下称 CRG）解决的问题是 **"AI Coding Agent 在 review 时应该读哪些文件"**。它用 Tree-sitter 把代码库解析成 AST，再整理成 nodes（函数、类、导入）+ edges（调用、继承、测试覆盖）的图，持久化到仓库里的一个 SQLite 文件。文件一改，CRG 用图算出 blast radius（爆炸半径）——所有可能受影响的 callers、dependents 和测试——agent 只读这批文件，而不是在整库里翻。

@@ -5,6 +5,7 @@ slug: ai-side-hustle-morning-2026-05-11
 description: "2026年5月11日 AI副业早报，精选过去24小时内招聘、工具与真实变现机会。"
 draft: false
 categories: ["行业快讯"]
+series: "ai-side-hustle"
 tags: ["AI副业", "V2EX", "招聘", "变现"]
 hiddenFromHomePage: true
 ---

@@ -5,6 +5,7 @@ slug: web3-morning-news-2026-09-21
 description: "2026年9月21日 Web3 早报，汇总过去 24 小时内加密货币价格、监管、机构与链上生态动态。"
 draft: false
 categories: ["行业快讯"]
+series: "web3-morning-news"
 tags: ["Web3", "BTC", "ETH", "监管", "代币化"]
 hiddenFromHomePage: true
 ---

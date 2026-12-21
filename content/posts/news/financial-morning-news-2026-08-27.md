@@ -5,6 +5,7 @@ slug: financial-morning-news-2026-08-27
 description: "2026年8月27日经济财经早报，覆盖英伟达营收首破千亿指引、亚马逊200万颗芯片大单、Salesforce与Anthropic Claudeforce合作、7月PCE通胀符合预期、美伊霍尔木兹海峡通行谈判反复、关税战冲击中期选举选情、比特币与黄金ETF吸金70亿美元。"
 draft: false
 categories: ["行业快讯"]
+series: "financial-morning-news"
 tags: ["财经", "早报", "美股", "AI 算力", "地缘政治"]
 hiddenFromHomePage: true
 ---

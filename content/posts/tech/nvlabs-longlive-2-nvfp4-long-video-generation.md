@@ -15,8 +15,6 @@ aliases:
   - "/posts/longlive-nvfp4-long-video-generation-infrastructure"
 ---
 
-# LongLive 2.0：给长视频生成补上 NVFP4 并行基础设施
-
 长视频生成走到 2026 年，瓶颈已经不在"能不能生成"，而在训练和推理的基础设施：序列一长，KV cache 和激活值就把显存吃穿，精度一压，质量又肉眼可见地下滑。NVlabs 在 2026 年 5 月 13 日发布的 LongLive 2.0（仓库 [`NVlabs/LongLive`](https://github.com/NVlabs/LongLive) 的 `LongLive2.0/` 目录）针对的正是这一层——用 Balanced 序列并行解决训练侧的显存与通信，用 NVFP4 量化把推理侧的权重和 KV cache 都压到 4 位。论文口径：这是第一个覆盖训练与推理全流程的 NVFP4 长视频生成系统，训练最高提速 2.15 倍，推理提速 1.84 倍；NVFP4 两步蒸馏模型推理 45.7 FPS。
 
 它不是 LongLive 1.0 的简单升级。1.0 是拿 1.3B 模型做实时交互生成（ICLR 2026 论文），2.0 换成 5B 基座，重心从"交互式出片"转向"把长视频训练和部署做成一套能扛负载的工程栈"。读这篇之前值得先分清：仓库里现在住着三代工作，本文谈的是中间那一代。

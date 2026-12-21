@@ -5,6 +5,7 @@ slug: financial-morning-news-2026-06-29
 description: "2026年6月29日经济财经早报，覆盖过去 24 小时美伊同意30日多哈会晤停火续谈、霍尔木兹海峡断航溢价反复、BIS 警告超1万亿美元 AI 资本支出或将演变为漫长崩盘、Anthropic ARR 飙至440亿美元推理毛利率突破70%、沃什任命两位央行经济学家顾问、三星和SK 集团 10 年 2000 万亿韩元投资计划、SpaceX 7 月 7 日纳入纳指 100、中国 1-5 月规上工业企业利润同比+18.8% 电子贡献超 4 成、第三批 625 亿元国补资金下达等关键变化。"
 draft: false
 categories: ["行业快讯"]
+series: "financial-morning-news"
 tags: ["财经", "美股", "AI泡沫", "霍尔木兹", "黄金"]
 hiddenFromHomePage: true
 ---

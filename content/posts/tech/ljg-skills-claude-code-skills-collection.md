@@ -12,8 +12,6 @@ tags: ["Claude Code", "AI 工具", "工作流"]
 relatedPosts: ["/posts/tech/lijigang-ljg-skills-reverse-write/"]
 ---
 
-# ljg-skills：李继刚的 Claude Code 技能集，19 把刀锻造认知流水线
-
 > **项目信息**：https://github.com/lijigang/ljg-skills | ⭐ 4,971 | TypeScript/HTML | Claude Code Skills
 
 ---

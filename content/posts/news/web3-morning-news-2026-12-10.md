@@ -5,6 +5,7 @@ slug: web3-morning-news-2026-12-10
 description: "2026年12月10日 Web3 早报：美联储 12 比 0 全票升息至 4%–4.25%，点阵图把 2027 年利率中位数上修至 4.6%；80 余家加密机构联署承诺后量子安全，Starknet 开源抗量子 L1 代码，Binance 修补推送通知越权漏洞。"
 draft: false
 categories: ["行业快讯"]
+series: "web3-morning-news"
 tags: ["Web3", "美联储", "后量子密码学", "BTC"]
 hiddenFromHomePage: true
 ---

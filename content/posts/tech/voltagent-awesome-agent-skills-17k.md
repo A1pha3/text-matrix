@@ -12,8 +12,6 @@ topics: ["coding-agent"]
 tags: ["Agent Skills", "Claude Code", "Codex", "AI Agent", "开源"]
 ---
 
-# VoltAgent/awesome-agent-skills 解读：66 个团队把官方 Agent Skills 集中到一个索引
-
 Agent Skills 生态现在不缺技能，缺的是判断：哪些技能来自真正用它们干活的工程团队，哪些是批量生成的填充物。VoltAgent/awesome-agent-skills 押的就是这个判断——README 开头第一句话是 "Hand-picked, not AI-slop generated"（人工精选，不是 AI 垃圾批量生成），收录的全部是 Anthropic、OpenAI、Cloudflare、Stripe、Microsoft、Trail of Bits 这些团队实际发布过的技能，加上一批在社区里被真实采用过的技能。
 
 先把定位说死：它是一个纯索引仓库，整个仓库只有 README、LICENSE、CONTRIBUTING 三个文件。每条收录就是一个 Markdown 列表项，链接指回技能各自的原始仓库，仓库本身不托管任何技能代码，也不提供安装器。配套的浏览站 officialskills.sh 按同样的口径组织这些条目。收录动作是社区驱动的大门——截至 2026-09-29，PR 编号已经排到 #1101，README 自称 "The most contributed Agent Skills repository"。

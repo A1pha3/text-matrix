@@ -15,8 +15,6 @@ tags: ["Claude Code", "Agent Skills", "创业", "Minimalist Entrepreneur"]
 relatedPosts: ["/posts/tech/ai-agent/slavingia-skills-minimalist-entrepreneur/"]
 ---
 
-# Minimalist Entrepreneur Skills 专题导读：原理、案例与 Prompt 模板一站看完
-
 > 预计阅读时间：15 分钟 | 难度：⭐⭐
 
 ---

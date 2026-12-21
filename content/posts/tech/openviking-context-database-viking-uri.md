@@ -12,7 +12,6 @@ topics: ["ai-agent"]
 tags: ["OpenViking", "AI Agent", "上下文工程", "RAG", "Agent 记忆"]
 relatedPosts: ["/posts/tech/ai-agent/openviking-context-database-ai-agents/"]
 ---
-# OpenViking：把 Agent 上下文做成一个可 ls 的数据库
 
 ## 核心判断
 

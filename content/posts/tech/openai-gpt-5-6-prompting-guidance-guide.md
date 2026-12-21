@@ -15,8 +15,6 @@ tags:
   - cn-doc-writer
 ---
 
-# GPT-5.6 Sol Prompting Guide：把"列步骤"换成"列目的地"的工程化改造
-
 > 原文：[Prompting guidance for GPT-5.6 Sol](https://developers.openai.com/api/docs/guides/prompt-guidance-gpt-5p6)
 > 适用范围：把现有 prompt、工具描述、agent 指令、prompt 栈迁移到 GPT-5.6 Sol 或 GPT-5.6 系列时使用本文。
 

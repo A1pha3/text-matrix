@@ -12,8 +12,6 @@ topics: ["open-source-ai-tools"]
 tags: ["Bun", "JavaScript", "TypeScript", "测试框架", "Rust"]
 ---
 
-# Bun：让你可以放弃 npm/yarn/vite/jest 的 JavaScript 运行时
-
 Bun 从 2021 年 4 月首个公开版本走到今天，早已不是"值得关注的实验品"。它把运行时、bundler、测试框架和包管理器收进一个可执行文件——你不再需要 node + npm + vite + jest 四件套，只需要 `bun`。
 
 三件版本大事值得先知道：2025 年 1 月的 1.2 把锁文件从二进制换成文本格式，并加入内置 S3 与 SQL 客户端；2025 年 10 月的 1.3 补上 Redis 客户端、把 SQL 客户端统一到四种数据库、给 `Bun.serve` 加了声明式路由；2026 年 8 月的 1.4 用 Rust 重写了核心（最初用 Zig 编写），新增 `Bun.cron`、`Bun.WebView`、`Bun.Image` 等一批内置 API。本文初稿写于 2026 年 5 月（Bun 1.3 时代），同年 9 月末对照 1.4 复核更新，涉及的具体版本号以 [官方发布页](https://github.com/oven-sh/bun/releases) 为准。

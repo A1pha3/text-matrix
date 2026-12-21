@@ -13,8 +13,6 @@ tags: ["AI Agent", "OpenClaw"]
 relatedPosts: ["/posts/tech/tencentdb-agent-memory-layered-symbolic-architecture/"]
 ---
 
-# TencentDB Agent Memory：用分层 + 符号化对抗 Agent 上下文膨胀
-
 ## 一句话核心判断
 
 长任务跑久了，Agent 的"上下文窗口"会变成"上下文垃圾场"——这才是 Agent 真正难做工程的原因。TencentDB Agent Memory（`@tencentdb-agent-memory/memory-tencentdb`，仓库 `TencentCloud/TencentDB-Agent-Memory`）的答案是"符号化短期记忆 + 分层长期记忆"两轴并进：长会话里的工具日志压缩成 Mermaid 符号图（短期），跨会话的用户偏好和工作流抽成 L0→L3 的语义金字塔（长期）。官方数字里，SWE-bench 50 连发这种"上下文最紧张"的场景 token 砍掉 33%、通过率从 58.4% 推到 64.2%。

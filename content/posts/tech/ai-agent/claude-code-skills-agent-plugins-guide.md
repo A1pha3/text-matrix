@@ -14,8 +14,6 @@ description: "解析 alirezarezvani/claude-skills：388 个技能、20 个领域
 relatedPosts: ["/posts/tech/alirezarezvani-claude-skills-agent-skills-library-guide/"]
 ---
 
-# Claude Code Skills & Plugins：AI 编程智能体技能库完全指南
-
 AI 编程工具缺的往往不是知识，而是可重复的工作流。通用模型通晓概念，却不太擅长把概念落成一套能跑、可维护的具体做法。alirezarezvani/claude-skills 的解法，是把领域专家的决策流程写进文件，让 AI 加载后照着执行，而不是靠训练数据里的模糊记忆临场发挥。
 
 截至 2026-09-26，这个仓库收录 388 个技能、118 个 Agent、7 个 Persona、150 个命令，覆盖 20 个领域，能靠一份 `convert.sh` 分发到 13 个编码工具。数量不是重点，真正值得看的是三件事：技能包怎么组织、Skills/Agents/Personas 怎么分层、无框架的编排协议怎么把跨领域的活串起来。

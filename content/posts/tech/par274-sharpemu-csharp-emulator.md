@@ -11,8 +11,6 @@ topics: ["open-source-ai-tools"]
 tags: ["C#", ".NET"]
 ---
 
-# SharpEmu：用 C# 从零写的实验性 PS5 模拟器，1148 Stars 的早期项目在 Windows 上走到哪一步
-
 ## §1 先给判断
 
 SharpEmu 是一个**实验性的** PlayStation 5 模拟器，纯 C# 编写、.NET SDK 构建、1148 Stars（2026-07-12 数据）、GPL-2.0 许可。它值得专门拆开看的原因有三条：

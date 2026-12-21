@@ -12,8 +12,6 @@ topics: ["open-source-ai-tools"]
 tags: ["自托管", "Python", "Home Assistant", "开源项目解读"]
 ---
 
-# music-assistant/server：自托管音乐中枢的架构与边界
-
 ## 先给判断
 
 Music Assistant（下称 MA）要解决的不是"怎么把一首歌从手机推到音箱"。AirPlay、Spotify Connect、Sonos 自己的 App 都做得到，而且不需要你再养一台常在线的机器。它要处理的是更麻烦的一层：同一首曲目在 Spotify、Tidal、Apple Music、本地 NAS 和电台流里各有一套标识；同一台物理音箱可能被 AirPlay、Chromecast、DLNA 各自发现一遍，看起来像三台设备。把这两堆异构性对上，再让任意播放端能播任意来源，才是它的工作。

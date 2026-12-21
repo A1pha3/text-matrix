@@ -12,6 +12,7 @@ topics: ["open-source-ai-tools"]
 tags: ["世界模型", "开源"]
 ---
 
+
 > **快速信息卡**
 > - **GitHub**: [Biohub/esm](https://github.com/Biohub/esm)（原 EvolutionaryScale 团队，现归属 Chan Zuckerberg Biohub）
 > - **Stars / Forks**: 2,980 / 397（GitHub API 2026-10-02 核实，快速波动以仓库实时为准）
@@ -44,10 +45,6 @@ tags: ["世界模型", "开源"]
 - [常见问题](#常见问题)
 - [练习](#练习)
 - [资料口径说明](#资料口径说明)
-
----
-
-# Biohub/esm：蛋白质世界的世界模型
 
 ## 一句话判断
 

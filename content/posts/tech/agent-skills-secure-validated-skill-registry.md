@@ -11,8 +11,6 @@ topics: ["coding-agent"]
 tags: ["AI Agent", "TypeScript", "Claude Code", "Cursor", "MCP"]
 ---
 
-# agent-skills：面向专业 AI 编码智能体的安全技能注册表
-
 > **快速信息卡**
 >
 > | 项目 | 信息 |

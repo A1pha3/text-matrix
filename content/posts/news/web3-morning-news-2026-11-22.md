@@ -5,6 +5,7 @@ slug: web3-morning-news-2026-11-22
 description: "2026年11月22日 Web3 早报：比特币反弹站上 60000 美元日内涨 2.53%，以太坊涨穿 1700 美元涨 5.24%；DeFi 协议 Chainflip 遭攻击者从金库掏走 486 万美元，FLIP 代币暴跌 34%；Cyber 正在调查疑似 100 万美元跨链桥漏洞，Upbit、Bithumb 冻结资金；Kalshi 将于周一就纽约州要求关停其交易所的命令出庭；欧洲央行寻求产业伙伴开展代币化存款与证券实验；香港推动加密托管与顾问纳入牌照规则；美国议员提议给预测市场举报人最高 30% 奖励；Sky Protocol 面临 20 亿美元稳定币提款争议。"
 draft: false
 categories: ["行业快讯"]
+series: "web3-morning-news"
 tags: ["Web3", "比特币", "DeFi", "监管", "ETF"]
 hiddenFromHomePage: true
 ---

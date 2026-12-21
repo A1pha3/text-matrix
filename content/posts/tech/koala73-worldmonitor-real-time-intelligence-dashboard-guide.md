@@ -9,8 +9,6 @@ topics: ["open-source-ai-tools"]
 tags: ["OSINT", "TypeScript"]
 ---
 
-# World Monitor 架构解析：一个面向 OSINT 分析师的开源全球情报仪表盘，是怎么把 65+ 数据源拼成一张可读态势图的
-
 **它解决的不是"画一张地图"，而是"在 60 秒内告诉分析师某地出事了，并且把出事的证据链摆在屏幕上"。**
 
 如果你只把 World Monitor 当作"另一个 flightradar24 + 财经终端 + 地震地图的拼盘"，就低估了它真正的设计意图。真正花力气的地方是 Country Instability Index (CII) v8 这类**多信号汇聚评分**——单条新闻不可信，单个数据源也会撒谎，但当 ACLED 冲突事件 + UCDP 死亡数据 + OREF 火箭警报 + GPS 干扰六边形同时指向同一片国土时，它就把这种"多源汇聚"作为升级为 critical 警报的硬约束。这是一个面向开源情报分析师的端到端态势感知系统，从原始数据采集、本地 AI 推理、协议层 API 到地图渲染与桌面应用，全部由一个 TypeScript 仓库承载。

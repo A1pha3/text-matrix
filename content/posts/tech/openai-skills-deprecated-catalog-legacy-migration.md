@@ -14,8 +14,6 @@ topics: ["coding-agent"]
 tags: ["OpenAI", "Codex", "Agent Skills", "AI Agent", "开源"]
 ---
 
-# openai/skills 谢幕解读：Agent Skills 官方样本库的遗产与迁移路径
-
 openai/skills 已经停止演进，但它仍是 Agent Skills 这个开放格式最完整的官方实现样本：一个技能包长什么样、SKILL.md 怎么写才能被智能体可靠触发、安装器怎么发现和落盘技能——这些约定在它废弃后原样延续到了 openai/plugins 和 agentskills.io 标准里。把它的 39 个精选技能当作教材读一遍，比读任何二手转述都接近这套机制的本义。
 
 仓库的现状（2026-10-03 读数）：27,854 星、1,895 fork，未加归档标记，main 分支最后一次提交停在 2026-06-24，此后没有实质演进。README 顶部挂着废弃横幅，把现成的技能与插件示例指向 [openai/plugins](https://github.com/openai/plugins)，把自定义技能的开发流程指向官方 [Build plugins](https://developers.openai.com/codex/plugins/build) 指南。

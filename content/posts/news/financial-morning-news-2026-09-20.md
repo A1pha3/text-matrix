@@ -5,6 +5,7 @@ slug: financial-morning-news-2026-09-20
 description: "2026年9月20日经济财经早报，覆盖美联储加息25基点后美元与美债表现、日本央行加息至1.25%、离岸人民币升破6.70、比特币涨破8.1万美元、SEC批准代币化证券交易豁免、巴菲特卸任伯克希尔董事长、宁德时代回购等关键变化。"
 draft: false
 categories: ["行业快讯"]
+series: "financial-morning-news"
 tags: ["美联储", "人民币", "比特币", "美股"]
 hiddenFromHomePage: true
 ---

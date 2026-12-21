@@ -10,8 +10,6 @@ source_key: "gh:NVIDIA/SkillSpector"
 description: "NVIDIA 开源的 agent skill 安全扫描器，71 个漏洞模式覆盖 17 大类、20 多个 LangGraph 分析器并行、OSV.dev 实时对接 CVE、基线抑制 + MCP runtime gating，把「这个 skill 安不安全」从直觉判断变成 SARIF 可机读结论。"
 ---
 
-# NVIDIA SkillSpector：让 26% 不安全的 Agent skill 无处藏身
-
 ## 核心判断
 
 2026 年 3 月 21 日，NVIDIA 在 GitHub 开源了 [SkillSpector](https://github.com/NVIDIA/SkillSpector)——一个专门扫描 AI agent skill 安全的静态 + 语义分析器。截至 2026-10-06，这个半年大的项目已经攒到 19,445 stars / 1,701 forks（Apache 2.0 协议）。

@@ -15,8 +15,6 @@ tags: ["Go", "Golang", "编程语言", "AI Infra"]
 relatedPosts: ["/posts/tech/golang-1-27-preview-and-roadmap/"]
 ---
 
-# Go 1.26 新特性解读：AI 时代为什么 Go 又一次上 trending
-
 Go 1.26 是 1.22 以来改动面最宽的一个版本。语言层补了两处长期被吐槽的语法；运行时把实验了一年的 Green Tea GC 转正，cgo 基线开销砍掉 30%；标准库放出三个新包（一个进入标准的 `crypto/hpke`，两个需要 `GOEXPERIMENT` 开启的实验包）；工具链把 `go fix` 从「打补丁工具」改写成基于 `go vet` 同一套分析框架的 modernizer。五层改动同时落地，单看任何一项都算不上颠覆，但 GC 密集和 cgo 密集的服务能在监控里直接看到指标变化——升级值不值，看的是这些改动在你业务里叠出来的效果。
 
 > **目标读者**：Go 开发者；评估后端语言栈的技术负责人；AI Infra 工程师

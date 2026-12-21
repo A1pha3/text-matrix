@@ -5,6 +5,7 @@ slug: ai-side-hustle-morning-news-2026-09-06
 description: "2026年9月6日 AI 副业早报，精选过去 24 小时内 V2EX 上的 AI 招聘与 Web3 远程岗位，以及 Product Hunt 上 6 款值得独立开发者关注的 AI/Agent 工具与产品。"
 draft: false
 categories: ["行业快讯"]
+series: "ai-side-hustle"
 tags: ["AI副业", "V2EX", "Product Hunt", "远程工作", "AI Agent"]
 hiddenFromHomePage: true
 ---

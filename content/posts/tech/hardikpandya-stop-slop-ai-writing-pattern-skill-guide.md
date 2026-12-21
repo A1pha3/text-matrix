@@ -9,6 +9,7 @@ topics: ["coding-agent"]
 tags: ["Prompt Engineering", "Claude", "LLM", "Agent Skills"]
 ---
 
+
 ## 学习目标
 
 读完本文后，你应该能够：
@@ -31,10 +32,6 @@ tags: ["Prompt Engineering", "Claude", "LLM", "Agent Skills"]
 8. [自测题](#自测题)
 9. [练习](#练习)
 10. [进阶路径](#进阶路径)
-
----
-
-# Stop Slop 项目导读：一份给 LLM 用的「去 AI 味」规则清单
 
 > **目标读者**：被 LLM 输出里那些套话、二元口号、机械排比烦到想做点什么的工程师或作者
 > **前置知识**：知道 Claude / LLM 的 system prompt 是什么，用过 Claude Code、Claude Projects 或任何支持自定义指令的 LLM 工具

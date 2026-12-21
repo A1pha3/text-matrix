@@ -12,8 +12,6 @@ topics: ["open-source-ai-tools"]
 tags: ["语音AI", "微软", "开源", "TTS", "ASR"]
 ---
 
-# VibeVoice：微软开源前沿语音 AI，从入门到精通
-
 ## 一句话判断
 
 VibeVoice（[microsoft/VibeVoice](https://github.com/microsoft/VibeVoice)）不是「一个语音助手」，而是微软把语音当作序列建模问题来解的模型家族：TTS 一条线做语音合成，从 90 分钟长语音的 VibeVoice-TTS-1.5B 到首包延迟约 300 ms 的 Realtime-0.5B；ASR 一条线做语音转写，从一次吞下 60 分钟音频的 ASR-7B 到只用 CPU 的 ASR-BitNet。让它成立的共同底座是 **7.5 Hz 连续语音 tokenizer**——帧率压得足够低，90 分钟音频才能装进 64K token 的上下文窗口，长语音的生成与转写才从「切块拼接」变成「一次建模」。

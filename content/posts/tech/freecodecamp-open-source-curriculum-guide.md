@@ -12,8 +12,6 @@ topics: ["open-source-ai-tools"]
 tags: ["Web开发", "开源"]
 ---
 
-# freeCodeCamp 复核：课程改考试制，代码库换引擎
-
 freeCodeCamp 值得单独拆开看，原因不在"免费"两个字，而在它把学、练、证、考、求职串成了一条完整的链路，并且把整条链路的代码全部开源了——你学习的平台本身就是一份活的大型 Monorepo 教材。这个仓库由捐赠者支持的美国 501(c)(3) 慈善机构运营，README 里的原话是："Our community has already helped more than 100,000 people get their first developer job"（社区已经帮助超过 10 万人拿到第一份开发工作）。
 
 本文 2026 年 3 月底成稿，10 月初按仓库现行代码复核了一遍，有两个事实需要先摆在前面：

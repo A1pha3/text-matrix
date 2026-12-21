@@ -5,6 +5,7 @@ slug: ai-side-hustle-morning-news-2026-08-14
 description: "2026年8月14日 AI副业早报，精选过去24小时内AI相关招聘、独立开发项目与产品发布机会。"
 draft: false
 categories: ["行业快讯"]
+series: "ai-side-hustle"
 tags: ["AI副业", "招聘", "独立开发", "V2EX", "Product Hunt"]
 hiddenFromHomePage: true
 ---

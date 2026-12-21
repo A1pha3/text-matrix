@@ -9,8 +9,6 @@ topics: ["ai-agent"]
 tags: ["AI Agent", "LLM", "工作流编排", "成本优化"]
 ---
 
-# Subterranean Agent：把工作流编译进模型权重
-
 ## 学习目标
 
 读完本文后，你应该能够：

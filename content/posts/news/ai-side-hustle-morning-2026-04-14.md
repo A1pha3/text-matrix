@@ -5,11 +5,10 @@ slug: "ai-side-hustle-morning-2026-04-14"
 description: "AI副业日报：2026年4月14日，汇总AI变现、副业机会、招聘市场动态等最新信息"
 draft: false
 categories: ["行业快讯"]
+series: "ai-side-hustle"
 tags: ["AI副业", "V2EX", "Claude Code", "API"]
 hiddenFromHomePage: true
 ---
-
-# AI 副业早报 2026-04-14
 
 🦞 每日08:30自动更新
 

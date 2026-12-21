@@ -5,6 +5,7 @@ slug: ai-side-hustle-morning-news-2026-12-10
 description: "2026年12月10日 AI 副业早报：开发者开源 OTP-Radar，包含覆盖 50+ 海外服务的接码实时比价站、BYOK 极速控制台（API Key 仅存本地 localStorage、服务端零落盘）和只暴露 3 个工具的原子化聚合 MCP；开源 IAM Casdoor v4.35.0 起令牌可用 ML-DSA 抗量子签名，支持 RFC 10073 五种复合混合签名，附密码资产清单；纹身转印稿小工具 Design Tattoo Stencil 抓住『AI Tattoo Generator 生成的是效果图而纹身师需要可打印线稿』的断层，做了本地提线、AI 语义提线、镜像+物理尺寸+多页拼贴 PDF；V2EX 开发者分享多模型编排个人体感：框架找 opus5.5、执行方案找 Astra、起草方案和测试计划用 Carbon。"
 draft: false
 categories: ["行业快讯"]
+series: "ai-side-hustle"
 tags: ["AI副业", "独立开发", "开源", "BYOK", "抗量子"]
 hiddenFromHomePage: true
 ---

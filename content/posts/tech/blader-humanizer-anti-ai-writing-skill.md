@@ -12,8 +12,6 @@ tags: ["AI 写作", "Agent Skills", "AI Agent", "Claude Code"]
 description: "Humanizer 是一个 47.6k stars 的 agent skill，把维基百科『AI 写作迹象』整理成 25 条规则，让任何 agent 能把 AI 味文本改成人的写法而不改事实。本文基于 v3.0.0 解读它的规则结构、四步工作流、事实红线与自我校验脚本。"
 ---
 
-# blader/humanizer 项目导读：把「去 AI 味」从一句玄学 prompt 变成一份 374 行的规则文件
-
 ## 核心判断
 
 多数人「去 AI 味」的做法，是给模型一句「写得更自然一点」，把判断权交给模型自己。Humanizer 走了另一条路：把「不像 AI」拆成 25 条可以逐条指认的规则，做成一份 374 行的 Markdown 文件，让任何 agent 照着规则改写，同时保证不增减一个事实。

@@ -12,8 +12,6 @@ source_key = 'gh:RyanCodrai/turbovec'
 relatedPosts = ["/posts/tech/turbovec-turboquant-vector-index-rust-guide/"]
 +++
 
-# turbovec 深度解析：基于 Google TurboQuant 的 Rust 向量索引，10M 文档从 31 GB 砍到 4 GB
-
 ---
 
 ## 一、turbovec 是什么

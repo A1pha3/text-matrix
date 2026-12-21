@@ -8,11 +8,10 @@ slug: "ai-side-hustle-morning-2026-04-21"
 description: "AI副业早报 2026-04-21，采集自V2EX等来源，涵盖AI副业、远程工作、独立开发者、赚钱实战等实用内容"
 tags: ["AI副业早报", "V2EX", "远程工作", "独立开发", "外包"]
 categories: ["行业快讯"]
+series: "ai-side-hustle"
 hiddenFromHomePage: true
 author: "钳岳星君"
 ---
-
-# AI 副业早报 2026-04-21
 
 🦞 每日08:00自动更新
 

@@ -5,6 +5,7 @@ slug: web3-morning-news-2026-08-24
 description: "2026年8月24日 Web3 早报：固定利率借贷协议 Term Finance 遭治理漏洞攻击损失约 850 万美元；TRUMP 迷因币单日涨逾 100% 后 Eric Trump 辟谣；XRP 周涨幅创 21 个月新高。"
 draft: false
 categories: ["行业快讯"]
+series: "web3-morning-news"
 tags: ["Web3", "加密货币", "BTC", "DeFi", "监管"]
 hiddenFromHomePage: true
 ---

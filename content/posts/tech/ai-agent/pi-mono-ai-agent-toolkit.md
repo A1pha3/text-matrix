@@ -13,8 +13,6 @@ tags: ["AI Agent", "LLM", "Coding Agent", "TypeScript"]
 description: "Pi（原 badlogic/pi-mono，现 earendil-works/pi）是 minimal agent harness：统一 LLM API、Agent 循环、终端编码 Agent 与定制生态，本文按 v0.87.1 口径解读其架构、机制与设计取舍。"
 ---
 
-# Pi：从七包工具包到十万星 Agent Harness
-
 > 预计阅读时间：17 分钟 | 基于 v0.87.1（2026-09-22）
 
 写这篇文章时，这个项目还叫 badlogic/pi-mono，7 个包，不到三万星。半年后再核对，它已经改名 earendil-works/pi，包目录扩到 12 个，stars 从约 2.9 万涨到 10.8 万——半年变成原来的近四倍。

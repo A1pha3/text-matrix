@@ -11,8 +11,6 @@ tags: ["小红书", "浏览器自动化", "Agent Skills", "OpenClaw"]
 draft: false
 ---
 
-# xiaohongshu-skills：958 Stars 的浏览器自动化方案
-
 ## 学习目标
 
 读完本文后，你应该能够：

@@ -10,7 +10,6 @@ tags: ["AI Agent", "Cloudflare", "TypeScript"]
 description: "Open-Inspect 是受 Ramp Inspect 启发的开源后台编码代理平台。本文按 2026-10-04 的 main 分支复核：双 harness 运行时、七个 provider 六十五个模型、团队级访问控制与审计，以及没变的单租户边界。"
 slug: colemurray-background-agents-async-agent-framework
 ---
-# Open-Inspect 源码剖析：后台 AI 编码代理，从能跑到能管
 
 > 仓库：`ColeMurray/background-agents`（[GitHub](https://github.com/ColeMurray/background-agents)）。本文发表时（2026-07-13）读数 2,212 stars、341 forks；复核时（2026-10-04）3,314 stars、478 forks，主语言 TypeScript，协议 MIT，当天仍有提交。仓库不打版本 tag、不发布 release，所有能力都以 main 分支交付——文中机制描述均以 2026-10-04 的 main 为准，与发文时的差异单独标出。
 

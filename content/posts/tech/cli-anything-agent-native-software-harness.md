@@ -16,8 +16,6 @@ aliases:
 relatedPosts: ["/posts/tech/cli-anything-command-line-interface-ai-guide/"]
 ---
 
-# CLI-Anything：把任意软件变成 Agent 可调用的 CLI 工具
-
 AI Agent 能调 Slack 的 API、能操作 GitHub，但让它用 Blender 渲一段动画、拿 QGIS 处理地图，路就断了——大多数桌面软件根本没有标准化 API。香港大学数据智能实验室（HKUDS）的 CLI-Anything 给出的方案是：不管软件原本怎么暴露能力，都给它包一层**有状态的命令行接口**，再配一份 SKILL.md 告诉 Agent 怎么用。项目上线七个月拿下 51,249 star（GitHub API，2026-10-02 读数），Apache 2.0 协议。
 
 这个项目容易讲糊，因为它是三层东西的合体：生成 CLI 的插件、分发 CLI 的包管理器、以及 79 个已经生成好的 CLI 本身。多数读者的正确用法只碰后两层——装现成的，不跑生成。本文按"产物长什么样 → SKILL.md 怎么写 → 装与接"的顺序拆解；七阶段生成方法论的深读见[姊妹篇](/posts/tech/cli-anything-universal-cli-framework/)。

@@ -14,8 +14,6 @@ topics: ["ai-agent"]
 tags: ["AI Agent", "RAG"]
 ---
 
-# OpenViking：字节跳动开源的 38.5k Stars AI Agent 上下文数据库
-
 OpenViking 真正做的不是再加一层 RAG，而是把 Agent 的记忆、资源和技能搬进同一个虚拟文件系统：上下文以 `viking://` 路径组织，Agent 用 `ls`、`find`、`grep` 这样的文件操作取用上下文，开发者可以打开任意目录查看、修改 Agent「知道什么」。检索由此从黑盒相似度匹配，变成一条条可追踪的路径。
 
 > 本文基于 [volcengine/OpenViking](https://github.com/volcengine/OpenViking)，数据与机制以 2026 年 9 月的 v0.4.21 为口径。

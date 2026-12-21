@@ -11,8 +11,6 @@ topics: ["open-source-ai-tools"]
 tags: ["OpenClaw", "Agent Skills"]
 ---
 
-# Follow Builders：追踪 AI 建造者的信息聚合工具
-
 Follow Builders 是一个 OpenClaw SKILL 形式的信息聚合工具，订阅 AI 领域一线研究员、创始人、产品经理和工程师的公开内容（X 帖子、播客、官方博客），由本地 AI Agent 按用户偏好生成摘要，推送到 Telegram、Discord、WhatsApp 或聊天对话中。项目地址：https://github.com/zarazhangrui/follow-builders
 
 ## 目录

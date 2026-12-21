@@ -13,8 +13,6 @@ author: 钳岳星君
 description: "WEIFENG2333 的 Phistory v0.1.0（MIT，259 stars），把 Claude Code / Codex / OpenClaw / Hermes / Kimi / opencode / Pi 7 个 agent CLI 的 system prompt 自动抓取成版本化快照；用 claude-tap 拦截 + tree-sitter 静态提取 + volatile text 脱敏 + GitHub Actions 每小时抓取，是 agent system prompt 的「git 式考古档案」。"
 ---
 
-# Phistory：把 7 个 agent 的 system prompt 变成 git 式可追溯的考古档案
-
 ## 核心判断
 
 [WEIFENG2333/phistory](https://github.com/WEIFENG2333/phistory) 是 2026 年 5 月下旬开源的 agent system prompt 归档工具，发布 5 周到 259 stars / 20 forks。它解决的问题很具体：**agent CLI 每次发版，system prompt 都会改——新工具、新权限检查、新模型默认值、新确认规则——但没人留历史档案**。Phistory 把这件事做成 git 式版本化仓库：每个 agent 每次发版抓取一次，存到 `captures/<agent>/<version>/`，产物包括 `prompt.md` / `trace.jsonl` / `meta.json`，全 7 个 agent 跑下来 18 MB，截至 2026-06-25 共 615 次抓取。

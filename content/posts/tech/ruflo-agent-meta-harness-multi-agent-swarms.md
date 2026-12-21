@@ -12,8 +12,6 @@ topics: ["coding-agent"]
 tags: ["Claude Code", "Multi-Agent", "AI Agent", "开源"]
 ---
 
-# Ruflo：Agent = Model + Harness
-
 多智能体框架大多想替代你手里的 coding agent，Ruflo（原 Claude Flow）想的却是在它底下垫一层执行层。README 开篇把定位说得很直白："Agent = Model + Harness。模型负责写，harness 提供工具、记忆、循环、沙箱和控制，让 agent 真正能干活。"它不碰模型，也不替代 Claude Code 或 Codex——官方自述的角色是这两个工具外围的"神经系统"。
 
 项目由 rUv（ruv.io）开发，名字来历官方写得很坦率："Ru" 是 rUv，"flo" 是熬夜到凌晨三点。代码以 TypeScript 为主，策略引擎、嵌入和证明系统编译成 Rust WASM 内核，MIT 协议。迭代速度在开源项目里属于第一梯队：从 v3.41.2 到 v3.48.0，2026 年 9 月 10 日到 28 日的 18 天里发了 12 个 release。GitHub 上 73,578 stars、8,737 forks（2026-10-01 读数）。

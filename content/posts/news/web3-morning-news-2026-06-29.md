@@ -5,6 +5,7 @@ slug: web3-morning-news-2026-06-29
 description: "2026年6月29日 Web3 早报，汇总过去 24 小时内 BTC 跌破 $60K 创 21 个月低 + 季线连跌、BIS 年度报告警示稳定币、EU EBA 出台最高 12.5% 年营收罚款框架、Binance MiCA 期限前单周净流出 $4 亿、Grayscale 建议 Strategy 卖 30 亿 BTC、Base 链曝 sequencer 竞态漏洞、Samson Mow 喊单底部、Saylor 暗示继续买入等关键动态。"
 draft: false
 categories: ["行业快讯"]
+series: "web3-morning-news"
 tags: ["Web3", "BTC", "ETH", "稳定币", "MiCA"]
 hiddenFromHomePage: true
 ---

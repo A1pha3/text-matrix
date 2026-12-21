@@ -13,8 +13,6 @@ topics: ["open-source-ai-tools"]
 tags: ["LLM", "PyTorch", "MoE", "RLHF", "强化学习"]
 ---
 
-# MiniMind：从零开始用 3 块钱训练 64M 参数的大语言模型
-
 本文的目标是把 MiniMind 这条从零到对话模型的完整链路拆开讲清楚：预训练、SFT、LoRA（低秩适配）、蒸馏、DPO/PPO/GRPO/CISPO 强化学习、工具调用与 Agentic RL 各自解决什么问题，代码落在哪个文件，默认超参数是多少。读完后你应当能独立跑通 minimind-3 的推理与训练，并能对照源码解释每个阶段的设计取舍。
 
 ## 目录

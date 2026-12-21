@@ -5,6 +5,7 @@ slug: web3-morning-news-2026-08-05
 description: "2026年8月5日 Web3 早报：以太坊 EIP-8361 燃烧提案、Cloudflare 推出 AI 代理钱包、SpaceX 因比特币持仓浮亏 5.4 亿美元、BitGo 74 亿 WBTC 迁移至 Chainlink CCIP。"
 draft: false
 categories: ["行业快讯"]
+series: "web3-morning-news"
 tags: ["Web3", "以太坊", "BTC", "RWA", "稳定币"]
 hiddenFromHomePage: true
 ---

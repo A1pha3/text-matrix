@@ -5,10 +5,9 @@ title = 'Web3早报 | 2026年5月26日'
 slug = 'web3-morning-news-2026-05-26'
 description = '2026年5月26日 Web3 早报，涵盖加密货币行情与 Web3 行业动态。'
 categories = ['行业快讯']
+series = "web3-morning-news"
 tags = ['Web3', '加密货币', '早报']
 +++
-
-# Web3 早报 | 2026 年 5 月 26 日
 
 > 时间窗口：2026-05-25 08:00 ~ 2026-05-26 08:00 (北京时间)
 

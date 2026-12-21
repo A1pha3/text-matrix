@@ -5,6 +5,7 @@ slug: financial-morning-news-2026-06-09
 description: "2026年6月9日经济财经早报：非农冲击波后芯片股周一领涨5.6%、英特尔涨11%反弹，花旗将黄金三个月目标价下调至4000美元、12月加息概率从14%骤升至43%；OpenAI秘密提交IPO与SpaceX、Anthropic共组1.8万+9650+8520亿美元三巨头IPO，谷歌下单英特尔代工300万TPU；伊朗宣布对以打击告一段落、原油从涨5%回落；纽约联储调查家庭财务前景创4年最差；BTC 62772美元、ETH 1670美元、24h分别+0.44%/+0.64%。"
 draft: false
 categories: ["行业快讯"]
+series: "financial-morning-news"
 tags: ["财经", "美股", "非农", "美联储", "OpenAI"]
 hiddenFromHomePage: true
 ---

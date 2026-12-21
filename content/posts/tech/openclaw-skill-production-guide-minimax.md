@@ -9,8 +9,6 @@ topics: ["ai-agent"]
 tags: ["OpenClaw", "Agent Skills", "MiniMax", "AI Agent"]
 ---
 
-# 如何做一个生产级 SKILL：MiniMax-M2.7 给 OpenClaw 写 SKILL 的保姆教程
-
 > 本文基于 karminski-牙医（26.8 万粉丝 AI 博主）2026 年 3 月 28 日发布的视频教程。核心问题只有一个：为什么你写的 SKILL 时好时坏，而有些人写的 SKILL 跑一百次都稳定输出？
 
 大多数 SKILL 开发者的挫败感来自同一个根因：**把"让 AI 干活"理解成了"让 AI 自己决定怎么干"**。结果就是，同样的输入跑三次出三个不同的结果，调试时根本不知道是 prompt 的问题还是模型随机性的问题。

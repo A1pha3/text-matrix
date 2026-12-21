@@ -5,6 +5,7 @@ slug: ai-side-hustle-morning-news-2026-09-19
 description: "2026年9月19日 AI 副业早报，精选过去 24 小时内 AI 具身智能产品线、苏州深庭纪热招、海外 IT 招募、Crypto 量化与 Product Hunt 增长/视觉类新发布。"
 draft: false
 categories: ["行业快讯"]
+series: "ai-side-hustle"
 tags: ["AI副业", "V2EX", "招聘", "具身智能", "Product Hunt"]
 hiddenFromHomePage: true
 ---

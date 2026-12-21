@@ -13,8 +13,6 @@ tags = ['开源', 'OCaml', '工具']
 recommend = false
 +++
 
-# magic-trace：Jane Street 开源的高性能实时追踪工具
-
 magic-trace 是少数把 Intel 处理器追踪（Processor Trace, PT）落到应用层调用栈重建上的开源工具。它用硬件级控制流记录换取事后可回放的完整轨迹：约 40 纳秒分辨率、2%-10% 开销、可回看约 10 毫秒（可配置）的调用历史。在采样式 profiler 看不到的微秒级毛刺、时序异常、崩溃前最后一段执行路径上，magic-trace 提供的是另一种证据。
 
 项目起源于 2021 年夏天，Jane Street 工程师 Tristan Hume 起草了项目方案，与实习生 Chris Lambert 一起完成实现：先用一周做出基于 `perf` 的原型，实习结束前又完成了从零的实现。2022 年 1 月项目开源，此后由 Jane Street 维护，最新版本 v1.2.4（2025 年 4 月）。Jane Street 做的是亚微秒级延迟的交易业务，交易系统几乎全部时间在等待网络包，却要求在远小于采样间隔的尺度上做出响应——magic-trace 最初就是为定位这类"宏观 profile 看不见的性能问题"而生。代码库 99.7% 是 OCaml，底层依赖 Linux `perf` 驱动 Intel PT。

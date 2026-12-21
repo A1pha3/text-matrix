@@ -11,8 +11,6 @@ topics: ["ai-agent"]
 tags: ["AI Agent", "CLI", "MCP"]
 ---
 
-# OfficeCLI：把 Office 三件套切给 AI Agent 的单 binary CLI
-
 ## 一句话核心判断
 
 让 AI Agent 写 Word、Excel、PowerPoint 的常见做法是用 `python-docx` / `openpyxl` 等 Python 库，但 Agent 调用经常要面对"装依赖、调 API、看不懂自己写出来的东西、还要重新渲染验证"的循环。iOfficeAI/OfficeCLI（仓库 `iOfficeAI/OfficeCLI`）的目标是把这一切压成**一个二进制 + 三层命令**：`L1 语义阅读 / L2 元素级操作 / L3 XML 直通`，并通过内置 HTML 渲染引擎让 Agent 在改完文件后能立即看到效果（live preview）。这等于把 Office 三件套变成"文本输入可控、渲染闭环"的工作环境——属于 Agent 工作流很少见的开箱即用方案。

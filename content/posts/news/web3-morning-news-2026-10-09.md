@@ -5,6 +5,7 @@ slug: web3-morning-news-2026-10-09
 description: "2026年10月9日 Web3 早报：JPMorgan 估算年内 500 亿美元资金流入加密市场；CoinDesk 报道美国政府转移 10 亿美元 Bitfinex 案比特币；欧盟 ESMA 限期 3 个月下架未授权稳定币；V 神发文提示 AI 对钱包签名构成的紧迫威胁。"
 draft: false
 categories: ["行业快讯"]
+series: "web3-morning-news"
 tags: ["Web3", "BTC", "ETH", "稳定币", "监管"]
 hiddenFromHomePage: true
 ---

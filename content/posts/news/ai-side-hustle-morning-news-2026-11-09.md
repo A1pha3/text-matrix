@@ -5,6 +5,7 @@ slug: ai-side-hustle-morning-news-2026-11-09
 description: "2026年11月9日 AI副业早报：国内短剧头部公司在杭州下沙招 Agent 与算法队友，实习 300-400 元/天；开源 macOS 原生语音输入法 Setem 支持豆包/微信/千问加离线模型；GlowTrans 随打字随翻译支持四路翻译源；myco 让 Claude Code 与 Codex 互相调度；01Router 统一 API 最低 10 美元千 credits；Personal Agent 创业机会与语音陪伴趋势两篇极客公园深度拆解。"
 draft: false
 categories: ["行业快讯"]
+series: "ai-side-hustle"
 tags: ["AI副业", "独立开发", "AI Agent", "远程工作"]
 hiddenFromHomePage: true
 ---

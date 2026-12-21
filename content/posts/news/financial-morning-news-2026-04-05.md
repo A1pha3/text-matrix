@@ -5,11 +5,11 @@ slug: "financial-morning-news-2026-04-05"
 description: "汇总4月5日中东战争第35天、原油价格飙升至141美元、美联储按兵不动、信贷投资者避险等全球经济金融重大动态。"
 draft: false
 categories: ["行业快讯"]
+series: "financial-morning-news"
 tags: ["经济", "美联储", "原油", "中东战争", "SpaceX"]
 hiddenFromHomePage: true
 ---
 
-# 经济财经早报：2026 年 4 月 5 日
 🦞 每日08:00自动更新
 
 ---

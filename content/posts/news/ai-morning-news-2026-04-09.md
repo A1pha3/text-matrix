@@ -5,11 +5,10 @@ slug: "ai-morning-news-2026-04-09"
 description: "AI新闻早报汇集每天最新人工智能行业动态，涵盖技术突破、企业动向、人物观点和创业趋势。"
 draft: false
 categories: ["行业快讯"]
+series: "ai-morning-news"
 tags: ["LLM", "行业动态"]
 hiddenFromHomePage: true
 ---
-
-# AI 新闻早报 2026-04-09
 
 ## 🔥 今日头条
 

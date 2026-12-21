@@ -11,8 +11,6 @@ topics: ["open-source-ai-tools"]
 tags: ["AI 语音", "Whisper"]
 ---
 
-# Voice-Pro：跑在本地 Gradio 里的 YouTube 配音流水线
-
 Voice-Pro（`abus-aikorea/voice-pro`）不发明任何模型。它把 yt-dlp、Demucs、Whisper、Deep-Translator、F5-TTS 这些各自独立的开源工具，按真实配音工序的顺序粘进同一个 Gradio 页面：下载视频 → 分离人声 → 识别出字幕 → 翻译 → 按时间戳合成配音。官方把它定位为 ElevenLabs 的本地替代。
 
 动手之前，有两个事实比功能列表更影响决策：

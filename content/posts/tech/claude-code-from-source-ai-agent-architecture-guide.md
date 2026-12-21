@@ -11,8 +11,6 @@ topics: ["coding-agent"]
 tags: ["Claude Code", "Anthropic", "AI Agent", "架构分析", "MCP"]
 ---
 
-# Claude Code from Source：18 章深度拆解 Anthropic AI 编程工具的架构精髓
-
 Claude Code 要同时满足流式生成、工具调度、成本控制三个互相冲突的约束——这三者工程上几乎不可能同时满足，它的解法值得拆开看。
 
 本文的素材来自 [*Claude Code from Source*](https://claude-code-from-source.com)，一本从 npm source maps 逆向分析 Claude Code 完整源码架构的技术书籍（[GitHub 仓库](https://github.com/alejandrobalderas/claude-code-from-source)），由 Alejandro Balderas 带着 36 个 AI Agent 用时 6 小时写成。下面从 18 章里挑出能直接搬进自己 Agent 项目的架构模式。

@@ -12,8 +12,6 @@ topics: ["coding-agent"]
 tags: ["Claude", "AI Agent", "桌面应用"]
 ---
 
-# Open Claude Cowork：把 Claude Agent SDK 装进桌面的最小参考实现
-
 Composio 团队开源的这个项目，真正值钱的不是"又一个桌面 ChatGPT"，而是一份可以直接抄的接线图：怎么用两百来行 Express 代码，把 Claude Agent SDK 的会话恢复、技能加载和 MCP 工具调用包装成一组 HTTP 端点，再配一个 Electron 壳。整个仓库约 5,400 行源码，两小时能读完。
 
 但它也是一份需要带 Warning 使用的代码：官方 README 至今宣传"桌面应用 + Secure Clawdbot 消息机器人"两个产品，而 Clawdbot 的全部代码在 2026 年 3 月 5 日已被整体删除，README 却没有同步；主分支最后一次提交停在 2026 年 5 月 3 日，之后没有版本发布，仓库也从 ComposioHQ 组织迁到了 composio-community。照着 README 走，第二步就会撞上 `cd clawd: no such file or directory`。

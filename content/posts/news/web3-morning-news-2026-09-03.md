@@ -5,6 +5,7 @@ slug: web3-morning-news-2026-09-03
 description: "2026年9月3日 Web3 早报，汇总过去 24 小时内加密货币价格、 TradFi 稳定币合资、Kraken IPO 推迟与安全执法动态。"
 draft: false
 categories: ["行业快讯"]
+series: "web3-morning-news"
 tags: ["Web3", "BTC", "ETH", "稳定币", "监管"]
 hiddenFromHomePage: true
 ---

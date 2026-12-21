@@ -5,6 +5,7 @@ slug: web3-evening-news-2026-07-12
 description: "7月12日晚间Web3晚报：剑桥研究将ETH能耗列入PoS网络偏低端，Saylor与Adam Back再次反对BIP-110限制Ordinals提案，Empery Digital清仓半数BTC储备转投AI数据中心，Bonzo Lend因SAUCE抵押Oracle漏洞损失900万美元，Backpack推出代币化美股24/7交易，USDT与USDC出现用户群分化。"
 draft: false
 categories: ["行业快讯"]
+series: "web3-evening-news"
 tags: ["Web3", "比特币", "以太坊", "稳定币", "DeFi"]
 hiddenFromHomePage: true
 ---

@@ -9,8 +9,6 @@ topics: ["open-source-ai-tools"]
 tags: ["JavaScript", "安全研究"]
 ---
 
-# reCAPTCHA 逆向工程：Google 反爬虫机制的技术剖析
-
 ## 学习目标
 
 阅读本文后，你应该能够：

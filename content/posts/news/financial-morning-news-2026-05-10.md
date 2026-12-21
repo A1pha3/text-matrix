@@ -5,6 +5,7 @@ slug: financial-morning-news-2026-05-10
 description: "2026年5月10日经济财经早报，汇总过去24小时内全球市场、宏观政策、大宗商品与外汇的重要变化。"
 draft: false
 categories: ["行业快讯"]
+series: "financial-morning-news"
 tags: ["美联储", "美股", "黄金", "人民币", "大宗商品"]
 hiddenFromHomePage: true
 ---

@@ -11,8 +11,6 @@ topics = ["coding-agent"]
 tags = ['安全', 'Claude', 'AI Agent']
 +++
 
-# Anthropic Cybersecurity Skills：Claude AI 安全分析工具包
-
 Anthropic Cybersecurity Skills 不是一个安全扫描工具。它是一个给 AI Agent 准备的技能库：把资深安全分析师在真实任务里会怎么做（用什么工具、先查什么、跑完怎么验证）编码成 Agent 能读取、能按步骤执行的 Markdown 文件。仓库地址 <https://github.com/mukul975/Anthropic-Cybersecurity-Skills>，作者 mukul975（Mahipal Jangra），许可证 Apache-2.0，社区项目——README 明确声明 *Not affiliated with Anthropic PBC*，与 Anthropic 官方没有关系。
 
 项目把 818 条结构化技能按 34 个安全领域组织，兼容 Claude Code、GitHub Copilot、OpenAI Codex CLI、Cursor、Gemini CLI 等 26+ 个 AI 平台。下面拆它和传统 SAST/DAST 工具的关系：它能做什么、不能做什么，安全团队怎么把它放进现有工作流。

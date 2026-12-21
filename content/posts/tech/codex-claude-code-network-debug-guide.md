@@ -9,8 +9,6 @@ topics: ["coding-agent"]
 tags: ["Codex", "Claude Code", "Chrome DevTools"]
 ---
 
-# Codex 调试网络请求：HAR 导出与 Chrome 插件实战
-
 > **目标读者**：需要在 AI 编程助手（Codex/Claude Code）中调试网页 API 交互的前端开发者或全栈工程师。
 > **核心问题**：AI Agent 无法直接操作浏览器获取网络请求数据，如何把浏览器里的真实请求交给 AI 分析？
 > **事实边界**：本文基于 Chrome DevTools 官方文档和 OpenAI Codex 公开资料整理；未验证的插件功能、未公开的内部 API 不写成事实。

@@ -11,8 +11,6 @@ topics: ["open-source-ai-tools"]
 tags: ["AI Agent", "桌面应用", "MCP", "工作流自动化"]
 ---
 
-# Craft Agents：7K+ Stars 的 AI Agent 原生桌面应用——用自然语言操控 Linear/Gmail/Slack
-
 > **目标读者**：AI 助手重度用户、企业知识工作者、追求高效工作流的开发者
 > **预计阅读时间**：40-50 分钟
 > **前置知识**：了解 AI 助手基本概念，有 API/MCP 使用经验更佳

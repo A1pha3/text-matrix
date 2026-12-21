@@ -5,6 +5,7 @@ slug: web3-morning-news-2026-09-29
 description: "2026年9月29日 Web3 早报：高盛千亿美元国债基金接入加密机构管道，参议院报告指 USDT 处于伊朗影子银行网络中心，Bitget 分批恢复提领，Strategy 增持 1,665 枚比特币。"
 draft: false
 categories: ["行业快讯"]
+series: "web3-morning-news"
 tags: ["Web3", "BTC", "ETH", "稳定币", "监管"]
 hiddenFromHomePage: true
 ---

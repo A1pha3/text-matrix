@@ -14,8 +14,6 @@ tags: ["Claude Code", "AI 编程", "Agent Skills", "Hooks", "MCP"]
 description: "Claude How To 是 4.1 万 Stars 的 Claude Code 学习指南，按 10 个模块、11-13 小时路径带你在周末入门到进阶。本文以 v2.1.278 为口径拆解其模块结构、可复制的生产级模板与组合工作流，全部示例对照仓库源文件核实。"
 ---
 
-# Claude How To：Claude Code 精通学习指南
-
 > 预计阅读时间：30 分钟 | 难度：⭐⭐⭐⭐
 
 装好 Claude Code、跑过几个提示词之后，大多数人卡在同一个地方：知道斜杠命令、Hooks、MCP 这些功能存在，却不知道怎么把它们串成一个真正省时间的工作流。官方文档把每个功能讲清楚了，但"先学哪个、怎么组合"要自己摸索。

@@ -5,6 +5,7 @@ slug: web3-morning-news-2026-05-01
 description: "2026年5月1日 Web3 加密货币早报，汇总 BTC、ETH、SOL 等主流币种行情动态及最新加密行业新闻。"
 draft: false
 categories: ["行业快讯"]
+series: "web3-morning-news"
 tags: ["Web3", "加密货币", "Bitcoin", "Ethereum", "DeFi"]
 hiddenFromHomePage: true
 ---

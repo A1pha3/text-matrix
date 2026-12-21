@@ -14,8 +14,6 @@ topics: ["coding-agent"]
 tags: ["Claude", "AI Agent", "MCP", "Multi-Agent", "RAG"]
 ---
 
-# Ruflo 完全指南：多智能体编排平台从入门到精通
-
 Ruflo（曾用名 Claude Flow）真正解决的问题不是"让 Claude 更强"，而是把多 Agent 协作从手动分派变成一套基础设施：启动任务后，Agents 自行组队、分派工作、存下经验，下一次遇到同类任务时不再从零开始。你继续写代码，协调在后台运转。
 
 截至本文编写时，Ruflo 在 GitHub 已有约 35,800 颗星、4,090 个分支，MIT 许可证，主语言 TypeScript，核心路由与向量引擎部分由 Rust 编译的 WASM 模块驱动。

@@ -12,8 +12,6 @@ tags: ["终端", "Rust", "AI 编程", "macOS"]
 draft: false
 ---
 
-# Kaku：把 WezTerm 调校成开箱即用的 AI 编码终端
-
 ## 核心判断
 
 终端这个品类不缺好引擎，缺的是开箱即用。WezTerm 的渲染和多路复用能力公认扎实，但想用得舒服，你得自己攒字体、配色、快捷键和 shell 插件。tw93（Pake、Mole 的作者）做的 Kaku 就是把这一步替你走完：保留 WezTerm 引擎和完整的 Lua 配置能力，把字体、主题、快捷键、shell 工具全部预设好，再内置一个接你自己 API 服务的 AI 助手。仓库简介的定位是一句话：`A fast, out-of-the-box macOS terminal built for AI coding`。

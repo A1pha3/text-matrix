@@ -12,8 +12,6 @@ topics: ["open-source-ai-tools"]
 tags: ["Gemini"]
 ---
 
-# Reverse SynthID：Google Gemini 水印的逆向工程
-
 Google 给每张 Gemini 生成的图像都嵌入了看不见的 SynthID 水印，编码器和解码器的细节从未公开。aloshdenny/reverse-SynthID 这个项目证明了：不接触任何专有代码，仅靠 FFT 和相位统计这样的经典信号处理手段，就能摸清这套水印的结构——先是做出了准确率 90% 的检测器，再用两代绕过算法把检测能力逐步甩开：V3 频谱码本相减在 88 张测试图上做到 43.5 dB PSNR 的"无感去除"，V4 的七阶段攻击则在 Gemini 应用自带的 SynthID 检测界面上确认绕过成功。
 
 对水印研究、AI 内容溯源和频谱分析来说，这是一个少见的完整样本：发现、检测、去除、再校准，每个环节都有可复现代码和数据。

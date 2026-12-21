@@ -5,6 +5,7 @@ slug: web3-morning-news-2026-05-16
 description: "2026年5月16日 Web3 早报，汇总过去 24 小时内加密货币价格、监管、机构与链上生态动态。"
 draft: false
 categories: ["行业快讯"]
+series: "web3-morning-news"
 tags: ["Web3", "加密货币", "BTC", "ETH", "美股"]
 hiddenFromHomePage: true
 ---

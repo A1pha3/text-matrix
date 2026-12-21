@@ -5,6 +5,7 @@ slug: ai-side-hustle-morning-news-2026-11-10
 description: "2026年11月10日 AI副业早报：香港招聘 AI Agent 开发工程师月薪 25K-35K 港币、渣打银行广州天津 61 个在招岗位；量子位报道虎鲸文娱鲸锐 AI 创作大赛千万奖金池 11 月 22 日截止；极客公园拆解具身智能 API 化；V2EX 开发者用 AI 手搓拼单小程序、节日抽签站与游戏素材工具。"
 draft: false
 categories: ["行业快讯"]
+series: "ai-side-hustle"
 tags: ["AI副业", "招聘", "远程工作", "独立开发"]
 hiddenFromHomePage: true
 ---

@@ -5,6 +5,7 @@ slug: ai-morning-news-2026-11-10
 description: "2026年11月10日 AI 新闻早报：Anthropic 发布 Fable 5.2 与 Mythos 5.2 双模型并降价三成；Meta 发布最小模型 Muse Ember；OpenAI 内部模型以 8 页纸证明 Landau-Siegel 零点不存在；腾讯混元 Hy4 正式版开放权重；SwarmEvolve 用 450 个潜空间智能体把进化搜索提速一个数量级。"
 draft: false
 categories: ["行业快讯"]
+series: "ai-morning-news"
 tags: ["Anthropic", "Claude", "Meta", "模型发布"]
 hiddenFromHomePage: true
 ---

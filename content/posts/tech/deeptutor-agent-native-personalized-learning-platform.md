@@ -11,8 +11,6 @@ topics: ["ai-agent"]
 tags: ["AI Agent", "教育"]
 ---
 
-# DeepTutor：Agent-Native 个性化学习平台
-
 ## 学习目标
 
 读完本文，你应该能够：

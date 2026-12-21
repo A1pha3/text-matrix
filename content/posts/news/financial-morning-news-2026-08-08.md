@@ -5,6 +5,7 @@ slug: financial-morning-news-2026-08-08
 description: "2026年8月8日经济财经早报，覆盖非农爆冷与美股新高、A股下半年首次四连涨、美财政部削减长债供给、美联储理事库克遭罢免程序重启、伊朗阿曼霍尔木兹海峡协议进展等过去24小时关键变化。"
 draft: false
 categories: ["行业快讯"]
+series: "financial-morning-news"
 tags: ["财经", "早报", "美股", "美联储", "A股"]
 hiddenFromHomePage: true
 ---

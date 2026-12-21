@@ -12,8 +12,6 @@ topics: ["ai-agent"]
 tags: ["Ollama", "RAG", "Docker", "LLM", "自托管"]
 ---
 
-# Open WebUI：自托管 AI 界面的部署、原理与扩展
-
 本地跑大模型的人，多数是从 Ollama 的命令行开始的：换模型要改参数，对话历史随服务重启消失，文档问答要自己搭检索。Open WebUI 把这些日常操作搬进了一个自托管界面——Ollama、OpenAI 兼容 API、Claude 等模型来源接在同一处，普通用户拿到的是聊天界面，运维拿到的是权限管理和审计。
 
 本文基于 [open-webui/open-webui](https://github.com/open-webui/open-webui) 官方仓库及 [官方文档](https://docs.openwebui.com/) 编写：先讲清楚它怎么工作，再给出现成的安装命令和常见故障的排查办法，最后是 Tools 与 Pipelines 两种扩展写法。文中命令与参数以撰写时点的 `main` 分支为准，升级前建议核对官方文档。

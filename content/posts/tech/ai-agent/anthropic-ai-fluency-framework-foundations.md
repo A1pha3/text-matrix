@@ -12,8 +12,6 @@ topics: ["open-source-ai-tools"]
 tags: ["Claude", "提示词", "Anthropic"]
 ---
 
-# Anthropic AI 通识课：4D 框架——与 AI 协作的核心能力
-
 ---
 
 大多数人学 AI 工具，学到的是"怎么问"；Anthropic 这门官方课程教的是更底层的东西：该不该交给 AI 做、怎么说清楚、怎么判断结果、怎么负起责任。Anthropic 与两位大学教授把这套能力压缩成四个 D 开头的单词——Delegation（委托）、Description（描述）、Discernment（判断）、Diligence（审慎），合称 4D 框架。它面向所有使用者，不要求工程背景，是官方课程体系里最贴近普通人的一门。

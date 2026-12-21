@@ -13,8 +13,6 @@ tags: ["Claude Code", "AI 编程", "Awesome List", "Agent Skills", "Hooks"]
 description: "Awesome Claude Code 是 Claude Code 资源精选列表，54.4k Stars、收录 220+ 条资源，涵盖 Agent Skills、Workflows、Hooks、Slash Commands、Tooling 等扩展项目。本文梳理各类扩展的分工与一条能落地的采用路径。"
 ---
 
-# Awesome Claude Code 资源指南：从看过到用起来
-
 Claude Code 生态里不缺工具列表，缺的是搞清楚 **这些扩展在你的工作流里分别解决什么问题，以及按什么顺序把它们串起来**。基于 5.4 万 Stars 的 [Awesome Claude Code](https://github.com/hesreallyhim/awesome-claude-code) 资源合集（2026 年 9 月收录 220+ 条），从 Skills、Workflows、Hooks（钩子）到 Tooling（工具链），梳理一条能用起来的路径。
 
 帮你在两百多条资源里挑出真正对你管用的那几个。

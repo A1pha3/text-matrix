@@ -12,8 +12,6 @@ topics: ["open-source-ai-tools"]
 tags: ["开源", "PDF", "文档处理", "Docker"]
 ---
 
-# DocuSeal 拆解：模板、提交、Webhook 三条主线，和一条写进许可证的署名条款
-
 > **目标读者**：正在给自己的产品或公司流程选电子签名方案的工程师——关心数据放在哪、API 能不能驱动全流程、许可证有什么实际约束。
 > **核心问题**：DocuSeal 用什么模型组织签署流程，自托管时默认值落在哪里，哪些能力开源版就有、哪些在 Pro 墙外。
 > **事实边界**：本文核对的是 `docusealco/docuseal` 的 `master` 分支（2026-09-30 浅克隆）、GitHub Release `3.3.0`（2026-09-28 发布）与官方 API 文档 [docuseal.com/docs](https://www.docuseal.com/docs)（2026-09-30 读取）。API 行为指到文档页，代码行为指到仓库内文件；仓库与文档之外的内容不写成事实。

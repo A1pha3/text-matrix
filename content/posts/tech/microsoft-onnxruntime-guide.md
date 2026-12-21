@@ -11,8 +11,6 @@ topics: ["open-source-ai-tools"]
 tags: ["机器学习", "ONNX", "微软", "推理加速", "PyTorch"]
 ---
 
-# ONNX Runtime：把训练好的模型部署到任何硬件的推理加速器
-
 > **项目地址**：[github.com/microsoft/onnxruntime](https://github.com/microsoft/onnxruntime)
 >
 > **一句话定位**：模型训练在 PyTorch，部署到哪里都行——ORT 负责把 ONNX 格式的模型调成目标硬件上最快的样子。

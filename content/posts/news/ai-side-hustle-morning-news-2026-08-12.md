@@ -5,6 +5,7 @@ slug: ai-side-hustle-morning-news-2026-08-12
 description: "2026年8月12日 AI 副业早报，精选过去 24 小时内 AI 相关招聘、变现案例与独立开发项目，涵盖生物医药 AI 数据平台、海外量化 AI 一号位、月入 13k 免费栈、文本转语音 App 与离线优先婴儿追踪器。"
 draft: false
 categories: ["行业快讯"]
+series: "ai-side-hustle"
 tags: ["AI副业", "招聘", "独立开发", "SaaS", "变现"]
 hiddenFromHomePage: true
 ---

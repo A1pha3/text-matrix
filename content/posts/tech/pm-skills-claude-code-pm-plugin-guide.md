@@ -15,8 +15,6 @@ tags: ["Claude Code", "产品经理"]
 relatedPosts: ["/posts/tech/phuryn-pm-skills-product-management-agent-skills-guide/"]
 ---
 
-# pm-skills：把 Teresa Torres / Marty Cagan / Alberto Savoia 的 PM 框架做成 AI 工作流，69 个 skill + 42 条命令
-
 产品经理让 AI 写 PRD、做优先级排序时，遇到的多半不是"AI 不会"，而是每次产出结构都不一样：有时漏掉非目标，有时把风险写成一句空话。pm-skills（全名 PM Skills Marketplace）的思路是把 PM 圈现成的方法论逐个拆成可执行的指令文件——技能里写死分析步骤和产出结构，命令把技能串成端到端流程，插件按 PM 职能打包。Claude 在对话中自动加载相关技能，产出的是固定结构、可对照检查的文档，而不是每次重新发挥的散文。
 
 它选的框架都有出处：Teresa Torres 的 Opportunity Solution Tree 与连续发现习惯、Alberto Savoia 的 pretotype 实验设计、Marty Cagan 的产品战略，以及 Dan Olsen 的 Opportunity Score、Strategyzer 的商业模式画布等十余种，README 的 About 节列了完整书单。维护者是波兰产品顾问 Paweł Huryn（The Product Compass Newsletter 主理人）。

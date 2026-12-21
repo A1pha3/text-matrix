@@ -12,8 +12,6 @@ tags: ["AI Coding Agent", "Rust", "TypeScript", "LSP", "MCP"]
 relatedPosts: ["/posts/tech/oh-my-pi-hyper-fork-of-pi-mono/"]
 ---
 
-# oh-my-pi：把 hash-anchored 编辑做进终端 AI 编程 Agent
-
 ## 先给判断
 
 `can1357/oh-my-pi`（命令名 `omp`，项目主页 [omp.sh](https://omp.sh)）是 Can Bölük 创建、[Stencil Labs](https://stencil.so) 维护的终端 AI 编程 Agent，2025-12-31 立项，九个月做到 33.9k Stars、3.7k Forks（2026-10-01 核实）。它 fork 自 Mario Zechner 的 [pi-mono](https://github.com/badlogic/pi-mono)，把 "Pi" 从一个底层 LLM 客户端重写成"开箱即用的编码工作流"。

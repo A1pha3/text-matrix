@@ -5,6 +5,7 @@ slug: web3-morning-news-2026-04-24
 description: "2026年4月24日 Web3 早报，汇总过去 24 小时内加密货币价格、DeFi 安全事件、监管动态与机构动作。"
 draft: false
 categories: ["行业快讯"]
+series: "web3-morning-news"
 tags: ["Web3", "BTC", "ETH", "DeFi", "监管"]
 hiddenFromHomePage: true
 ---

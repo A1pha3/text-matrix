@@ -5,6 +5,7 @@ slug: web3-morning-news-2026-06-14
 description: "2026年6月14日 Web3 早报，汇总过去 24 小时 BTC 突破 6.4 万美元、SpaceX 上市携带 1.29 亿美元 BTC 储备、Bitmine ETH 国库逼近 5% 供应目标、Morpho 完成 1.75 亿美元融资等关键事件。"
 draft: false
 categories: ["行业快讯"]
+series: "web3-morning-news"
 tags: ["Web3", "BTC", "ETH", "代币化", "监管"]
 hiddenFromHomePage: true
 ---

@@ -12,8 +12,6 @@ tags: ["Langfuse", "ClickHouse", "PostgreSQL", "OpenTelemetry", "LangChain"]
 relatedPosts: ["/posts/tech/langfuse-llm-engineering-platform/"]
 ---
 
-# Langfuse：把 LLM 调用变成可查询、可评分、可回放的对象
-
 Langfuse 解决的不是「怎么更顺滑地调模型」，而是把一次 LLM 调用的输入、输出、成本、延迟和错误记录成结构化对象，让它在调试、评估和迭代阶段都能被查询。它把观测（tracing）、评估（evaluation）和 Prompt 管理放进同一套数据模型，这是它和普通日志平台的分界点。
 
 读完你能判断三件事：Langfuse 的写入链路为什么拆成 Web 和 Worker 两段；观测数据为什么丢进 ClickHouse 而不是留在 PostgreSQL；以及你的团队在什么规模下值得接入它。

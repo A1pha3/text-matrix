@@ -5,6 +5,7 @@ slug: web3-morning-news-2026-10-12
 description: "2026年10月12日 Web3 早报：BTC 站稳 8.4 万美元附近，Ledger 供应链攻击确认锁定 CryptoBilis 渠道，欧盟 MiCA 审查触及非托管钱包，莫斯科交易所 12 月推出受监管加密交易。"
 draft: false
 categories: ["行业快讯"]
+series: "web3-morning-news"
 tags: ["Web3", "Ledger", "MiCA", "BTC", "监管"]
 hiddenFromHomePage: true
 ---

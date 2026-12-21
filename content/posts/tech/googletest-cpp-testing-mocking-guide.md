@@ -11,8 +11,6 @@ topics: ["open-source-ai-tools"]
 tags: ["C++", "开源"]
 ---
 
-# googletest：C++ 测试的事实标准，C++17 时代的一次例行升级
-
 ## 核心判断
 
 GoogleTest 于 2008 年开源，如今在 GitHub 上有约 3.9 万颗星（2026 年 9 月 7 日为 39495），Chromium、LLVM、Protocol Buffers、OpenCV 都把它当作测试框架，官方 README 称 Google 内部也有大量项目在使用。2026 年 8 月 10 日发布的 v1.18.0 让它重新回到 C++ 开发者的讨论视野，这次发布本身以 bug 修复为主，但它坐实了一件影响所有存量项目的事：**框架已强制要求 C++17——v1.17 起生效，v1.16.x 是最后支持 C++14 的分支**。官方还在 README 的 Coming Soon 里预告，接下来要引入 Abseil 依赖。

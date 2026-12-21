@@ -11,7 +11,6 @@ topics = ["open-source-ai-tools"]
 tags = ['金融', 'C++', 'Python']
 relatedPosts = ["/posts/tech/fincept-terminal-open-source-finance-intelligence/"]
 +++
-# FinceptTerminal：现代金融市场分析平台
 
 ## 学习目标
 

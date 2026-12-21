@@ -5,6 +5,7 @@ slug: web3-morning-news-2026-06-15
 description: "2026年6月15日 Web3 早报，BTC 站稳 6.5 万美元上方，受美伊和平协议预期推动走高；监管与机构消息面密集，整理过去 24 小时内主流币价格、监管动态与机构动作。"
 draft: false
 categories: ["行业快讯"]
+series: "web3-morning-news"
 tags: ["Web3", "BTC", "ETH", "监管", "稳定币"]
 hiddenFromHomePage: true
 ---

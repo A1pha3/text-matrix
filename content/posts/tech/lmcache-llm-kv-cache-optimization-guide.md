@@ -11,8 +11,6 @@ topics: ["open-source-ai-tools"]
 tags: ["KV Cache", "vLLM", "LLM推理"]
 ---
 
-# LMCache 深度解析：把 LLM 推理的 KV Cache 从临时状态改造成可复用资产
-
 ## 目录
 
 - [核心判断](#核心判断)

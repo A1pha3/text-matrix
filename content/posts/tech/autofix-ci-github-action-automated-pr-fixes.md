@@ -11,8 +11,6 @@ topics: ["open-source-ai-tools"]
 tags: ["GitHub Actions", "CI/CD", "代码格式化", "Pull Request"]
 ---
 
-# autofix.ci：让 Pull Request 自动化修复成为流水线标配
-
 autofix.ci 把 PR 里那些"修起来 30 秒、等起来半小时"的格式问题交给 CI 末端处理：开发者在 CI 中跑已有的格式化工具，autofix.ci 收集改动并 push 回 PR 分支。它适合对代码风格有强制要求、且不想在 review 中反复纠结格式的团队。它把仓库写权限交给一个闭源后端，所以采用前必须弄清它的安全模型和数据流向——这两件事正是本文的重点。
 
 ## 目录

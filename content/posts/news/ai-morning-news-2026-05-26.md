@@ -5,10 +5,9 @@ title = 'AI新闻早报 | 2026-05-26'
 slug = 'ai-morning-news-2026-05-26'
 description = '2026年5月26日 AI 新闻早报，涵盖 AI 大模型、Agent 等前沿动态。'
 categories = ['行业快讯']
+series = "ai-morning-news"
 tags = ['早报']
 +++
-
-# AI 新闻早报 | 2026 年 5 月 26 日 星期二
 
 > 数据范围：2026-05-26 08:00 ~ 2026-05-25 08:00 (24 小时内)
 > 数据来源：36 氪 AI 频道、Hacker News

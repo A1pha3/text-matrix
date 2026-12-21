@@ -16,8 +16,6 @@ topics: ["ai-agent"]
 tags: ["AI Agent", "Microsoft"]
 ---
 
-# 微软 AI Agents for Beginners 完全指南：18 节课程从入门到精通
-
 2025 年 AI Agent 概念泛滥，多数开发者卡在同一个地方：能跑通 demo，却说不清 Agent 和带 function calling 的 LLM 应用到底差在哪。微软的 [ai-agents-for-beginners](https://github.com/microsoft/ai-agents-for-beginners) 试图填这个坑——一份从设计模式到生产部署的工程地图，共 18 节课，MIT 许可证，以 Jupyter Notebook + Python 为载体，代码基于 Microsoft Agent Framework（MAF）与 Microsoft Foundry Agent Service V2。
 
 这门课改版很勤：前 13 节配有视频，代码示例已全面迁移到 Microsoft Agent Framework。本文描述的是 2026 年 9 月的仓库状态，框架与服务命名以仓库当前 README 为准。

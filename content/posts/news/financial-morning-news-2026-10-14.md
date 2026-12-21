@@ -5,6 +5,7 @@ slug: financial-morning-news-2026-10-14
 description: "2026年10月14日经济财经早报：美股财报季开局分化，摩根大通营收不及预期；美联储三把手释放加息路径信号；中东能源设施风险升级；腾讯发债57亿美元加码AI投资。"
 draft: false
 categories: ["行业快讯"]
+series: "financial-morning-news"
 tags: ["财经", "美股", "美联储", "原油", "腾讯"]
 hiddenFromHomePage: true
 ---

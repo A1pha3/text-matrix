@@ -11,8 +11,6 @@ tags: ["macOS", "Go"]
 draft: false
 ---
 
-# Mole：macOS 全能维护工具
-
 ## 项目概述
 
 **Mole**是由[twa](https://github.com/tw93)（也是 Pake 和 Kaku 的作者）开发的 macOS 全能维护工具，核心定位是**Deep clean and optimize your Mac**。它将 CleanMyMac、AppCleaner、DaisyDisk 和 iStat Menus 等多个知名工具的功能整合到一个二进制文件中，提供命令行界面的深度清理和系统优化体验。

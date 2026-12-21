@@ -13,8 +13,6 @@ topics: ["ai-agent"]
 tags: ["Agent Harness", "Astro", "TypeScript", "Cloudflare"]
 ---
 
-# withastro/flue：Astro 团队的 Agent Harness 框架
-
 Flue 做的事情比"再封装一次大模型调用"更多。它更像把 Claude Code、Codex、OpenCode 这类交互式 Agent 的工作方式，搬到可部署的 TypeScript 后端里：agent 有会话、文件系统、skills、sandbox，也能跑在 Node.js、Cloudflare Workers 或 CI runner 上。
 
 如果只需要 `generateText()`、`streamText()`，Vercel AI SDK 已经够用。Flue 处理的是后半段：多步 agent 怎么拿工具、保留上下文、恢复执行，并部署到不同运行时。

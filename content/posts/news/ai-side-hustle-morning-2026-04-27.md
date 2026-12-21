@@ -5,6 +5,7 @@ slug: ai-side-hustle-morning-2026-04-27
 description: "2026年4月27日 AI 副业早报，精选过去 24 小时内 AI 招聘、远程工作、独立开发与副业变现的真实机会。"
 draft: false
 categories: ["行业快讯"]
+series: "ai-side-hustle"
 tags: ["AI副业", "招聘", "远程工作", "V2EX", "独立开发"]
 hiddenFromHomePage: true
 ---

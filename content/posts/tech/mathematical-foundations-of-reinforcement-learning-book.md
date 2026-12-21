@@ -11,8 +11,6 @@ topics: ["open-source-ai-tools"]
 tags: ["RL", "强化学习", "Python"]
 ---
 
-# Mathematical Foundations of Reinforcement Learning：强化学习的数学基石
-
 > **目标读者**：计算机科学/人工智能研究生、RL 研究者、工程师
 > **前置知识**：概率论、线性代数基础
 > **特色**：网格世界（Grid World）贯穿全书的统一示例，数学严谨但叙述友好

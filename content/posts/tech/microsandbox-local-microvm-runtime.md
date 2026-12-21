@@ -12,8 +12,6 @@ topics: ["ai-agent"]
 tags: ["microVM", "Rust", "AI Agent"]
 ---
 
-# microsandbox：100 毫秒内启动的本地微型虚拟机
-
 AI Agent（智能体）要跑用户代码、插件要执行第三方脚本、CI 要构建不可信产物——这些场景都需要隔离，但传统虚拟机太重、普通容器隔离又太薄。microsandbox 站在两者之间：**一个本地优先的 microVM（微型虚拟机）运行时，启动速度在 100 毫秒级**，用起来却像 Docker 一样熟悉。
 
 读完本文，你会清楚三件事：microVM 和容器的隔离边界差在哪里；microsandbox 如何用占位符机制让密钥"可用但不可见"；如何通过 CLI（命令行工具）或 SDK（软件开发包）启动、分支并控制一个沙箱。

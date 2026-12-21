@@ -13,8 +13,6 @@ source_key: "gh:AstrBotDevs/AstrBot"
 relatedPosts: ["/posts/tech/ai-agent/astrbot-open-source-ai-chatbot-platform-guide/"]
 ---
 
-# AstrBot：让 AI Agent 真正住进 QQ/飞书/钉钉的桥接层
-
 ## 一句话判断
 
 多数 Agent 项目做的是"怎么把模型用好"，AstrBot 解决的是另一个问题：**怎么让一个 Agent 稳定地住在 QQ、飞书、钉钉这些 IM 里**。这件事的难点不在模型，而在各家 IM 协议互不相通——消息结构、鉴权方式、支持的消息类型全都不一样。AstrBot 把这些差异吸收进平台适配层，上层只面对统一的事件对象；再把 LLM 接入、Agent 执行、插件生态做在适配层之上。对想在 IM 里落地 Agent 的团队来说，它是目前覆盖面最完整的开源选项。

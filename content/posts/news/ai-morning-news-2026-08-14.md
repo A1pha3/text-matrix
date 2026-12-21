@@ -5,6 +5,7 @@ slug: ai-morning-news-2026-08-14
 description: "2026年8月14日 AI 新闻早报，汇总过去 24 小时内 DeepSeek Harness 发布、Gemini 3.7 Flash 上线、Grok 4.6 反超、Cerebras 加速 GPT-5.6 Sol 等关键动态。"
 draft: false
 categories: ["行业快讯"]
+series: "ai-morning-news"
 tags: ["DeepSeek", "Gemini", "Grok"]
 hiddenFromHomePage: true
 ---

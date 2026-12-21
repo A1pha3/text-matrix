@@ -10,8 +10,6 @@ topics: ["open-source-ai-tools"]
 tags: ["AGI", "cn-doc-writer"]
 ---
 
-# Demis Hassabis 的 Frontier AI 治理框架：把 AGI 监管设计成 FINRA 模式
-
 > 原文：[Demis Hassabis @demishassabis](https://x.com/demishassabis/status/2076957440109625718) — 2026-07-14 09:10 UTC
 > 文章标题：**A Framework for Frontier AI and the Dawning of a New Age**
 > 文章评论 1,242 / 转发 3,637 / 点赞 17,760 / 浏览 7,931,800（截至 2026-07-15 抓取时）

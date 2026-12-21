@@ -14,8 +14,6 @@ topics: ["ai-agent"]
 tags: ["RAG", "AI Agent", "MCP", "自托管"]
 ---
 
-# Onyx 中文指南：自托管 AI 平台的入门到精通
-
 > 预计阅读时间：33 分钟 | 难度：⭐⭐⭐⭐
 
 ---

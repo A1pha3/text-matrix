@@ -11,8 +11,6 @@ topics: ["open-source-ai-tools"]
 tags: ["Meta", "设计系统", "React", "前端"]
 ---
 
-# facebook/astryx：Meta 八年沉淀的开源设计系统，150+ 组件为人与 AI 协同样板设计
-
 ## 学习目标
 
 读完这篇文章后，你应该能够：

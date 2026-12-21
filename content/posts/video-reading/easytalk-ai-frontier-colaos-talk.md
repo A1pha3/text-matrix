@@ -12,8 +12,6 @@ tags: ["易论AI", "ColaOS", "Agent Skills", "FDE", "Forward Deployed Engineer"]
 author: 钳岳
 ---
 
-# AI 最前沿的人已经聊什么：易论 AI × ColaOS 三人对谈精读
-
 > 本文基于 YouTube 视频官方 description、colaos.ai 官网、marswaveai GitHub 组织 13 个仓库、15 条 YouTube 高赞评论交叉拼成。视频官方没有字幕轨（yt-dlp 确认 `There are no subtitles for the requested languages`），所有原句只能来自 description 原句与评论原句；时间点不标注。**这不是逐字转写，是按逻辑重组的现场还原**——讲者原句与作者判断分开标注。
 
 **一句话总览**：易论 AI 把 ColaOS 的三位负责人（继刚 / 归藏 / 橘子）拉到镜头前 93 分钟，要回答的不是「哪个模型更强」，而是「AI 落地这件事做到 2026 年，真正能跑通的形态长什么样」。视频 description 列了 6 条思考，浓缩下来是一句话——**AI 的胜负场已经从模型转到 Skill / 工作流 / 服务，下沉的 2B 行业才是金矿**。

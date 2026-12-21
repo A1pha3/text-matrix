@@ -5,6 +5,7 @@ slug: ai-morning-news-2026-12-01
 description: "2026年12月1日 AI 新闻早报：Axiom Math 证明全实域与 CM 域上的扩展黎曼猜想，133 万行 Lean 代码开源；Anthropic 用内部模型发现并修复存在 18 年的服务器固件漏洞 CVE-2026-97631；AI 攻破 RingLWE 与 ModuleLWE 令后量子密码基座动摇；亚马逊 75 亿美元收购 Decart；腾讯发布语音助手 Chatterfly。"
 draft: false
 categories: ["行业快讯"]
+series: "ai-morning-news"
 tags: ["AI新闻", "AI 安全", "开源模型", "密码学", "LLM"]
 hiddenFromHomePage: true
 ---

@@ -15,8 +15,6 @@ tags: ["Claude", "MCP", "工作流", "AI 工具"]
 relatedPosts: ["/posts/tech/anthropic-knowledge-work-plugins/"]
 ---
 
-# Anthropic Knowledge Work Plugins：把 Claude 变成岗位专家的完整指南
-
 > 预计阅读时间：25 分钟 | 难度：⭐⭐⭐
 
 Anthropic 在 2026 年 1 月开源了 [knowledge-work-plugins](https://github.com/anthropics/knowledge-work-plugins) 仓库：一套面向知识工作者的官方插件集合。它为 Claude 补上特定岗位的领域知识、工作流程和工具连接，覆盖销售、客服、产品、市场、法务、财务、数据分析等 11 类职能。截至 2026 年 9 月，这个仓库已经积累 25,000+ stars。它把"怎么让一个通用模型在具体岗位上顶用"这件事，从散落的个人提示词，变成一套可安装、可读、可改的文件。

@@ -5,6 +5,7 @@ slug: web3-morning-news-2026-12-04
 description: "2026年12月4日 Web3 早报：比特币自 50,855 美元低点反弹逾 8% 后回落，24 小时内全网清算 36 亿美元、多头占 32 亿；摩根大通称动量交易者已开始空头回补，11 月美国现货比特币 ETF 净流出 62 亿美元；NSA 与 Cloudflare 的模糊警告引发后量子恐慌，Solana、Injective、Zcash 同日公布迁移方案；StarkWare 提议用抗量子金库 L1 取代以太坊作为 Starknet 结算层，STRK 逆势涨 64%；Coinbase 内部启动 Code Red，以太坊核心开发者把 Glamsterdam 主网定为 2027 年 1 月 26 日。"
 draft: false
 categories: ["行业快讯"]
+series: "web3-morning-news"
 tags: ["Web3", "比特币", "后量子密码学", "清算"]
 hiddenFromHomePage: true
 ---

@@ -5,6 +5,7 @@ slug: financial-morning-news-2026-10-02
 description: "2026年10月2日经济财经早报，汇总过去24小时美债收益率冲高回落、美联储官员释放观望信号、9月非农前夕市场谨慎观望以及银行股承压等关键变化。"
 draft: false
 categories: ["行业快讯"]
+series: "financial-morning-news"
 tags: ["财经", "早报", "美债", "美联储", "美股"]
 hiddenFromHomePage: true
 ---

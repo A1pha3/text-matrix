@@ -11,8 +11,6 @@ topics: ["open-source-ai-tools"]
 tags: ["设计工具", "MCP"]
 ---
 
-# Penpot 架构与生态：开源设计协作平台的 Clojure/ClojureScript 全栈、MCP Server 与自托管路径
-
 ## 快速信息卡
 
 | 指标 | 数值 |

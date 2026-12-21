@@ -12,8 +12,6 @@ slug: juliusbrussee-caveman-claude-code-token-saver-guide
 
 ---
 
-# caveman：让 Claude Code 用 1/4 的 token 把话说完
-
 `JuliusBrussee/caveman` 是 GitHub 上 Star 增速最快的 AI Agent 工具之一（截至 2026-07-02 达 79,671 Star，单日新增 866）。它做的事情非常窄：让 Claude Code、Codex、Gemini CLI、Cursor、Windsurf、Cline、Copilot 等 30+ 编程代理在保持技术准确性的同时，把自然语言回复压缩成"洞穴人"风格——砍掉冠词、连接词、客套话、修饰性副词，只保留结论与关键路径。
 
 表面上看这是一个"提示词调优"项目，往深看却是一个完整的"代理行为持久化 + 跨厂商分发"工程。它的真正价值不在那句 `useMemo` 怎么压成 5 个 token，而在三个常被忽略的设计选择：

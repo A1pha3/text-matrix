@@ -12,8 +12,6 @@ tags: ["Claude Code", "Python", "开源"]
 relatedPosts: ["/posts/tech/hugohe3-ppt-master-ai-ppt-generation-guide/"]
 ---
 
-# PPT Master：AI 从 PDF/DOCX/URL/Markdown 生成真正可编辑的 PPTX（不是图片）
-
 做 PPT 这件事，AI 工具已经很多了——Gamma、Copilot、各种生成式 PPT 产品。但它们有一个共同的问题：**输出的是图片或网页截图，不是真正的 PPTX**。
 
 PPT Master 解决了这个问题。

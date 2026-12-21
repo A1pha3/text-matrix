@@ -5,6 +5,7 @@ slug: ai-side-hustle-noon-news-2026-08-01
 description: "2026年8月1日 AI副业午报，精选过去24小时内AI相关招聘、副业项目与赚钱机会，涵盖AIGC社区、AI Agent融资、ChatGPT变现与独立开发SaaS首单MRR。"
 draft: false
 categories: ["行业快讯"]
+series: "ai-side-hustle"
 tags: ["AI副业", "AIGC", "AI Agent", "SaaS", "独立开发"]
 hiddenFromHomePage: true
 ---

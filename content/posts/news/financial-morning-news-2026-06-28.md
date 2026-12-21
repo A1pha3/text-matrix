@@ -5,6 +5,7 @@ slug: financial-morning-news-2026-06-28
 description: "2026年6月28日经济财经早报，覆盖过去 24 小时 Mag 7 单周跌 6% 拖累纳指、亚太股市黑色星期五、美伊互相动武推升霍尔木兹断航溢价、中国 5 月规上工业企业利润同比+21.1%、英伟达以太网交换机收入暴增 193%、OpenAI 推迟 IPO 重估 AI 冲击、370 万亿日元过桥国债、美国放行 Anthropic 旗舰模型等关键变化。"
 draft: false
 categories: ["行业快讯"]
+series: "financial-morning-news"
 tags: ["财经", "美股", "黄金", "霍尔木兹", "AI监管"]
 hiddenFromHomePage: true
 ---

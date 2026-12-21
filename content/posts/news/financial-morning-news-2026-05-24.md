@@ -5,6 +5,7 @@ slug: financial-morning-news-2026-05-24
 description: "2026年5月24日经济财经早报，汇总过去24小时内美伊谈判进展、沃什就任美联储主席、全球市场走势与重要监管动态。"
 draft: false
 categories: ["行业快讯"]
+series: "financial-morning-news"
 tags: ["财经", "早报", "美股", "美联储", "美伊谈判"]
 hiddenFromHomePage: true
 ---

@@ -5,6 +5,7 @@ slug: web3-morning-news-2026-09-30
 description: "2026年9月30日 Web3 早报：比特币Q3跑赢黄金剑指10万美元，全网爆仓3.2亿美元，美国首档质押型NEAR ETF上市，Blockchain.com冲刺IPO，CFTC放行Coinbase自营清算。"
 draft: false
 categories: ["行业快讯"]
+series: "web3-morning-news"
 tags: ["Web3", "BTC", "ETF", "监管", "DeFi"]
 hiddenFromHomePage: true
 ---

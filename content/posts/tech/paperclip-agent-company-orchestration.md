@@ -11,8 +11,6 @@ topics: ["coding-agent"]
 tags: ["AI Agent", "Multi-Agent", "开源", "编排"]
 ---
 
-# Paperclip：把一群 AI 代理当公司来运营的开源控制平面
-
 先给判断：Paperclip 值得关注的理由，不是它能让一个 AI 代理更聪明，而是它把「很多代理」当成一个组织问题来解——任务、汇报线、预算、审批、审计，一样不少。README 里那句自述很准：如果 OpenClaw 是一名员工，Paperclip 就是这家公司。
 
 截至本文写作（2026 年 8 月），仓库 `paperclipai/paperclip` 约 78,000 stars、14,000 forks，主语言 TypeScript，MIT 许可，2026 年 3 月创建，最近一次提交在 2026-08-15——一个五个月冲到这个量级、且每天都在合入修复的项目，本身说明了多代理管理这个需求的真实程度。

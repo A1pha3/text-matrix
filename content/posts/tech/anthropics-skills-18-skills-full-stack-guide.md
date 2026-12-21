@@ -14,8 +14,6 @@ topics: ["coding-agent"]
 tags: ["Claude", "Agent Skills", "Anthropic", "MCP", "工作流自动化"]
 ---
 
-# Anthropic Skills 仓库进阶实战：19 个技能覆盖研发全链路
-
 [anthropics/skills](https://github.com/anthropics/skills) 仓库的分层逻辑比单个技能更值得花时间。这 19 个技能各自能做什么，单看任何一个你都能找到替代方案；但三层叠加后，Agent 的行为会从「不可预测的生成」收束到「可预期的工作流」：**用方法论技能控制开发过程，用设计约束技能控制输出品质，用文件格式技能控制交付形态**。
 
 > 仓库持续更新，本文技术细节以 2026 年 9 月 27 日的主干为口径核对（GitHub API 当日读数）。

@@ -11,8 +11,6 @@ topics = ["open-source-ai-tools"]
 tags = ['macOS', '开源', 'Swift']
 +++
 
-# Phosphene：macOS 视频壁纸引擎
-
 Phosphene 把视频壁纸这件事在 macOS 上做对了，做法是调用 Apple 私有的 `WallpaperExtensionKit` 框架——和系统自带 Aerials（航拍壁纸）走同一条通路。这意味着它不需要在桌面层塞一个透明窗口，也不需要常驻一个播放器进程假装是壁纸。代价是依赖私有 API，Apple 任何一次大版本更新都可能让它失效。
 
 项目地址：[kageroumado/phosphene](https://github.com/kageroumado/phosphene)。2026 年 5 月 21 日开源，MIT 许可，Swift 6 编写，目标平台 `arm64-apple-macos26.0`。仓库当前 7 个 commit、1 个 tag（v1.0），作者在 README 里说明这个项目原本是商业软件，因为"macOS 视频壁纸应用市场比看起来拥挤"才转开源。

@@ -14,8 +14,6 @@ aliases:
 relatedPosts: ["/posts/tech/anil-matcha-open-generative-ai-curated-list-guide/"]
 ---
 
-# Open Generative AI：无审查的开源 AI 图像视频生成工作室
-
 > **项目地址**：[github.com/Anil-matcha/Open-Generative-AI](https://github.com/Anil-matcha/Open-Generative-AI)
 >
 > **核心理念**：无内容过滤、无封闭生态、无订阅费用——让创意自由流动。

@@ -5,6 +5,7 @@ slug: ai-side-hustle-morning-news-2026-09-15
 description: "2026年9月15日 AI 副业早报，精选过去 24 小时内 V2EX 酷工作上值得关注的 AI 类招聘、可远程岗位与项目机会。"
 draft: false
 categories: ["行业快讯"]
+series: "ai-side-hustle"
 tags: ["AI副业", "招聘", "AIGC", "V2EX"]
 hiddenFromHomePage: true
 ---

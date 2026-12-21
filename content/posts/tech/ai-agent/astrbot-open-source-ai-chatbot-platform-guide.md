@@ -13,8 +13,6 @@ tags: ["开源", "Discord", "飞书", "AI Agent", "MCP"]
 description: "AstrBot（40.8k Stars）：把同一套 Agent 能力接入 QQ/企业微信/飞书/Telegram 等 15+ IM 平台的开源平台，集成 OpenAI/Anthropic/Gemini/Ollama 等模型，1300+ 插件，内置 Agent Sandbox，支持 Anthropic Skills。"
 ---
 
-# AstrBot：把同一套 Agent 能力送到十几个 IM 平台
-
 AstrBot（[AstrBotDevs/AstrBot](https://github.com/AstrBotDevs/AstrBot)，40.8k Stars）解决的是"怎么让同一个机器人同时活在十几个 IM 平台上"。它为每个平台写一套协议适配，把渠道接入、模型调用、工具执行、插件扩展统一收进一个后端，配一次，QQ、企业微信、飞书、Telegram、Discord 就都能说话。
 
 仓库描述管自己叫"集成了大量 IM 平台、LLM、插件和 AI 能力的 AI Agent 助手与开发框架"，并注明"can be your openclaw alternative"——想当 OpenClaw 的替代品。

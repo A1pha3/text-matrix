@@ -5,6 +5,7 @@ slug: financial-morning-news-2026-08-23
 description: "2026年8月23日经济财经早报，覆盖过去24小时美加50%关税生效、滞胀信号强化、特斯拉Cybercab 9月3日发布、恒生科技指数拟扩容至50只、Moderna癌症疫苗破局等关键变化。"
 draft: false
 categories: ["行业快讯"]
+series: "financial-morning-news"
 tags: ["财经", "早报", "美股", "关税"]
 hiddenFromHomePage: true
 ---

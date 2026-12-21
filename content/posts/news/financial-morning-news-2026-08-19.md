@@ -5,6 +5,7 @@ slug: financial-morning-news-2026-08-19
 description: "2026年8月19日经济财经早报：全球长期借贷成本升至数十年新高、特朗普将霍尔木兹海峡标注为美国新领土、苹果对欧盟App Store佣金让步、宾州出台最严数据中心监管规则。"
 draft: false
 categories: ["行业快讯"]
+series: "financial-morning-news"
 tags: ["财经", "早报", "美债", "App Store", "数据中心"]
 hiddenFromHomePage: true
 ---

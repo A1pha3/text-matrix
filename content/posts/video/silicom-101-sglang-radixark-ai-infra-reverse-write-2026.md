@@ -12,8 +12,6 @@ slug: "silicom-101-sglang-radixark-ai-infra-reverse-write-2026"
 source_key: "bv:BV1FnGA66EPP"
 ---
 
-# "榨"出硅的极限：GPU 为什么"又忙又闲"，推理引擎如何捡回浪费的算力
-
 > 本文基于 [硅谷101](https://space.bilibili.com/508452265) 的视频 [《"榨"出硅的极限：怎么让 GPU 不"闲着"？》](https://www.bilibili.com/video/BV1FnGA66EPP/)（2026-07-31 发布，28 分 48 秒）梳理而成。因视频无公开字幕，本文基于视频简介、章节结构、嘉宾公开背景及 SGLang/RadixArk 官方技术资料整理，涉及嘉宾观点处均标注来源边界。视频章节时间轴已从 B 站页面获取，可按图索骥回看原片。
 
 ## 视频信息卡

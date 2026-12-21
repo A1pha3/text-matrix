@@ -11,8 +11,6 @@ topics: ["ai-agent"]
 tags: ["Python", "LLM", "MCP", "AI Agent", "OpenAI"]
 ---
 
-# andrewyng/aisuite 架构拆解：Python 端 LLM 统一接口的两层抽象（Chat Completions + Agents）和它背后的工程取舍
-
 > 核心判断：aisuite 在 Chat Completions 统一接口之上加了一层 Agents API（Toolkits / MCP / Tool Policies / State Stores），并把"如何用这些能力搭一个生产级 Agent harness"做成参考实现 OpenWorker 一起发布。仓库的设计重心是让作者本人快速搭 Agent，切换不同 LLM 只是底层能力之一。
 
 ## 目录

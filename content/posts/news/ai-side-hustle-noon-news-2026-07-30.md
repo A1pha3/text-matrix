@@ -5,6 +5,7 @@ slug: ai-side-hustle-noon-news-2026-07-30
 description: "2026年7月30日 AI 副业午报，精选过去 24 小时内西安移山科技 AI 应用工程师招聘、深圳 AI 美企全栈岗、程序员副业睡后收入讨论、AgentMicro 开源 Codex 菜单栏工具、用 AI 重做用户反馈挂件 side project、跨 Agent 管理 skill 讨论、Agent/Harness 岗位转型、本月 AI 花费盘点、LLM Honeypot 工具、AI 头部创业公司研究发表锐减、HuggingFace Agent 入侵事件技术复盘等真实公开案例。"
 draft: false
 categories: ["行业快讯"]
+series: "ai-side-hustle"
 tags: ["AI副业", "招聘", "AI Agent", "独立开发", "AI 工具"]
 hiddenFromHomePage: true
 ---

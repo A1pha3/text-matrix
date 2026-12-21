@@ -5,6 +5,7 @@ slug: web3-morning-news-2026-08-31
 description: "2026年8月31日 Web3 早报：Cronos 网络因 Tectonic 漏洞攻击暂停，Saylor 暗示 Strategy 恢复增持比特币，Kalshi 成为美网独家预测市场合作伙伴。"
 draft: false
 categories: ["行业快讯"]
+series: "web3-morning-news"
 tags: ["Web3", "加密货币", "BTC", "安全事件", "预测市场"]
 hiddenFromHomePage: true
 ---

@@ -5,6 +5,7 @@ slug: financial-morning-news-2026-11-06
 description: "2026年11月6日经济财经早报：美股科技股遭史上最重抛售，纳指跌5.52%、费半跌12.25%，单日蒸发2.8万亿美元；英国央行三年多来首次加息25基点至4%；布伦特原油反弹近4%至98美元上方；A股沪指微涨0.10%，恒指涨3.67%。"
 draft: false
 categories: ["行业快讯"]
+series: "financial-morning-news"
 tags: ["美股", "美联储", "加息", "原油", "A股"]
 hiddenFromHomePage: true
 ---

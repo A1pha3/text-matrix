@@ -14,8 +14,6 @@ topics: ["open-source-ai-tools"]
 tags: ["NVIDIA", "世界模型", "Physical AI", "VLM", "机器人"]
 ---
 
-# NVIDIA Cosmos 3 实战指南：把世界模型、机器人策略和自动驾驶拉到同一根 Transformer 线上
-
 ## 核心判断
 
 `NVIDIA Cosmos`（仓库 [NVIDIA/cosmos](https://github.com/NVIDIA/cosmos)，约 11.9K stars，2026-09-22 读数）回答了一个被 VLM 和 Sora 类项目绕开的问题：**「让 AI 理解并预测真实物理世界」这件事，到底是扩散模型做、还是自回归模型做、还是一个统一架构做？**

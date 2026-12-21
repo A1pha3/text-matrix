@@ -9,8 +9,6 @@ topics: ["open-source-ai-tools"]
 tags: ["自托管", "NestJS", "MCP"]
 ---
 
-# TREK 项目导读：自托管实时协作旅行规划平台
-
 > **目标读者**：想找一个能完全掌控数据的旅行规划工具的独立用户 / 小团队；想研究 NestJS + React + SQLite 全栈实时协作架构的工程师；对 MCP（Model Context Protocol）感兴趣的 AI 应用开发者
 > **前置知识**：知道 Docker / Docker Compose，能接受 AGPL-3.0 协议，对 OAuth 2.1 / OIDC / WebAuthn 有基本概念
 > **预计阅读时间**：14 分钟 | **难度**：⭐⭐

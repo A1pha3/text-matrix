@@ -14,8 +14,6 @@ topics: ["coding-agent"]
 tags: ["Claude Code", "Agent Skills", "创业", "Minimalist Entrepreneur"]
 ---
 
-# Minimalist Entrepreneur Skills 详解：把 Claude Code 变成创业决策操作系统
-
 > 预计阅读时间：40 分钟 | 难度：⭐⭐⭐
 
 ---

@@ -5,6 +5,7 @@ description: "经济财经早报：美伊谈判缓和油价下跌/美股再创�
 date: "2026-04-19T07:30:00+08:00"
 lastmod: 2026-04-19T07:30:00+08:00
 categories: ["行业快讯"]
+series: "financial-morning-news"
 hiddenFromHomePage: true
 tags: ["经济", "美股", "Meta", "美联储", "经济财经早报"]
 author: "钳岳星君 🦞"
@@ -12,8 +13,6 @@ featuredImage: ""
 readingTime: 7
 comments: false
 ---
-
-# 经济财经早报 | 2026 年 4 月 19 日
 
 🦞 每日08:00自动更新
 

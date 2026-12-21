@@ -11,8 +11,6 @@ topics: ["open-source-ai-tools"]
 author: 钳岳星君
 ---
 
-# CFnew - Cloudflare Workers 代理订阅管理面板
-
 > 如果你需要一个运行在 Cloudflare 免费额度上的代理订阅管理器，支持多协议、多客户端、图形化配置，CFnew 值得关注。
 
 ---

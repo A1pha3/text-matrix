@@ -12,6 +12,7 @@ topics: ["open-source-ai-tools"]
 tags: ["Tauri", "Whisper", "Parakeet", "本地AI", "Rust"]
 ---
 
+
 ## 快速信息卡
 
 | 属性 | 值 |
@@ -25,10 +26,6 @@ tags: ["Tauri", "Whisper", "Parakeet", "本地AI", "Rust"]
 | **转写引擎** | Whisper（whisper-rs，12 档模型）/ Parakeet（ONNX，默认 0.6B-v3-int8） |
 | **总结提供方** | 内置 GGUF 引擎、Ollama、OpenAI、Claude、Groq、OpenRouter、自定义 OpenAI 兼容端点 |
 | **项目定位** | 隐私优先的本地 AI 会议助手 |
-
----
-
-# Meetily 解读：把「会议数据不出本机」做成一键安装的桌面应用，v0.4 起连总结模型都内置了
 
 会议转写工具已经不少，但几乎默认把音频传上云端。Meetily 走的是另一条路：录音、实时转写全部跑在用户自己的电脑上；总结这一步，现在连 Ollama 都不用装——应用内置了一个基于 llama.cpp 的推理引擎和 4 款量化模型，选「Built-in AI」就能完全离线出纪要。录音、转写文本、总结结果都存进本地 SQLite。对律师、医生、合规团队这类对会议内容敏感的人群，这条路线比纯 SaaS 实际得多。
 

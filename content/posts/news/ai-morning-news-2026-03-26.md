@@ -5,11 +5,10 @@ slug: "ai-news-daily-mar-26"
 description: "2026年3月26日AI领域重大事件汇总：OpenAI关停Sora、黄仁勋称AGI已实现、OpenClaw引发智能体大战升级、DeepSeek招聘Agent方向、宇树科技IPO获受理、昆仑万维AI音乐登顶全球榜单。"
 draft: false
 categories: ["行业快讯"]
+series: "ai-morning-news"
 tags: ["OpenClaw", "具身智能"]
 hiddenFromHomePage: true
 ---
-
-# 📰 AI 新闻早报｜2026 年 3 月 26 日
 
 > 今日关键词：Sora 关停、Agent 大战升级、具身智能加速、中国 AI 音乐登顶
 

@@ -9,8 +9,6 @@ description: "GitHub 1 star、5 周 37 天迭代两版的个人开发者小项�
 slug : qiudaomao-clipboardsync-lan-clipboard-sharing
 ---
 
-# Clipboard Sync：一个 1 star 项目是怎么把 Synergy 顶翻的
-
 `qiudaomao/clipboardSync` 在 GitHub 上是 1 star、1 fork 的项目。
 
 C#、Swift、C++、HTML 混在一起；2026-06-30 创建，37 天后发布 v0.2.2（中间隔了 v0.1）；开发者 Zhuo Fu 自述"dev with ❤️"；主页 `clipboardsync.fuzhuo.me` 给一句 "Your clipboard, everywhere on your LAN"。

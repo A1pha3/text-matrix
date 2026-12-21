@@ -5,6 +5,7 @@ slug: ai-side-hustle-morning-news-2026-12-03
 description: "2026年12月3日 AI 副业早报：独立开发者开源 cospan，一个跨 Coding Agent 的异步编排适配层，把 Antigravity(agy)、Codex、Claude Code 和 DeepSeek Harness(dsh) 连接起来，让不同客户端里的 Agent 可以在后台互相调度——它既不做 API / CLI 反代，也不另建中心化控制台，而是作为轻量插件直接接入你平时就在用的主力终端或 IDE，在本地调用各家官方原生 Headless CLI（调度完整的 Model × Harness）；作者说明这套方式从前身 agy-staff 到现在已高强度实践约半年，全程走各家官方 CLI 原生调用，未遇到工具兼容或账号风控风险；另一位开发者做了一套 VS Code 扩展配微信小程序，解决『让 Claude Code 跑测试时人已窝到沙发上，想看两行结果还得在手机上开远程桌面捏着屏幕放大终端』的痛点，手机可接着刚才那段对话继续问，电脑上的任务照常跑、报错不必再贴一遍；一位用户分享 Mac mini M4 16GB 同时作为家庭服务器兼主力机长期运行 Docker 与 AI Agent 的体验（OrbStack 约 10 个容器、外接 4TB NVMe 系统盘），遇到待机唤醒后全系统明显卡顿、Swap 一度达 14GB 的问题，正排查是内存不足还是外置系统盘随机读写延迟；另有开发者开了一个只推实测过免费额度的 Telegram 频道，逐条写明门槛与避坑点。"
 draft: false
 categories: ["行业快讯"]
+series: "ai-side-hustle"
 tags: ["AI副业", "Coding Agent", "开源", "独立开发", "MCP"]
 hiddenFromHomePage: true
 ---

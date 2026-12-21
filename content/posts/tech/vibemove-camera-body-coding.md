@@ -11,8 +11,6 @@ topics: ["open-source-ai-tools"]
 tags: ["Swift", "macOS"]
 ---
 
-# VibeMove：相机驱动的身体编码工具——用肢体动作操控电脑的未来交互方式
-
 > **目标读者**：对 AI 工作流、身体交互、Swift 开发感兴趣的开发者
 > **预计阅读时间**：35-45 分钟
 > **前置知识**：Swift 基础、了解过 Apple Vision 框架、macOS 应用开发

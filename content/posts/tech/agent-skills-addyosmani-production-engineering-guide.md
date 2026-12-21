@@ -12,8 +12,6 @@ topics: ["coding-agent"]
 tags: ["AI 编程", "Claude Code"]
 ---
 
-# Agent Skills：addyosmani 的生产级 AI 编程工程技能框架
-
 ## 开篇判断
 
 AI 编码 Agent 有个习惯：拿到需求直接写代码，跳过规格说明、省略测试、忽略安全审查。做原型够用，放到生产环境就暴露问题——没有测试的代码不敢重构，没有审查的代码藏着边界缺陷，没有 Spec 的项目在需求变更时失控。

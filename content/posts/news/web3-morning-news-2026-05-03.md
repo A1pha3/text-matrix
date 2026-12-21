@@ -5,6 +5,7 @@ slug: web3-morning-news-2026-05-03
 description: "2026年5月3日 Web3 加密货币早报，汇总 CoinGecko 价格行情、CoinTelegraph 和 CoinDesk 最新资讯。"
 draft: false
 categories: ["行业快讯"]
+series: "web3-morning-news"
 tags: ["比特币", "以太坊", "Web3", "稳定币", "DeFi"]
 hiddenFromHomePage: true
 ---

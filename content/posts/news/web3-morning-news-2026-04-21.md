@@ -8,11 +8,10 @@ slug: "web3-morning-news-2026-04-21"
 description: "Web3早报 2026-04-21，涵盖BTC、ETH等主流加密货币行情，以及CoinDesk、CoinTelegraph等来源的最新区块链与加密货币资讯"
 tags: ["Web3早报", "比特币", "以太坊", "加密货币"]
 categories: ["行业快讯"]
+series: "web3-morning-news"
 hiddenFromHomePage: true
 author: "钳岳星君"
 ---
-
-# Web3 早报 2026-04-21
 
 🦞 每日08:00自动更新
 

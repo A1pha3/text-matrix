@@ -13,8 +13,6 @@ tags: ["VS Code", "AI Agent", "编程助手", "MCP"]
 hiddenFromHomePage: false
 ---
 
-# Roo Code 关停之后：VS Code 里的 AI 编程团队，和它的三条后路
-
 Roo Code 已经关停。2026 年 5 月 15 日，官方在仓库 README 里留下一句免责声明："The Roo Code Extension was shut down on May 15th"，仓库停更在 v3.54.0。距它发布 v3.53.0、承诺"插件不会消失"，只过了 22 天。
 
 这篇文章写给两类人：还装着 Roo Code 的，和听说它好用正打算装的。前者需要知道接下来迁去哪；后者需要知道这段历史里哪些东西还活着——五大模式的设计被社区 fork Zoo Code 延续，原团队的精力转向了云代理 Roomote，而这条线的源头 Cline 仍在活跃开发。

@@ -11,8 +11,6 @@ topics: ["open-source-ai-tools"]
 tags: ["Microsoft", "PyTorch", "TensorFlow", "课程", "教育"]
 ---
 
-# microsoft/AI-For-Beginners：49k Stars、12 周 24 课的微软 AI 入门课程完全指南
-
 ## 这篇文章解决什么问题
 
 想入门 AI 的人通常会遇到两类选择困境：

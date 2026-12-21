@@ -5,6 +5,7 @@ slug: ai-side-hustle-morning-2026-06-18
 description: "2026年6月18日 AI 副业早报，精选过去 24 小时内 V2EX、Reddit 等社区的 AI 副业项目、工具与远程招聘机会。"
 draft: false
 categories: ["行业快讯"]
+series: "ai-side-hustle"
 tags: ["AI副业", "V2EX", "Reddit", "独立开发", "远程招聘"]
 hiddenFromHomePage: true
 ---

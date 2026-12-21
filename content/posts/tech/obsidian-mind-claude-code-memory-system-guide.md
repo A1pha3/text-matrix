@@ -11,8 +11,6 @@ topics: ["coding-agent"]
 tags: ["Obsidian", "Claude Code", "AI Agent", "知识管理"]
 ---
 
-# Obsidian Mind：让 Claude Code 拥有持久记忆的 Obsidian 保险库
-
 > 项目地址：[breferrari/obsidian-mind](https://github.com/breferrari/obsidian-mind)
 >
 > 今日 Star：462（+0）| Forks：37 | License：MIT

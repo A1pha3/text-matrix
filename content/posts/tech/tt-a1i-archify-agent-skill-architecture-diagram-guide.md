@@ -12,8 +12,6 @@ tags: ["Agent Skills", "AI 工具", "diagram"]
 description: "按 Archify v3.0.1 拆解这个 73.9k star 的 agent skill：五种图类型、typed JSON IR 生成—校验—交付管线、bin/archify.mjs CLI、Architecture Delta 对比、更新检查的隐私边界，以及它与 Mermaid/Excalidraw 的真实关系（不是 Mermaid 主题，也不是画图编辑器）。"
 ---
 
-# Archify 拆解：让 AI Agent 生成可验证架构图的 Skill
-
 ## 一句判断
 
 Archify 常被介绍成"让 Claude 直接画架构图的 skill"。这个说法对，但只说对了一半：它是"skill 提示词 + 校验 CLI + 自包含 HTML 查看器"的组合，不只是一份提示词。自然语言进来，先被整理成一份带 schema 的 typed JSON IR，通过原子校验后才渲染成单个 HTML 交付；拿到图的人可以对节点溯源、沿路径回溯，配上深/浅双主题和多种导出方式带走。

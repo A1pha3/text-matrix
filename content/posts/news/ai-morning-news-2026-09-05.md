@@ -5,6 +5,7 @@ slug: ai-morning-news-2026-09-05
 description: "英伟达 129 亿美元收购 Hugging Face，Stripe 约 75 亿美元买下 OpenRouter；Anthropic 发布费马大定理首个完整机器可验证证明；DeepMind 推出 WeatherNext 3 气象模型。"
 draft: false
 categories: ["行业快讯"]
+series: "ai-morning-news"
 tags: ["英伟达", "Hugging Face", "OpenRouter", "Claude", "世界模型"]
 hiddenFromHomePage: true
 ---

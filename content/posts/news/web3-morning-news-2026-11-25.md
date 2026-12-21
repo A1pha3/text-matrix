@@ -5,6 +5,7 @@ slug: web3-morning-news-2026-11-25
 description: "2026年11月25日 Web3 早报：比特币周一因英伟达恢复黄仁勋 CEO 大涨后周二回落至 60000 美元下方，TradingView 数据显示 Bitstamp 跌至 59380 美元、自日内高点回落近 8%，长期持有者抛售比例达 33%；美国现货比特币 ETF 连续五个交易日净流出，周一净流出 5.697 亿美元，11 月累计 47.1 亿美元、已超过 6 月的 45.1 亿纪录；贝莱德在港推出首只亚太代币化货币基金 HKD Digital Liquidity Fund（约 1 亿美元规模，香港专业投资者可用本地发行稳定币申赎，渣打与蚂蚁国际参与）；韩国金融委员会草案拟由银行控股发行韩元稳定币并将交易所股东持股上限设为 20%；瑞士央行、UBS、SIX 研究用共享账本结算代币化资产；Coinkite 披露 Coldcard 钱包漏洞 5 年未被多轮安全审查发现（含 AI 审查）；Europol 追踪 2850 万美元非法流媒体盗版资金；犹他州要求撤销对 Kalshi 的 14 项刑事指控。"
 draft: false
 categories: ["行业快讯"]
+series: "web3-morning-news"
 tags: ["Web3", "比特币", "ETF", "稳定币", "监管"]
 hiddenFromHomePage: true
 ---

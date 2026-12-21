@@ -13,8 +13,6 @@ topics: ["ai-agent"]
 tags: ["AI Agent", "MCP", "工具链", "Python"]
 ---
 
-# Agent Reach：CLI Agent 的联网能力层，不是又一层框架
-
 > CLI Agent 联网的真正瓶颈不在"怎么调 API"——这部分各平台文档都写得清楚——而在"接入方式活不长"。推特 API 要付费，Reddit 匿名接口已被封，单平台 CLI 工具说停更就停更（2026 年 3 月就集体停了一波），B 站风控说封就封。Agent Reach 的应对是把每个平台的接入方式做成一条**首选加备选的有序后端链**：某条路死了就调整链上顺序，用户无感。它自己只做选型、安装、体检、路由，实际读取由 Agent 直接调用上游工具完成。
 >
 > 前置知识：用过至少一种 CLI Agent（Claude Code、Cursor、Windsurf 等），知道 MCP 是什么。

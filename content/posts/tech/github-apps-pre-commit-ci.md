@@ -12,8 +12,6 @@ topics: ["open-source-ai-tools"]
 tags: ["GitHub", "DevOps", "CI", "代码质量"]
 ---
 
-# pre-commit-ci：把 pre-commit hooks 搬上云端 CI
-
 lint、格式、私钥检查这类琐事，靠成员自觉在本地跑 pre-commit，总有漏网的时候：有人没装 pre-commit，有人本地配置落后于仓库，还有人习惯 `git commit --no-verify`。[pre-commit.ci](https://pre-commit.ci/) 把这套检查搬到云端——装一个 GitHub App，之后每个 pull request 都会自动跑一遍 hooks，格式问题它直接改好推回 PR，hook 版本过期了它还会主动开更新 PR。开源仓库永久免费。
 
 ## 学习目标

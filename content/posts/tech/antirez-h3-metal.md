@@ -10,8 +10,6 @@ topics: ["open-source-ai-tools"]
 tags: ["AI 推理", "Apple Silicon", "Metal", "C语言", "MiniMax-H3"]
 ---
 
-# Redis 之父下场手写推理引擎：antirez 用约 24000 行原生代码驯服视频生成模型
-
 写出 Redis 的那个人，最近把一个新仓库推上了 GitHub：`antirez/h3.c`，项目名叫 `h3-metal`。打开仓库第一眼看不到 PyTorch，看不到 MLX，甚至看不到 Python——约 24000 行原生代码，拆开是 15 个 C 模块、4332 行 Metal shader（Metal 的 GPU 内核语言，地位类似 CUDA kernel）和 4711 行 Objective-C 写的 Metal 运行时。目标只有一个：在 M3 Max / M5 Max 这类 Apple Silicon 机器上，把 MiniMax-H3——一个 33B 参数、能同时生成视频和原生立体声音频的全模态模型——跑进可交互的速度。默认输出 864×480、56 帧、24 fps，一个 binary 加一个 `.metal` 文件，编完就能用。
 
 这件事值得写，和「名人又发新项目」无关——它几乎反着当下所有推理框架的直觉走：不建框架，不切算子库，不做后端抽象层，一个人按垂直切片（vertical slice）一路推到底，每一片都能独立跑通、独立验证、独立交付。在「推理引擎」这个词已经和「几百万行代码加几十号维护者」绑定的 2026 年，这个仓库安静得像一封异议书。读它，更像在读一份老 C 程序员写给推理工程师的工程笔记——「为什么这么做」的篇幅和「怎么做」一样长。

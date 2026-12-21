@@ -11,8 +11,6 @@ topics: ["coding-agent"]
 tags: ["Claude Code", "多 Agent"]
 ---
 
-# AI Berkshire：把四位价值投资大师的对抗塞进 Claude Code 的 16 个 Skill
-
 ## §1 先给判断
 
 `xbtlin/ai-berkshire` 不做"AI 帮你分析公司"——它做的是**带纪律的投研流程**：把"普通 AI 投研"最容易出问题的三件事（两面讨好的分析、模型心算错单位、缺乏结构化输出）从根上拆掉。

@@ -10,8 +10,6 @@ topics: ["coding-agent"]
 tags: ["MCP", "Claude Code", "向量数据库"]
 ---
 
-# zilliztech/claude-context：把整个代码库做成可检索上下文的 MCP 插件
-
 ## 概述
 
 代码库一大，AI 编码助手就开始把预算花在找代码上：多轮 grep、来回翻目录、读错文件。**zilliztech/claude-context** 把这一步外包给向量数据库——先离线索引全库，查询时按相关度召回片段，只把命中的代码送进模型上下文。它是 Zilliz 开源的 MCP（Model Context Protocol）插件，官方对照实验给出的结论是：同等检索质量下省约 40% token。

@@ -5,6 +5,7 @@ slug: ai-morning-news-2026-10-06
 description: "2026年10月6日 AI 新闻早报，精选过去 24 小时内模型发布、产品迭代与行业动态。诺贝尔生理学或医学奖授予光遗传学奠基人，Hinton 发布首篇递归自我改进论文。"
 draft: false
 categories: ["行业快讯"]
+series: "ai-morning-news"
 tags: ["模型", "行业动态"]
 hiddenFromHomePage: true
 ---

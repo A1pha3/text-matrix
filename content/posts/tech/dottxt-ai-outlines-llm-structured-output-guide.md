@@ -11,8 +11,6 @@ source_key: "gh:dottxt-ai/outlines"
 slug: dottxt-ai-outlines-llm-structured-output-guide
 ---
 
-# Outlines：在生成时就把 LLM 输出锁进结构里，而不是事后修补
-
 LLM 的输出不可控，多数方案是生成完再修：解析、正则、重试。Outlines 换了个位置动手——在每一步生成 token 时，只允许模型选符合结构的 token，把非法的可能性直接挡在生成过程之外。
 
 读下去之前，先说清这篇文章能给你什么：一是搞懂"生成时约束"到底是什么、和重试解析差在哪；二是看清同一个约束在本机模型和云 API 两种后端下，保证程度其实不一样；三是用完知道自己的场景到底要不要引这个库。

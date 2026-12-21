@@ -5,6 +5,7 @@ slug: ai-morning-news-2026-09-11
 description: "2026年9月11日 AI 新闻早报，精选过去 24 小时内 OpenAI 生图模型升级、国产世界模型集中发布、编码模型竞争与具身智能重建研究等动态。"
 draft: false
 categories: ["行业快讯"]
+series: "ai-morning-news"
 tags: ["世界模型", "生图模型", "具身智能"]
 hiddenFromHomePage: true
 ---

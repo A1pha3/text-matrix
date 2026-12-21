@@ -5,6 +5,7 @@ slug: ai-side-hustle-morning-news-2026-08-09
 description: "2026年8月9日 AI 副业早报（精简版），过去 24 小时 V2EX 出现 SignalCompass、CFTun-UI 等独立 AI 项目分享，以及区块链创作者激励平台 QA 招聘与 Grok 4.5 游戏化变现案例。"
 draft: false
 categories: ["行业快讯"]
+series: "ai-side-hustle"
 tags: ["AI副业", "招聘", "独立开发", "V2EX"]
 hiddenFromHomePage: true
 ---

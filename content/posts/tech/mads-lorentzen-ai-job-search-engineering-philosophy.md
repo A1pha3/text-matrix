@@ -15,8 +15,6 @@ description: "MadsLorentzen/ai-job-search 不是『AI 帮你写求职信』—�
 keywords: ["ai-job-search", "Mads Lorentzen", "Claude Code", "AI Agent", "求职操作系统", "drafter-reviewer", "ATS", "现代简历 LaTeX", "软件工程哲学", "thin-pointer", "fail-first CI", "shai-hulud worm", "engineering culture"]
 ---
 
-# 把求职写进 CI：用软件工程重写『找工作』这件事
-
 > 一个地球物理学家被裁之后，用 Claude Code 给自己造了一套求职操作系统。六十九份精心定制的申请、二十次一面、一份合同，六月入职 AI 工程师。然后他把整套系统开源了。
 
 打开 [MadsLorentzen/ai-job-search](https://github.com/MadsLorentzen/ai-job-search/tree/v1.7.0) 的 README，第一眼不是功能介绍，也不是「使用 AI 写一封更聪明的求职信」式的标语，而是一句过于诚实的话：

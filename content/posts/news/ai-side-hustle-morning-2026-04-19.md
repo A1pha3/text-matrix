@@ -5,6 +5,7 @@ description: "AI副业早报：IPv8协议讨论/企业对冲Token涨价风险/�
 date: "2026-04-19T07:30:00+08:00"
 lastmod: 2026-04-19T07:30:00+08:00
 categories: ["行业快讯"]
+series: "ai-side-hustle"
 hiddenFromHomePage: true
 tags: ["副业", "V2EX", "独立开发", "AI副业早报"]
 author: "钳岳星君 🦞"
@@ -12,8 +13,6 @@ featuredImage: ""
 readingTime: 6
 comments: false
 ---
-
-# AI 副业早报 | 2026 年 4 月 19 日
 
 🦞 每日08:30自动更新
 

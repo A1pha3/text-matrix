@@ -5,6 +5,7 @@ slug: ai-morning-news-2026-09-26
 description: "2026年9月26日 AI 新闻早报，精选过去 24 小时内具身智能、Agent 安全事件、芯片软件栈开源、浏览器 Agent 与物理世界基模融资等关键动态。"
 draft: false
 categories: ["行业快讯"]
+series: "ai-morning-news"
 tags: ["具身智能", "AI Agent", "AI芯片"]
 hiddenFromHomePage: true
 ---

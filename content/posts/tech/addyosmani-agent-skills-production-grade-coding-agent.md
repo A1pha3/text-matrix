@@ -13,8 +13,6 @@ tags: ["AI Agent", "Agent Skills", "Claude Code", "工作流", "Cursor"]
 relatedPosts: ["/posts/tech/agent-skills-addyosmani-production-engineering-guide/"]
 ---
 
-# addyosmani/agent-skills：把 25 个生产级工作流封进 Coding Agent
-
 ## 一句话核心判断
 
 「我让 Agent 写了一堆代码，但它从来不写测试、不做 review、不打 tag。」不少团队用 Coding Agent 都撞上过这堵墙。addyosmani/agent-skills 的切入点是把资深工程师的开发流程拆成 **25 个可被 Agent 调用的 skill**，按 Define→Plan→Build→Verify→Review→Ship 六阶段组织，每阶段都带验证门。它不带新模型，也不定义新协议，产出物是一份给 Agent 的工程作业指导：何时调用哪个 skill、按什么顺序、卡什么验证。

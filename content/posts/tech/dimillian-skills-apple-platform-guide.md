@@ -12,8 +12,6 @@ topics: ["coding-agent"]
 tags: ["Agent Skills", "Apple", "iOS", "macOS", "Codex"]
 ---
 
-# Dimillian 的 16 个 Codex 技能停在 3 月：成色、坑与能搬走的东西
-
 [Dimillian/Skills](https://github.com/Dimillian/Skills) 是 Thomas Ricouard（GitHub ID Dimillian，开源 Mastodon 客户端 Ice Cubes 的作者）维护的个人 Codex 技能库：16 个覆盖 SwiftUI、Swift 并发、macOS 打包、iOS 调试、代码审查的技能文件夹，放进 `$CODEX_HOME/skills` 就能用。仓库描述只有四个词——"My Codex Skills"。它不是框架，没有安装器，也没有版本号。
 
 看这个仓库，有三件事值得先说清楚。第一，它已经停更：最后提交停在 2026-03-29，此后包括 issue 和 PR 在内无人回应，所以本文核查的是它的最终状态，不存在"文章发表后项目又变了"的问题。第二，它的重心不在那 16 个 SKILL.md 提示词上，而在 49 份参考文档里——最大的技能 `swiftui-ui-patterns` 一个就带 30 份组件级 SwiftUI 参考，这批文档才是抄作业的主要对象。第三，配套的 GitHub Pages 官网展示的技能列表滞后于仓库：索引文件停在 8 技能时代，里面还列着一个早已删除的技能。

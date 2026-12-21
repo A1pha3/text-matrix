@@ -5,6 +5,7 @@ slug: ai-side-hustle-morning-news-2026-09-13
 description: "2026年9月13日 AI 副业早报，精选过去 24 小时内 V2EX 招聘、独立开发者 side project 与 Product Hunt 工具发布。"
 draft: false
 categories: ["行业快讯"]
+series: "ai-side-hustle"
 tags: ["AI副业", "招聘", "独立开发", "V2EX"]
 hiddenFromHomePage: true
 ---

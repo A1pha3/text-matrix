@@ -12,8 +12,6 @@ topics: ["coding-agent"]
 tags: ["AI Agent", "CLI", "Claude Code", "Python", "开源"]
 ---
 
-# CLI-Anything 上手指南：安装、生成、使用一条龙
-
 给 AI Agent 接上专业软件，GUI 自动化（截图加点击）脆弱，没有 API 的软件则无从下手。CLI-Anything 的做法是给软件生成一套真正的命令行接口：命令分组、会话状态、JSON 输出、测试齐全，Agent 用文本命令就能驱动 Blender 渲染、GIMP 修图、LibreOffice 出 PDF。项目由港大 HKUDS（Data Intelligence Lab@HKU）维护，Apache-2.0 协议，2026-10-03 的 GitHub 读数为 51,338 星。
 
 上手有两条路径，按需求选：

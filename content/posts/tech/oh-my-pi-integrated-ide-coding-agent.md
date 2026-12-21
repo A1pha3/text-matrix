@@ -13,8 +13,6 @@ tags: ["AI 编程", "Terminal", "LSP", "TypeScript", "Rust"]
 relatedPosts: ["/posts/tech/oh-my-pi-hyper-fork-of-pi-mono/"]
 ---
 
-# oh-my-pi：把 IDE 接进 Agent 循环的终端 Coding Agent
-
 ## 它解决的是 harness 问题，不是模型问题
 
 同一个模型，换一个 agent 外壳，编辑成功率可能相差十倍——oh-my-pi（下称 omp）的作者把这称为 harness 问题：瓶颈往往不在模型，而在模型之外的那层执行环境。多数 coding agent 的编辑工具靠行号或旧文本做锚点，模型一旦找错位置就进入"改错—重试—再改错"的循环；调试靠在代码里插 print；搜索要 fork 一个 grep 子进程。这些损耗全部发生在模型之外。

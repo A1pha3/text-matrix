@@ -9,8 +9,6 @@ topics: ["open-source-ai-tools"]
 tags: ["Claude", "Prompt Engineering", "LLM"]
 ---
 
-# Claude 的 9 件事：大多数人浪费的，是把 AI 助手当成了 AI 角色
-
 > 本文是第 15 篇「x.com KOL 推文翻译反写」系列。原文是 [@anatolikopadze](https://x.com/anatolikopadze) 的长 thread《Claude Can Do All of This. Most People Have No Idea.》，一共 17 条，本文取其中前 9 条。原推的聪明之处不在技巧清单本身，而在于把这几件事绑回同一个底层问题。
 
 ## 一、为什么这条推值得翻译反写

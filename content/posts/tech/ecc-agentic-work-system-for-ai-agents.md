@@ -15,8 +15,6 @@ tags: ["AI Agent", "Claude Code", "Codex", "工作流自动化"]
 relatedPosts: ["/posts/tech/affaan-m-ecc-agent-harness-os-engineering-guide/"]
 ---
 
-# ECC：给 AI 编码 Agent 的 harness 操作系统，293 个技能、本能学习与 AgentShield 安全扫描
-
 > **目标读者**：每天用 Claude Code / Codex / Cursor 之类编码 Agent 干活，想找一套现成的工程纪律往上装的人
 > **要解决的问题**：为什么 Agent 的计划总丢在聊天记录里、"用 TDD"的叮嘱总被忘掉、换个会话就失忆——以及一套仓库级配置能不能治好这些
 > **难度**：⭐⭐（装插件即可起步，吃透机制要看 hooks 与安装状态）

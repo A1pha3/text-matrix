@@ -11,8 +11,6 @@ topics: ["ai-agent"]
 tags: ["MCP", "AI Agent", "开源"]
 ---
 
-# awesome-mcp-servers：9.5 万 Stars 的 MCP 服务器地图
-
 > **事实边界**：本文基于 `punkpeye/awesome-mcp-servers` 仓库 README（2026-09-18 快照）与 glama.ai 公开索引整理。当日统计：README 条目 4113、分类 61、🎖️ 官方标记 363、stars 95162。这些数字随生态漂移，文中用于说明量级；需要精确值时，以仓库 README 与 GitHub 页面为准。
 
 MCP（Model Context Protocol，模型上下文协议）生态增长最快的地方不在协议文档里，而在这一份清单里。要给 Claude Desktop、Cursor 这类客户端接一个现成的 MCP 服务器，`punkpeye/awesome-mcp-servers` 通常是第一站：4100 多个服务器、61 个分类，2026-09-18 的 stars 是 95162。它不只是一个链接汇总，更是生态现状的切片——谁在官方维护、什么语言占主流（带语言标记的条目中 TypeScript 约 2270 个、Python 约 1350 个）、哪些能力已经成熟到有十几个竞品。

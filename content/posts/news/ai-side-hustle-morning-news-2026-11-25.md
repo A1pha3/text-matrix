@@ -5,6 +5,7 @@ slug: ai-side-hustle-morning-news-2026-11-25
 description: "2026年11月25日 AI 副业早报：一个 95 回复的帖子追问'有多少人用 AI 赚到自己工作以外其他的钱，还是只是用来给老板降本增效'，成为当天最热的独立开发者生存议题；开源项目 baocode 声称体积仅 20MB 的 Claude Code 控制面、短期获得 5k 用户；一个自荐的多模型 API 聚合服务（维索 API）的成本与合规思考；Claude Code 最佳控制面实践讨论（48 回复）；一批账号封禁与支付绕过的实战经验（虚拟卡 + Apple Pay 支付 Claude Pro、一天损失 2 个 Gemini Pro）；'吝啬的代价'（52 回复）。"
 draft: false
 categories: ["行业快讯"]
+series: "ai-side-hustle"
 tags: ["AI副业", "独立开发", "开源", "Claude Code", "API"]
 hiddenFromHomePage: true
 ---

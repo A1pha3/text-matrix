@@ -5,6 +5,7 @@ slug: financial-morning-news-2026-09-30
 description: "2026年9月30日经济财经早报，关注30年期美债收益率破2002年以来高位、美联储威廉姆斯释放鸽派信号、特朗普释放最后一批战略石油储备、苹果在AI代理冲击下承压。"
 draft: false
 categories: ["行业快讯"]
+series: "financial-morning-news"
 tags: ["财经", "美债", "美联储", "原油", "美股"]
 hiddenFromHomePage: true
 ---

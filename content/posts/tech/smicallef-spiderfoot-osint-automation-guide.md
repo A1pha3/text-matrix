@@ -10,8 +10,6 @@ tags: ["OSINT", "安全工具", "架构分析", "Python"]
 description: "SpiderFoot 是一个开源 OSINT 自动化工具,核心架构是 200+ 模块通过 publisher/subscriber 模型解耦的爬虫网络,加上 v4.0 引入的 YAML 关联规则引擎把碎片组合成画像。"
 ---
 
-# SpiderFoot 架构分析:200+ 模块的 OSINT 自动化引擎与 YAML 关联规则
-
 ## 核心判断
 
 SpiderFoot 是一个**经典老牌 OSINT 自动化工具**(自 2012 年起开发),它真正的工程价值不在某个具体模块,而在**模块之间通过 publisher/subscriber 模型解耦的爬虫网络**--一个模块发现新实体(域名/IP/邮箱),发布事件;订阅该实体类型的其他模块被触发,产生新数据;数据再被发布,继续触发下一轮。

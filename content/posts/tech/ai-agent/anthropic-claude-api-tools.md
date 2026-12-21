@@ -12,8 +12,6 @@ topics: ["coding-agent"]
 tags: ["Claude", "工具调用", "MCP", "Python"]
 ---
 
-# Claude API 基础专题（三）：工具调用
-
 > 本文以 2026 年 9 月的官方文档为口径，示例模型用 `claude-sonnet-5`（同系列其他篇同理）。工具调用是 Claude API 迭代最快的区域之一，强制工具调用等行为随模型代次有变化，实际开发请以[官方文档](https://platform.claude.com/docs/en/agents-and-tools/tool-use)为准。
 
 ## 工具调用是什么

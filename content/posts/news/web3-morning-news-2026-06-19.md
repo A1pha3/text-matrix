@@ -5,6 +5,7 @@ slug: web3-morning-news-2026-06-19
 description: "2026年6月19日 Web3 早报，主流币 24h 普跌 2-7%、AVAX 领跌 -7%，XLM/NEAR/HYPE 7d 累涨 8-22%；CME 起诉 CFTC 争永续期货管辖权、Hyperliquid OI 突破 $100 亿、Arthur Hayes 清仓 HYPE/NEAR。"
 draft: false
 categories: ["行业快讯"]
+series: "web3-morning-news"
 tags: ["Web3", "BTC", "ETH", "监管", "Hyperliquid"]
 hiddenFromHomePage: true
 ---

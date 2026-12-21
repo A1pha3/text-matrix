@@ -5,6 +5,7 @@ slug: financial-morning-news-2026-11-27
 description: "2026年11月27日经济财经早报：美股感恩节休市，欧洲股市STOXX 600收涨2.04%；布伦特原油96.57美元涨2.07%、现货黄金3566.75美元跌0.57%、美元指数103.763；CME定价美联储12月加息25基点概率97.4%；欧洲央行行长德科斯获欧元区成员国提名；对华301关税税率拟升至20%。"
 draft: false
 categories: ["行业快讯"]
+series: "financial-morning-news"
 tags: ["财经", "美股", "欧洲央行", "原油", "关税"]
 hiddenFromHomePage: true
 ---

@@ -11,8 +11,6 @@ topics: ["open-source-ai-tools"]
 tags: ["开源", "自托管", "Electron"]
 ---
 
-# Presenton：开源 AI 演示文稿生成器，Gamma/Beautiful.ai 的免费替代
-
 做演示文稿不想被 Gamma 绑订阅？Presenton 是个值得看的选项。
 
 这是一个开源的 AI 演示文稿生成工具，Stars 6042，Apache 2.0 许可，可以自托管、用本地模型、导出完整可编辑的 PPTX。最直接的对比：Gamma 收费版的功能，它基本都有，但不用付月费。

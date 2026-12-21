@@ -12,8 +12,6 @@ tags: ["Rust", "命令行工具"]
 description: "基于 Ripgrep 官方 README、GUIDE、FAQ、CHANGELOG 与 15.1.0 帮助信息整理，系统讲解 rg 的默认行为、性能原理、工程架构、扩展方式与常见误区。"
 ---
 
-# Ripgrep 完全指南：从入门到原理、架构与扩展
-
 ## 学习目标
 
 读完本文，你能够：

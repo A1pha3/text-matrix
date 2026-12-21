@@ -5,6 +5,7 @@ slug: web3-morning-news-2026-09-07
 description: "2026年9月7日 Web3 早报：Liquid 网络遭白帽提币暂停、Router 协议关停销毁代币、预测市场逼近最高法院、韩国公布代币化证券路线图。"
 draft: false
 categories: ["行业快讯"]
+series: "web3-morning-news"
 tags: ["Web3", "加密货币", "BTC", "监管"]
 hiddenFromHomePage: true
 ---

@@ -11,8 +11,6 @@ topics: ["ai-agent"]
 tags: ["AI Agent", "Python", "Pydantic", "Ollama", "Gemini"]
 ---
 
-# Hiring Agent：InterviewStreet 开源的简历评分 Agent 管线，PDF→JSON→GitHub 增强→公平评分
-
 > **阅读时间**：约 15 分钟
 >
 > **适用读者**：对 AI Agent 编排、LLM 抽结构化数据、招聘公平性、prompt 模板工程感兴趣的开发者

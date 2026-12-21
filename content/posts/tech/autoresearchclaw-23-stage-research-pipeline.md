@@ -12,8 +12,6 @@ topics: ["ai-agent"]
 tags: ["LLM", "Multi-Agent", "OpenClaw"]
 ---
 
-# AutoResearchClaw：全自动 23 阶段研究论文生成管道，从想法到论文的完整实践
-
 ## 核心判断
 
 AutoResearchClaw 把研究流程拆成 23 个可中断的阶段，关键价值在两件事：所有文献绑定真实 API（arXiv、Semantic Scholar、OpenAlex），所有论文数字必须能回溯到实验运行。这两点决定了它生成的论文能当学术产出，不只是 demo。2026 年 5 月，项目团队的方法论文提交到 arXiv（[arXiv:2605.20025](https://arxiv.org/abs/2605.20025)），系统已在数学、统计、生物、计算、NLP、强化学习、视觉、鲁棒性 8 个领域各生成过一篇可展示的完整论文。

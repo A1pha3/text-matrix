@@ -12,8 +12,6 @@ topics: ["open-source-ai-tools"]
 tags: ["Claude", "Prompt Engineering", "Anthropic"]
 ---
 
-# Claude 101 第三课：Getting Better Results——让回答更贴合需求的七个技巧
-
 > 预计阅读时间：25 分钟 | 难度：⭐⭐
 
 ---

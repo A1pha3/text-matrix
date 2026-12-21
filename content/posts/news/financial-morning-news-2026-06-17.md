@@ -5,6 +5,7 @@ slug: financial-morning-news-2026-06-17
 description: "2026年6月17日经济财经早报，覆盖SpaceX市值跃升、布油跌破80美元、日本央行加息至31年新高、5月中国工业增加值4.5%、美伊协议及霍尔木兹重开等关键行情与政策变化。"
 draft: false
 categories: ["行业快讯"]
+series: "financial-morning-news"
 tags: ["财经", "早报", "美股", "原油", "美联储"]
 hiddenFromHomePage: true
 ---

@@ -15,8 +15,6 @@ tags: ["Claude Code", "Anthropic", "TypeScript", "MCP"]
 relatedPosts: ["/posts/tech/anthropics-claude-code_official_cli_guide/"]
 ---
 
-# Claude Code 源码架构拆解:Tool、Command、MCP 与权限系统
-
 Claude Code 真正值得研究的不是它接了哪个模型,而是模型外面那一圈:工具系统、权限系统、服务层和扩展机制。2026 年 3 月底泄露的源码快照,第一次让外界看清这一圈的真实结构。本文以这份快照为材料拆解它的架构,并把关键设计对照到 2026 年 9 月的官方文档,标注哪些延续至今、哪些已经演进。
 
 如果你是在快照刚泄露时关注这件事的,需要先知道一个新情况:当时承接快照的 `instructkr/claude-code` 仓库已经易主,变成了一个完全无关的项目;原始快照如今要看当天的 fork 存档。本文所有镜像侧内容均以 2026-03-31 当日的 fork 存档为准,细节见 §1 与 §3。

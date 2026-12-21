@@ -9,8 +9,6 @@ description: "Kimi K3 总参 2.8T / 激活 104B / 1M context，Moonshot 7-27 开
 slug : moonshotai-kimi-k3-late-talk
 ---
 
-# 详解 Kimi K3：Moonshot 这手牌为什么让 Anthropic / OpenAI 紧张
-
 7 月 27 日 Moonshot（"月之暗面"）干了一件让美国 frontier lab 紧张的事——**开源 K3 完整权重 + 发布技术报告**。
 
 [晚点聊 LateTalk](https://www.bilibili.com/video/BV1nWM26QEu5/) 115 分钟请了两位嘉宾拆解 K3：

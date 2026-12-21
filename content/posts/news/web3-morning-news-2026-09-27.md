@@ -5,6 +5,7 @@ slug: web3-morning-news-2026-09-27
 description: "2026年9月27日 Web3 早报：比特币 ETF 单周净流入 24 亿美元创去年 10 月以来新高，币安 1 亿美元入股 Circle，Bitget 被盗 XRP 追踪与 Solana Alpenglow 测试网进展。"
 draft: false
 categories: ["行业快讯"]
+series: "web3-morning-news"
 tags: ["Web3", "稳定币", "Solana", "Bitget"]
 hiddenFromHomePage: true
 ---

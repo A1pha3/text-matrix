@@ -5,6 +5,7 @@ slug: financial-morning-news-2026-06-23
 description: "2026年6月23日经济财经早报，覆盖昨夜今晨全球股市、汇市、商品与政策要闻，包含美股美债、美伊谈判、美联储加息预期、SpaceX债券、欧盟能源融资及 A 股收盘等关键数据。"
 draft: false
 categories: ["行业快讯"]
+series: "financial-morning-news"
 tags: ["财经", "早报", "美股", "美债", "原油"]
 hiddenFromHomePage: true
 ---

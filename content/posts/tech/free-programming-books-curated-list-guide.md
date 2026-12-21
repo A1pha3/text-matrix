@@ -11,8 +11,6 @@ topics: ["open-source-ai-tools"]
 tags: ["GitHub"]
 ---
 
-# free-programming-books 完全指南：全球最大免费编程书籍资源
-
 ## 学习目标
 
 通过本文，你将全面掌握以下核心能力：

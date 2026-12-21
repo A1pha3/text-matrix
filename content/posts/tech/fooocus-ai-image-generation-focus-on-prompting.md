@@ -11,8 +11,6 @@ topics: ["open-source-ai-tools"]
 tags: ["图像生成", "开源"]
 ---
 
-# Fooocus：基于 SDXL 的零门槛 AI 图像工具，专注提示词与生成
-
 > **项目地址**：[github.com/lllyasviel/Fooocus](https://github.com/lllyasviel/Fooocus)
 >
 > **一句话定位**：SD WebUI 把参数全摆在你面前，Fooocus 把它们全藏起来——只留提示词、风格和生成按钮。

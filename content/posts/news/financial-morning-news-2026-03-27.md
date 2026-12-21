@@ -5,11 +5,10 @@ slug: "financial-morning-news-2026-03-27"
 description: "汇总2026年3月27日全球金融市场动态，涵盖伊朗战争对油价影响、黄金九连跌创15年纪录、欧洲议会批准美欧贸易协定、英伟达AI芯片收入预期翻倍等核心事件。"
 draft: false
 categories: ["行业快讯"]
+series: "financial-morning-news"
 tags: ["金融", "伊朗战争", "黄金", "英伟达", "特斯拉"]
 hiddenFromHomePage: true
 ---
-
-# 金融时报 2026-03-27
 
 🕐 采集时间：2026-03-27 07:00 UTC+8
 📰 来源：FT 中文网 / 华尔街见闻 / 彭博社

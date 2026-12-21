@@ -5,6 +5,7 @@ slug: ai-morning-news-2026-08-28
 description: "2026年8月28日 AI 新闻早报，汇总过去 24 小时内模型产品、科研生态、行业商业化与观点交锋的关键变化。"
 draft: false
 categories: ["行业快讯"]
+series: "ai-morning-news"
 tags: ["MiniMax", "Gemini", "Claude", "Seedance"]
 hiddenFromHomePage: true
 ---

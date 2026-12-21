@@ -12,8 +12,6 @@ tags = ['开源', 'Python', '工具', '视频']
 relatedPosts = ["/posts/tech/yt-dlp-video-download-tool-guide/"]
 +++
 
-# yt-dlp：开源视频下载器
-
 ## 学习目标
 
 读完本文你应该能够：

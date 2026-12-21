@@ -5,6 +5,7 @@ slug: financial-morning-news-2026-05-27
 description: "2026年5月27日经济财经早报，汇总过去24小时内全球市场、地缘局势、商品行情与政策的重要变化，涵盖美股创新高、油价反弹、霍尔木兹海峡局势等关键事件。"
 draft: false
 categories: ["行业快讯"]
+series: "financial-morning-news"
 tags: ["美股", "原油", "黄金", "霍尔木兹", "美光"]
 hiddenFromHomePage: true
 ---

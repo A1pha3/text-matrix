@@ -11,8 +11,6 @@ topics: ["coding-agent"]
 tags: ["AI Agent", "Hermes", "自托管", "Nous Research"]
 ---
 
-# Hermes WebUI：自托管 AI Agent 的网页界面完全指南
-
 Hermes WebUI 是一个专为 [Hermes Agent](https://hermes-agent.nousresearch.com/) 设计的网页界面，可以在浏览器中完成 CLI 上的所有操作。它不需要任何构建步骤、不依赖前端框架、不需要打包工具——核心只需 Python 和原生 JavaScript。对于已经在服务器上运行 Hermes Agent 的用户来说，这是从任何设备安全访问 Agent 最便捷的方案。
 
 ## 项目概览

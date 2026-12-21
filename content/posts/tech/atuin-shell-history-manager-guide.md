@@ -12,8 +12,6 @@ topics: ["ai-agent"]
 tags: ["Rust", "SQLite", "加密", "Shell"]
 ---
 
-# Atuin：把 Shell 历史从纯文本升级成可加密同步的数据库
-
 读完后你能做到：
 
 - 说清 Atuin 与 Shell 自带历史在存储、字段、同步、搜索上的差异，判断自己是否需要它。

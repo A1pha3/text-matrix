@@ -13,8 +13,6 @@ topics: ["coding-agent"]
 tags: ["AI Agent", "TypeScript"]
 ---
 
-# CopilotKit：37.6K Stars 的 Agent 原生前端框架，AG-UI 协议背后的 UI 层
-
 > **目标读者**：在构建 AI Agent 应用、希望把 Agent 能力嵌入现有 React/Angular/Vue/React Native 应用的工程师
 > **核心问题**：如何让 AI Agent 能**渲染 UI、操作共享状态、暂停等待用户输入**，并把同一个 Agent 部署到 Web、Mobile、Slack、Teams？
 > **难度**：⭐⭐⭐（需要熟悉框架 + Agent 概念）

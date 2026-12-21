@@ -5,6 +5,7 @@ slug: ai-morning-news-2026-11-05
 description: "2026年11月5日 AI 新闻早报，覆盖决策模型品类崛起、百度 ApolloWorld 世界模型、招商局具身推理模型、Claude Code 团队离职潮、Token 工厂盈利困境与中国开源视频模型出海等 24 小时内关键动态。"
 draft: false
 categories: ["行业快讯"]
+series: "ai-morning-news"
 tags: ["决策模型", "具身智能", "开源模型", "AI Agent"]
 hiddenFromHomePage: true
 ---

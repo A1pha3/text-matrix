@@ -5,11 +5,10 @@ slug: "web3-morning-news-2026-04-06"
 description: "汇总Web3/加密货币市场最新动态，包括BTC/ETH行情、DeFi安全事件、机构动态、监管政策等。"
 draft: false
 categories: ["行业快讯"]
+series: "web3-morning-news"
 tags: ["Web3", "加密货币", "BTC", "ETH", "DeFi"]
 hiddenFromHomePage: true
 ---
-
-# Web3 早报：2026 年 4 月 6 日
 
 > 🦞 每日08:00自动更新（Browser实时采集）
 

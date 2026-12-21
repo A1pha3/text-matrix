@@ -11,8 +11,6 @@ topics: ["open-source-ai-tools"]
 tags: ["OCR", "Rust"]
 ---
 
-# LiteParse 深度拆解：LlamaIndex 团队开源的 Rust 文档解析器
-
 > **目标读者**：需要本地化、可控、零云依赖 PDF/Office 文档解析能力的工程师
 > **前置知识**：了解 Rust 与 Node.js/Python 包管理基本概念，有 RAG 或文档摄取链路经验
 > **预计阅读时间**：18 分钟 | **难度**：⭐⭐⭐

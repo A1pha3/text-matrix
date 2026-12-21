@@ -10,8 +10,6 @@ source_key: "gh:charles-azam/CLIArena"
 description: "持续机制在 NP-Hard 优化任务上是赌博：胜率 4/6、均值两次都变差。Claude Code 的 /goal 走独立评估器，Codex 走持久化工具。"
 ---
 
-# 把 `/goal` 当开关用是错的：Fable 5 与 GPT-5.6 Sol 在一个 NP-Hard 优化题上的对照实验
-
 **适合读者**：正在给 agent 选 / 评估 CLI 工具或设计持续机制的工程团队；做 OR / 优化类基准的人；维护 Claude Code、Codex 类 Coding Agent 的人。读完要能说出"持续机制对什么任务有效、对什么任务拉均值"，并能讲清楚 Claude Code 与 Codex 的 `/goal` 在实现层属于两个东西。
 
 ## 一句话定调

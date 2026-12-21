@@ -11,8 +11,6 @@ topics = ["ai-agent"]
 tags = ['开源', 'Docker']
 +++
 
-# Dograh：开源语音 AI Agent 平台
-
 在语音 AI 领域，Vapi 和 Retell 等闭源平台长期占据主导地位——但它们意味着高昂的按分钟计费、供应商锁定以及对基础设施的零可视化。**Dograh**（Zansat Technologies Private Limited）正在改变这一格局：由 YC 校友和退出创业老兵打造，BSD 2-Clause 许可证开源，一个 Docker 命令即可自托管，支持拖拽式工作流构建，真正做到代码全透明、基础设施全可控。
 
 ## 学习目标

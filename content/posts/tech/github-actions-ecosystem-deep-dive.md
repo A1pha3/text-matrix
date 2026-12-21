@@ -11,8 +11,6 @@ source_key: "gh:github/gh-aw-actions"
 description: "GitHub Actions 把仓库事件变成自动化触发器。本文拆解事件触发层、Job 编排层、Action 组件层三层抽象，覆盖工作流语法、Context 变量、Secrets 管理和自定义 Action 开发全链路。"
 ---
 
-# GitHub Actions 生态：从基础工作流到自定义 Action 开发
-
 > GitHub Actions 把仓库事件（push、PR、release）变成自动化触发器。它把自动化拆成三层抽象：事件触发层决定"什么时候跑"，Job 编排层决定"在哪跑、按什么顺序跑"，Action 组件层决定"每一步具体做什么"。三层各解决一类可靠性问题——触发层管事件匹配的确定性，编排层管执行环境隔离与依赖顺序，组件层管逻辑复用与供应链安全。读完这篇文章，你能判断什么时候用社区 Action、什么时候自己写，以及 Actions 和 GitHub Apps 的边界划在哪里。
 
 ## 学习目标

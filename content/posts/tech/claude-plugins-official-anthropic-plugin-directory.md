@@ -11,8 +11,6 @@ topics: ["coding-agent"]
 tags: ["Claude Code", "Anthropic", "插件系统", "MCP", "AI 工具"]
 ---
 
-# Claude Plugins Official：Anthropic 把关的插件分发入口
-
 ## 学习目标
 
 读完这篇，你将能：

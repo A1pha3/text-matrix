@@ -5,6 +5,7 @@ slug: ai-side-hustle-morning-2026-06-25
 description: "2026年6月25日 AI 副业早报，覆盖 V2EX 招聘：Team247 远程 AI-First Builder、AIsa 远程 Agent DevRel；V2EX 兼职/接单：AI 阅卷人 800 元/题、全职自由 UI 设计师远程合作；Reddit 副业项目：Claude 邮件助手 Lloyd；Reddit 本地 LLM/AI 工具：Gemma4 26B/31B-QAT Uncensored、llampart 本地 Web UI、WebGPU SDXL 浏览器版；以及 Solo 开发者反思 building is the easy part。"
 draft: false
 categories: ["行业快讯"]
+series: "ai-side-hustle"
 tags: ["AI副业", "V2EX", "Reddit", "AI 招聘", "独立开发"]
 hiddenFromHomePage: true
 ---

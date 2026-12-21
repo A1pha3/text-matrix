@@ -5,6 +5,7 @@ slug: ai-side-hustle-morning-news-2026-12-05
 description: "2026年12月5日 AI 副业早报：一位开发者用单张 5090 实测本地模型——Qwen4 在自抽的高考数学样卷上拿到 100/100，换成 40 道奥赛校准题同题复测为 Qwen4 答对 33 道、Inkling 2 Mini 28 道、Qwen3.8 + MTP 26 道；更早用 200 道求解题和 20 道证明题测了 14 套配置，Gemma 4 在求解卷 150/200、Inkling 138/200，证明步骤分为 Inkling 66/80、Gemma 4 53/80；其中一道证明题要求把 1 到 19 分成两组且一组之和等于另一组之积，Inkling 选出 1、2、7、12 积为 168、其余数之和也是 168，而另一份答卷在枚举时用完了额度；另有开发者做了开源 Chrome / Edge 插件「过目」，解决多 AI 平台历史对话彼此隔离、换平台或过几天就难以继续使用的问题，已适配或正在适配 ChatGPT、Gemini、Claude、DeepSeek、Qwen、Kimi、豆包、元宝、Perplexity、MiniMax、WorkBuddy、DeepSeek Harness，可统一查看、按 Agent 来源与时间与文件夹整理、搜索、收藏导出，并能打包同一主题对话保留来源标签、按自定义模板让 AI 解读；另有两个小工具：在线人声分离工具 duostem.app（传歌约一分钟拿回人声与伴奏两条轨，不注册每天可试 5 分钟，作者说明混响重与和声厚的歌人声轨仍有残影未解决），以及用豆包工作写的 V2EX 模型额度查询 magpie 插件（实现自带的 DeepSeek，含推送 GitHub）。"
 draft: false
 categories: ["行业快讯"]
+series: "ai-side-hustle"
 tags: ["AI副业", "本地部署", "开源", "浏览器插件"]
 hiddenFromHomePage: true
 ---

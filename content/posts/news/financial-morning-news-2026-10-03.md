@@ -5,6 +5,7 @@ slug: financial-morning-news-2026-10-03
 description: "2026年10月3日经济财经早报，汇总过去24小时美国9月非农爆冷、纳指与英伟达创新高、美债收益率走出V形、G7释储重创原油、法德国债利差突破欧债危机以来新高、特朗普据称任命新AI沙皇等关键变化。"
 draft: false
 categories: ["行业快讯"]
+series: "financial-morning-news"
 tags: ["财经", "早报", "非农", "美债", "美联储"]
 hiddenFromHomePage: true
 ---

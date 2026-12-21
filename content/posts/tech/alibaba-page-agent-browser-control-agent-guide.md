@@ -11,8 +11,6 @@ topics: ["open-source-ai-tools"]
 tags: ["Page Agent", "阿里巴巴", "MCP", "浏览器自动化"]
 ---
 
-# Page Agent v1.12.4：阿里巴巴开源的浏览器控制 Agent 全栈拆解
-
 ## 读完你能判断什么
 
 读这篇文章，你应该能：

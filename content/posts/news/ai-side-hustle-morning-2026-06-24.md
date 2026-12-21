@@ -5,6 +5,7 @@ slug: ai-side-hustle-morning-2026-06-24
 description: "2026年6月24日 AI 副业早报，覆盖 V2EX 招聘：顶级 VC AGI 算法/infra、东京 AI 开发、华人远程 AI+预测市场、广州省属国企大模型应用、出海 AI 角色模拟产品合伙人；以及 Reddit 独立开发：dotWeaver coding agent 控制面板、RedditGod AI 外联、Adreva 付费看广告 Chrome 扩展、Claude Skills 代码复用、实时 AI 世界杯解说。"
 draft: false
 categories: ["行业快讯"]
+series: "ai-side-hustle"
 tags: ["AI副业", "V2EX", "Reddit", "AI 招聘", "独立开发"]
 hiddenFromHomePage: true
 ---

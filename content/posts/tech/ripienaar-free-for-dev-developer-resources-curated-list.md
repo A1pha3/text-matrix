@@ -12,8 +12,6 @@ tags: ["GitHub", "SaaS", "DevOps", "Awesome List"]
 relatedPosts: ["/posts/tech/tools/free-for-dev-developer-resources-guide/"]
 ---
 
-# ripienaar/free-for.dev：一份给 DevOps 用的 SaaS 免费 Tier 检索表，11 年还在更新
-
 > 这篇文章不是把 README 抄一遍。`ripienaar/free-for-dev` 是一个特殊的 GitHub 仓库——没有可运行代码、没有发布版本，只有一份 237 KB 的分类清单。它要解决的问题也很窄：**当你想自己搭一个 side project、需要 SaaS 后端时，怎么知道哪一家给得起免费 tier、免费到什么程度**。下面拆解这份清单的收录门槛、维护机制、典型分类，以及中文开发者真正用得上的姿势。
 >
 > 来源：GitHub [ripienaar/free-for-dev](https://github.com/ripienaar/free-for-dev)，提交记录截至 2026-08-03。

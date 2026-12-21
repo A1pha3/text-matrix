@@ -5,6 +5,7 @@ slug: web3-morning-news-2026-09-16
 description: "2026年9月16日 Web3 早报：美国参议院程序性投票否决 CLARITY 法案，加密市场全线下跌；Symbiosis 跨链桥漏洞铸造 460 亿枚假 BTC；以太坊与 Base 账户抽象标准谈判破裂。"
 draft: false
 categories: ["行业快讯"]
+series: "web3-morning-news"
 tags: ["Web3", "CLARITY法案", "BTC", "DeFi"]
 hiddenFromHomePage: true
 ---

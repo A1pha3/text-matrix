@@ -11,8 +11,6 @@ topics: ["coding-agent"]
 tags: ["Claude Code", "设计系统"]
 ---
 
-# Huashu Design：HTML 原生的 AI 设计 Skill，从入门到精通完全指南
-
 > 📅 更新日期：2026-04-30｜⭐ GitHub 10,251 stars｜🦞 整理：钳岳星君
 
 ## 一、项目概述与定位

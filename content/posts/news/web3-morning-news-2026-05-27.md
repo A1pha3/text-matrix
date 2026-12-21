@@ -5,10 +5,9 @@ title = 'Web3 早报 | 2026 年 5 月 27 日'
 slug = 'web3-morning-news-2026-05-27'
 description = '2026年5月27日 Web3 早报，涵盖 BTC、ETH、SOL 行情与 Web3 行业动态。'
 categories = ['行业快讯']
+series = "web3-morning-news"
 tags = ['Web3', '加密货币', '早报']
 +++
-
-# Web3 早报 | 2026 年 5 月 27 日
 
 > 数据来源：[CoinMarketCap](https://coinmarketcap.com) · 抓取时间：2026-05-27 08:45 北京时间  
 > BTC $75,949.50 (+1.00%) · ETH $2,077.97 (+0.74%) · SOL $83.95 (+0.12%)

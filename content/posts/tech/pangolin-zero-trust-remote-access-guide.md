@@ -12,8 +12,6 @@ topics: ["open-source-ai-tools"]
 tags: ["WireGuard", "网络安全", "自托管"]
 ---
 
-# Pangolin：半年八个版本，从 WireGuard 远程访问平台长成开源 SASE
-
 今年 4 月写这篇文章时，Pangolin README 第一句还是 "an open-source, identity-based remote access platform built on WireGuard"——一个基于 WireGuard 的身份感知远程访问平台。半年后的今天再打开仓库，同一句的位置写的是 "an open-source SASE platform"，并直接点名对标的对象：Cloudflare One、Zscaler、Prisma，只是开源、可自托管。官方仓库描述也从"远程访问"改成了 "networking and security platform ... and AI workloads"。
 
 这个转向不是改个口号。半年里 Pangolin 从 1.17.0 走到 1.24.0，浏览器里跑 SSH/RDP/VNC、特权访问管理（PAM）、资源启动主页这些能力陆续进来，8 月底的 1.22 更是直接加了身份感知 AI 网关——给 Claude Code、Codex 这类 coding agent 一个统一的、免散落 API key 的入口。底下的东西没变：出站 WireGuard 隧道、按资源而非按网络授权的零信任模型。变的是覆盖面，从"让人访问应用和内网"扩到了"给人和 AI 代理的统一网络入口"。

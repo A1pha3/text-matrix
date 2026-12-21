@@ -13,8 +13,6 @@ tags: ["AI 编程", "TDD", "Superpowers", "Claude Code", "开源"]
 relatedPosts: ["/posts/tech/superpowers-agentic-skills-framework/"]
 ---
 
-# Superpowers：给编程智能体装上一套完整开发方法论
-
 AI 编程工具最常见的失败模式不是代码写得太差，而是不守纪律：需求没弄清就动手，测试后补甚至不写，中途偏离计划，最后靠人肉审查兜底。Superpowers 的切入点就在这里——它不提供更强的模型，而是把一套软件开发方法论做成可自动触发的技能（skills），让智能体在动手之前先问清需求、写好设计、拆细计划，再按 TDD 一步步执行。用仓库自己的描述说，这是 "An agentic skills framework & software development methodology that works"。
 
 它由 Jesse Vincent 和 Prime Radiant 团队开发，2025 年 10 月 9 日开源（仓库创建与发布公告同日）。截至 2026 年 9 月 30 日，GitHub 上已有 292,890 Stars、26,217 Forks，最新版本 v6.4.2（2026-09-25），main 分支仍在活跃推进。**本文按 2026-09-30 的 main 分支 README 与 v6.4.2 核实**；文章初版写于 2026 年 5 月（当时为 v5.1.0），半年间项目跨了一个大版本，v6 的变化在正文中单独说明。

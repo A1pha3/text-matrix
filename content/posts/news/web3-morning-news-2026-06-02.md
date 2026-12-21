@@ -5,6 +5,7 @@ slug: web3-morning-news-2026-06-02
 description: "2026年6月2日 Web3 早报，汇总过去24小时内主流币价格普跌、Strategy 4年来首次卖出32枚BTC、美伊停火预期破灭比特币跌破7.1万美元、以及Sui重大升级修复宕机漏洞等关键动态。"
 draft: false
 categories: ["行业快讯"]
+series: "web3-morning-news"
 tags: ["Web3", "BTC", "ETH", "Strategy", "监管"]
 hiddenFromHomePage: true
 ---

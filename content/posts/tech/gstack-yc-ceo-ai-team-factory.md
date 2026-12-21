@@ -12,8 +12,6 @@ tags: ["Claude", "Multi-Agent", "工作流编排", "gstack", "YC"]
 relatedPosts: ["/posts/tech/garrytan-gstack-claude-code-ceo-setup-guide/"]
 ---
 
-# gstack 深度解析：YC CEO 的 AI 团队工厂，23 个虚拟角色如何重构 Solo Developer 的生产力边界
-
 ## 开场判断
 
 Garry Tan 有一句话在科技圈被反复引用：

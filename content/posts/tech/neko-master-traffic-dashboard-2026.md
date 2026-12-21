@@ -12,8 +12,6 @@ github_repo: "foru17/neko-master"
 source_key: "gh:foru17/neko-master"
 ---
 
-# Neko Master：当一只猫安静地盯住你的网关
-
 > "The cat sat on the mat, observed the bytes, and said nothing."
 
 如果有一类工具你希望它**永远静默、但样样留痕**，那就是家里的网关。我家里跑着 OpenClash，DNS 查询、规则匹配、节点延迟、流量分布——这些数据每天都在产生，可它就像空气一样：你知道它在，但你从不看它。

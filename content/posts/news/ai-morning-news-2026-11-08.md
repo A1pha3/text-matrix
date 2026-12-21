@@ -5,6 +5,7 @@ slug: ai-morning-news-2026-11-08
 description: "2026年11月8日 AI 新闻早报：微软关闭 AI Frontiers 实验室引发研究社区震动；MaxxBench 指出 SWE-bench 类基准的 DeepSWE 得分漂亮但不真；8rank 发现每台 Mac 都内置了未公开的家庭成员分类器；Asahi Linux 7.3 进度报告与 LibGhostty 1.0 发布；Windows 11 应用应抛弃 Electron 的争议。"
 draft: false
 categories: ["行业快讯"]
+series: "ai-morning-news"
 tags: ["微软研究院", "SWE-bench", "开源"]
 hiddenFromHomePage: true
 ---

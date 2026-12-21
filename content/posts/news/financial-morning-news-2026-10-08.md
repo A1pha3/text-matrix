@@ -5,6 +5,7 @@ slug: financial-morning-news-2026-10-08
 description: "2026年10月8日经济财经早报，汇总过去 24 小时内全球市场、美债拍卖、美联储纪要、伊朗局势与欧盟释储的关键变化。"
 draft: false
 categories: ["行业快讯"]
+series: "financial-morning-news"
 tags: ["财经", "早报", "美股", "美债", "原油"]
 hiddenFromHomePage: true
 ---

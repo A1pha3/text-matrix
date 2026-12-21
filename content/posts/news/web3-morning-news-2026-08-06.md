@@ -5,6 +5,7 @@ slug: web3-morning-news-2026-08-06
 description: "2026年8月6日 Web3 早报，汇总过去 24 小时内加密货币价格、监管动态、机构动作与链上生态变化。"
 draft: false
 categories: ["行业快讯"]
+series: "web3-morning-news"
 tags: ["Web3", "加密货币", "BTC", "ETH", "监管"]
 hiddenFromHomePage: true
 ---

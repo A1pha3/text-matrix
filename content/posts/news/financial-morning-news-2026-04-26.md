@@ -5,6 +5,7 @@ slug: financial-morning-news-2026-04-26
 description: "2026年4月26日经济财经早报，汇总过去24小时内金融市场的关键动态与宏观经济重大事件。"
 draft: false
 categories: ["行业快讯"]
+series: "financial-morning-news"
 tags: ["经济", "金融", "美股", "美联储", "地缘政治"]
 hiddenFromHomePage: true
 ---

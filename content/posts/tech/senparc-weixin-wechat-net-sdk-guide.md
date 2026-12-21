@@ -11,8 +11,6 @@ topics: ["open-source-ai-tools"]
 tags: [".NET"]
 ---
 
-# Senparc.Weixin（微信 .NET SDK）从入门到精通：架构、原理与实战开发
-
 > **目标读者**：.NET 开发者，需要集成微信各平台能力的团队
 > **前置知识**：C# 基础、.NET 6/8/10 开发经验、了解 REST API 概念
 > **预计阅读时间**：45-60 分钟

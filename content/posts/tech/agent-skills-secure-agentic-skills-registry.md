@@ -11,8 +11,6 @@ tags: ["AI Agent", "安全", "Claude Code", "Cursor"]
 relatedPosts: ["/posts/tech/agent-skills-secure-validated-skill-registry/"]
 ---
 
-# Agent Skills：安全验证的 AI 编码智能体技能注册表
-
 GitHub: [tech-leads-club/agent-skills](https://github.com/tech-leads-club/agent-skills)
 
 ## 快速信息卡

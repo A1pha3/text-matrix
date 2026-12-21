@@ -12,9 +12,8 @@ tags: ["AutoResearch", "AI Agent", "LLM训练", "Karpathy", "PyTorch"]
 description: "AutoResearch 把单 GPU 训练、固定 5 分钟预算和 AI Agent 可审查修改面拼成一个可连续跑通宵的研究闭环。本文基于 README、program.md、prepare.py 与 train.py 逐行拆解它为什么成立、适合谁、哪里不该高估。"
 ---
 
-<!-- markdownlint-disable-file MD003 MD025 -->
 
-# AutoResearch：AI 自主科研智能体完全指南
+<!-- markdownlint-disable-file MD003 MD025 -->
 
 > 一句话判断：AutoResearch 真正新鲜的，不是"让 AI 帮你调参"，而是把研究员最常见、也最容易被脚本化的一段工作压缩成一个很硬的闭环——只改一个文件、固定跑 5 分钟、只认一个指标、结果不好就回滚。
 >

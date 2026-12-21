@@ -13,8 +13,6 @@ tags: ["AI Agent", "Claude Code", "Codex"]
 relatedPosts: ["/posts/ai-coding/orca-ai-orchestrator-100x-builders/"]
 ---
 
-# StablyAI Orca 深度拆解：让 5 个 Coding Agent 各自跑在独立 Worktree 的桌面 IDE
-
 ## 核心判断
 
 Orca 不是又一个 VS Code 套壳——它把"每个 feature 各自一个 git worktree"作为一等公民设计，把 IDE、Worktree 引擎、Agent 调度、终端、浏览器和 SSH 全部接到这个模型上，从而让"同一个 prompt 派给 5 个 Agent 各自实现、对比结果、合并赢家"这种工作流在桌面环境里第一次真正可用。它解决的是过去一年多 Agent 工具链最大的痛点：多个 Agent 共用同一个 checkout 时互相覆盖文件、git 状态混乱、上下文互相污染。

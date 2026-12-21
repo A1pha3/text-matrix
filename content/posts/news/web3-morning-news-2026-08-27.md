@@ -5,6 +5,7 @@ slug: web3-morning-news-2026-08-27
 description: "2026年8月27日 Web3 早报，汇总 BTC/ETH/SOL 行情、SEC 重启加密托管规则、Revolut 开始在欧洲铺开欧元稳定币 EURR、Arthur Hayes 领衔的 Flop Network 公布代币经济学草案、以太坊提出抗量子质押方案等关键事件。"
 draft: false
 categories: ["行业快讯"]
+series: "web3-morning-news"
 tags: ["Web3", "BTC", "ETH", "稳定币", "监管"]
 hiddenFromHomePage: true
 ---

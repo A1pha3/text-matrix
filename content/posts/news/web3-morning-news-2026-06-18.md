@@ -5,6 +5,7 @@ slug: web3-morning-news-2026-06-18
 description: "2026年6月18日 Web3 早报，主流币普涨 1-2%、Solana 七天累涨 14%；美国两党议员联袂反对赦免 SBF，预测市场与游戏业围绕 CLARITY 法案博弈，Strategy 优先股 STRC 跌至 $91。"
 draft: false
 categories: ["行业快讯"]
+series: "web3-morning-news"
 tags: ["Web3", "BTC", "ETH", "监管", "Strategy"]
 hiddenFromHomePage: true
 ---

@@ -11,8 +11,6 @@ topics: ["coding-agent"]
 tags: ["Claude Code", "Agent Skills", "TDD"]
 ---
 
-# Matt Pocock Skills：Claude Code Agent 技能集合完全指南
-
 ## 本文覆盖范围
 
 - Matt Pocock Skills 的设计理念与架构

@@ -11,8 +11,6 @@ topics: ["coding-agent"]
 tags: ["Rust", "AI 编程", "终端工具", "DeepSeek", "LLM"]
 ---
 
-# Codewhale：Rust 终端里的多模型编程 Agent，从 DeepSeek 一路长成社区项目
-
 这个项目一开始叫 DeepSeek-TUI，做的是"在终端里用 DeepSeek 写代码"。从 v0.8.41 起它改名为 Codewhale，定位也变了：不再只是 DeepSeek 的终端壳，而是一个**社区驱动的 agent harness**——你给它一个 provider、一个模型、一个任务，它读代码、改文件、跑命令、自查结果，做完就停，需要你的时候再找你。DeepSeek 是第一个 provider，也是默认 provider，但不再是被绑死的那个。
 
 [项目地址：Hmbown/CodeWhale](https://github.com/Hmbown/CodeWhale)，Rust 编写，MIT 协议，GitHub API 于 2026-08-07 验证：40,520 Stars、3,504 Forks，最新发布 v0.9.1（2026-07-25）。

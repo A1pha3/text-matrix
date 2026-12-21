@@ -5,6 +5,7 @@ slug: web3-morning-news-2026-05-28
 description: "2026年5月28日 Web3 早报，汇总过去 24 小时内主流币价格、监管动态与机构动作。"
 draft: false
 categories: ["行业快讯"]
+series: "web3-morning-news"
 tags: ["Web3", "BTC", "ETH", "监管", "ETF"]
 hiddenFromHomePage: true
 ---

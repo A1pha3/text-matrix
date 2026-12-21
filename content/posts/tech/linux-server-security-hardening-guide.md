@@ -12,8 +12,6 @@ topics: ["open-source-ai-tools"]
 tags: ["Linux", "SSH", "DevOps"]
 ---
 
-# Linux 服务器安全加固实战指南：从 SSH 到防火墙的完整清单
-
 Linux 服务器安全加固的核心是按攻击面分层收敛——身份认证、网络入口、文件系统、运行时检测——每一层都有最小必要措施，也都有过度加固的代价。工具装多了不一定更安全：规则互相冲突会让合法流量被误伤，日志被噪声淹没会让真正的入侵信号沉到底部。
 
 底本是社区共建项目 **How-To-Secure-A-Linux-Server**（GitHub: [imthenachoman/How-To-Secure-A-Linux-Server](https://github.com/imthenachoman/How-To-Secure-A-Linux-Server)，30,000+ Stars，持续更新）。项目本身是一份很好的 Checklist，缺的是"为什么这一项排在前面""什么时候不该照搬"——这两件事正是下面要补的。

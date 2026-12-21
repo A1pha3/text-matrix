@@ -5,6 +5,7 @@ slug: ai-side-hustle-morning-2026-04-16
 description: "2026年4月16日 AI 副业早报，精选过去 24 小时内 AI 赚钱项目、招聘机会与独立开发案例。"
 draft: false
 categories: ["行业快讯"]
+series: "ai-side-hustle"
 tags: ["AI副业", "独立开发", "V2EX", "招聘", "变现"]
 hiddenFromHomePage: true
 ---

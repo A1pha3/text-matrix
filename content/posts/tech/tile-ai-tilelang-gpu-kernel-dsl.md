@@ -12,8 +12,6 @@ topics: ["open-source-ai-tools"]
 tags: ["GPU", "编译器", "Python"]
 ---
 
-# TileLang：用 100 行 Python 写出接近手调 CUDA 的 GPU Kernel
-
 > **目标读者**：推理引擎开发者、注意力 kernel 作者、在国产加速卡上做算法移植的工程师
 > **文章形态**：DSL 设计拆解 / 上手路径
 > **证据来源**：tile-ai/tilelang 仓库 README、官方文档站 tilelang.com、GitHub Releases API（2026-12-13 取证）；文中版本号、目标名与命令均对齐到当时的 v0.1.16

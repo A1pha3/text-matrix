@@ -11,8 +11,6 @@ topics: ["coding-agent"]
 tags: ["Coding Agent", "TypeScript", "LSP", "TUI", "OpenCode"]
 ---
 
-# OpenCode：开源 AI 编程助手，本地运行、模型自由
-
 OpenCode 的目标是把 AI 编程助手留在开发者自己的环境里。代码生成、LSP 诊断、文件操作和终端控制都在本地跑，模型提供商可换，数据不经过第三方——这是它与 GitHub Copilot、Claude Code 等闭源方案的根本差别。
 
 截至 2026 年 8 月，OpenCode 在 GitHub 上已获得超过 18 万星标、约 2 万分支。它由 Neovim 用户与 [terminal.shop](https://terminal.shop) 的创建者联合打造，现在由 Anomaly（原 SST 团队）维护，目标是提供一个完全开源、不绑定任何模型提供商的终端编程环境。

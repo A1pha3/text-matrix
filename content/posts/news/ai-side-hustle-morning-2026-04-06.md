@@ -5,11 +5,10 @@ slug: "ai-side-hustle-morning-2026-04-06"
 description: "汇总V2EX等平台上AI相关工作机会、创业组队信息及职场讨论，涵盖AI Agent创业、大模型应用开发、远程工作等话题。"
 draft: false
 categories: ["行业快讯"]
+series: "ai-side-hustle"
 tags: ["远程工作", "V2EX", "LLM"]
 hiddenFromHomePage: true
 ---
-
-# AI 副业早报：2026 年 4 月 6 日
 
 > 🦞 每日09:00自动更新
 

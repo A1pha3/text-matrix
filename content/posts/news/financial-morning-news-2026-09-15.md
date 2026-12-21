@@ -5,6 +5,7 @@ slug: financial-morning-news-2026-09-15
 description: "2026年9月15日经济财经早报：AI放缓担忧叠加油价冲击令美股全线收跌、10年期美债收益率一度涨破5%，中东局势升级推高布油至106美元上方，美联储连续第二个月暂停储备管理购债。"
 draft: false
 categories: ["行业快讯"]
+series: "financial-morning-news"
 tags: ["财经", "美股", "美债", "原油", "美联储"]
 hiddenFromHomePage: true
 ---

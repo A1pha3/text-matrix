@@ -10,8 +10,6 @@ description: "WeChat Article to Markdown 是一个 Python 编写的工具，用�
 draft: false
 ---
 
-# WeChat Article to Markdown：微信公众号文章转 Markdown 工具
-
 ## 1. 学习目标
 
 通过本文你将掌握：

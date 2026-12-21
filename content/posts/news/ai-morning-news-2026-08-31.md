@@ -5,6 +5,7 @@ slug: ai-morning-news-2026-08-31
 description: "2026年8月31日 AI 新闻早报，精选过去 24 小时内 OpenAI Codex 额度修复、黄仁勋 AGI 表态、Anthropic 自动化对齐研究、AI 数据中心能源争议与扩散语言模型技术进展。"
 draft: false
 categories: ["行业快讯"]
+series: "ai-morning-news"
 tags: ["OpenAI", "英伟达", "Anthropic", "AI 算力"]
 hiddenFromHomePage: true
 ---

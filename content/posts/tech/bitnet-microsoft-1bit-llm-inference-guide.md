@@ -12,8 +12,6 @@ topics: ["open-source-ai-tools"]
 tags: ["微软", "llama.cpp", "CPU 推理", "量化"]
 ---
 
-# BitNet：把 LLM 权重压进三个值，让推理在 CPU 上无损跑起来
-
 大模型的推理成本大头在矩阵乘法：每个权重是浮点数，每次相乘都是一次浮点运算。bitnet.cpp 换了一条路——训练时就把权重钉死在 {-1, 0, +1} 三个值上，乘一个权重要么原样保留、要么取反、要么跳过，整个矩阵乘法退化成整数加法，浮点乘法从推理里消失。省下的不只是算力，还有搬权重所需的内存带宽——这块带宽才是 CPU 推理的瓶颈。
 
 它是微软官方的 1-bit LLM 推理框架（仓库 [microsoft/BitNet](https://github.com/microsoft/BitNet)，40,234 Stars、MIT 协议，2026-09-13 验证，主分支最后提交 2026-07）。官方模型 BitNet-b1.58-2B-4T 用 2.4B 参数在 4 万亿 token 上训练，是第一个官方 BitNet b1.58 模型（模型技术报告 [arXiv:2504.12285](https://arxiv.org/abs/2504.12285)）。CPU 推理框架本身的数字出自系统论文 [arXiv:2410.16144](https://arxiv.org/abs/2410.16144)：x86 CPU 提速 2.37–6.17 倍、能耗降 71.9%–82.2%；ARM CPU 提速 1.37–5.07 倍、能耗降 55.4%–70.0%，对照组是 llama.cpp 的 FP16 推理。测能耗的机器，ARM 侧是 Mac Studio（Apple M2 Ultra，64GB 内存），x86 侧是 Surface Laptop Studio 2（Intel Core i7-13700H，14 核 20 线程）。论文还有个标志性结论：100B 参数的 BitNet b1.58 在单颗 CPU 上能跑到 5–7 tokens/s，接近人类阅读速度。怎么读这些区间，后面会单独讲。

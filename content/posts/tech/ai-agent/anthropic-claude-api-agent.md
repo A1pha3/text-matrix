@@ -12,8 +12,6 @@ topics: ["ai-agent"]
 tags: ["Claude", "AI Agent", "Python"]
 ---
 
-# Claude API 基础专题（七）：Agent 架构与智能体设计
-
 > 本专题讲透用 Claude API（应用程序接口）搭建智能体的完整路径：从单 Agent 主循环到多 Agent 协作，再到生产环境的容错与安全。
 >
 > **目标读者**：构建复杂 AI 应用系统的架构师与高级开发者

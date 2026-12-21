@@ -10,8 +10,6 @@ topics: ["open-source-ai-tools"]
 tags: ["C++", "游戏开发"]
 ---
 
-# Jolt Physics 原理拆解：多核友好的刚体物理引擎是怎么设计的
-
 ## 目录
 
 - 一句话判断

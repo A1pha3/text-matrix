@@ -11,8 +11,6 @@ topics: ["coding-agent"]
 tags: ["Agent Skills", "Claude Code", "开源", "AI 编程"]
 ---
 
-# garden-skills：给编程智能体装上五项生产级技能的中文开源合集
-
 ## 核心判断
 
 **Agent Skills（智能体技能）正在成为编程智能体生态的"包管理单位"**：一个 SKILL.md 加若干参考文件，就能把一套复杂工作流注入 Claude Code、Cursor 或 Codex。garden-skills 是这个方向上少见的、由中文开发者 ConardLi 维护并自带完整中文文档的高质量合集——五个技能各管一段真实生产力场景，不是演示品。

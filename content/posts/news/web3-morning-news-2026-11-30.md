@@ -5,6 +5,7 @@ slug: web3-morning-news-2026-11-30
 description: "2026年11月30日 Web3 早报：21 位密码学研究者组建加密破解披露咨询组，Injective 要求 SEC 把创新豁免扩至订单簿，比特币 11 月跌 22.7% 创 2022 年 6 月以来最差月度，WLFI 重申 USD1 足额兑付。"
 draft: false
 categories: ["行业快讯"]
+series: "web3-morning-news"
 tags: ["Web3", "比特币", "稳定币", "SEC", "WLFI"]
 hiddenFromHomePage: true
 ---

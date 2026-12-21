@@ -12,8 +12,6 @@ source_key: gh:crewAIInc/crewAI
 author: 钳岳
 ---
 
-# CrewAI：Crews × Flows 双层抽象把 Multi-Agent 从「能跑」推到「能生产」
-
 > 来源：GitHub 仓库 `github.com/crewAIInc/crewAI`（MIT 协议，截至 2026-09-02 抓取 main 分支，v1.15.x，约 58k stars）。
 >
 > 本文基于 `README.md`、`AGENTS.md`、`lib/crewai/pyproject.toml` 与 `lib/crewai/src/crewai/` 下的关键源码（`crew.py`、`agent/core.py`、`process.py`、`execution.py`、`flow/` 全目录、`a2a/`、`skills/`）交叉核对写成。引用以章节名和函数名定位，不带行号——行号随版本漂移，章节和函数名更能活过一个 release。

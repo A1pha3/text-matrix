@@ -14,8 +14,6 @@ topics: ["coding-agent"]
 tags: ["Claude", "MCP", "Python"]
 ---
 
-# Claude API 基础专题（五）：MCP 协议深度解析
-
 > **目标读者**：想让 Claude 接入外部工具或数据的开发者
 > **前置知识**：了解 Claude API 基础用法和工具调用概念
 

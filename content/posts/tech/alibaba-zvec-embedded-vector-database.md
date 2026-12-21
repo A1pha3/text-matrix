@@ -12,6 +12,7 @@ topics: ["ai-agent"]
 author: 钳岳星君
 ---
 
+
 ## 快速信息卡
 
 | 指标 | 数值 |
@@ -33,8 +34,6 @@ author: 钳岳星君
 3. **选择索引类型**：Flat / HNSW / HNSW-RaBitQ / IVF / IVF-RaBitQ / DiskANN 的适用场景和权衡
 4. **使用混合检索**：多个 Query + ReRanker 如何一次融合 Dense + Sparse + FTS + Filter
 5. **评估适用性**：判断 Zvec 是否适合你的场景，以及迁移路径是什么
-
-# Zvec 深度拆解：阿里开源的进程内向量数据库，SQLite-for-Vectors 怎么把 FAISS / Qdrant 拉开身位
 
 **判断**：Zvec 把自己定位成 "SQLite for Vectors"——`pip install zvec` 一行能用，多语言 SDK、Dense+Sparse 向量、DiskANN on-disk 索引、多 Query 混合检索全有。它卡在一个具体空白上：主流向量库要么是 C/S 架构（Qdrant / Milvus / Weaviate），部署摩擦压不到本地场景；要么是单进程嵌入（FAISS），但要自己写 WAL、查询规划、SDK 维护；嵌入式数据库（SQLite / DuckDB）又没有"原生向量检索 + 全文 + 标量过滤"的混合检索。**8 个月（2025-12-05 创建）斩获 15,900+ stars、998 forks**，README 直接写 "battle-tested within Alibaba Group"，阿里内部生产环境验证过。这个增长曲线背后是 RAG 应用本地化部署需求上升，而嵌入式向量库赛道此前没有强产品填补。
 

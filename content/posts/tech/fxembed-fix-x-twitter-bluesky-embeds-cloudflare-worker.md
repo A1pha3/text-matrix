@@ -11,8 +11,6 @@ topics: ["open-source-ai-tools"]
 tags: ["Cloudflare Workers", "自托管", "TypeScript"]
 ---
 
-# FxEmbed：一个跑在 Cloudflare Worker 上的链接修复器，凭什么让 Discord 重新显示 X 帖子
-
 先给判断：FxEmbed 解决的不是一个技术难题，而是一个"平台不作为"造成的体验真空——X（原 Twitter）把官方 API 收费、链接预览残缺之后，社区聊天工具里贴 X 链接的体验持续劣化。FxEmbed 用一个极薄的中间层（域名前缀 + 元数据改写）把这个问题绕了过去，而且整个服务跑在 Cloudflare Workers 边缘运行时上，代码 MIT 开源、可自托管。它同时登上 GitHub weekly 和 monthly 趋势榜（当前约 5,500 Stars、260 Forks，TypeScript 编写），维护活跃——最近一次提交在 2026-09-27。
 
 ## 它是怎么工作的：一句话的机制

@@ -11,8 +11,6 @@ topics: ["open-source-ai-tools"]
 tags: ["JavaScript", "HTTP", "Node.js"]
 ---
 
-# Axios：Promise HTTP 客户端完全指南
-
 > **快速信息卡**
 > - **GitHub**: [axios/axios](https://github.com/axios/axios)
 > - **Stars**: 109k+

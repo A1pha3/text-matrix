@@ -11,8 +11,6 @@ topics: ["coding-agent"]
 tags: ["Claude", "Linux", "MCP", "跨平台", "沙箱"]
 ---
 
-# claude-desktop-debian：3496 Stars 的 Claude Desktop Linux 原生移植——从入门到精通
-
 > **目标读者**：Linux 开发者、AI 应用使用者、跨平台移植爱好者、系统管理员
 > **预计阅读时间**：40-50 分钟
 > **前置知识**：Linux 命令行基础、了解包管理器概念、有一定的桌面应用使用经验

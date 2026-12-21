@@ -12,8 +12,6 @@ topics: ["coding-agent"]
 tags: ["OpenAI Codex", "AI 编程", "TypeScript", "Multi-Agent"]
 ---
 
-# OmX (oh-my-codex)：给 OpenAI Codex CLI 加上工作流、多智能体与 HUD 的运行时层
-
 ## 一句话判断
 
 OmX 不提升 Codex 的模型能力，它改变的是你每天驱动 Codex 的方式。Codex CLI 仍然是执行引擎，OmX 在外面加了一层运行时：需求不清晰时用 `$deep-interview` 逐轮追问，动手前用 `$ralplan` 审规划，长任务用 `$ultragoal` 挂持久目标，活儿够大再用 `$team` 拆给多个 tmux worker 并行干。README 对自己的定位说得很直白——**更好的任务路由、更好的工作流、更好的运行时**，而不是一个手动操作的命令面板。

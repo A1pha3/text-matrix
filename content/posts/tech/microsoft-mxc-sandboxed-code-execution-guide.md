@@ -11,8 +11,6 @@ topics: ["ai-agent"]
 tags: ["沙箱", "AI Agent", "微软"]
 ---
 
-# Microsoft MXC：跨平台策略驱动沙箱执行容器
-
 > **目标读者**：负责在生产环境运行不可信代码、模型生成代码或第三方工具的 AI 平台 / DevOps / 安全工程同学
 > **核心问题**：当 Agent 框架、CI 系统或 IDE 插件需要在不同操作系统上隔离执行任意代码时，Windows Sandbox、Linux Bubblewrap / LXC、macOS Seatbelt 这些底层机制如何用一套统一的策略和 API 表达？
 > **难度**：⭐⭐⭐（进阶）

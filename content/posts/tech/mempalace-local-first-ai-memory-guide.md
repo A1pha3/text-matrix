@@ -13,8 +13,6 @@ tags: ["AI Memory", "Local-First", "MCP", "Claude Code"]
 relatedPosts: ["/posts/tech/mempalace-ai-memory-system-guide/"]
 ---
 
-# MemPalace：本地优先的 AI 记忆系统，96.6% R@5 背后的设计逻辑
-
 主流 AI 记忆系统的做法是先让 LLM 读对话，抽出"值得记的"再存——按 MemPalace 基准文档的归纳，Mem0 用 LLM 抽事实，Mastra 用 GPT-5-mini 观察会话，Supermemory 跑 agentic 搜索。MemPalace 站在对面：原文一字不改全存进本地向量库，检索时用语义搜索召回。它在 LongMemEval 上拿到 96.6% R@5，全程没有 LLM 参与，也不需要任何 API key。
 
 这个立场有一个不太舒服的推论：抽取式记忆在抽取那一刻就开始丢信息。LLM 抽出"用户偏好 PostgreSQL"，丢掉的是为什么换、考虑过哪些备选、讨论过哪些取舍——等哪天需要这些上下文，记忆库里已经没有了。MemPalace 的基准文档把这归结为一句话：这个领域把记忆抽取这一步过度工程化了，"原始文本加好嵌入是很强的基线，只是没人认真量过"。

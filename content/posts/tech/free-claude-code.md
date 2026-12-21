@@ -17,8 +17,6 @@ topics: ["coding-agent"]
 tags: ["Claude Code", "Anthropic", "API", "本地部署", "OpenRouter"]
 ---
 
-# Free Claude Code：用免费提供商替代 Anthropic API，让 Claude Code 零成本运行
-
 > **目标读者**：希望零成本使用 Claude Code 的开发者，或对 AI 编程助手 API 代理机制感兴趣的技术人员
 > **前置知识**：基本了解 Claude Code、Anthropic API、环境变量配置，有 Python 基础更佳
 

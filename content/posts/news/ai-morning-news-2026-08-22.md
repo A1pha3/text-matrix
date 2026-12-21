@@ -5,6 +5,7 @@ slug: ai-morning-news-2026-08-22
 description: "2026年8月22日AI新闻早报，精选过去24小时内GEN-1.5机器人基础模型、Jeff Dean离职后首访、DeepSeek视觉模型、DeepMind游戏AI等关键动态。"
 draft: false
 categories: ["行业快讯"]
+series: "ai-morning-news"
 tags: ["机器人", "Jeff Dean", "DeepMind"]
 hiddenFromHomePage: true
 ---

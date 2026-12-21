@@ -10,8 +10,6 @@ topics: ["open-source-ai-tools"]
 tags: ["OpenClaw", "自进化"]
 ---
 
-# Self-Improving-Agent：从入门到精通的自进化 AI 技能框架
-
 ## §1 本文覆盖范围
 
 1. **自进化机制**：AI 编程中「自进化」的核心概念——让 AI 从错误中学习、持续改进

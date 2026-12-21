@@ -5,6 +5,7 @@ slug: web3-morning-news-2026-11-10
 description: "2026年11月10日 Web3 早报：纽交所选定 Avalanche 作为代币化股票清算结算账本，比特币跌破 50 周均线、24 小时多头爆仓超 10 亿美元，MARA 卖出 13,597 枚 BTC 偿债，Coinbase 获 OCC 联邦信托牌照，欧盟拟统一代币化证券标准。行情：BTC 75137 美元。"
 draft: false
 categories: ["行业快讯"]
+series: "web3-morning-news"
 tags: ["Web3", "BTC", "代币化证券", "监管", "机构"]
 hiddenFromHomePage: true
 ---

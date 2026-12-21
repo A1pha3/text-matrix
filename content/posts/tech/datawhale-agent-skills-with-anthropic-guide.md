@@ -11,8 +11,6 @@ topics: ["coding-agent"]
 tags: ["AI Agent", "Agent Skills", "Claude", "MCP", "Datawhale"]
 ---
 
-# Agent Skills 的最小可学样本：一门两小时课程和它背后的三个仓库
-
 Agent Skills 这个概念本身一小时就能讲完：一个文件夹、一份 `SKILL.md`、三层按需加载。真正值得花时间的是课程之外的东西——官方把整套课程材料（包括每个 Skill 的真实文件）放在 [https-deeplearning-ai/sc-agent-skills-files](https://github.com/https-deeplearning-ai/sc-agent-skills-files) 里，你可以直接翻看"一个教出来生产可用的 Skill 长什么样"，再把 [anthropics/skills](https://github.com/anthropics/skills) 当参考实现对照。这门课（DeepLearning.AI × Anthropic，Elie Schoppik 主讲，2026 年 1 月 28 日更新，总长约 2 小时 19 分钟）用一条"营销活动分析"主线把 Skill 从本地 CSV 一路讲到 BigQuery、Claude Code、API 和 Agent SDK，比读规范文档更能建立手感。Datawhale 社区在 2026 年 2 月起组织了中文翻译与知识整理（[datawhalechina/agent-skills-with-anthropic](https://github.com/datawhalechina/agent-skills-with-anthropic)），本文即以中文版为线索、以三个仓库为对照。
 
 ## 三个仓库，三种角色

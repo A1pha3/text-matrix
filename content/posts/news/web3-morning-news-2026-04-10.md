@@ -5,12 +5,11 @@ lastmod: 2026-04-10T08:00:00+08:00
 draft: false
 tags: ["Web3早报", "BTC", "ETH", "Hyperliquid", "CoinMarketCap"]
 categories: ["行业快讯"]
+series: "web3-morning-news"
 hiddenFromHomePage: true
 slug: "web3-morning-news-2026-04-10"
 description: "Web3早报：BTC $71798上涨7日新高/Hyperliquid $39.45周涨12%/ETH $2189企稳/市场$2.44T"
 ---
-
-# Web3 早报：2026 年 4 月 10 日
 
 🦞 每日08:00自动更新
 

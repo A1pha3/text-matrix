@@ -12,8 +12,6 @@ tags: ["AI Agent", "Rust", "Coding Agent", "Multi-Agent", "开源"]
 relatedPosts: ["/posts/tech/1jehuang-jcode-coding-agent-harness/"]
 ---
 
-# jcode：下一代高性能 Coding Agent Harness
-
 [jcode](https://github.com/1jehuang/jcode) 是由独立开发者 1jehuang 构建的 Coding Agent Harness（编码智能体运行框架），项目发布于 2026 年初，目前已在 GitHub 积累 **1,403 Stars** 和 **131 Forks**。作者对它的定位是"The next generation coding agent harness to raise the skill ceiling"——一款面向多会话工作流、高度可定制且注重性能天花板的新一代编码智能体框架。
 
 ## 为什么 jcode 值得关注

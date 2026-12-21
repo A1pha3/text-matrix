@@ -5,6 +5,7 @@ slug: ai-side-hustle-morning-news-2026-11-28
 description: "2026年11月28日 AI 副业早报：一条真正的个人接单帖出现——开发者明说个人业余接单、主业开发、仅晚上与周末排期交付，专注 Chrome/Edge 浏览器插件定制，可做阅读增强、网页内容处理、自定义排版、批量导出、PDF 生成、页面数据提取与自动化小脚本，并熟悉 CSP、ServiceWorker、Manifest V3 适配调试；MoeGo（宠物服务 SaaS）招 AI Agent 开发工程师（数字员工方向）30-50K/月 15 薪，涉及任务规划、工具调用、上下文管理、工作流与业务系统集成，要求 3 年以上开发经验与 Agent 项目实践；上海张江量子计算初创公司 35-45 万/年招开发运维工程师，基础设施运维与全栈后端各占 50%；NVIDIA 北京上海招 AI Networking 软件工程师，看重 GPU 与计算节点间数据传输与通信加速的底层软件研发；西安宝鸡找 FDE（Java 技术栈），工作包含客户数据录入与后期维护、最好做过产品经理。"
 draft: false
 categories: ["行业快讯"]
+series: "ai-side-hustle"
 tags: ["AI副业", "接单", "浏览器插件", "远程", "招聘"]
 hiddenFromHomePage: true
 ---

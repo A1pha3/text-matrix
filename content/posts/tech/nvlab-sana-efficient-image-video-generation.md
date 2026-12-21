@@ -11,8 +11,6 @@ topics = ["open-source-ai-tools"]
 tags = ['NVIDIA', '图像生成', '视频']
 +++
 
-# Sana：NVIDIA 高效图像与视频生成框架
-
 GitHub: [NVlabs/Sana](https://github.com/NVlabs/Sana)
 
 Sana 想解决的，不是"能不能生成 4K 图"，而是"普通显卡能不能生成 4K 图"。1.6B 参数量、8GB 显存跑 4K、秒级出图，整个系列的项目定位都压在效率这一端，再以它为轴铺开图像、视频、世界模型一整条产品线。下面先给一张产品地图，再逐条拆解它怎么做到、适合谁用、什么时候不必用它。

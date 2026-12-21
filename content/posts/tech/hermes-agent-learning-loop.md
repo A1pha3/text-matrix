@@ -12,8 +12,6 @@ tags: ["AI Agent", "Hermes", "自我改进", "Nous Research"]
 relatedPosts: ["/posts/tech/hermes-agent-nousresearch-self-improving-agent-guide/"]
 ---
 
-# Hermes Agent：自带学习闭环的自我进化智能体
-
 ## 先给判断
 
 大部分 AI 智能体框架的卖点是"能调用更多工具"，Hermes Agent 的卖点不一样：**它是目前少数把学习闭环做进产品本体的开源智能体**——从经验中自动沉淀技能（skills）、技能在使用中自我改进、定期提醒自己持久化知识、能检索自己的历史会话、并跨会话逐步建立对用户的理解。这个定位来自 Nous Research（README 原话："The self-improving AI agent"），24 万+ Stars 的社区热度说明它踩中了"智能体越用越懂你"这个真实需求。

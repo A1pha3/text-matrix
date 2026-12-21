@@ -11,8 +11,6 @@ topics: ["ai-agent"]
 tags: ["LangChain", "LangGraph", "AI Agent", "RAG", "LLM"]
 ---
 
-# easy-langent：Datawhale 出品 LangChain/LangGraph 大模型应用开发教程
-
 > **目标读者**：具备 Python 基础、想入门大模型应用开发的开发者
 > **预计阅读时间**：60-80 分钟
 > **前置知识**：Python 基础、了解 LLM 基本概念

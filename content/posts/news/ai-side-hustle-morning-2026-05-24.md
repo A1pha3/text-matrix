@@ -5,11 +5,10 @@ slug: ai-side-hustle-morning-2026-05-24
 description: "AI副业早报——每日09:00自动更新，涵盖AI开发求职热招、技术合伙人招募、AI定制外包、独立开发者变现经验、V2EX精选副业等副业机会。"
 draft: false
 categories: ["行业快讯"]
+series: "ai-side-hustle"
 tags: ["副业", "AI赚钱", "求职", "创业", "Reddit"]
 hiddenFromHomePage: true
 ---
-
-# AI 副业早报｜2026-05-24
 
 采集时间：2026-05-24 08:20 | 来源：V2EX 酷工作/求职 | 数据源持续扩展中
 

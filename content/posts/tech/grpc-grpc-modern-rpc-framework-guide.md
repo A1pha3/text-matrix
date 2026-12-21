@@ -12,8 +12,6 @@ tags: ["gRPC", "微服务"]
 description: "gRPC 是 Google 开源的现代 RPC 框架，基于 HTTP/2 + Protocol Buffers + 多语言代码生成，已成为微服务通信的事实标准。本文拆解其传输层、IDL、消息帧格式、四种 streaming 模型，以及生产工程的常见取舍。"
 ---
 
-# gRPC 深度拆解：现代高性能 RPC 框架的事实标准
-
 面向服务端工程师、微服务架构设计与排障人员。前置知识：HTTP/1.1 的基本请求响应模型、JSON API 的日常使用、任意一门后端语言。
 
 读完本文你应该能够：

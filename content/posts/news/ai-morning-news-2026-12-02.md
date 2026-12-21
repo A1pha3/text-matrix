@@ -5,6 +5,7 @@ slug: ai-morning-news-2026-12-02
 description: "2026年12月2日 AI 新闻早报：OpenAI 融资目标从 300 亿缩水至 200 亿、估值降至 1.25 万亿美元；亚马逊发布开放权重模型 Ergo；Meta 公布通用 Scaling Law，可预测训练全程 Loss 曲线；Anthropic 公开 Claude 四篇格密码学论文，385 个定理通过 Lean 验证；DeepMind 开源 CellGemma 预测细胞响应。"
 draft: false
 categories: ["行业快讯"]
+series: "ai-morning-news"
 tags: ["AI新闻", "LLM", "开源模型", "AI 安全", "自动驾驶"]
 hiddenFromHomePage: true
 ---

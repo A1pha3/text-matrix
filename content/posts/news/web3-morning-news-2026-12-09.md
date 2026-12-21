@@ -5,6 +5,7 @@ slug: web3-morning-news-2026-12-09
 description: "2026年12月9日 Web3 早报：劳工部为 401(k) 纳入数字资产开出最终规则，SEC 拟把经纪商资本规则延伸到加密资产，以太坊与比特币、Solana、NEAR 同步推进后量子迁移。"
 draft: false
 categories: ["行业快讯"]
+series: "web3-morning-news"
 tags: ["Web3", "后量子密码学", "BTC", "监管"]
 hiddenFromHomePage: true
 ---

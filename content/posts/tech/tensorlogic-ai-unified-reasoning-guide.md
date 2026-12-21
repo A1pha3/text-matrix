@@ -10,8 +10,6 @@ topics: ["open-source-ai-tools"]
 tags: ["知识图谱", "Transformer"]
 ---
 
-# TensorLogic：Pedro Domingos 论文实现·神经符号统一推理框架·FB15k-237 基准 MRR 0.347
-
 <!-- truncate -->
 
 ## 读完本文你应该能做到

@@ -5,6 +5,7 @@ slug: financial-morning-news-2026-09-23
 description: "2026年9月23日经济财经早报，汇总过去24小时内全球市场、美联储政策、地缘政治与大宗商品的关键变化：纳指四连涨新高、美联储加息后续表态、伊朗霍尔木兹海峡新规与柴油出口禁令动向。"
 draft: false
 categories: ["行业快讯"]
+series: "financial-morning-news"
 tags: ["财经", "早报", "美股", "美联储", "原油"]
 hiddenFromHomePage: true
 ---

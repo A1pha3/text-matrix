@@ -12,8 +12,6 @@ tags: ["Next.js", "React"]
 description: "Next.js 是 React 全栈框架的事实标准，渲染模型从 CSR/SSR/SSG/ISR 演进到 RSC 与 Cache Components。本文拆解其渲染模型演进、App Router 数据获取、部署路径，以及与 Remix/Astro/SvelteKit 的取舍。"
 ---
 
-# Next.js 深度拆解：React 全栈框架的事实标准
-
 ## 核心判断
 
 Next.js 之所以成为 React 全栈的事实标准，不是因为"React SSR 框架"——Remix、Astro、SvelteKit 都能做 SSR。它赢在**三件事的组合**：

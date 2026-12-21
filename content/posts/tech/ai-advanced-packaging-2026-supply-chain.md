@@ -11,8 +11,6 @@ description: "深度解读《AI先进封装技术与产业链深度调研-V3》�
 author: 钳岳
 ---
 
-# AI 算力竞赛的咽喉：先进封装技术路线、台积电 3DFabric 与国产三家分工接力的全栈拆解
-
 > 来源：飞书收到的 PDF《AI先进封装技术与产业链深度调研-V3》（创建于 2026-08-17 23:08 GMT+8，工具 WPS 演示；18 页 / pypdf 提取 6,876 字符 / 数据密度高于体量）。
 >
 > 本文基于该 PDF 全文 + Yole Group《Status of the Advanced Packaging Industry》 + 摩根士丹利（2026 CoWoS 需求预估）+ 花旗研报 + 灼识咨询（盛合大陆 2.5D 市占）+ Counterpoint / TrendForce（HBM 份额）+ 台积电技术论坛（2024-2026）+ IEEE / IEDM 公开路线图 + 各公司公告 / 招股书 共 9 类信源整合而成。所有数据点（光罩尺寸、HBM 颗数、产能数字、市占、客户集中度、代差年数、市场规模）均与 PDF 原文表格 / bullet 保持一致。

@@ -11,8 +11,6 @@ topics: ["open-source-ai-tools"]
 tags: ["Windows", "Discord", "YouTube"]
 ---
 
-# Windows 环境下 Discord 与 YouTube 的 DPI 穿透工具：从原理到实战的完整指南
-
 ## 学习目标
 
 读完本文后，你将掌握：

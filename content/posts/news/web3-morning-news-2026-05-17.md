@@ -5,6 +5,7 @@ slug: web3-morning-news-2026-05-17
 description: "2026年5月17日 Web3 早报，汇总过去 24 小时内加密货币价格、链上数据和机构动作。BTC 失守 $80,000，ETH 技术面发出卖出信号，Hyperliquid 因美国监管压力下跌 6%。"
 draft: false
 categories: ["行业快讯"]
+series: "web3-morning-news"
 tags: ["Web3", "加密货币", "BTC", "ETH", "SOL"]
 hiddenFromHomePage: true
 ---

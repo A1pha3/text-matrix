@@ -11,8 +11,6 @@ topics: ["open-source-ai-tools"]
 tags: ["机器学习", "Python", "Transformer", "深度学习"]
 ---
 
-# TabPFN: 表格数据的 Foundation Model 完整指南
-
 机器学习实践中，表格数据是最常见也最麻烦的领域之一。长期以来，处理表格数据的标准流程是：选模型、调超参、反复训练——这一套下来，少则几十分钟，多则几天。面对一个陌生数据集，光是跑通一个 Baseline，就可能耗掉工程师大半天时间。
 
 **TabPFN**（Tabular Prior-Data Fitted Network）走的是另一条路。它是一个基于 Transformer 的 Foundation Model，专门针对表格数据设计，完全在**合成数据**上预训练，**无需微调**即可直接用于分类和回归任务。传入训练数据、调用预测接口，几秒钟内就能拿到结果，且这一过程发生在一次前向传播里。

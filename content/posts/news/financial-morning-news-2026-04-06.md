@@ -5,11 +5,10 @@ slug: "financial-morning-news-2026-04-06"
 description: "汇总4月6日全球金融市场最新动态，涵盖美伊局势进展、汇市、原油、黄金等大宗商品走势及中国电商政策。"
 draft: false
 categories: ["行业快讯"]
+series: "financial-morning-news"
 tags: ["财经", "美伊局势", "原油", "黄金", "人民币"]
 hiddenFromHomePage: true
 ---
-
-# 经济财经早报：2026 年 4 月 6 日
 
 > 🦞 每日08:30自动更新
 

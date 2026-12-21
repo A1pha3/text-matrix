@@ -11,8 +11,6 @@ topics: ["coding-agent"]
 tags: ["Multi-Agent", "AI Agent", "Claude Code", "Go"]
 ---
 
-# Gas Town：让 Claude Code 真正能并行协作
-
 AI 编程代理 2025–2026 的最大使用痛点是什么？不是单个 agent 不够强，而是**多个 agent 一起跑会崩**——它们之间没有共享状态、没有清晰的职责划分、没有持久化层、上下文全在内存里。Gas Town（gastownhall/gastown，16.6k stars / MIT，Go）就是为这个痛点设计的工作空间管理器：把 4–10 个 Claude Code 实例扩展到**稳定 20–30 个协同 agent**，每个 agent 有自己的"邮箱"和"工单"，重启不丢上下文。本文做原理拆解。
 
 ## 它要解决的具体问题

@@ -7,6 +7,7 @@ description: "每日Web3行业新闻速览，涵盖加密货币行情、区块�
 slug: web3-morning-news-2026-05-08
 tags: ["Web3", "早报", "加密货币", "区块链", "比特币"]
 categories: ["行业快讯"]
+series: "web3-morning-news"
 ---
 
 ## 📊 加密市场

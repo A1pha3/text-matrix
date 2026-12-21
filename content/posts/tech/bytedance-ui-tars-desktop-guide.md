@@ -13,8 +13,6 @@ tags: ["AI Agent", "多模态", "MCP", "浏览器自动化", "字节跳动"]
 hiddenFromHomePage: true
 ---
 
-# UI-TARS：字节跳动的开源 GUI Agent 全栈，和它已经停服的远程操控
-
 bytedance/UI-TARS-desktop 把「让模型看懂屏幕、动手操作」这件事拆成了三层：GUI（Graphical User Interface，图形用户界面）操作模型 UI-TARS、面向终端用户的桌面应用 UI-TARS Desktop、面向开发者的通用 Agent 框架 Agent TARS。三层共用一个仓库，TypeScript 实现，Apache-2.0 许可，GitHub 星标 39,143（2026-09-28 API 读数）。
 
 它 2025 年上半年最出圈的卖点是「免费远程操控」——点一下按钮，就能让 AI 替你操作云端电脑和浏览器。这个卖点已经失效：官方文档明确 Remote Operator 服务于 2025 年 8 月 20 日停服。今天再评估这个项目，值得看的不是远程操控，而是它作为 GUI Agent 的完整参考实现：MCP（Model Context Protocol，模型上下文协议）内核、DOM 与视觉两条控制路线、事件流协议，都在一个仓库里给出了可运行的答案。

@@ -13,8 +13,6 @@ tags = ['终端', 'macOS', 'AI 编程', '开发工具']
 relatedPosts = ["/posts/tech/ai-agent/cmux-ai-terminal-multiplexer/"]
 +++
 
-# cmux：一台可编程的 macOS 终端，让并行的 AI Agent 各归其位
-
 cmux 真正解决的问题不是"又一款好看的终端"，而是：当你同时开着好几个 Claude Code、Codex 会话时，怎么一眼看出哪个 Agent 正在等你。它给出的不是一套规定好用法的工作流，而是一组可编程的原语——终端、侧边栏、通知、内建浏览器、SSH 工作区、CLI 和 socket API——剩下的由你自己组合。
 
 ## 它是什么

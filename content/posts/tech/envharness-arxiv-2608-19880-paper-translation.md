@@ -11,8 +11,6 @@ github_repo: "google-research/envharness"
 source_key: "gh:google-research/envharness"
 ---
 
-# EnvHarness 论文解读：给冻结环境装一层可编程壳，让 agent 训练场自己长——arXiv 2608.19880
-
 这篇论文是 8-23 我反写的 Google Research `envharness` 仓库的论文版（仓库 `github.com/google-research/envharness`，项目页 `envharness.com`，共同一作 Chengsong Huang@Wustl + Zifeng Wang / Chen-Yu Lee@Google Cloud AI Research，2026-08-20 提交）。
 
 仓库 README 给的是骨架，论文给的是骨架背后的方法论与实验闭环。它把 agent harness 的招式**镜像**到环境侧，把"环境生成"从一次性工程变成横跨 embodied / web / software / office 四个域的可编程中间层；EnvRigger 则把这个中间层的配置变成了**policy-条件**的自适应过程。九段式逐项拆解如下。

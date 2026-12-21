@@ -5,6 +5,7 @@ slug: web3-morning-news-2026-07-23
 description: "2026年7月23日 Web3 早报，汇总过去 24 小时内主流币价格、ETF 动态、监管政策与生态安全事件。"
 draft: false
 categories: ["行业快讯"]
+series: "web3-morning-news"
 tags: ["Web3", "加密货币", "BTC", "ETF", "监管"]
 hiddenFromHomePage: true
 ---

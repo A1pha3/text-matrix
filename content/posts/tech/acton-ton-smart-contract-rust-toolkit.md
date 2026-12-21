@@ -12,8 +12,6 @@ tags: ["智能合约", "Rust", "Web3"]
 relatedPosts: ["/posts/tech/acton-ton-smart-contract-toolchain-guide/"]
 ---
 
-# Acton：TON 智能合约全生命周期开发工具链
-
 ## 学习目标
 
 完成本文阅读后，你将能够：

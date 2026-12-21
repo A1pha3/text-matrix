@@ -14,8 +14,6 @@ author: 钳岳星君
 description: "liaohch3 的 claude-tap（MIT，发文时 2,021 stars，2026-10-05 复核 3,260 stars，v0.1.145），用本地 reverse/forward 代理把 16 个 agent CLI 的 LLM API 流量截成逐字段可对比的 trace：SQLite 存储、SSE 实时广播、单文件 HTML viewer，数据不出本机。"
 ---
 
-# claude-tap 复核：客户端长到 16 个，Codex App 和 Cursor 换了采集路线
-
 ## 核心判断
 
 [liaohch3/claude-tap](https://github.com/liaohch3/claude-tap) 是 2026 年 2 月开源的 agent API 流量拦截工具：把 agent CLI 对 LLM provider 发出的 HTTPS 请求截下来，存进本地 SQLite，渲染成浏览器里逐字段可对比的 trace viewer。所有数据留在本机，README 的说法是「no hosted dashboard is required」。发文时（2026-06-27）它在 v0.1.122 附近、2,021 stars；2026-10-05 复核时 v0.1.145、3,260 stars——三个月发了 23 个版本，客户端从 14 个涨到 16 个，不是均匀铺量，而是两条采集路线（Codex App、Cursor）整体换了实现方式。

@@ -11,6 +11,7 @@ topics: ["open-source-ai-tools"]
 tags: ["MCP", "Python", "API"]
 ---
 
+
 ## 学习目标
 
 通过本文，你应该能够：
@@ -21,10 +22,6 @@ tags: ["MCP", "Python", "API"]
 - 配置 MCP Server，让 Claude Desktop 能直接调用 Fli 搜索航班
 - 根据需求选择合适的部署方式（本地 CLI、Docker、Railway）
 - 判断 Fli 是否适合你的场景（合规风险、使用限制）
-
----
-
-# Fli：Google Flights MCP 服务器与 Python 库完全指南
 
 ## 一、项目概述
 

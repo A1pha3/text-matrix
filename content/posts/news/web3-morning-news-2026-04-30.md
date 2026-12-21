@@ -5,6 +5,7 @@ slug: web3-morning-news-2026-04-30
 description: "2026年4月30日 Web3 加密货币早报，汇总过去 24 小时内行情数据与行业重要动态。"
 draft: false
 categories: ["行业快讯"]
+series: "web3-morning-news"
 tags: ["Web3", "BTC", "ETH", "加密货币", "DeFi"]
 hiddenFromHomePage: true
 ---

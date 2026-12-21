@@ -5,6 +5,7 @@ slug: web3-morning-news-2026-10-06
 description: "OKX 与 ICE 合资公司申报 63 只美股代币化交易；CFTC 提案覆盖加密衍生与交易平台规则；以太坊质押退出队列涨五倍；Zcash 测试网上线 25 秒区块；Strategy 三季度账面收益超 209 亿美元。"
 draft: false
 categories: ["行业快讯"]
+series: "web3-morning-news"
 tags: ["代币化证券", "CFTC", "以太坊", "Zcash", "比特币"]
 hiddenFromHomePage: true
 ---

@@ -11,8 +11,6 @@ topics: ["open-source-ai-tools"]
 tags: ["量化交易", "机器学习", "Python"]
 ---
 
-# Stefan Jansen《Machine Learning for Trading》2nd：量化金融 ML 工程化完全指南
-
 Stefan Jansen 的《Machine Learning for Algorithmic Trading》第 2 版是少数同时给出完整代码与系统框架的工程化手册——150+ Jupyter Notebooks 覆盖 23 章、800+ 页，从数据源、特征工程、监督/无监督模型，一路走到 NLP（自然语言处理）、深度学习和强化学习的回测落地。
 
 这本书额外把模型训练之外的三处关键环节讲透：预测如何变成多空头寸、历史数据上的验证如何落地、以及一个因子究竟是真实 alpha 还是噪音。

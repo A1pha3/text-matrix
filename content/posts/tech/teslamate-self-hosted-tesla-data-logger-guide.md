@@ -12,8 +12,6 @@ topics: ["open-source-ai-tools"]
 tags: ["自托管", "Home Assistant"]
 ---
 
-# teslamate-org/teslamate：自托管 Tesla 数据记录器，第一设计约束是别把车弄醒
-
 ## 一句话判断
 
 TeslaMate 不是「另一款 Tesla App」。官方 App 解决控车，TeslaMate 解决记录：每一次行程、每一度充入的电、电池容量的长期衰减，全部落在你自己的 PostgreSQL 里，再用 Grafana 切片分析，通过 MQTT 把车况广播给 Home Assistant 这类自动化系统。

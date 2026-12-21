@@ -5,6 +5,7 @@ slug: ai-side-hustle-morning-news-2026-11-30
 description: "2026年11月30日 AI 副业早报，精选过去 24 小时内独立开发、AI 工具、招聘与真实变现机会，覆盖 Typeflux 烧掉近万美元 Token 重做、腾讯 WorkBuddy 日活破千万、SHEIN 26 岗薪资表、Supalock 开源安全扫描等 13 条可核验动态。"
 draft: false
 categories: ["行业快讯"]
+series: "ai-side-hustle"
 tags: ["AI副业", "独立开发", "招聘", "开源", "V2EX"]
 hiddenFromHomePage: true
 ---

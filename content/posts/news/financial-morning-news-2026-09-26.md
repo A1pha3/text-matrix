@@ -5,6 +5,7 @@ slug: financial-morning-news-2026-09-26
 description: "2026年9月26日经济财经早报，梳理美股反弹但周线分化、美债收益率创多年新高、美伊推进霍尔木兹海峡谈判、日美官员联手喊话强日元、Meta隐私案被判2190亿美元罚单等过去24小时关键市场变化。"
 draft: false
 categories: ["行业快讯"]
+series: "financial-morning-news"
 tags: ["财经", "早报", "美股", "美债", "外汇"]
 hiddenFromHomePage: true
 ---

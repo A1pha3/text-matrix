@@ -11,8 +11,6 @@ topics: ["open-source-ai-tools"]
 tags: ["AI 助手", "LLM"]
 ---
 
-# Nanobot：超轻量级个人 AI 助手
-
 > **目标读者**：想要掌握 Nanobot 的开发者、AI 爱好者和技术决策者
 > **核心问题**：Nanobot 是什么？如何设计架构？如何定制和扩展？
 

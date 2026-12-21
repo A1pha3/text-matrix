@@ -11,8 +11,6 @@ topics: ["ai-agent"]
 tags: ["AI Agent", "LangChain", "LLM", "Python"]
 ---
 
-# LangGraph：把多步 Agent 执行改造成可恢复、可干预的状态机
-
 LangGraph 解决的问题和 LangChain 不同。LangChain 回答「如何调用 LLM」，LangGraph 回答的是另一个问题：把多步 Agent 执行改造成可观测、可恢复、可干预的状态机。从 demo 走到生产，这一步往往比换一个更强的模型更关键——GitHub 上 41K+ Stars 的关注（截至 2026 年 9 月）也主要来自这里。
 
 一个典型的 Agent 失败场景：用户问「帮我订下周去上海的机票并通知同事」，Agent 调了 5 个工具，第 6 步调用邮件 API 时网络抖动。在传统链式实现里，进程一重启，前 5 步的中间结果全部丢失，用户只能从头再来。生产环境里这种体验直接等于流失。LangGraph 把链式执行拆成节点和边，每个节点执行完都把状态写进 Checkpoint（状态快照），下一次恢复时从最近的成功节点继续——Agent 从「一次性脚本」变成了「可断点续传的状态机」。

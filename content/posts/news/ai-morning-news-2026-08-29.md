@@ -5,6 +5,7 @@ slug: ai-morning-news-2026-08-29
 description: "2026年8月29日 AI 新闻早报，汇总过去 24 小时内模型开源、AI 硬件标准、对齐研究与行业财报的关键动态。"
 draft: false
 categories: ["行业快讯"]
+series: "ai-morning-news"
 tags: ["模型开源", "具身智能"]
 hiddenFromHomePage: true
 ---

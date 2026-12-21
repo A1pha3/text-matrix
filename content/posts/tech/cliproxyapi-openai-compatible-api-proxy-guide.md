@@ -13,8 +13,6 @@ tags: ["Claude Code", "OpenAI Codex", "API代理", "Go"]
 relatedPosts: ["/posts/tech/cliproxyapi-unified-ai-cli-proxy/"]
 ---
 
-# CLIProxyAPI 上手与迁移指南：把 CLI 订阅变成 OpenAI 兼容 API
-
 如果你手里有 Claude Code、Codex、Antigravity 这类工具的订阅账号，会发现这些凭据只能在各自的 CLI 里用——想在自己的程序、脚本或别的客户端里调用，没有现成的 API 可用。CLIProxyAPI（[router-for-me/CLIProxyAPI](https://github.com/router-for-me/CLIProxyAPI)）解决的就是这个问题：它在本地起一个代理服务，把这些 CLI 凭据包装成 OpenAI、Gemini、Claude、Codex 四种协议都兼容的 API 接口，任何兼容客户端或 SDK 都能直接接。
 
 这个项目迭代很快。本文初稿写于 2026 年 4 月，半年内项目从 v5 走到 v8，配置结构和不少行为已经变了——当时流传的一批教程（包括本站旧稿的部分说法）今天照着做会直接失败。本文按 2026-10-02 的 v8.0.10 重写，文末给出旧说法与当前事实的对照表。

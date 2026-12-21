@@ -5,6 +5,7 @@ slug: financial-morning-news-2026-10-01
 description: "2026年10月1日经济财经早报，汇总过去24小时内PCE通胀、美光财报、美联储总部翻修调查、FTC对AI巨头调查、美债与油价联动等关键变化。"
 draft: false
 categories: ["行业快讯"]
+series: "financial-morning-news"
 tags: ["财经", "美股", "美债", "美联储", "PCE"]
 hiddenFromHomePage: true
 ---

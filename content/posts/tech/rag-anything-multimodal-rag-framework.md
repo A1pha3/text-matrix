@@ -14,8 +14,6 @@ aliases:
   - "/posts/tech/rag-anything-hku-multimodal-rag"
 ---
 
-# RAG-Anything：港大开源多模态 RAG 框架，一站式处理文本/图像/表格/公式
-
 RAG-Anything 处理的是文本 RAG 在真实文档上失效的那一段：图表、公式、表格这些非文本内容，传统 RAG 要么直接丢掉，要么靠 OCR 凑成字符串再交给文本检索，语义早就失真。它把文档解析、多模态理解和知识图谱检索压到一条流水线里，让一份 PDF 里的柱状图、资产负债表和 ROE 公式能被同一次查询召回。
 
 项目来自香港大学 HKUDS（Data Science）团队，基于他们此前开源的 LightRAG 扩展。2026-06 起，多模态能力已原生集成进 LightRAG，本文按独立仓库口径介绍。

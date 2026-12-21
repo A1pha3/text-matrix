@@ -14,8 +14,6 @@ source_key: gh:LibreChat-AI/LibreChat
 draft: false
 ---
 
-# 把 20 家 AI 厂商塞进一个自托管界面：LibreChat 45k stars 的多模型网关真相
-
 > 来源：GitHub 仓库 `github.com/LibreChat-AI/LibreChat`（截至 2026-09-30：45,127 stars / 9,245 forks / 主语言 TypeScript / MIT 协议 / 最新 release v0.8.8-rc4 / 仓库创建于 2023-02-12，已维护 3 年 7 个月 / 最近一次 push 在 2026-09-29）。
 >
 > 本文基于仓库 `README.md` 全文 + GitHub API 仓库元数据（license / releases / contributors）+ 官方 docs 与 v0.8.8-rc3/rc4 changelog + ClickHouse 收购公告核实写成。仓库原在作者 danny-avila 个人名下，2025 年 11 月随收购迁入 LibreChat-AI 组织，旧地址仍会重定向。

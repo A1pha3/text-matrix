@@ -5,6 +5,7 @@ slug: ai-morning-news-2026-09-07
 description: "2026年9月7日AI新闻早报：果蝇全脑连接组接入游戏仿真、Grok多智能体协作完成3D打印、三大音乐集团起诉Anthropic、具身智能上下文学习成新赛道、OpenAI首席科学家谈超级智能安全。"
 draft: false
 categories: ["行业快讯"]
+series: "ai-morning-news"
 tags: ["连接组", "Multi-Agent", "具身智能"]
 hiddenFromHomePage: true
 ---

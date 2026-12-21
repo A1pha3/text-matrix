@@ -15,8 +15,6 @@ topics: ["open-source-ai-tools"]
 tags: ["Rust"]
 ---
 
-# WiFi 空间智能：RuView 如何用 WiFi 信号实现人体感知
-
 想象一个不再需要摄像头的世界——在这个世界里，你能感知房间里是否有人，能测量呼吸频率和心率，能追踪人在空间中的移动，甚至能隔墙探测生命迹象。这一切，只需要你家中已有的 WiFi 路由器。
 
 **RuView**（[https://github.com/ruvnet/RuView](https://github.com/ruvnet/RuView)）正是这样一个项目。它将普通的 WiFi 信号转化为实时空间智能，主要能力包括：

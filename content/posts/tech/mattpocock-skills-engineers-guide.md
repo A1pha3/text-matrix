@@ -12,8 +12,6 @@ tags: ["Claude Code", "工程实践", "TDD"]
 relatedPosts: ["/posts/tech/mattpocock-skills-claude-code-agent-guide/"]
 ---
 
-# mattpocock/skills：让 AI 编码代理真正靠谱的技能库
-
 > **目标读者**：已接触 Claude Code / Codex 等 AI 编码代理，想进一步提升工程交付质量的开发者
 > **预计阅读时间**：20 分钟
 > **前置知识**：了解 Claude Code 基本用法，有实际项目开发经验

@@ -9,8 +9,6 @@ topics: ["open-source-ai-tools"]
 tags: ["LLM", "KV Cache", "AI Infra"]
 ---
 
-# PrfaaS：跨数据中心 LLM 服务架构——KVCache 传输与选择性 Offload
-
 > **目标读者**：AI Infra 工程师、分布式系统研究员、对大模型服务化有兴趣的开发者
 > **预计阅读时间**：50-70 分钟
 > **前置知识**：了解 LLM 基本原理、熟悉分布式系统概念、对模型服务化有基础认知

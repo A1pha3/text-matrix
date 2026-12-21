@@ -5,6 +5,7 @@ slug: web3-morning-news-2026-08-22
 description: "2026年8月22日 Web3 早报，汇总过去 24 小时内比特币逼近 80,000 美元、Solana 激活 350 毫秒出块、机构入场与安全事件的重大动态。"
 draft: false
 categories: ["行业快讯"]
+series: "web3-morning-news"
 tags: ["Web3", "加密货币", "BTC", "Solana", "ETF"]
 hiddenFromHomePage: true
 ---

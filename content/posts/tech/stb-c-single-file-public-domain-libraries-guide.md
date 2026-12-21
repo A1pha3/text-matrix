@@ -12,8 +12,6 @@ topics: ["open-source-ai-tools"]
 tags: ["C", "C++", "开源", "游戏开发"]
 ---
 
-# stb 解读：21 个单文件 C 库，把接入成本压到接近零
-
 libpng、FreeType、libvorbis 解码图像、渲染字体、解音频已经几十年，功能上没有空白留给 stb。它做的是另一件事：把『引入一个库』的成本压到接近零——库压成一个头文件，许可压到公共领域，接入只剩两次粘贴。代价 README 里写得毫不遮掩：stb 库可能功能更少、更慢、更耗内存；如果你已经在用等价库，"probably no good reason to switch"（大概率没有理由换）。
 
 这句自评反而是理解它的钥匙：stb 的护城河不在代码质量，在集成成本。游戏行业、嵌入式、Windows 桌面——所有没有像样包管理器的地方——正是这口井打水的对象。项目由 Sean T. Barrett（GitHub ID nothings，stb 就是他姓名的缩写）2014 年 5 月创建，至今仍在维护（GitHub API 2026-10-02 读数：34,758 stars、8,095 forks、主语言 C、最近推送 2026-08-02）。21 个库中大多数出自他一人之手，例外在 README 里列得很清楚：stb_dxt 出自 Fabian "ryg" Giesen，原版 stb_image_resize 出自 Jorge L. "VinoBS" Rodriguez，stb_image_resize2 与 stb_sprintf 出自 Jeff Roberts。

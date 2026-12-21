@@ -12,8 +12,6 @@ tags: ["SEO", "内容创作", "AI Agent"]
 relatedPosts: ["/posts/tech/coreyhaines31-marketingskills-marketing-skill-library/"]
 ---
 
-# Marketing Skills：21.8K Stars AI Agent 营销技能库
-
 ## 一、项目概述
 
 ### 1.1 Marketing Skills 是什么

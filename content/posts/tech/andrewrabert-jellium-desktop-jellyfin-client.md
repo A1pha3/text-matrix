@@ -13,8 +13,6 @@ aliases:
  - "/posts/tech/andrewrabert-jellium-desktop-jellyfin-client/"
 ---
 
-# jellium-desktop：Jellyfin 的非官方桌面客户端，CEF + mpv 双引擎
-
 > Jellium Desktop 解决的不是"Jellyfin 没有桌面客户端"——官方有 Qt 版。它解决的是另一件事：把网页端 UI 和一个真正接管播放的 mpv 内核拼在一起，让解码、字幕、HDR 都走系统原生栈，而不是浏览器 video 标签。
 >
 > 前置知识：用过 Jellyfin 服务器，了解 Chromium 嵌入和 mpv 是什么即可。读完你应能判断它和官方客户端该选谁，以及三平台构建产物各自怎么装。

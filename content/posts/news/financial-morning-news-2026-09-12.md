@@ -5,6 +5,7 @@ slug: financial-morning-news-2026-09-12
 description: "2026年9月12日经济财经早报，汇总过去24小时美股反弹收涨、美联储9月加息预期飙至90%、油轮运费创历史新高、特朗普政府酝酿动用《国防生产法》扩炼油、证监会发布新期货公司监管办法及A股燧原科技挂牌首日大涨179%。"
 draft: false
 categories: ["行业快讯"]
+series: "financial-morning-news"
 tags: ["财经", "早报", "美股", "美联储", "原油"]
 hiddenFromHomePage: true
 ---

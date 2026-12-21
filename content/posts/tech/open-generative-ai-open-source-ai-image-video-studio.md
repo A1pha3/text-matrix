@@ -12,8 +12,6 @@ tags: ["视频生成", "开源", "Electron"]
 recommend: false
 ---
 
-# Open Generative AI：一站式开源 AI 图片和视频生成平台
-
 [Open Generative AI](https://github.com/Anil-matcha/Open-Generative-AI) 是一个免费、开源的 AI 媒体生成套件，覆盖图片生成、视频生成、口型同步（Lip Sync）和影院控制四大场景。项目口号是"The free, open-source alternative to AI Video Platforms"，核心主张是：无内容过滤、无封闭生态、无订阅费用，200+ SOTA 模型开箱即用。
 
 ---

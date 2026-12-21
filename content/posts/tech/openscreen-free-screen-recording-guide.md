@@ -12,8 +12,6 @@ topics: ["open-source-ai-tools"]
 tags: ["Electron", "开源"]
 ---
 
-# OpenScreen：免费开源的屏幕录制与演示制作工具
-
 先说清楚一件事：**OpenScreen 已经归档，作者停止维护了。** 最终版本是 2026 年 6 月 6 日的 v1.5.0，仓库在当月中旬被标记为 archived。它留下的位置由两个后继项目接着：README 指向的社区分支 [getopenscreen/openscreen](https://github.com/getopenscreen/openscreen)（由核心贡献者接手，仍在活跃更新），以及作者本人在 v1.5.0 发布说明里推荐的 [webadderallorg/Recordly](https://github.com/webadderallorg/Recordly)。
 
 这不妨碍它值得一篇拆解。归档前的 OpenScreen 冲到近 4 万 star、12 万次下载，证明"录个漂亮的产品演示"这个需求远比 Screen Studio 每月 29 美元的定价大。它的功能、架构和踩过的坑都还在原仓库里，装来用也没问题——只是选型时你需要知道：**现在新装机，第一选择应该先看两个后继项目，除非你需要本文描述的这套确切行为。**

@@ -5,6 +5,7 @@ slug: web3-morning-news-2026-06-16
 description: "2026年6月16日 Web3 早报,汇总过去 24 小时内加密货币价格回升、Strategy 持续加仓、BitMine 接近 5% ETH 供应、Kraken 上线美合规永续合约等关键变化。"
 draft: false
 categories: ["行业快讯"]
+series: "web3-morning-news"
 tags: ["Web3", "BTC", "ETH", "机构", "RWA"]
 hiddenFromHomePage: true
 ---

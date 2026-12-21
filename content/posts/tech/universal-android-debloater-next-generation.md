@@ -11,8 +11,6 @@ topics: ["open-source-ai-tools"]
 author: 钳岳星君
 ---
 
-# UAD-ng 深度拆解：9.3K Stars 的开源 Android 卸载工具，跨平台 ADB 工具怎么把 bloatware 一键清理干净
-
 UAD-ng 解决的不是一个问题，而是两个卡在一起的死结。第一，厂商（OEM）预装的应用不给卸载入口，不想 root 就只能手敲一串串 `adb shell pm uninstall`，敲错包名还可能让系统功能异常。第二，就算你愿意敲，也无从判断哪些包能删、删了会坏什么——这些知识散落在各个机型的论坛帖里，没人维护成一份可更新的数据。UAD-ng 把这份知识收进一个 JSON 清单（`uad_lists.json`），程序本身只做两件事：读清单、发 ADB 命令。知识在数据里更新，代码不用动。
 
 这套"代码与清单分离"的架构让它活了下来。项目 2023-10-26 从已停维的 [0x192/universal-android-debloater](https://github.com/0x192/universal-android-debloater) fork 出来，到 2026-09-30 拿到 **9,300 stars、392 forks**（GitHub API 读数），最新版本 v1.2.0（2026-01-12）。README 的 Friends 一节列了它的生态位：Android 端的 [Canta](https://github.com/samolego/Canta) 直接集成这份清单做无 PC debloat，[android-debloat-list](https://github.com/MuntashirAkon/android-debloat-list) 以它为基础扩展——一份清单成了 Android debloat 社区的公共数据源。

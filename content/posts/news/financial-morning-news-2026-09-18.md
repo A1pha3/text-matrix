@@ -5,6 +5,7 @@ slug: financial-morning-news-2026-09-18
 description: "2026年9月18日经济财经早报，覆盖美联储加息后首个交易日：10年期TIPS实际收益率2.653%创2008年来最高、初请失业金19.6万创近期新低、土耳其近200亿美元基金清算、特朗普获权对购俄油国家加征最高100%关税、瑞银维持黄金最高5400美元目标等关键变化。"
 draft: false
 categories: ["行业快讯"]
+series: "financial-morning-news"
 tags: ["美联储", "美债", "黄金", "土耳其"]
 hiddenFromHomePage: true
 ---

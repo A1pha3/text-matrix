@@ -5,6 +5,7 @@ slug: web3-morning-news-2026-08-20
 description: "2026年8月20日 Web3 早报：比特币深夜突破 69,000 美元并一度触及 70,000，以太坊 24 小时涨超 17%；SEC 提出代币发行新规框架，OCC 力争 11 月前落地稳定币规则，Swift 24/7 账本完成首笔银行实盘交易。"
 draft: false
 categories: ["行业快讯"]
+series: "web3-morning-news"
 tags: ["Web3", "BTC", "ETH", "监管", "稳定币"]
 hiddenFromHomePage: true
 ---

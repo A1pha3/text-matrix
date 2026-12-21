@@ -11,8 +11,6 @@ tags: ["Hugging Face", "AI Agent", "机器学习", "开源"]
 draft: false
 ---
 
-# HuggingFace ml-intern：能读论文、写代码、训模型的自主 AI 工程师
-
 > **项目地址**：[huggingface/ml-intern](https://github.com/huggingface/ml-intern)
 > **许可证**：Apache-2.0
 > **核心依赖**：smolagents、litellm、HuggingFace Hub

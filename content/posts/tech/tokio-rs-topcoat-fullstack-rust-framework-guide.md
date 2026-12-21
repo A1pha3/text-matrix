@@ -11,8 +11,6 @@ draft: false
 slug: 'tokio-rs-topcoat-fullstack-rust-framework-guide'
 ---
 
-# Tokio-rs Topcoat：服务端渲染即客户端响应性——Rust 全栈框架的范式突破
-
 > **一句话判断**：Topcoat 不解决"怎么在浏览器里跑 Rust"（那是 wasm 的活），它解决"怎么让服务端渲染的页面自己会动"。`$()` 表达式是一段**编译两次**的 Rust——服务端求值一次生成 HTML，翻译成 JS 后在浏览器再跑一次；`#[shard]` 组件则在参数变化时回到服务端重渲染。三种执行模型共用同一份类型，没有 wasm bundle，没有客户端构建步骤。代价是：表达式只支持一个很小的 Rust 子集，整个 runtime 官方明示"高度实验性，预期破坏性变更"。
 
 ## 目录

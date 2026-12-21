@@ -5,6 +5,7 @@ slug: financial-morning-news-2026-11-20
 description: "2026年11月20日经济财经早报：Anthropic 上市首日收涨 17.07%、募资 1073 亿美元创全球 IPO 纪录，但美股三大指数齐跌超 2%，标普 500 收 7175.83 点创 2024 年 4 月以来最长连跌；美联储古尔斯比不排除单次超常规加息，利率期货押注三大央行 2027 年底后长期按兵不动；伦铜跌 5.7% 创七个月新低，COMEX 黄金跌超 3%，布伦特原油收于 92 美元下方。"
 draft: false
 categories: ["行业快讯"]
+series: "financial-morning-news"
 tags: ["Anthropic", "IPO", "美股", "美联储", "大宗商品"]
 hiddenFromHomePage: true
 ---

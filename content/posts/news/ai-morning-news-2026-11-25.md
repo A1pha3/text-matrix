@@ -5,6 +5,7 @@ slug: ai-morning-news-2026-11-25
 description: "2026年11月25日 AI 新闻早报：字节豆包旗下个人智能体「小豆」开启公测并接入飞书钉钉高德，智谱发布首次采用 Loop Transformer 架构的 GLM-5.4，文心 5.5 Flash Preview 以 Apache 2.0 开源 2800 亿参数，OpenAI 称 GPT-6.2 无需专用生物模型即可设计蛋白并在 5 个靶点验证结合，具身智能 48 小时内三笔亿元级融资全部避开通用人形整机，英伟达单日暴涨 31.48% 带动费半涨 14.03%。"
 draft: false
 categories: ["行业快讯"]
+series: "ai-morning-news"
 tags: ["AI新闻", "开源模型", "具身智能", "财报"]
 hiddenFromHomePage: true
 ---

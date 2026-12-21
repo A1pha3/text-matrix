@@ -13,8 +13,6 @@ description: "Bun 把 runtime、包管理器、bundler、test runner 压进一�
 relatedPosts: ["/posts/tech/bun-javascript-runtime-all-in-one/"]
 ---
 
-# Bun 三重变奏：被 Anthropic 收购、重写为 Rust、成为 Claude Code 的底座
-
 面向在 Node.js 生态里做技术选型的工程师：写服务端、配 CI、管依赖，或者在给 agent 产品挑基础设施。前置知识：知道 Node.js 和 npm 怎么用，听说过 TypeScript 需要转译。
 
 读完本文能说清：Bun 靠什么从「更快的 Node.js」变成 Anthropic 的基础设施；为什么 53 万行 Zig 值得推倒重写；`bun.lock` 取代 `bun.lockb` 换来了什么；官方性能数字里哪些能信、哪些不能直接推出；你的项目该现在试还是再等等。

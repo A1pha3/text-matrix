@@ -12,8 +12,6 @@ topics = ["ai-agent"]
 tags = ['AI Agent', '开源']
 +++
 
-# honcho：把「AI 对人的理解」做成可查询的记忆基础设施
-
 **⭐ Stars：** 7,403（2026-09-30）
 **🔗 地址：** https://github.com/plastic-labs/honcho
 **🌐 文档：** https://honcho.dev/docs

@@ -11,8 +11,6 @@ topics: ["coding-agent"]
 tags: ["AI Agent", "Claude Code"]
 ---
 
-# hugohe3/ppt-master 深度拆解
-
 `hugohe3/ppt-master` 真正解决的问题不是「让 AI 写更好的 PPT」，而是把「AI 生成 PPT」这件事从输出图片或网页截图,改造成**每一个元素都能在 PowerPoint 里逐个点击编辑的原生 DrawingML 形状**。截至 2026-06-28,仓库 33.3k stars、2.8k forks,MIT 协议,Python 实现,最新发布 v2.11.0(2026-06-20),2025-12-10 创建后不到半年就走到这个规模——核心吸引力来自一组相互锁死的工程取舍,而不是单纯的 prompt 模板。
 
 本文围绕这条主线展开:**SVG 作为 AI 与 PowerPoint 之间的「共同语言」**——AI 容易生成、人能预览、脚本能精确转译,三者同时成立——以及围绕这条主线,设计者如何在「Strategist 角色 vs Executor 角色」「spec_lock 反漂移」「多格式画布」「原生样式 vs 自由设计」之间做出一组取舍。

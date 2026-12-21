@@ -11,8 +11,6 @@ topics: ["open-source-ai-tools"]
 tags: ["TypeScript", "Electron"]
 ---
 
-# Folia 深度解析：开源全屏沉浸式歌词音乐播放器，网易云 + Navidrome + 本地多端同步
-
 **Folia 不是又一个 Spotify 克隆，它把"全屏歌词动画 + AI 主题配色 + 多音源接入"这三件事打包成了一个开箱即用的播放器。它特别适合喜欢看歌词而不是听歌的中文/日语用户。**
 
 市面上的开源音乐播放器大多是"音源 + 列表 + 播放"的传统形态（Navidrome、FunKwhale、Airsonic、Jellyfin）。Folia 的差异化从 README 第一句话就讲清楚了："**Lyrics Reimagined // 辞曲新境**"——它的核心功能不是音源管理，而是**让歌词动起来**。

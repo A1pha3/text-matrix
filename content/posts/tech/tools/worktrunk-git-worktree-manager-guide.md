@@ -12,8 +12,6 @@ tags: ["Git", "AI Agent", "Claude Code", "Rust", "CLI工具"]
 description: "全面解析 Worktrunk (4k Stars)：专为并行运行 AI Agent 设计的 Git Worktree 管理器。wt switch/list/merge/remove 四个核心命令，支持 Hooks 自动化、LLM Commit、Merge Workflow。"
 ---
 
-# Worktrunk：AI 并行开发 Git Worktree 管理器使用指南
-
 ## §1 学习目标
 
 完成本文档后，你将能够：

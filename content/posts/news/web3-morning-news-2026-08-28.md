@@ -5,11 +5,10 @@ slug: web3-morning-news-2026-08-28
 description: "比特币重回 8 万美元上方，嘉信理财零售平台新增 SOL/AVAX/LINK 交易；Ethena 推出费用开关与回购提案；Moonwell 遭价格操纵损失 870 万美元；StarkWare 宣称完成首笔主网抗量子比特币交易。"
 draft: false
 categories: ["行业快讯"]
+series: "web3-morning-news"
 tags: ["比特币", "Solana", "量子安全"]
 hiddenFromHomePage: true
 ---
-
-# Web3 早报（2026-08-28）
 
 ## 📊 今日行情
 

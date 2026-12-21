@@ -5,6 +5,7 @@ slug: financial-morning-news-2026-08-29
 description: "2026年8月29日经济财经早报，沃什杰克逊霍尔首秀被市场定价为2009年以来最鹰讲话、9月加息概率从35%飙至60%、两年期美债收益率单日暴升11个基点、现货黄金失守4500美元、日元跌破160关口、加拿大二季度GDP年化增3.3%、英国央行行长淡化二轮通胀、美国BLS基准修订下修就业7.9万。"
 draft: false
 categories: ["行业快讯"]
+series: "financial-morning-news"
 tags: ["财经", "早报", "美联储", "美债"]
 hiddenFromHomePage: true
 ---

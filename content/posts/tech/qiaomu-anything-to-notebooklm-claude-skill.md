@@ -12,8 +12,6 @@ tags: ["Claude", "Claude Code", "NotebookLM", "Python", "AI 工具"]
 recommend: false
 ---
 
-# Qiaomu 巧木：Anything to NotebookLM，多源内容一键转播客/PPT/思维导图
-
 ## 学习目标
 
 阅读本文后，你应该能够：

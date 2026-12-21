@@ -11,8 +11,6 @@ source_key: "gh:HunxByts/GhostTrack"
 description: "GhostTrack是一款开源OSINT（开源情报）工具，支持IP追踪、电话号码查询、社交媒体用户名搜索等功能，帮助安全研究人员和渗透测试工程师进行信息收集与环境侦察。"
 ---
 
-# GhostTrack: 开源 OSINT 定位追踪工具完整指南
-
 ## 项目概览
 
 GhostTrack 是一款由 HunxByts 开发的开源 OSINT（Open Source Intelligence，开源情报）工具，专门用于定位追踪和信息收集。该项目采用 Python 语言编写，目前在 GitHub 上拥有约 10,447 颗星，是一个活跃度较高的信息收集类工具。

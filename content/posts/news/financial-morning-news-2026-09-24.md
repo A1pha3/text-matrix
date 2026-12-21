@@ -5,6 +5,7 @@ slug: financial-morning-news-2026-09-24
 description: "2026年9月24日经济财经早报，覆盖过去24小时全球市场剧烈再定价：5年期美债收益率2007年来首次破5%、PMI 58.4重燃加息预期、30年期美债收益率2004年来新高、美财政部第二轮60亿美元长债回购、台积电全线涨价、纳指终结四连涨、特朗普哈塞特点名美联储异常党派化。"
 draft: false
 categories: ["行业快讯"]
+series: "financial-morning-news"
 tags: ["财经", "早报", "美债", "美联储", "PMI"]
 hiddenFromHomePage: true
 ---

@@ -12,8 +12,6 @@ topics: ["open-source-ai-tools"]
 tags: ["Claude", "AI 助手", "Anthropic", "LLM"]
 ---
 
-# Claude 101 第一课：认识 Claude——它是谁，能做什么
-
 > 预计阅读时间：8 分钟 | 难度：⭐⭐
 
 > **目标读者**：第一次接触 Claude，想搞清它是什么、能干什么、从哪里开始的新手

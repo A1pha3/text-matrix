@@ -5,6 +5,7 @@ slug: ai-side-hustle-morning-news-2026-10-14
 description: "2026年10月14日 AI 副业早报：少数派 App+1 出现专为 P 人/ADHD 设计的精力管理 App，Apple 应用孵化器首期收官；量子位报道优必选登《财富》全球未来成长榜、上海具身智能大赛、视塔机器人天使轮、魔法原子 MolmoSpaces 全球第一。本份 V2EX/Reddit/PH 三源今日因 SSL 链路异常不可达，已切换为中文独立开发者与 AI 产品发布来源兜底。"
 draft: false
 categories: ["行业快讯"]
+series: "ai-side-hustle"
 tags: ["AI副业", "独立开发", "少数派", "量子位", "AI 工具"]
 hiddenFromHomePage: true
 ---

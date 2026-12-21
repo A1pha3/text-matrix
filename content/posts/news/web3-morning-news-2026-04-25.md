@@ -5,6 +5,7 @@ slug: web3-morning-news-2026-04-25
 description: "2026年4月25日 Web3 早报，汇总过去 24 小时内加密货币价格、监管动态、机构布局与链上生态重要变化。"
 draft: false
 categories: ["行业快讯"]
+series: "web3-morning-news"
 tags: ["BTC", "ETH", "ETF", "监管"]
 hiddenFromHomePage: true
 ---

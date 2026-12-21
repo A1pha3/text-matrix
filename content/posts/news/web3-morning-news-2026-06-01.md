@@ -5,6 +5,7 @@ slug: web3-morning-news-2026-06-01
 description: "2026年6月1日 Web3 早报，汇总过去24小时内主流加密货币价格行情、美英央行对稳定币的相反立场、Michael Saylor暗示Strategy恢复BTC收购、以及Kraken获批推出监管永续合约等动态。"
 draft: false
 categories: ["行业快讯"]
+series: "web3-morning-news"
 tags: ["Web3", "BTC", "ETH", "稳定币", "监管"]
 hiddenFromHomePage: true
 ---

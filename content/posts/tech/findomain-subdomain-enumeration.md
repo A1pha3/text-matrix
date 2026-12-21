@@ -11,8 +11,6 @@ topics: ["open-source-ai-tools"]
 tags: ["安全", "BugBounty", "OSINT", "Rust"]
 ---
 
-# Findomain：用证书透明日志做被动子域名发现
-
 > **快速信息卡**
 >
 > | 项目 | 信息 |

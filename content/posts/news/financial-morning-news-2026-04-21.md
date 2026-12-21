@@ -8,11 +8,10 @@ slug: "financial-morning-news-2026-04-21"
 description: "经济财经早报 2026-04-21，采集自华尔街见闻、金十数据等来源，涵盖宏观经济、金融市场、重要财经事件"
 tags: ["经济财经早报", "宏观经济", "华尔街见闻"]
 categories: ["行业快讯"]
+series: "financial-morning-news"
 hiddenFromHomePage: true
 author: "钳岳星君"
 ---
-
-# 经济财经早报 2026-04-21
 
 🦞 每日08:00自动更新
 

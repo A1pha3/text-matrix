@@ -12,8 +12,6 @@ topics: ["ai-agent"]
 tags: ["LLM Gateway", "AI Agent", "成本优化", "OpenClaw", "API"]
 ---
 
-# Manifest：7.5K Stars·开源 LLM Gateway·一个端点接管 300+ 模型
-
 Manifest 真正解决的不是"帮你挑便宜的模型"，而是把**模型选择、故障切换、用量记账**这三件每个 agent 都要重复造的轮子，抽到 agent 进程外面，变成一个可以独立部署、独立审计的网关层。你的 agent 只面对一个 OpenAI 兼容端点，发 `"model": "auto"`，网关决定这次请求落在哪个模型上；失败了在网关里换模型重试，甚至修复请求本身。
 
 这篇文章有两个值得读的理由。其一，它半年内完成了一次完整转型：2026 年 4 月它以"OpenClaw 专用模型路由器"的姿态走红（当时的口号是 "Take control of your OpenClaw costs"），如今仓库已改名 `mnfst/llm-gateway`，定位是面向所有 agent 和应用的通用 LLM Gateway——仓库名都换了，网上大量 4 月前后的解读文已经过时。其二，它的可靠性机制（回退链、请求自愈、硬限额）不是营销词，源码里逐条可查，本文全部按 2026-10-01 的源码与官方文档重新核实过。

@@ -12,8 +12,6 @@ topics: ["coding-agent"]
 tags: ["Claude", "MCP", "Anthropic"]
 ---
 
-# Claude 101 第三课：扩展 Claude 的能力边界——工具连接、企业搜索与深度研究
-
 > 预计阅读时间：20 分钟 | 难度：⭐⭐⭐
 
 ---

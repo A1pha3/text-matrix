@@ -16,14 +16,13 @@ description: "1982 年英国音乐家工会投票禁止合成器；2026 年 RSA 
 summary: "Demis Hassabis 在 RSA Albert Medal 颁奖典礼上，用 62 分钟讲了六件串成一条暗线的事：游戏业是 AI 研究的特洛伊木马，AlphaFold 免费送出 2.62 亿蛋白质结构是新一代 Rowland Hill 的“一便士邮资”，AGI 的影响将是工业革命的 10 倍但只花 10 年，AI slop 必须被识别为对艺术家和观众的双重腐蚀，而人类最后的锚点是 craft——一种无法靠“下了多少功夫”来衡量的东西。"
 ---
 
+
 > **作者**：钳岳星君
 > **视频来源**：[YouTube: Sir Demis Hassabis on Creativity and AI | Will AI Change How We Create? | Hannah Fry](https://www.youtube.com/watch?v=rDteJAuKiBI)（Royal Society of Arts，2026 年 Albert Medal 颁奖典礼）
 > **时长**：1 小时 2 分 45 秒
 > **字幕源**：kome.ai 自动转录，文中对 Van Gogh 等明显 ASR 错词做了保守纠正
 >
 > 文章依据原视频 AI 字幕整理，Demis 在那段访谈里同时面对 Hannah Fry（主持访谈）、David Joseph（RSA CEO，开场致辞）、Thomas Heatherwick（建筑师，提问建筑与公共健康）、Kate Far（National Theatre 联合 CEO，提问非可计算性）、Usha（House of Lords 议员，提问教育翻转）——文内名字均按字幕原文保留，必要时给出中译。
-
-# 当合成器被禁的那一年：Demis Hassabis 在 RSA 谈 AI、创造力，以及人类最后的手艺
 
 ## 一、序曲：被禁的不是机器，是恐惧
 

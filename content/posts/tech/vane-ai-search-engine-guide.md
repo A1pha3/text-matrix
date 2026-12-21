@@ -11,8 +11,6 @@ topics: ["ai-agent"]
 tags: ["隐私计算", "Ollama", "RAG", "本地LLM", "Docker"]
 ---
 
-# Vane：隐私优先的 AI 回答引擎完全指南
-
 ## 一、学习目标
 
 完成本文档后，你将能够：

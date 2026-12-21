@@ -5,6 +5,7 @@ slug: ai-morning-news-2026-09-01
 description: "2026年9月1日 AI 新闻早报，精选过去 24 小时内 OpenAI 采购数万台 Mac 用于强化学习、GPT-6（Astra）灰测 demo 流出、字节发布豆包工作、滴滴 Robotaxi R2 载客测试、范式与华为昇腾算力合作及世界模型路线之争。"
 draft: false
 categories: ["行业快讯"]
+series: "ai-morning-news"
 tags: ["OpenAI", "GPT-6", "国产算力", "世界模型"]
 hiddenFromHomePage: true
 ---

@@ -12,8 +12,6 @@ topics: ["ai-agent"]
 tags: ["AI Agent", "Computer Use", "沙箱", "开源", "Rust"]
 ---
 
-# CUA：26.6k Star 的开源 Computer-Use 基础设施，让 AI Agent 拥有一台完整电脑
-
 ## 一、学习目标
 
 读完本文，你应该能判断 CUA 适不适合你的场景，以及从哪个入口上手：

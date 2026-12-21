@@ -15,8 +15,6 @@ aliases:
   - "/posts/open-notebook-ai-research-privacy-first"
 ---
 
-# Open Notebook：把数据、模型、集成三件事还给你的自托管 NotebookLM
-
 NotebookLM 证明了一件事：把资料收进一个笔记本、让 AI 基于资料问答和生成播客，是真实需求。但它有三处硬约束——资料只能在 Google 云、模型只能用 Google 的、没有 API。Open Notebook（[lfnovo/open-notebook](https://github.com/lfnovo/open-notebook)）做的事就是把这三件事还给你：自托管所以数据在你机器上，接 18+ 家模型供应商所以可以随时换，REST API + MCP 所以能接进自己的工作流。代价是你自己管 Docker、数据库和备份。
 
 边界同样清楚。官方 [VISION.md](https://github.com/lfnovo/open-notebook/blob/main/VISION.md) 的 IS NOT 清单写明：它不是文档编辑器，不是文件存储系统，不是通用聊天机器人，今天也**不是多用户产品**——VISION 的当前姿态一节原话是 "Open Notebook is a single-user tool today"。想清楚你要的是"可控的研究底座"还是"开箱即用的协作产品"，再往下读。

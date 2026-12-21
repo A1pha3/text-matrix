@@ -11,8 +11,6 @@ topics: ["ai-agent"]
 tags: ["AI Agent", "DeepSeek", "Code Review"]
 ---
 
-# 管两端，放中间：DeepSeek 用 64 天 12,293 个 commits 教会我们的 AI 写代码哲学
-
 先给你看一组数字。
 
 一个仓库，64 天，12,293 个 commits。平均每天接近 200 次提交。陪同它长大的，是 `.agents/notes/` 目录下 700 多篇决策文档、`docs/postmortem/` 里 4 篇事故复盘（postmortem），以及 `.agents/skills/` 里 11 个各自 900 到 2000 词的 skill 文件。这个仓库叫 deepseek-harness，内部简称 dsh，出自 DeepSeek 团队。

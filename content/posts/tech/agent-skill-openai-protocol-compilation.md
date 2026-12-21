@@ -13,8 +13,6 @@ lastmod: "2026-09-20T11:00:00+08:00"
 relatedPosts: ["/posts/tech/12-factor-agents-production-llm-guide/"]
 ---
 
-# Agent Skill 的 HTTP 底层：Skill 如何被编译成 OpenAI 协议原语
-
 Skill（技能）是这两年 AI 编程工具最火的概念之一。读网页、写文件、执行命令——各种 skill 听起来像在给大模型装插件。但追问一句"这个 skill 在 HTTP 层面怎么跟大模型交互的"，大多数人就卡住了。
 
 这篇文章来自腾讯云开发者张敏在司内论坛的一次技术追问。他实现了一个读取微信公众号文章的 skill 后，顺藤摸瓜梳理了整个底层链路。结论有些反直觉：**Skill 在 OpenAI 兼容协议里没有对应的字段或角色**——它是一种"给 LLM（大语言模型）写使用手册，让 LLM 通过已有工具自己照着做"的设计模式。

@@ -5,6 +5,7 @@ slug: web3-morning-news-2026-05-23
 description: "2026年5月23日 Web3早报，汇总过去24小时内主流加密货币行情、监管动态与机构动向，BTC跌破$75,000，SEC批准纳斯达克比特币指数期权成焦点。"
 draft: false
 categories: ["行业快讯"]
+series: "web3-morning-news"
 tags: ["Web3", "BTC", "ETH", "SEC", "监管"]
 hiddenFromHomePage: true
 ---

@@ -12,8 +12,6 @@ topics: ["open-source-ai-tools"]
 tags: ["3D 生成", "DiT", "Flow Matching"]
 ---
 
-# TRELLIS.2：用 O-Voxel 把图像到 3D 生成推到 4B 参数级别
-
 `microsoft/TRELLIS.2` 是微软 TRELLIS 原班团队（Jianfeng Xiang 等 11 人）的二代模型，论文《Native and Compact Structured Latents for 3D Generation》（[arXiv 2512.14692](https://arxiv.org/abs/2512.14692)）。它把"图像到 3D 生成"从传统 iso-surface 场的限制里拉了出来：核心是 **O-Voxel**——一种 field-free 稀疏体素结构，配合三个共约 4B 参数的流匹配（flow matching）DiT 和 Sparse 3D VAE（16× 下采样），在 H100 上约 3 秒生成 512³ 全纹理资产、约 17 秒生成 1024³、约 60 秒生成 1536³，并能原生表达开放表面、非流形几何和内含封闭结构。
 
 对使用者来说，它真正改变的只有一件事：以前生成"带洞的衣物、薄壳叶片、内嵌机械结构"要靠事后修补，现在模型直接输出。本文基于 2026 年 9 月的仓库与模型卡现状，拆解它的表达结构、生成流水线和部署边界。

@@ -12,8 +12,6 @@ tags: ["Claude Code", "MCP", "AI工作流", "Anthropic"]
 relatedPosts: ["/posts/tech/claude-plugins-official-anthropic-plugin-directory/"]
 ---
 
-# Claude Code Plugins 官方插件生态完全指南
-
 claude-plugins-official 是 Anthropic 官方维护的 Claude Code 插件市场与开发工具包。它由三部分组成：`plugins/` 下是 Anthropic 亲手维护的 39 个官方插件，`external_plugins/` 收录 14 个经审核的第三方合作插件，`.claude-plugin/marketplace.json` 以 310 个条目把整个生态串起来——其中 258 个直接指向外部 Git 仓库。截至 2026 年 9 月 22 日，仓库累计 36,614 Stars、4,119 Forks，Apache-2.0 协议，仍在活跃维护。
 
 对使用 Claude Code 的团队，这个仓库回答四个问题：插件是什么、怎么安装使用、怎么开发一个自己的插件、哪些场景值得用。

@@ -12,8 +12,6 @@ topics: ["ai-agent"]
 tags: ["AI教育", "Multi-Agent", "开源", "LangGraph"]
 ---
 
-# OpenMAIC：清华大学开源的多智能体交互课堂，一句话生成一整门课
-
 ## 核心判断
 
 "AI 生成课程"这件事，多数产品止步于把大纲填进 PPT 模板；OpenMAIC 把课堂本身当成一个多智能体系统来做——AI 老师讲课、在白板上写画推导，AI 同学实时参与讨论，幻灯片、测验、交互仿真、项目式学习（PBL，Project-Based Learning）只是这套系统的产出物。它出自清华团队 THU-MAIC，有 JCST 2026 论文背书（《From MOOC to MAIC: Reimagine Online Teaching and Learning Through LLM-Driven Agents》，2026-04-10 在线发表，DOI 10.1007/s11390-025-6000-0），2026 年 6 月随 v0.3.0 从 AGPL-3.0 换到 MIT，目前 39,467 Stars（2026-09-29 GitHub 数据）。本文以 v1.1.2（2026-09-28）为口径。

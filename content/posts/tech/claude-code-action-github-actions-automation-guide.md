@@ -12,8 +12,6 @@ topics: ["coding-agent"]
 tags: ["Claude Code", "GitHub Actions", "CI/CD", "AI 编程", "代码审查"]
 ---
 
-# Claude Code Action：把 Claude 变成 GitHub 仓库的自动化协作者
-
 Claude Code 在终端里很强大，但它默认只在开发者主动召唤时工作。Claude Code Action 要解决的问题是：**当 PR 更新、Issue 被指派、有人在评论区 @ 机器人时，让 Claude 自动出现在 GitHub 工作流里**——审代码、回答问题、甚至直接改代码提交 PR。
 
 这个项目是 Anthropic 官方维护的 GitHub Action（TypeScript 实现，MIT 许可，约 1.03 万 stars），底层是官方的 `claude-code-base-action`，通过 Claude Agent SDK（`@anthropic-ai/claude-agent-sdk`）驱动 Claude Code。它不是把终端工具搬上网页，而是把"AI 编程助手"变成"仓库的常驻协作者"。本文基于仓库 README、官方文档与 v1.0 源码，讲清楚它能做什么、怎么接入、边界在哪。

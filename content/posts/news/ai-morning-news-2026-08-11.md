@@ -5,6 +5,7 @@ slug: ai-morning-news-2026-08-11
 description: "2026年8月11日 AI 新闻早报，汇总过去24小时内 Claude 隐形水印、黎曼猜想突破、月之暗面估值飙升、DeepSeek Harness、蚂蚁领投具身智能等关键动态。"
 draft: false
 categories: ["行业快讯"]
+series: "ai-morning-news"
 tags: ["Claude", "Anthropic", "DeepSeek", "月之暗面", "具身智能"]
 hiddenFromHomePage: true
 ---

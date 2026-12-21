@@ -9,8 +9,6 @@ topics: ["ai-agent"]
 tags: ["AI Agent"]
 ---
 
-# Mind Lab 四件套深度解读：LoRA 持续学习如何从「廉价平替」变成智能体基础设施
-
 ## 一、核心判断
 
 2026 年 6 月 2 日，机器之心转载了 Mind Lab 连续发布的 LoRA / PEFT 研究进展。这家归属于 Mindverse（心洲科技）的实验室在不到一个月内放出了四块拼图：

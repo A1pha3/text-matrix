@@ -5,6 +5,7 @@ slug: ai-side-hustle-morning-news-2026-10-12
 description: "众包式数据采集被指为下一代人力平台；AI 助理 5 个非共识观点；AI 克隆 Adobe 全家桶一夜爆火；几乎没人手写代码，5-10 个 Agent 同时运行。"
 draft: false
 categories: ["行业快讯"]
+series: "ai-side-hustle"
 tags: ["AI副业", "AI 招聘", "独立开发", "开源"]
 hiddenFromHomePage: true
 ---

@@ -11,8 +11,6 @@ source_key: "gh:anthropics/cwc-workshops"
 
 ---
 
-# cwc-workshops：Anthropic 的 Code with Claude 工作坊资料集
-
 ## 一句话判断
 
 cwc-workshops 不是"教程合集"，而是 Anthropic 自己跑过的实操工作坊原始材料——9 个 workshop 各对应一场 Code with Claude 现场课，配源码、配置和走查笔记。它最适合想看"Anthropic 内部怎么用 Claude Managed Agents、Skills、MCP 组织 agent 系统"的人：不是听结论，而是把他们现场跑过的路径自己再跑一遍。

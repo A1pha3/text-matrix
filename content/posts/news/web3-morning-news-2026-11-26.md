@@ -5,6 +5,7 @@ slug: web3-morning-news-2026-11-26
 description: "2026年11月26日 Web3 早报：比特币盘中跌至 57209 美元后反弹至 6.08 万，美国核心 PCE 升至 3.3% 为近三年最高、纳指 100 盘中回撤 20% 触熊市线；美国现货比特币 ETF 11 月净流出 49.4 亿美元创纪录；Fidelity 递交 Chainlink 现货 ETF（FLNK）且明确不质押；瑞士核准 57 个辖区 2028 年起自动交换加密税务数据；乌克兰通过加密市场法；CFTC 敲定事件合约申报最终规则。"
 draft: false
 categories: ["行业快讯"]
+series: "web3-morning-news"
 tags: ["Web3", "比特币", "ETF", "监管"]
 hiddenFromHomePage: true
 ---

@@ -4,12 +4,11 @@ date: "2026-04-13T08:30:00+08:00"
 slug: "ai-side-hustle-morning-2026-04-13"
 description: "AI副业与独立工作机会每日早报，涵盖AI赚钱、远程工作、副业项目、独立开发等最新动态。"
 categories: ["行业快讯"]
+series: "ai-side-hustle"
 tags: ["AI副业", "远程工作", "独立开发", "AI赚钱", "V2EX"]
 draft: false
 hiddenFromHomePage: true
 ---
-
-# AI 副业早报
 
 **数据来源：V2EX 酷工作**  
 **更新：2026-04-13 08:30 (GMT+8)**

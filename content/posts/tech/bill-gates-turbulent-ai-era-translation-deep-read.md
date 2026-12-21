@@ -9,8 +9,6 @@ description: "Bill Gates 2026-08 在 Gates Notes 发布博客《A Turbulent AI E
 slug: bill-gates-turbulent-ai-era-translation-deep-read
 ---
 
-# Bill Gates 2026 博文《A Turbulent AI Era and Critical Choices to Make》深度导读与公开信息源综述
-
 ## 前言：为什么这篇是「翻译 + 导读」而不是逐字翻译
 
 这篇博客存在两个事实约束要先讲清楚：

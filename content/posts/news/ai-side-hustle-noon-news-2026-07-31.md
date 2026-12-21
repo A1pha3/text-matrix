@@ -5,6 +5,7 @@ slug: ai-side-hustle-noon-news-2026-07-31
 description: "2026年7月31日 AI副业午报，精选过去24小时内GPT代理服务创业、Vibe Coding低代码实践、Gemini机器人、AI学术诚信等动态。"
 draft: false
 categories: ["行业快讯"]
+series: "ai-side-hustle"
 tags: ["AI副业", "Vibe Coding", "工具"]
 hiddenFromHomePage: true
 ---

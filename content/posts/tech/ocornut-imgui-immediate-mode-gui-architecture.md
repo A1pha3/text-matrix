@@ -12,8 +12,6 @@ tags: ["C++", "GUI"]
 description: "Dear ImGui 是 Omar Cornut 维护的 C++ 即时模式 GUI 库，零依赖。本文拆解 IMGUI 范式本质、库状态边界、与 retained-mode 取舍及调试工具适用场景。"
 ---
 
-# Dear ImGui 架构拆解：为什么 7.6 万星的 C++ GUI 库选择了即时模式
-
 ## 核心判断
 
 Dear ImGui 解决的不是"画一个 GUI 控件"的问题，而是"程序员在调试工具、可视化脚本、引擎编辑器这种场景里，如何避免维护一个 UI 状态与业务状态的双重数据源"的问题。它的做法是把整套渲染状态压缩成一组每帧调用的命令，**不存 UI 状态对象，只存绘图原语**，让源代码本身成为 UI 的 source of truth。从这个角度看它的架构选择，能立刻明白它和 Qt、Electron、Flutter 之间的边界。

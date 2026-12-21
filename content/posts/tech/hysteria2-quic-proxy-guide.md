@@ -13,8 +13,6 @@ topics: ["open-source-ai-tools"]
 tags: ["代理", "Go", "网络工具"]
 ---
 
-# Hysteria 2：QUIC 协议加持的抗审查代理工具完全指南
-
 Hysteria 是 apernet 开源的抗审查代理工具，用 Go 编写，服务端和客户端是同一个二进制。它基于 QUIC，默认把流量伪装成一个真实的 HTTP/3 网站，再用自研的 Brutal 拥塞控制在高丢包链路上保住吞吐。本文基于 2026 年 8 月发布的 v2.12.2 官方文档整理，配置示例采用 YAML（官方文档格式）；Hysteria 同样完整支持 TOML 与 JSON，扩展名对应即可。
 
 ## 学习目标

@@ -5,6 +5,7 @@ slug: financial-morning-news-2026-09-02
 description: "2026年9月2日经济财经早报，覆盖美伊冲突升级下的股债双杀与油价飙升、伊朗汇市危机、戴尔财报超预期、霍尔木兹海峡通道之争等过去24小时重要变化。"
 draft: false
 categories: ["行业快讯"]
+series: "financial-morning-news"
 tags: ["财经", "早报", "美股", "市场", "地缘政治"]
 hiddenFromHomePage: true
 ---

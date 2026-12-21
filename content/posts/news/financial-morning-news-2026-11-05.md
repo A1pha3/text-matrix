@@ -5,6 +5,7 @@ slug: financial-morning-news-2026-11-05
 description: "2026年11月5日经济财经早报：民主党横扫美国国会两院，道指大涨3.03%；布伦特原油暴跌9.43%至94.01美元；A股创业板指涨6.40%创成交2.04万亿；美国10月ISM服务业PMI回落至54.5但价格指数高企，加息预期升温。"
 draft: false
 categories: ["行业快讯"]
+series: "financial-morning-news"
 tags: ["财经", "美股", "中期选举", "原油", "A股"]
 hiddenFromHomePage: true
 ---

@@ -12,8 +12,6 @@ tags: ["GLM-5.2", "MoE", "vLLM", "推理优化"]
 hiddenFromHomePage: false
 ---
 
-# 2×GH200 跑 GLM-5.2：从 2.39 tok/s 到 54.92 tok/s，局部性铁律贯穿全文
-
 ## §0 学习目标
 
 完成本文阅读后，你将能够：

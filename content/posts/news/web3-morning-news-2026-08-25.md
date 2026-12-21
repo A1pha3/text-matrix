@@ -5,6 +5,7 @@ slug: web3-morning-news-2026-08-25
 description: "2026年8月25日 Web3 早报，汇总 BTC/ETH/SOL 行情、Coinbase 代币化股票上线 Base、Hyperliquid 吁 SEC+CFTC 协调永续合约监管、加密交易所成交量5天翻倍等关键事件。"
 draft: false
 categories: ["行业快讯"]
+series: "web3-morning-news"
 tags: ["Web3", "BTC", "ETH", "Coinbase", "监管"]
 hiddenFromHomePage: true
 ---

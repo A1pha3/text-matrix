@@ -5,6 +5,7 @@ slug: ai-side-hustle-morning-2026-05-04
 description: "2026年5月4日AI副业早报，汇总过去24小时内AI赚钱、副业项目、独立开发与职场机会。"
 draft: false
 categories: ["行业快讯"]
+series: "ai-side-hustle"
 tags: ["AI副业", "独立开发", "远程工作", "创业"]
 hiddenFromHomePage: true
 ---

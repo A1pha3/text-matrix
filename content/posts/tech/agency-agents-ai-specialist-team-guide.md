@@ -15,8 +15,6 @@ topics: ["coding-agent"]
 tags: ["AI Agent", "Claude Code", "Cursor", "OpenClaw"]
 ---
 
-# The Agency：230+ 专业 AI Agent 组成的虚拟团队
-
 ## 学习目标
 
 读完本文后，你应该能：

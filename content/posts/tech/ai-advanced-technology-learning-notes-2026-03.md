@@ -13,8 +13,6 @@ tags: ["LLM", "RAG", "多模态", "AI Agent", "AI 安全"]
 relatedPosts: ["/posts/tech/ai-agent/claude-api-mcp-model-context-protocol/"]
 ---
 
-# AI 先进技术学习笔记
-
 > 初稿 2026-03-24｜修订 2026-09-21（全文外链与模型名单已按 2026 年 3 月口径复核）
 >
 > 阅读建议：无基础先读一、五，做完练习一再进二；有基础可直接跳三、四，卡在哪一节就回头翻对应的"相关工具"与"学习资源"。

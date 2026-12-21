@@ -12,8 +12,6 @@ github_repo: "Sidenai/sidex"
 source_key: "gh:Sidenai/sidex"
 ---
 
-# SideX：把 VSCode 拆了再用 Tauri 拼回去，然后瘦了 96%
-
 > "VSCode's workbench, without Electron."
 
 如果让我给 2026 年开源 IDE 圈挑一个"最有胆"的标题，上面这行就是。

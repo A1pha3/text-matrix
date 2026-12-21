@@ -11,8 +11,6 @@ topics: ["ai-agent"]
 tags: ["OpenClaw", "AI 助手", "TypeScript", "本地优先", "AI Agent"]
 ---
 
-# OpenClaw：本地优先的个人 AI 助手平台
-
 ## 学习目标
 
 - 理解 Gateway 在架构中的角色——代理转发只是它最浅的一层，它实际上是会话、工具和权限的控制平面

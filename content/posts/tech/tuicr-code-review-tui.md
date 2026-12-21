@@ -12,8 +12,6 @@ source_key: "gh:agavra/tuicr"
 
 ---
 
-# tuicr：终端里的代码审查，一套 Vim 快捷键推 GitHub / GitLab / Gitea / Bitbucket
-
 ## 一句话判断
 
 tuicr（读作 *tweaker*）是一个用 Rust 编写的终端代码审查 TUI（Text-based User Interface，文本终端界面），把"在浏览器里点 PR review"这件事搬进终端：GitHub 风格的连续 diff（按行级展示代码改动的视图）、Vim 全套快捷键、行内/范围/文件级注释、原生推送评论到 GitHub / GitLab / Gitea / Bitbucket（另支持 Azure DevOps），对 git、jj（Jujutsu）、mercurial 三种 VCS 同样友好。最新版本 v0.21.0（2026-08-06），MIT 协议，单静态二进制。

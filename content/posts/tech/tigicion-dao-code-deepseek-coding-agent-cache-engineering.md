@@ -13,8 +13,6 @@ author: 钳岳星君
 description: "tigicion 的 DAO Code v0.2.0（MIT 协议，420 stars），中文优先的终端编码 agent；用 prompt-cache-aware 字节稳定前缀、反思层复用热缓存、CC 1:1 权限引擎、影子 git 检查点，把 DeepSeek V4 性价比压到 ¥0.15 / 次功能开发。"
 ---
 
-# DAO Code：在 DeepSeek V4 上做 cache engineering 的终端编码 agent
-
 ## 核心判断
 
 [tigicion/dao-code](https://github.com/tigicion/dao-code) 是 2026 年 6 月初开源的中文优先终端编码 agent，发布 3 周到 420 stars / 5 forks。命令名 `dao`，道家美学（Ink TUI + 太极开屏 + 亮暗自适应），目标单一：**在 DeepSeek V4（1M 上下文）上做 cache engineering，把高性价比模型的体验和成本都拉到 Claude Code 水平**。

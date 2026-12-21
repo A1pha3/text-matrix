@@ -12,8 +12,6 @@ tags: ["Playwright", "Coding Agent", "OpenClaw", "Hermes Agent"]
 hiddenFromHomePage: false
 ---
 
-# Webwright：把 Coding Model 变成 Browser Agent，只需 1.5k LoC
-
 过去两年做 web agent 的团队几乎都在往一个方向堆：更好的 DOM 理解、更精准的 selector 预测、更鲁棒的 multi-step planning。harness 越来越复杂，模型被锁在一个持久化的浏览器 session 里，每一步预测一个 click 或 type，step budget 烧完任务也跟着丢了。
 
 微软研究院的 Webwright 换了个问法：既然 LLM 已经能写 Python、能 debug、能调用 Playwright，为什么还要把它当成一个逐动作预测的点击机器人？

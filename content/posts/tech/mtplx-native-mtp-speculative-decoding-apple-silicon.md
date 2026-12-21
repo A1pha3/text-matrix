@@ -11,8 +11,6 @@ topics: ["open-source-ai-tools"]
 tags: ["MLX", "Apple Silicon", "投机解码", "LLM推理"]
 ---
 
-# MTPLX：让模型用上自己的 MTP 头——Apple Silicon 上的原生投机解码
-
 现代旗舰模型（Qwen 3.5/3.6/3.8、部分 Gemma）出厂自带 MTP（Multi-Token Prediction，多 token 预测）头：模型能一次草拟多个 token，而不是逐个蹦。但这套能力在绝大多数推理运行时里是沉睡的——要么没人实现，要么用外部小模型做草稿（draft）模型，白白吃掉内存。MTPLX 做的是另一件事：**在 Apple Silicon 上，让模型用自己带的 MTP 头做投机解码**，不引入任何外部草稿模型。
 
 这篇文章讲清三件事：MTP 投机解码为什么能快、MTPLX 怎么做到"精确"（不改变模型输出分布）、以及它的 Turbo/Sustained 两种模式各在什么场景下有用。

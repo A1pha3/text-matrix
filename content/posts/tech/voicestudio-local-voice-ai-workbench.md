@@ -11,8 +11,6 @@ tags: ["TTS", "Local-First"]
 description: "VoiceStudio 是一个 AGPL-3.0 开源的本地语音工作站：16 个 TTS 引擎与 11 个 ASR 引擎可切换，覆盖声音克隆、语音设计、视频配音、听书制作与听写，数据默认不出机器。本文拆解其引擎抽象、本地工作流与硬件选型逻辑，并给出与托管语音服务的取舍判断。"
 ---
 
-# VoiceStudio 拆解：本地跑通的 ElevenLabs 平替
-
 ## 核心判断
 
 VoiceStudio 的本质是**把"语音生产能力"从托管 API 的账户体系里抽出来，还原成一台本地机器上的可组合工作流**。它不发明新模型，而是做了一件工程上更难得的事：把 16 个 TTS（text-to-speech，文本转语音）引擎、11 个 ASR（automatic speech recognition，自动语音识别）引擎装进同一个注册表，让"换引擎"变成状态栏里的一个下拉动作，而不是重配一套 Python 环境。

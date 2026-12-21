@@ -5,6 +5,7 @@ slug: web3-morning-news-2026-11-21
 description: "2026年11月21日 Web3 早报：比特币跌破 59000 美元日内跌 4.75%，现货 ETF 单日净流出 5.82 亿美元、11 月累计近 35 亿；12.5 亿美元清算（Coinglass）；包装门罗币 XMR1 遭 1300 万美元黑客攻击后暴跌 99%；DCG 旗下 Zcash 矿企 Fortitude 股东投票通过纳斯达克上市；ARK 在 Anthropic 上市首日买入 9000 万美元股票；参议院通过死亡赌注法案；JPMorgan 给出 86000 美元生产成本支撑位。"
 draft: false
 categories: ["行业快讯"]
+series: "web3-morning-news"
 tags: ["比特币", "ETF", "行情", "监管"]
 hiddenFromHomePage: true
 ---

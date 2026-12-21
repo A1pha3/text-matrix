@@ -5,6 +5,7 @@ slug: web3-morning-news-2026-10-13
 description: "2026年10月13日 Web3 早报：BTC 跌破 8.2 万美元后企稳，CFTC 加密监管框架或推迟至 2028 年，FASB 拟允许稳定币计入现金等价物，IMF 警告代币化资产自动清算风险，Blur 宣布弃用前端。"
 draft: false
 categories: ["行业快讯"]
+series: "web3-morning-news"
 tags: ["Web3", "BTC", "CFTC", "稳定币", "监管"]
 hiddenFromHomePage: true
 ---

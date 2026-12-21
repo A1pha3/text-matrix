@@ -5,6 +5,7 @@ slug: web3-morning-news-2026-05-12
 description: "2026年5月12日 Web3早报，汇总过去24小时内加密货币价格、稳定币监管动向、机构布局与链上生态重要变化。"
 draft: false
 categories: ["行业快讯"]
+series: "web3-morning-news"
 tags: ["Web3", "BTC", "ETH", "稳定币"]
 hiddenFromHomePage: true
 ---

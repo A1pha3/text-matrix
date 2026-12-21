@@ -10,8 +10,6 @@ tags: ["LLM", "OpenAI兼容", "架构分析", "TypeScript"]
 description: "FreeLLMAPI 是一个本地自托管的 OpenAI 兼容代理,把 16 个 LLM 厂商的免费层聚合在 /v1/chat/completions 后面,核心难点在跨厂商的协议翻译、Per-key 限速追踪和中途切换的 Context Handoff。"
 ---
 
-# FreeLLMAPI 深度拆解:把 16 个免费 LLM 厂商聚合成一个 OpenAI 兼容端点的代理路由器
-
 ## 核心判断
 
 FreeLLMAPI 是一个**本地自托管的 OpenAI 兼容代理**,在 `:3001` 后面把 16 个 LLM 厂商(Google、Groq、Cerebras、Mistral、OpenRouter、GitHub Models、Cloudflare、Cohere、Z.ai、NVIDIA、HuggingFace、Ollama Cloud、Kilo、Pollinations、LLM7、OVH AI Endpoints)的免费层聚合起来,统一对外暴露 OpenAI、Responses、Anthropic Messages、Embeddings、Image、Audio 六种线缆格式(wire format)。

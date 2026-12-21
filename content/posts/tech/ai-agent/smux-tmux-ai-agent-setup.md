@@ -14,8 +14,6 @@ topics: ["coding-agent"]
 tags: ["终端", "AI Agent", "自动化", "Claude Code"]
 ---
 
-# smux：一键 tmux 配置，让 AI Agent 操控终端
-
 AI Agent 正在搬进终端：Claude Code、Codex、Gemini CLI 一开就是好几个窗格。tmux 本该是它们的天然舞台——多窗格、可分离、会话可复连——但默认形态对人和机器都不算友好。人类要先按 Ctrl-b 前缀，再记一串单字母快捷键；Agent 侧则没有现成的跨窗格接口，想让 Claude Code 把任务递给隔壁窗格的 Codex，得自己拼 `tmux send-keys` 和 `capture-pane`。
 
 [smux](https://github.com/ShawnPana/smux) 的答案是"一份配置加一个脚本"。给人类的 `.tmux.conf` 把高频操作全部改绑 Option 键，免前缀，一步直达；给 Agent 的 `tmux-bridge` 提供 `read`、`type`、`keys`、`message` 等原子命令，任何能执行 shell 命令的 Agent 都能读写任意窗格、互发消息。全部代码只有一个 2.7 KB 的 tmux 配置、一个 11 KB 的 shell CLI 和一份教 Agent 用法的 Skill 文档，没有后台服务，装完即用。

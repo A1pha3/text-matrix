@@ -17,8 +17,6 @@ aliases:
 
 ---
 
-# magic-trace：Jane Street 开源的高分辨率程序追踪工具
-
 magic-trace 不是来替代 `perf` 的。它填补的是采样分析永远够不到的那道窄缝——单次调用路径、崩溃前最后 10ms、精确到纳秒的函数进出时刻。
 
 ## 目录

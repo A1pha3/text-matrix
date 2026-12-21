@@ -11,8 +11,6 @@ topics: ["ai-agent"]
 tags: ["AI Agent", "渗透测试", "DevSecOps"]
 ---
 
-# Strix：用 AI Agent 群跑 PoC，把渗透测试从周压到小时
-
 ## 一句话核心判断
 
 Strix 不是「把扫描器套个 LLM 壳」。它把渗透测试拆成一组协同的 AI Agent（智能体），让每个 Agent 持有一部分「黑客工具栈」（HTTP 代理、浏览器、终端、Python 运行时、侦察器），再用动态可执行的 PoC（Proof of Concept，概念验证脚本）替代静态扫描的「疑似漏洞」。结果就是：同一个 web 应用，Burp/扫描器花一天出 200 条疑似，Strix 在数小时内给你一组能直接复现、能 merge 的 PR。

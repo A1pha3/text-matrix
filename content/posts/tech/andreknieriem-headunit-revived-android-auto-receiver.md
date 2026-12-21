@@ -12,8 +12,6 @@ topics: ["open-source-ai-tools"]
 tags: ["Kotlin", "开源"]
 ---
 
-# Open Headunit：把旧 Android 平板变成 Android Auto 车机的开源方案
-
 ## 快速信息卡
 
 | 指标 | 数值 |

@@ -13,8 +13,6 @@ topics: ["coding-agent"]
 tags: ["Codex", "OpenAI", "Plugin", "MCP", "AI Agent"]
 ---
 
-# openai/plugins：OpenAI 官方维护的 Codex 插件精选合集
-
 > **目标读者**：使用 OpenAI Codex 的开发者；想给 Codex 扩展 Figma/Notion/iOS/macOS/Web 等工作流能力的人
 > **核心问题**：如何为 OpenAI Codex 安装官方精选的领域插件，让它能直接操作 Figma、Notion、构建 iOS/macOS/Web 应用、对接 Netlify/Remotion/Google Slides？
 > **难度**：⭐⭐（即装即用）

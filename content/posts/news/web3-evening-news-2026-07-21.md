@@ -5,6 +5,7 @@ slug: web3-evening-news-2026-07-21
 description: "2026年7月21日Web3晚报，汇总主流加密货币价格、全球监管动态与市场分析。"
 draft: false
 categories: ["行业快讯"]
+series: "web3-evening-news"
 tags: ["Web3", "BTC", "ETH", "监管", "稳定币"]
 hiddenFromHomePage: true
 ---

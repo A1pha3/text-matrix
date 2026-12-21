@@ -5,6 +5,7 @@ slug: ai-morning-news-2026-08-30
 description: "2026年8月30日 AI 新闻早报，精选过去 24 小时内值得关注的模型、产品、开源工具与行业动态。"
 draft: false
 categories: ["行业快讯"]
+series: "ai-morning-news"
 tags: ["Anthropic", "LLM", "开源"]
 hiddenFromHomePage: true
 ---

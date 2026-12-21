@@ -5,6 +5,7 @@ slug: web3-morning-news-2026-09-11
 description: "2026年9月11日 Web3 早报：BTC 现报 76,833 美元，Nasdaq 1 亿美元投资 Kraken 母公司，参议院共和党人公布修订版加密法案，美国合众银行在 Stellar 发行自有稳定币。"
 draft: false
 categories: ["行业快讯"]
+series: "web3-morning-news"
 tags: ["Web3", "BTC", "稳定币", "监管", "Clarity Act"]
 hiddenFromHomePage: true
 ---

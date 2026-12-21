@@ -9,8 +9,6 @@ description: "晚点聊 86 分钟访谈田渊栋，AI 字幕 + 早报上下文�
 slug : wandian-rsi-tian-yuandong-self-evolving-ai
 ---
 
-# 对话田渊栋 86 分钟：我从晚点聊里读出的 RSI 五条真东西
-
 晚点聊 LateTalk 8-07 出了一期新节目——主持人对话田渊栋，86 分钟聊 RSI（Recursive Self-Improvement，递归自进化）。
 
 [B 站 BV1XnuH66EzS](https://www.bilibili.com/video/BV1XnuH66EzS/)，播放 3776，收藏 289，评论 13——**播放 / 收藏比 13**（收藏占 7.6%）。这条节目的实际读者密度远高于一般科技播客。

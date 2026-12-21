@@ -12,8 +12,6 @@ topics: ["ai-agent"]
 tags: ["OpenAI", "Multi-Agent", "AI Agent", "Python", "工作流"]
 ---
 
-# OpenAI Agents SDK：官方多智能体工作流框架
-
 OpenAI Agents SDK 真正解决的问题不是"调用模型"，而是把多个 LLM 调用组织成一条可观测、可校验、可交接的流水线。它把 Agent、工具、安全检查、人工介入和会话管理打包进同一套编程模型，目标读者是已经在用 LLM API、但发现单 Agent 架构在复杂任务里不够用的开发者。
 
 > **前置知识**：Python 基础、LLM API 使用经验、对 Agent 概念有基本了解

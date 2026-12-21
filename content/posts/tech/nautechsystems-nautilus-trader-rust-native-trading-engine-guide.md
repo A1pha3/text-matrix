@@ -10,8 +10,6 @@ topics: ["open-source-ai-tools"]
 tags: ["Rust", "Python", "量化交易"]
 ---
 
-# NautilusTrader 架构拆解：Rust 内核 + Python 控制面的研究-生产一体化交易引擎
-
 `nautechsystems/nautilus_trader` 想解决的是量化交易里"研究代码 ≠ 生产代码"的老问题。常见做法是研究阶段用 Python 向量化快速验证，上线前再用 C++ 或 Rust 重写一套事件驱动系统——两份代码，两套出错的可能。NautilusTrader 的答案是让 Rust 内核同时服务回测与实盘：内核是确定性事件驱动的交易引擎，Python 只做策略逻辑、配置与编排，官方对这套卖点的表述是 "research-to-live parity"——研究到实盘的对等性，而不是字面意义的"行为完全一致"。截至 2026 年 10 月 9 日，项目 29,723 Stars、LGPL-3.0，覆盖 Linux/macOS/Windows 四种平台组合，官方集成列表收录 17 个交易场所与数据商。
 
 本文先划清它与传统"Python 研究 → C++ 生产"路径的边界，再拆内核组件、双时钟模型、适配器与 Python 控制面，最后用官方教程的双 EMA 策略跑通"回测 → 实盘形态"的完整链路。

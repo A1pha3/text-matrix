@@ -11,8 +11,6 @@ github_repo: "makeplane/plane"
 source_key: "gh:makeplane/plane"
 ---
 
-# Plane 架构拆解：开源项目管理平台的 React + Django + Hocuspocus 分层实现
-
 `makeplane/plane` 要做的事不新鲜：在 Jira、Linear、Monday、ClickUp 已经教育过市场的项目管理领域，做一个完全开源、可自托管的替代品。截至 2026 年 8 月，仓库有 56,093 Stars、5,349 Forks、789 个 open issues（数据来源见文末参考文献），采用 AGPL-3.0 许可证，提交持续活跃。它把 issues、cycles、modules、views、pages、analytics 六大模块打磨到了接近商业竞品的成熟度，同时提供 Plane Cloud 与 Self-Host（自托管）两种形态。
 
 本文基于 GitHub 仓库源码与官方文档，拆解 Plane 的应用分层、API（应用程序接口）后端选型、实时协作服务与基础设施，并讨论自托管方案适合谁、不适合谁。

@@ -14,8 +14,6 @@ topics: ["coding-agent"]
 tags: ["Claude Code", "AI 编程", "工作流", "Agent Skills", "Go"]
 ---
 
-# Claude Code Harness：给 AI 编程助手加一套有约束的交付流程
-
 > **快速信息卡**
 > - **GitHub**: [Chachamaru127/claude-code-harness](https://github.com/Chachamaru127/claude-code-harness)
 > - **Stars**: 3,147 / **Forks**: 301（GitHub API 2026-10-04 验证）

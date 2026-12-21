@@ -11,8 +11,6 @@ topics: ["open-source-ai-tools"]
 tags: ["Zig", "Swift", "终端", "跨平台"]
 ---
 
-# Ghostty 解析：把快、功能全、原生体验一次做齐的终端模拟器
-
 大多数终端模拟器逼你在三件事里挑两样：Alacritty 快但功能基础，iTerm2 功能全却不够快也不够原生，Terminal.app 原生但慢。Ghostty 的作者 Mitchell Hashimoto（HashiCorp 联合创始人）把这个问题当成项目本身的定义：用 Zig 写共享核心，用各平台的原生技术写界面——macOS 上是 Swift 加 Metal，Linux 上是 GTK4 加 OpenGL——解析层用 SIMD 指令加速，三件事同时做到竞争水平。代价也得说清楚：项目 2024 年底才发 1.0，没有 Windows 官方版本，生态远不如 iTerm2 成熟。
 
 截至本文更新（2026 年 9 月），Ghostty 已发布到 1.3.1，官方对其状态的描述是「稳定，每天有数百万人和机器在使用」。这篇文章拆开它的架构，解释每条设计取舍的来龙去脉，最后给出一套采用建议。

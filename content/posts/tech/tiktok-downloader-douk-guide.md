@@ -11,8 +11,6 @@ topics: ["open-source-ai-tools"]
 tags: ["抖音", "爬虫", "Python"]
 ---
 
-# TikTokDownloader：14K Stars·抖音/TikTok 数据采集与下载工具
-
 ## 学习目标
 
 读完本文后，你应该能够：

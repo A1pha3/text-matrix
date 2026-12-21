@@ -14,8 +14,6 @@ topics: ["coding-agent"]
 tags: ["Claude Code", "AI 编程", "Anthropic", "最佳实践"]
 ---
 
-# Claude Code 最佳实践大全：高热度 AI 编程指南解读
-
 [Claude Code Best Practice](https://github.com/shanraisshan/claude-code-best-practice) 是 GitHub 上 Claude Code 实践资料最集中的仓库之一（66.2k Stars，2026 年 9 月数据）。仓库自我定位是 "from vibe coding to agentic engineering"——从随手对话式写代码，走向把 Claude Code 当作一个可编排的工程系统来用。它解决的是使用里的一个实际问题：概念多、配置项杂、新特性更新快，开发者容易在功能名词里绕晕。
 
 下面按三条主线梳理这个仓库：概念分层（Subagents、Commands、Skills、Hooks、MCP、Plugins 各自管什么）、配置地图（settings 优先级与 CLAUDE.md 加载规则）、实战路径（从个人配置到团队规范）。文中数据与机制均已对照仓库 README 和 Claude Code 官方文档核实到 2026 年 9 月。

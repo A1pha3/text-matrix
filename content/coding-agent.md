@@ -33,8 +33,6 @@ url = "/posts/tech/chrome-devtools-mcp-ai-coding-agents-guide/"
 note = "把 Coding Agent 接进真实浏览器和调试环境。"
 +++
 
-# Coding Agent 工作流
-
 如果说 `AI Agent` 更像是一类总称，那么 `Coding Agent` 关心的是更具体的事：让模型真正参与代码理解、修改、调试、验证和工程协作，而不只是给出看起来合理的建议。
 
 这个专题页聚焦怎么把 Coding Agent 真正用起来——工具对比、技能系统、浏览器自动化、上下文管理、长代码库协作，以及更接近生产实践的经验。

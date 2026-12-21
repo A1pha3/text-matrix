@@ -12,8 +12,6 @@ github_repo: "Automattic/harper"
 source_key: "gh:Automattic/harper"
 ---
 
-# Harper：把语法检查从云端拉回本地
-
 ## 一句话判断
 
 语法检查这个领域长期被两个名字占着：Grammarly 和 LanguageTool。前者是闭源 SaaS，你敲的每一个字符都会发到它的服务器；后者是 Java 开源项目，可以本地部署，但要把统计规则跑全，得再下载约 16 GB 的 n-gram 数据集。Harper 是给写作者和开发者准备的 Rust 开源语法检查器，2024 年 11 月被 Automattic（WordPress 母公司）收购，核心判断只有一句：**语法检查不应该是云服务，也不该吃掉你一半内存。**

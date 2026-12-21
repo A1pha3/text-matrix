@@ -5,6 +5,7 @@ slug: ai-morning-news-2026-08-04
 description: "2026年8月4日 AI 新闻早报,精选过去 24 小时内大模型版本、开源生态、版权争议与基础设施动态。"
 draft: false
 categories: ["行业快讯"]
+series: "ai-morning-news"
 tags: ["Qwen3.8", "开源", "AI基础设施"]
 hiddenFromHomePage: true
 ---

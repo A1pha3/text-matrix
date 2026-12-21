@@ -9,8 +9,6 @@ tags: ["infra", "RecursiveSelfImprovement"]
 description: "用通俗语言解读 z.ai 官方博客：当 GLM 模型开始替自己搭建推理基础设施，从 100,000+ 颗国产加速器集群的部署到 3× 端到端吞吐量提升，再到「Infra Agent 反馈循环」，这是「递归自我改进」RSI 的早期样本。"
 ---
 
-# GLM 是怎么在自己修自己的基础设施的？一篇给非专业读者的科普解读
-
 > 原文：[z.ai/blog/glm-built-its-inference-infrastructure](https://z.ai/blog/glm-built-its-inference-infrastructure) — Toward Recursive Self-Improvement: How GLM Built Its Own Inference Infrastructure（智谱 GLM 团队，2026 年 9 月）
 
 ## 先讲一个故事

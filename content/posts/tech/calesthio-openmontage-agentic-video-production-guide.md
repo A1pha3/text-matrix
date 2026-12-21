@@ -12,8 +12,6 @@ topics: ["ai-agent"]
 tags: ["AI Agent", "Python"]
 ---
 
-# OpenMontage 架构解析：把 AI 编程助手改造成视频制作工厂的开源尝试
-
 ## 快速信息卡
 
 > **GitHub 仓库**： [calesthio/OpenMontage](https://github.com/calesthio/OpenMontage)

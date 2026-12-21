@@ -11,8 +11,6 @@ topics: ["ai-agent"]
 tags: ["AI Agent", "代码审查", "Python"]
 ---
 
-# 软件设计哲学 Agent Skill：从《A Philosophy of Software Design》到 AI 代码审查
-
 ## 1. 项目概述
 
 **GitHub**: [luoling8192/software-design-philosophy-skill](https://github.com/luoling8192/software-design-philosophy-skill)

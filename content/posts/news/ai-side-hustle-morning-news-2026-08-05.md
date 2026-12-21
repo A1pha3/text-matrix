@@ -5,6 +5,7 @@ slug: ai-side-hustle-morning-news-2026-08-05
 description: "2026年8月5日 AI副业早报，精选过去24小时内AI自动化兼职、独立开发项目、赚钱机会与学习资源。"
 draft: false
 categories: ["行业快讯"]
+series: "ai-side-hustle"
 tags: ["AI副业", "独立开发", "招聘", "开源"]
 hiddenFromHomePage: true
 ---

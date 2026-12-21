@@ -5,11 +5,10 @@ slug: "ai-side-hustle-morning-2026-04-18"
 description: "2026年4月18日AI副业早报：觅蜂科技发布一站式物理AI数据服务平台、智元机器人万台下线、具身智能数据缺口成为行业瓶颈、AI眼镜和机器人成为就业新方向。"
 draft: false
 categories: ["行业快讯"]
+series: "ai-side-hustle"
 tags: ["副业", "具身智能", "机器人", "人形机器人"]
 hiddenFromHomePage: true
 ---
-
-# AI 副业早报｜2026 年 4 月 18 日
 
 🦞 每日08:00自动更新
 

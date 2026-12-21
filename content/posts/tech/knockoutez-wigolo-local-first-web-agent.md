@@ -12,8 +12,6 @@ source_key: "gh:KnockOutEZ/wigolo"
 relatedPosts: ["/posts/tech/knockoutez-wigolo-local-first-web-intelligence-mcp-2026/"]
 ---
 
-# wigolo：把 AI Agent 的 Web 层搬回本地磁盘，无 API Key 跑 MCP
-
 ## 一句话判断
 
 wigolo 把 AI Agent 需要的 Web 能力——搜索、抓取、爬取、提取、缓存、相似查找、研究、自主收集、页面变化跟踪——装进一个本地引擎，对外暴露成 MCP（Model Context Protocol，模型上下文协议）server、REST API 或 SDK。它的卖点不是"付费工具的免费替身"，而是三件付费 API 给不了的事：每条结果带逐字引文和字节级出处，成本不随查询量增长，数据不出 `~/.wigolo/`。对一个每天跑上百次 web query 的 coding agent 用户来说，SerpAPI 式的按次账单直接归零。

@@ -12,8 +12,6 @@ tags: ["知识图谱", "tree-sitter", "Claude Code", "Multi-Agent", "TypeScript"
 relatedPosts: ["/posts/tech/understand-anything-knowledge-graph-llm-coding/"]
 ---
 
-# Understand Anything 架构拆解：把任意代码库变成可探索知识图谱的 AI 插件
-
 > **目标读者**：在使用 AI 编码助手处理陌生大型代码库的工程师、平台插件作者
 > **前置知识**：了解 Claude Code 或 Cursor 这类 AI IDE 插件的工作方式，看过基本的多智能体流水线
 > **预计阅读时间**：20-25 分钟 | **难度**：⭐⭐⭐

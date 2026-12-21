@@ -19,6 +19,9 @@ enableRobotsTXT = true
 [taxonomies]
   category = "categories"
   tag = "tags"
+  # 早报系列（AI 新闻早报 / 经济财经早报 / Web3 早报 / AI 副业早报…）：
+  # 用于系列索引页与文章底部「上一期 / 下一期」导航。由 scripts/assign_series.py 补齐。
+  series = "series"
 
 # 相关推荐只由受控 topics 字段建立候选；标签、分类和日期不能单独制造推荐。
 [related]
@@ -99,11 +102,16 @@ enableRobotsTXT = true
 
   [params.section]
     paginate = 30
+    # 栏目级 RSS 条目数（模板默认 10）：30 条足够覆盖一个月的更新节奏
+    rss = 30
 
   [params.list]
     paginate = 30
+    rss = 30
 
   [params.home]
+    # 首页 RSS 条目数（模板默认 10）：50 条约覆盖两周的每日快讯 + 技术文章
+    rss = 50
     [params.home.posts]
       paginate = 12
 

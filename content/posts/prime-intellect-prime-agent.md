@@ -10,8 +10,6 @@ slug : prime-intellect-prime-agent
 
 ---
 
-# Prime Agent：用 Python REPL 当 Agent 编程模型的 RLM 范式
-
 `PrimeIntellect-ai/prime-agent` 在 GitHub 上是 5.2k stars / 416 forks 的项目。
 
 2026-05-08 创建，到 2026-08-07 共 92 天。MIT 协议，TypeScript 占 11.5M 行（约 97%）。版本节奏 3 天一版（v0.7.0 8-05、v0.6.x 8-04/05、v0.5.x 8-03/04）。**Karpathy、John Schulman、Dylan Patel、Founders Fund、NVIDIA** 在投资人/站台人名单上。

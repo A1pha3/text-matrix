@@ -5,6 +5,7 @@ slug: web3-morning-news-2026-07-01
 description: "2026年7月1日 Web3 早报，主流币震荡企稳，监管节点集中：英国 FCA 终稿定型、MiCA 稳定币过渡期满、美最高法院审理 Trump 解职 SEC/CFTC 委员案、Circle 迎战 OUSD 收益分配。"
 draft: false
 categories: ["行业快讯"]
+series: "web3-morning-news"
 tags: ["Web3", "BTC", "ETH", "监管", "机构"]
 hiddenFromHomePage: true
 ---

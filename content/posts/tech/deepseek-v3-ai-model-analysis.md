@@ -11,8 +11,6 @@ topics: ["open-source-ai-tools"]
 tags: ["LLM", "MoE", "DeepSeek", "开源模型"]
 ---
 
-# DeepSeek-V3 的工程取舍：671B 参数的算力账本
-
 DeepSeek-V3 671B 参数，每次前向只激活 37B。Llama 3.1 405B 算满 405B，它只算 37B，差了 11 倍。
 
 这个差距来自 MoE。但 MoE 只是起点，剩下两处成本同样要压：MLA 让 128K 上下文不撑爆显存，无辅助损失路由让训练少一个要调的权重。三项设计各管一段，叠加起来才把预训练压到 2.788M H800 GPU 小时。

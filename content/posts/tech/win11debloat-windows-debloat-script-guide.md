@@ -11,8 +11,6 @@ topics: ["coding-agent"]
 tags: ["Windows", "系统优化", "开源"]
 ---
 
-# Win11Debloat：单文件 PowerShell 脚本给 Windows 10/11 做彻底、可回退的清理
-
 ## 学习目标
 
 阅读本文后，你应该能够：

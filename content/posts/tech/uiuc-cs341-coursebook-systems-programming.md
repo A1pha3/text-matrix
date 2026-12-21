@@ -11,8 +11,6 @@ topics: ["open-source-ai-tools"]
 tags: ["系统编程", "C语言"]
 ---
 
-# UIUC Coursebook：伊利诺伊系统编程教科书的开源重写实验
-
 学系统编程（Systems Programming）的人多半听过两套路径：一本厚书（如 CSAPP《深入理解计算机系统》），或者一门把 C、汇编、Linux 系统调用揉在一起讲的硬课。UIUC（伊利诺伊大学厄巴纳-香槟分校）的 CS 341 属于后者，而 Coursebook 就是这门课配套的开源教科书，约 3.7 千 Star，主语言 TeX，持续维护中。
 
 它的前身是 Angrave 教授著名的 System Programming wikibook 实验——一份在 wiki 上由师生共同演化、最终被全球自学者广泛引用的讲义。Coursebook 的目标很明确：**在保持开放的前提下，把这个 wikibook 重写为更严谨、更高质量的正经教科书**。

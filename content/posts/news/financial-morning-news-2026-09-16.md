@@ -5,6 +5,7 @@ slug: financial-morning-news-2026-09-16
 description: "2026年9月16日经济财经早报，汇总过去24小时美债收益率历史新高、CBO美伊战争开支报告、加密监管法案被否、LVMH跌出欧洲前十及100个月期车贷兴起等核心财经变化。"
 draft: false
 categories: ["行业快讯"]
+series: "financial-morning-news"
 tags: ["财经", "早报", "美债", "比特币", "地缘政治"]
 hiddenFromHomePage: true
 ---

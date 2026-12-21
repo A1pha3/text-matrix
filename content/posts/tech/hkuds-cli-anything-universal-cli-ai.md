@@ -13,8 +13,6 @@ tags = ['AI Agent', 'CLI', '开源']
 recommend = false
 +++
 
-# CLI-Anything：将任意软件变成 AI Agent 可用的 CLI 工具
-
 AI coding agent 已经能读懂一个代码库并替你改代码，但它大概率操作不了 Blender——不是不会，是没有接口。桌面软件要么只有 GUI，要么有一套风格各异的 API，Agent 每换一个软件就要重学一遍。香港大学数据智能实验室（HKUDS）的 CLI-Anything 给出的答案是：只要软件有源码，就用 Agent 把它整个改造成一套命令行接口，一条 `/cli-anything ./gimp` 跑完，装进 PATH 的就是一个 Agent 能直接调用的 `cli-anything-gimp`。
 
 这个项目上线七个月拿下 51,252 star（GitHub API，2026-10-02 读数），Apache 2.0 协议。它容易讲糊，因为实际是三层东西的合体：生成 CLI 的插件、分发 CLI 的包管理器、以及 79 个已经生成好的 CLI 本身。本文是导论——把三层各是什么、生成管道怎么跑、怎么装现成的讲清楚；七阶段方法论的深读见[姊妹篇](/posts/tech/cli-anything-universal-cli-framework/)，单个 harness 的目录结构与多平台接入细节见[产物拆解篇](/posts/tech/cli-anything-agent-native-software-harness/)。

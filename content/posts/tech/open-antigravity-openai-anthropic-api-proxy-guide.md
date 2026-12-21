@@ -12,8 +12,6 @@ description: "Open-Antigravity 是一个 TypeScript 编写的 API 代理工具�
 draft: false
 ---
 
-# Open-Antigravity：将 Antigravity 转为 OpenAI/Anthropic 兼容 API
-
 ## 1. 学习目标
 
 - Open-Antigravity 的设计理念和解决的问题

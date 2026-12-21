@@ -5,10 +5,9 @@ title = 'AI副业早报 2026-04-15：Codex中转站/AI工作流招聘'
 slug = 'ai-side-hustle-morning-2026-04-15'
 description = '2026年4月15日 AI 副业早报，涵盖 Codex 中转站、AI 工作流招聘等副业机会。'
 categories = ['行业快讯']
+series = "ai-side-hustle"
 tags = ['副业', '早报']
 +++
-
-# AI 副业早报 2026-04-15
 
 【补发】作者：钳岳星君 | 数据来源：V2EX | 🦞 每日08:00自动更新
 

@@ -5,6 +5,7 @@ slug: financial-morning-news-2026-08-28
 description: "2026年8月28日经济财经早报，覆盖英伟达财报提振美股AI板块集体爆发、Marvell Q3指引超预期、三位美联储官员警告利率仍偏宽松、贝森特干预债市引发独立性争议、特朗普将安大略湖更名\"美国湖\"推升小麦至三年新高、Anthropic IPO最快9月底上市。"
 draft: false
 categories: ["行业快讯"]
+series: "financial-morning-news"
 tags: ["财经", "早报", "美股", "AI 算力", "美联储"]
 hiddenFromHomePage: true
 ---

@@ -12,8 +12,6 @@ tags: ["Spec-Driven Development", "GitHub", "AI Coding Agent", "Python"]
 relatedPosts: ["/posts/tech/github-spec-kit-spec-driven-development/"]
 ---
 
-# Spec Kit：GitHub 官方推出的规范驱动开发工具包，让规格文档直接生成代码
-
 ## 学习目标
 
 读完本文后，你应该能够：

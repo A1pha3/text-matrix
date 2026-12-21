@@ -13,8 +13,6 @@ tags: ["MCP", "Blender", "LLM", "3D 建模", "AI 工具"]
 relatedPosts: ["/posts/tech/blender-mcp-claude-ai-3d-modeling-guide/"]
 ---
 
-# MCP for Blender：让 LLM 直接操作 3D 场景的桥接设计
-
 "帮我在场景里摆一个低多边形的小镇，地面用草地材质，打一盏夕阳光。"——这句话发进 Claude，几秒后 Blender 视口里真的出现了这个场景。
 
 这不是演示视频的夸张剪辑，而是 [MCP for Blender](https://github.com/ahujasid/mcp-for-blender)（前身 `blender-mcp`，2026 年 9 月更名，PyPI 包同步迁移，旧配置无需改动）的日常用法。这个项目创建于 2025 年 3 月，到 2026 年 12 月中旬已有约 3.96 万 Star、3,706 个 fork，PyPI 最新版 2.6.7（要求 Python ≥3.10），是"LLM 操作专业软件"这个方向上最早也最有生命力的样本之一。需要先说清楚：它是社区第三方插件，与 Blender Foundation 官方无关。

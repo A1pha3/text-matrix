@@ -5,6 +5,7 @@ slug: web3-morning-news-2026-09-14
 description: "美国参议院 Clarity 加密法案 9 月 15 日程序性投票临近；Circle 4 亿美元收购新加坡 Tazapay 布局新兴市场；Symbiosis 跨链桥被攻击后追回 15 BTC；Bybit 集齐欧洲三牌照；FOMC 升息概率达 87%。"
 draft: false
 categories: ["行业快讯"]
+series: "web3-morning-news"
 tags: ["CLARITY法案", "RWA", "美联储"]
 hiddenFromHomePage: true
 ---

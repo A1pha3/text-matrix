@@ -13,8 +13,6 @@ description: "Claude Cookbooks 是 Anthropic 官方维护的 Claude 应用食谱
 relatedPosts: ["/posts/tech/ai-application-technology-learning-path-guide/"]
 ---
 
-# Claude Cookbooks：Anthropic 官方 Claude 应用食谱库
-
 Anthropic 维护的 [Claude Cookbooks](https://github.com/anthropics/claude-cookbooks) 仓库，截至 2026 年 9 月底有 53.1k 星、641 次提交、87 位贡献者，代码主体是 Jupyter Notebook（约 95%），另有少量 Python 和 TypeScript 脚本。仓库采用 MIT 许可证，2026-09-28 仍有提交。
 
 它和官方 API 文档的分工很清楚：文档说明能用什么，Cookbooks 示范拿 API 能搭出什么。每个 notebook 是一道完整的菜式，附带运行输出和参数取舍的说明，可以直接拷进自己的项目改。

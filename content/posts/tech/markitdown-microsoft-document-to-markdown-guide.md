@@ -10,8 +10,6 @@ topics: ["ai-agent"]
 tags: ["Python", "Markdown", "RAG", "LLM", "PDF"]
 ---
 
-# MarkItDown 指南：微软开源的文档转 Markdown 工具
-
 ## §1 项目概述
 
 ### 1.1 什么是 MarkItDown？

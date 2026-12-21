@@ -11,8 +11,6 @@ topics: ["open-source-ai-tools"]
 tags: ["LLM", "API网关", "Claude", "OpenAI", "GPT"]
 ---
 
-# new-api：把多个 LLM API 收进一个网关，顺便把计费也做了
-
 如果你同时接了 OpenAI、Claude 和 Gemini 的 API，每切一次模型就要改客户端、各自管 Key、分别对账。这件事的麻烦不在开发量，而在运维和成本两个维度持续累积。new-api 在这层麻烦上盖一个统一入口：所有模型对外暴露 OpenAI 兼容格式，请求进来后由网关决定发给谁、怎么计费、额度还剩多少。
 
 new-api（QuantumNous/new-api）是开源网关，AGPL-3.0，Go 后端 + React 管理台，2026 年中约 4 万 + star，支持把各家模型互转成 OpenAI / Claude / Gemini 兼容格式，并提供渠道分组、加权分发、自动重试、令牌与额度管理。它不是"又一个 OpenAI 代理"，而是把模型访问变成可治理的资源池。

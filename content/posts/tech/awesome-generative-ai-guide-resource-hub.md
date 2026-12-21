@@ -11,8 +11,6 @@ topics: ["open-source-ai-tools"]
 tags: ["GenAI", "LLM", "课程"]
 ---
 
-# awesome-generative-ai-guide 导读：一份可以当课表的 GenAI 资源中心
-
 [aishwaryanr/awesome-generative-ai-guide](https://github.com/aishwaryanr/awesome-generative-ai-guide) 是 GitHub 上星标接近 3 万的 GenAI 资源仓库。它跟常见的 `awesome-xxx` 链接清单不一样：不满足于把一堆链接按分类排好，而是同时维护着课程、面试题、论文榜和路线图。2026 年 7 月它做了一次大重构，把内容从「按资源类型堆放」改成「按你要做什么进门」。这篇文章讲清楚重构后的结构、它适合谁、以及怎么用。
 
 ## 快速信息卡

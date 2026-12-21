@@ -5,6 +5,7 @@ slug: financial-morning-news-2026-08-01
 description: "2026年8月1日经济财经早报，覆盖全球股市、汇市、商品与政策要闻。美股三大指数收涨但苹果跌超7%、亚马逊涨超15%创新高；韩股38天蒸发全年GDP、杠杆踩踏引发全球关注；美日联合干预日元、油价创伊朗战争以来最大月涨幅；政治局会议定调下半年经济；美联储3票异议鹰派升温；AI股神基金暴跌67%承诺不再加杠杆；马斯克推出X Money Visa卡。"
 draft: false
 categories: ["行业快讯"]
+series: "financial-morning-news"
 tags: ["财经", "早报", "美股", "A股", "美联储"]
 hiddenFromHomePage: true
 ---

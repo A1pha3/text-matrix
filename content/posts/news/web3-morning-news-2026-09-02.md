@@ -5,6 +5,7 @@ slug: web3-morning-news-2026-09-02
 description: "2026年9月2日 Web3 早报：BTC 于 7.7 万美元一线整理，高盛花旗等 21 家机构组建稳定币联盟，Solana 通过双倍降通胀提案，假 Claude 桌面端 malware 锁定 50+ 加密钱包。"
 draft: false
 categories: ["行业快讯"]
+series: "web3-morning-news"
 tags: ["Web3", "加密货币", "BTC", "稳定币", "RWA"]
 hiddenFromHomePage: true
 ---

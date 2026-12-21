@@ -11,8 +11,6 @@ topics: ["open-source-ai-tools"]
 tags: ["CLI", "TypeScript", "开源", "终端", "工具"]
 ---
 
-# yoinks：把 yt-dlp 包进一个体面的终端界面
-
 > **目标读者**：需要保存视频内容的普通用户、终端工具爱好者、想研究 Ink 全屏 TUI 的前端开发者
 > **文章形态**：项目导读 / 快速上手
 > **证据来源**：pablostanley/yoinks README、npm registry 与 GitHub API（2026-12-10 复核）

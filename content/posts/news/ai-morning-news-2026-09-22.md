@@ -5,6 +5,7 @@ slug: ai-morning-news-2026-09-22
 description: "2026年9月22日 AI 新闻早报：Grok 4.7 发布、阶跃 Step 5 Preview 冲开源 Top 2、RoboHarm 机器人安全基准曝光 GPT-6 Astra 风险、清华等开源 RPent、tokenizers v1 发布。"
 draft: false
 categories: ["行业快讯"]
+series: "ai-morning-news"
 tags: ["Grok 4.7", "具身智能", "开源模型"]
 hiddenFromHomePage: true
 ---

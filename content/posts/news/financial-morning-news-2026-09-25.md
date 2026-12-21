@@ -5,6 +5,7 @@ slug: financial-morning-news-2026-09-25
 description: "2026年9月25日经济财经早报，10年期美债收益率首破5.2%、30年期收益率创2004年来新高、美联储官员集体鹰派表态、房贷利率升破7%、美伊探讨霍尔木兹分阶段重启、大摩调研人形机器人2026年出货翻数倍。"
 draft: false
 categories: ["行业快讯"]
+series: "financial-morning-news"
 tags: ["财经", "早报", "美债", "美联储", "中东"]
 hiddenFromHomePage: true
 ---

@@ -5,6 +5,7 @@ slug: ai-side-hustle-morning-news-2026-08-03
 description: "2026年8月3日 AI副业早报，精选过去24小时内AI招聘、副业变现研究、独立开发里程碑与行业趋势。"
 draft: false
 categories: ["行业快讯"]
+series: "ai-side-hustle"
 tags: ["AI副业", "Multi-Agent", "独立开发", "招聘", "变现"]
 hiddenFromHomePage: true
 ---

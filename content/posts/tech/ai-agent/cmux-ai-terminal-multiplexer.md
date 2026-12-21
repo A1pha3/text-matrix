@@ -14,8 +14,6 @@ topics: ["open-source-ai-tools"]
 tags: ["终端", "AI 编程", "macOS", "开源"]
 ---
 
-# cmux：为 AI 编程代理打造的原生 macOS 终端
-
 > 预计阅读时间：30 分钟 | 难度：⭐⭐⭐
 
 AI 编程代理改变了终端的使用方式：过去一个人开两三个终端窗口就够了，现在一个开发者可能同时挂着五六个 Claude Code、Codex 会话。旧终端解决不了新问题——每个代理都在等你的输入，但你分不清是哪一个在等。本文要解读的 [cmux](https://github.com/manaflow-ai/cmux) 就是冲着这个痛点来的：一个原生 macOS 终端，把"哪个代理需要我"变成一眼可见的信息，再把终端本身变成可以用 CLI 和 socket 编程的底座。

@@ -12,8 +12,6 @@ topics: ["coding-agent"]
 tags: ["AI Agent", "Coding Agent", "DeepSeek", "Rust"]
 ---
 
-# DeepSeek-TUI 已更名 Codewhale：终端编程智能体的五个月转型
-
 DeepSeek-TUI 这个名字已经不存在了。官方 `docs/REBRAND.md` 写得很明确：从 v0.8.41（2026 年 5 月 23 日）起，项目以 `codewhale` 之名发布——npm 包、crates.io crate、二进制命令全部换名，仓库现在叫 [codewhale-hq/Codewhale](https://github.com/codewhale-hq/Codewhale)。本文初版发布于更名前 19 天，写的是 v0.8.8 时代的"DeepSeek 专属编程智能体"。五个月过去，项目的实际变化远不止改名：模型接入从 DeepSeek 单一选项扩展到约 50 条 provider 路由；交互模式从 Plan/Agent/YOLO 换成 Plan/Work/Operate，另配一根独立的三档审批姿态轴；编排体系长出了 Fleet、Workflow 和 lane 三层；安全侧补上了审批回执和 Linux 沙箱。Star 数从本文初版记录的 2,213 涨到 41,059（截至 2026-10-07），MIT 许可和 Rust 实现没变。
 
 更名后的定位，README 一句话讲完：**The open-source coding agent that works with any model.** 它在你自己的终端里读项目、改文件、跑命令、检查自己的工作，模型用托管的还是本地随你挑。历史沿革也被坦然写进了 "History and license" 一节：Codewhale 起家于 `deepseek-tui`，至今仍读取那个项目的配置和会话，现在 provider-neutral、独立维护，不隶属于任何模型厂商。

@@ -12,8 +12,6 @@ github_repo: "CopilotKit/OpenBot"
 source_key: "gh:CopilotKit/OpenBot"
 ---
 
-# CopilotKit/OpenBot：当 AI agent 终于有了「自己的电脑」，治理网关才是真正的工程难题
-
 `CopilotKit/OpenBot` 2026-08-17 在 GitHub 上线，本文写作时（2026-08-27）它有 3,097 stars / 377 forks、最新 release 是 08-22 的 v0.0.4（package.json 同步在 0.0.4）；到 2026-10-05 复核，读数涨到 6,030 stars / 807 forks，五个周里连发 12 个版本（0.0.5 → 0.0.15 → v0.1.0，2026-10-03），仓库从 621 个文件扩到 1,643 个。README 的状态徽章仍是 **Alpha**——「early, expect rough edges」的警告原样挂着。
 
 五个周前的 OpenBot 和现在的 OpenBot 不是同一个东西。但它真正的立身之本没变：**承认 agent 能拿到工具 ≠ agent 值得被信任使用工具**，并用三层架构（target 解析 → CEL 策略评估 → 审计行写入）把这两件事之间的工程鸿沟填平。这句话反过来说更清楚——给 agent 一个浏览器这件事，Browser Use、Open Operator、Anthropic Computer Use 在 2024-2025 年就做完了；在每一次动作发生前先裁决、先留痕，没人做到 OpenBot 这个深度。

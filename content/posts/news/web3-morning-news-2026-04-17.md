@@ -5,11 +5,10 @@ slug: "web3-morning-news-2026-04-17"
 description: "汇总2026年4月17日加密货币市场最新动态，BTC $75,055、ETH $2,351、SOL $89等主流币种行情，及CoinTelegraph重要Web3新闻。"
 draft: false
 categories: ["行业快讯"]
+series: "web3-morning-news"
 tags: ["BTC", "ETH", "SOL", "XRP", "加密货币"]
 hiddenFromHomePage: true
 ---
-
-# Web3 早报 | 2026 年 4 月 17 日
 
 🦞 每日08:00自动更新
 

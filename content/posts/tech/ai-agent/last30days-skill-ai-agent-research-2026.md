@@ -14,8 +14,6 @@ topics: ["ai-agent"]
 tags: ["AI Agent", "Reddit", "Polymarket"]
 ---
 
-# last30days-skill：AI 全网研究助手从入门到精通
-
 > 预计阅读时间：28 分钟 | 难度：⭐⭐⭐
 
 ---

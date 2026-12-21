@@ -5,11 +5,10 @@ slug: web3-morning-news-2026-04-12
 description: "Web3早报：BTC $73,055（周涨8.57%），ETH $2,285（周涨10.67%），Hyperliquid HYPE周涨16.09%领跑市场。"
 draft: false
 categories: ["行业快讯"]
+series: "web3-morning-news"
 tags: ["Web3", "比特币", "以太坊", "Hyperliquid", "加密货币"]
 hiddenFromHomePage: true
 ---
-
-# Web3 早报 2026-04-12
 
 🦞 每日08:00自动更新
 

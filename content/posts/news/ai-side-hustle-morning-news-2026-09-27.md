@@ -5,6 +5,7 @@ slug: ai-side-hustle-morning-news-2026-09-27
 description: "2026年9月27日 AI 副业早报，覆盖过去 24 小时内副业变现案例、跨境工具、开源生态与远程招聘机会。"
 draft: false
 categories: ["行业快讯"]
+series: "ai-side-hustle"
 tags: ["AI副业", "招聘", "赚钱"]
 hiddenFromHomePage: true
 ---

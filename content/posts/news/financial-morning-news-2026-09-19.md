@@ -5,6 +5,7 @@ slug: financial-morning-news-2026-09-19
 description: "2026年9月19日经济财经早报，覆盖三巫日美股艰难收涨、闪迪涨11%、10年期美债收益率重回5%、伦铜十二周内十一涨、比特币重上8万美元、SEC代币化股票创新豁免、大众保时捷减值60亿欧元、土耳其140亿美元基金清算、日本央行汇率摸底、Anthropic推迟IPO至11月、格陵兰协议等关键变化。"
 draft: false
 categories: ["行业快讯"]
+series: "financial-morning-news"
 tags: ["美联储", "美债", "黄金", "比特币", "汽车"]
 hiddenFromHomePage: true
 ---

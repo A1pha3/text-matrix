@@ -13,8 +13,6 @@ author: 钳岳
 relatedPosts: ["/posts/tech/llm-as-a-verifier-framework/"]
 ---
 
-# LLM-as-a-Verifier：当「验证」成为继预训练 / 训练后 / 测试时之后的第四条扩展轴
-
 **核心判断**：llm-as-a-verifier 真正解决的问题不是「给 agent 的输出打一个分数」，而是把「判断方案对不对」这项工作从一次性离散判定改写成可规模化、可重复、可观测的连续过程——它把 verifier 变成了继预训练、训练后、测试时之后的第四条扩展轴（论文 arXiv 2607.05391 的原话）。从 README、文档和论文的三件套读下来，这不是一个比 LLM-as-a-Judge 更准的 evaluator，而是一套把评估成本从 O(N²) 压到 O(Nk)、把评测结果从抖动不止的离散分数压成可缓存可复用的连续奖励的工作。
 
 ## 为什么这个仓库值得拆

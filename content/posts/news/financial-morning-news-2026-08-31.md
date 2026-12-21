@@ -5,6 +5,7 @@ slug: financial-morning-news-2026-08-31
 description: "2026年8月31日经济财经早报，汇总过去24小时美委25年石油协议、柴油裂解价差破100美元、杰克逊霍尔欧美货币裂痕、超强厄尔尼诺预警与Big Tech千亿美元持仓收益。"
 draft: false
 categories: ["行业快讯"]
+series: "financial-morning-news"
 tags: ["财经", "早报", "美股", "大宗商品", "地缘政治"]
 hiddenFromHomePage: true
 ---

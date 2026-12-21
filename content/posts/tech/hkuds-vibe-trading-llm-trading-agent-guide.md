@@ -12,8 +12,6 @@ tags: ["量化交易", "Multi-Agent"]
 relatedPosts: ["/posts/tech/vibe-trading-hkuds-personal-trading-agent-guide/"]
 ---
 
-# Vibe-Trading 架构解析：HKUDS 把 LLM Agent 拆成「信号—风控—执行」三层的工程实践
-
 ## 核心判断
 
 `HKUDS/Vibe-Trading`（仓库 [HKUDS/Vibe-Trading](https://github.com/HKUDS/Vibe-Trading)）是香港大学数据智能实验室（HKUDS）出品的开源 LLM 个人交易工作台，当前版本 v0.1.10（2026-06-19），Stars 13.8k、Forks 2.6k。它的工程价值不在于"又一款 LLM 投顾 demo"，而在于把"自然语言 → 策略代码 → 回测 → 风控 → 券商执行"这条链路做成了**显式分层的可插拔架构**：

@@ -12,8 +12,6 @@ draft: false
 hiddenFromHomePage: true
 ---
 
-# Shannon：KeygraphHQ 出品的多智能体框架，让 AI 系统具备分层记忆与人类反馈能力
-
 ## 概述
 
 Shannon 是由前 DeepMind 团队创立的 KeygraphHQ 开发的一款多智能体框架，专注于构建**可扩展、可靠、正确**的分布式 AI 系统。与传统 Agent 框架不同，Shannon 引入了**分层记忆系统**和**人类反馈循环**（Human-in-the-Loop），让 AI Agent 能够维护长期上下文，并在关键决策点接受人类指导与纠正。

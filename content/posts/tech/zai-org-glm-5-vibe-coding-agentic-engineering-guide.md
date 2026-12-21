@@ -11,8 +11,6 @@ topics: ["coding-agent"]
 tags: ["MoE", "LLM"]
 ---
 
-# GLM-5 全家桶拆解：从 Vibe Coding 到 Agentic Engineering 的开源旗舰模型
-
 ## 学习目标
 
 阅读本文后，你应该能够：

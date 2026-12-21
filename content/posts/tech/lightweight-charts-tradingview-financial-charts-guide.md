@@ -11,8 +11,6 @@ topics: ["open-source-ai-tools"]
 tags: ["JavaScript", "TypeScript", "金融"]
 ---
 
-# Lightweight Charts™：TradingView 开源轻量级金融图表库
-
 ## 项目概述
 
 Lightweight Charts™ 是 TradingView 开源的金融图表库，构建产物 minified 约 190KB、gzip 后约 60KB（v5.2.1 实测），专为网页端金融数据可视化设计。基于 Canvas 渲染，不维护逐元素的 SVG 节点，数据量大时绘制开销更低；v5.1 起内置数据合并（conflation），数万级以上数据点在缩放到很小时仍能保持流畅。

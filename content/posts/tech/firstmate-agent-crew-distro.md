@@ -11,8 +11,6 @@ topics: ["coding-agent"]
 tags: ["AI Agent", "Multi-Agent", "Git Worktree", "tmux", "Coding Agent"]
 ---
 
-# firstmate：一个 agent distro 如何让你只跟一个 AI 对话，却指挥一支开发舰队
-
 > **阅读时间**：约 16 分钟
 >
 > **适用读者**：Coding Agent 重度用户、多 repo 并行开发困局中的人、对 agent 编排模式好奇的工程师

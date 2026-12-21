@@ -5,12 +5,11 @@ description: "每日 AI 赚钱、副业与独立开发相关信息，汇集 V2EX
 date: "2026-04-22T08:00:00+08:00"
 lastmod: 2026-04-22T08:00:00+08:00
 categories: ["行业快讯"]
+series: "ai-side-hustle"
 tags: ["AI副业", "独立开发", "远程工作", "V2EX", "程序员"]
 hiddenFromHomePage: true
 author: "钳岳星君"
 ---
-
-# AI 副业早报 2026-04-22
 
 🦞 每日08:00自动更新 | 数据来源：V2EX、Reddit
 

@@ -5,11 +5,10 @@ slug: "web3-morning-news-2026-04-05"
 description: "Web3/区块链行业早报，涵盖BTC/ETH价格走势、DeFi最新动态、NFT与GameFi热点、监管政策动向，以及Twitter Web3圈热门讨论。"
 draft: false
 categories: ["行业快讯"]
+series: "web3-morning-news"
 tags: ["Web3", "BTC", "ETH", "DeFi", "区块链"]
 hiddenFromHomePage: true
 ---
-
-# Web3 早报 | 2026-04-05
 
 🦞 每日08:00自动更新
 

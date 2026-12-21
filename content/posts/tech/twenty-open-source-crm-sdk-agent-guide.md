@@ -15,8 +15,6 @@ tags: ["CRM", "开源", "TypeScript", "AI Agent", "NestJS"]
 relatedPosts: ["/posts/tech/tools/twenty-open-source-crm-guide/"]
 ---
 
-# Twenty：把 CRM 变成可发布代码的开源平台
-
 Twenty 给自己的定位写在 README 标题里：**The #1 Open-Source CRM**；GitHub 仓库描述则是 "The open alternative to Salesforce, designed for AI"。两句口号指向同一个判断：CRM 的扩展工作应该像写代码一样完成——定义数据模型、业务逻辑和 AI Agent 都用 TypeScript 描述，变更走 Git，发布走 CLI，可回滚、可评审。
 
 这个定位在 2026 年有了更具体的含义。Twenty 的 App 开发工具链（`twenty-sdk` npm 包）于 2025 年 10 月首次发布，2026 年 4 月起进入 2.0 系列；官方文档在 Apps 概念页里的开场白是："Most CRMs give you a config panel. Twenty gives you a platform." 截至 2026 年 9 月 28 日，仓库有 57,578 stars、9,327 forks，主仓库 release 推进到 twenty/v2.41.0（2026-09-17），九月份连发 v2.39.0、v2.40.0、v2.41.0 三个 minor 版本，npm 上的 `twenty-sdk` 已到 2.43.0——发版节奏以周计，文档和 API 面貌月级漂移，本文数据均核实至 2026 年 9 月底。

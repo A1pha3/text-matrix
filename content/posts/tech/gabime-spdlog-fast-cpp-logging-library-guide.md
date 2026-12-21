@@ -12,8 +12,6 @@ tags: ["C++", "性能优化"]
 description: "spdlog 是 C++ 生态最流行的 header-only 日志库,29.6K stars。本文拆解它的 fmt 集成、异步模式、sinks 架构与适用场景,并给出可运行的示例代码。"
 ---
 
-# spdlog 深度拆解:29.6K stars 的 C++ header-only 日志库
-
 ## 它解决什么问题
 
 C++ 程序迟早要打日志,直接 `std::cout` 有几个绕不开的坑:多线程输出会乱序、没有级别区分、文件轮转要自己写、磁盘 I/O 会阻塞业务线程。spdlog 把这些事打包成一个 header-only 库,让日志从「麻烦事」变成「两行代码的事」。

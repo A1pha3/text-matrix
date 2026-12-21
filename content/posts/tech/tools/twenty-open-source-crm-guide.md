@@ -13,8 +13,6 @@ topics: ["open-source-ai-tools"]
 tags: ["CRM", "开源", "TypeScript", "NestJS", "GraphQL"]
 ---
 
-# Twenty：开源CRM的完整技术指南与推荐做法
-
 ## 一、项目概览
 
 **Twenty** 是一个现代化的开源 CRM（客户关系管理）平台，定位是 Salesforce 的开源替代品。凭借现代化的技术栈、清晰的架构设计和完善的功能生态，Twenty 正在吸引越来越多开发者和企业的关注。

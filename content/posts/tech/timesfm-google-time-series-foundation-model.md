@@ -15,8 +15,6 @@ description: "TimesFM 用 decoder-only 架构在 1000 亿真实时间点上预�
 relatedPosts: ["/posts/tech/google-research-timesfm-time-series-foundation-model-guide/"]
 ---
 
-# TimesFM：时序预测的预训练模型
-
 TimesFM 用 decoder-only 架构在 1000 亿真实时间点上预训练了一个仅 2 亿参数的模型，实现跨领域的零样本时序预测。它把时序预测的做法从“每个场景单独训一个模型”改成“一个模型接不同数据，直接出预测”。
 
 本文覆盖以下内容：

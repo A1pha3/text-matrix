@@ -5,6 +5,7 @@ slug: financial-morning-news-2026-11-21
 description: "2026年11月21日经济财经早报：美股黑色星期五纳指跌5.28%报22617.73点，英伟达跌14%单周重挫23%创2008年来最大周跌幅；美联储12月加息25基点概率升至96%；黄金五连跌较年初高点蒸发超2000美元，纽铜全周跌近10%；美债料迎五个月最长连涨；1-10月证券交易印花税2511亿元同比增长54.1%。"
 draft: false
 categories: ["行业快讯"]
+series: "financial-morning-news"
 tags: ["美股", "美联储", "大宗商品", "A股", "IPO"]
 hiddenFromHomePage: true
 ---

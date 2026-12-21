@@ -12,8 +12,6 @@ tags: ["Rust", "llama.cpp", "NLP"]
 draft: false
 ---
 
-# togatoga/karukan 深度拆解：基于 llama.cpp 的 Rust 神经假名汉字转换引擎，跨 Linux/macOS 的日语 IME 全栈方案
-
 ## 读完能回答什么
 
 - 神经假名汉字转换（Neural Kana-Kanji Conversion, NKCC）和传统 IME 的本质差异

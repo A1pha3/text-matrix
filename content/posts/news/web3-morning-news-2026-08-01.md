@@ -5,6 +5,7 @@ slug: web3-morning-news-2026-08-01
 description: "2026年8月1日 Web3 早报：BTC 守住 7 月涨幅但联准会鹰派降息预期压制市场，Coldcard 漏洞致 7000 万美元 BTC 被盗，Tether Q2 运营利润 15 亿美元。"
 draft: false
 categories: ["行业快讯"]
+series: "web3-morning-news"
 tags: ["Web3", "BTC", "ETH", "Coldcard", "Tether"]
 hiddenFromHomePage: true
 ---

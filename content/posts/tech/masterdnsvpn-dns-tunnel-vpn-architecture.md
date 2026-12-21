@@ -11,8 +11,6 @@ topics: ["open-source-ai-tools"]
 tags: ["Go"]
 ---
 
-# MasterDnsVPN 架构解析：在 DNS 隧道里重建 VPN —— 一个在 88 天断网里救过命的 Go 项目
-
 **MasterDnsVPN 是一个用 Go 写成的、面向"恶劣网络环境"的 DNS 隧道 VPN。** 它真正的差异化不在"用 DNS 走流量"这件事上 —— 这件事 DNSTT 和 SlipStream 早就做了；而在于它把 DNS 隧道从"一条单线协议"重做成了"一组对抗机制"：自研低开销 ARQ 替代 QUIC/KCP、8 种解析器负载均衡策略、按路径的 MTU 发现与同步、可配置的包重复发送、流级别的解析器故障转移、Deferred Session Runtime，以及在 `SESSION_INIT` 阶段就把策略同步给客户端的握手设计。
 
 仓库本体 [masterking32/MasterDnsVPN](https://github.com/masterking32/MasterDnsVPN) 由 [MasterkinG32](https://github.com/masterking32) 维护，MIT 协议，主语言 Go，5,000 Stars 上下，最新提交一直在动；最显眼的注脚是 README 里那段「Battle-Tested During a Total Internet Blackout」——它声称在伊朗 2025 年下半年那次 88 天国际带宽完全中断的窗口里，作为少数仍能联通外网的方式之一被用起来。

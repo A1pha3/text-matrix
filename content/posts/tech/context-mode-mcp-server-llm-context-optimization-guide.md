@@ -12,8 +12,6 @@ tags: ["Claude Code", "MCP", "AI 编程", "LLM"]
 relatedPosts: ["/posts/tech/context-mode-mcp-context-optimization-guide/"]
 ---
 
-# Context Mode：AI 编程 Agent 上下文治理实战——从 40% 污染到零
-
 读前提醒：这篇文章不是在"介绍"一个工具——它想说明一件事情：AI 编程 Agent 的核心瓶颈已经不是模型能力，而是上下文窗口会被谁吃掉。
 
 我们习惯纠结 prompt 怎么写、哪个模型更强，但打开一个运行了 30 分钟的 Claude Code 会话看一下，你会发现 40% 的上下文窗口根本不是你的代码，而是 MCP 工具调用吐回来的原始数据——一个 Playwright 快照 56 KB、20 个 GitHub issues 59 KB、一份 access log 45 KB。当 agent 压缩对话来腾空间，它最先丢掉的恰恰是你最后交代的那句话、正在改的文件、还没做完的任务。

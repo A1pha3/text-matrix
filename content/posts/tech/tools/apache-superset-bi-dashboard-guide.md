@@ -13,8 +13,6 @@ tags: ["Python"]
 description: "Apache Superset 是 Apache 软件基金会的顶级开源 BI 平台，75k Stars。本文从入门到精通，涵盖 40+ 可视化类型、SQL Lab、权限管理、生产部署和扩展开发。"
 ---
 
-# Apache Superset：使用指南 — 开源企业级 BI 与数据可视化平台
-
 **目标读者**：数据分析师、BI 开发工程师、数据工程师、前端开发者。
 **前置知识**：了解 SQL 与数据可视化概念；有 Python 或 JavaScript 基础更佳。
 **体量与节奏**：入门约 2-3 小时，进阶约 8-12 小时。

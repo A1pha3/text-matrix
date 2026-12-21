@@ -5,6 +5,7 @@ slug: financial-morning-news-2026-06-07
 description: "2026年6月7日经济财经早报：5月非农+17.2万冲击波持续发酵，高盛放弃年内降息预测、花旗独苗坚守，美股芯片股单日蒸发万亿美元、纳指重挫4.18%，SpaceX与Anthropic+谷歌签700亿算力大单、博通谷歌Anthropic铁三角成型，美军打击伊朗目标、巴林科威特拉响防空警报，A股\"易中天\"遭抛售60亿资金逃离中际旭创，MLCC迎\"存储超级周期\"级景气。"
 draft: false
 categories: ["行业快讯"]
+series: "financial-morning-news"
 tags: ["财经", "美股", "A股", "非农", "美联储"]
 hiddenFromHomePage: true
 ---

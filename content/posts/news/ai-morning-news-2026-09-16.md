@@ -5,6 +5,7 @@ slug: ai-morning-news-2026-09-16
 description: "2026年9月16日 AI 新闻早报，精选过去 24 小时内 DeepSeek 人事、Gemini 3.8 Live、开源推理引擎、视频生成模型与 AI for Science 等关键动态。"
 draft: false
 categories: ["行业快讯"]
+series: "ai-morning-news"
 tags: ["DeepSeek", "Gemini", "具身智能", "视频生成"]
 hiddenFromHomePage: true
 ---

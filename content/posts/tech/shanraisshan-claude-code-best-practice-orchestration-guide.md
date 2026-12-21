@@ -12,8 +12,6 @@ tags: ["Claude Code", "最佳实践", "AI 编程"]
 relatedPosts: ["/posts/tech/anthropics-claude-code_official_cli_guide/"]
 ---
 
-# claude-code-best-practice：把 Claude Code 的最佳实践从 596 行 README 拆给你看
-
 ## §1 先给判断
 
 `shanraisshan/claude-code-best-practice` 不是一套"工具"，是一份**经过策展的参考手册**：到 2026-06-25 仓库有 60.2k+ Stars、6k+ Forks、73MB 内容、596 行 README，覆盖 Claude Code 14 个原语（subagents、commands、skills、hooks、MCP、plugins、settings、memory、checkpointing、CLI flags 等）外加 12 个外部参考仓库、83 条 tips、8 场视频。

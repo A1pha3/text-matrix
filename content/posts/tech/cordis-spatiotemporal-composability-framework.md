@@ -12,8 +12,6 @@ topics: ["open-source-ai-tools"]
 tags: ["插件框架", "Cordis"]
 ---
 
-# Cordis：把「可逆副作用」做成插件框架的元框架
-
 ## 核心判断
 
 插件框架最常见的死法是：**插件装上容易，卸掉时副作用清不干净**。Cordis 把「清理」从约定升级成机制——每个注册都对应一个 disposer（资源释放函数），卸载时按序撤销。这是它和普通依赖注入容器的分水岭。Cordis 自我定位为「时空可组合性的元框架」（Meta-Framework of Spatiotemporal Composability）；core 包在 main 分支的版本是 `4.0.0-rc.10`（2026-10-04 核实），README 明说 API 尚未稳定、可能无通知变更。

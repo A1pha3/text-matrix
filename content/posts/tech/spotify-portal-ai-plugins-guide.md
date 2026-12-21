@@ -11,8 +11,6 @@ topics: ["coding-agent"]
 tags: ["AI Agent", "Claude Code", "插件"]
 ---
 
-# Spotify Portal AI Plugins：把开发门户装进编码代理，以及一个省 token 的三层委托机制
-
 ## 先给判断
 
 Spotify 开源的这个仓库，真正解决的不是"多一个 AI 插件"，而是两个更具体的问题：**把公司内部的开发门户（Developer Portal）从浏览器操作，变成编码代理可以审计、可以安全调用的工作流**；以及**让大文件读取和样板代码生成这种 I/O 密集活，不再吃掉主模型的高价 token**。

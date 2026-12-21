@@ -5,6 +5,7 @@ slug: financial-morning-news-2026-04-27
 description: "2026年4月27日经济财经早报，汇总过去24小时内市场走势、地缘局势与重点公司动态。"
 draft: false
 categories: ["行业快讯"]
+series: "financial-morning-news"
 tags: ["财经", "早报", "美股", "原油", "地缘政治"]
 hiddenFromHomePage: true
 ---

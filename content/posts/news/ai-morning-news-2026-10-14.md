@@ -5,6 +5,7 @@ slug: ai-morning-news-2026-10-14
 description: "2026年10月14日 AI 新闻早报，精选过去 24 小时内 DeepSeek 千亿融资、Meta Muse Wonder 发布、具身智能与 AI Infra 投融资等关键动态。"
 draft: false
 categories: ["行业快讯"]
+series: "ai-morning-news"
 tags: ["DeepSeek", "Meta", "具身智能", "AI Infra", "模型发布"]
 hiddenFromHomePage: true
 ---

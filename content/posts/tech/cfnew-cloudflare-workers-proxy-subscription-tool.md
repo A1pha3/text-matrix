@@ -11,8 +11,6 @@ topics: ["open-source-ai-tools"]
 tags: ["Cloudflare Workers", "代理"]
 ---
 
-# CFnew：Cloudflare Workers 订阅转换与代理管理工具
-
 CFnew（[byJoey/cfnew](https://github.com/byJoey/cfnew)）是一个运行在 Cloudflare Workers 上的订阅转换与代理节点管理工具，当前星标 14,289，Fork 6,920。作为一个在 GitHub Trending 今日上榜的项目，它的定位非常明确：**不依赖外部 sub-converter，在 Worker 内部直接生成多平台订阅配置**。
 
 ## 快速信息卡

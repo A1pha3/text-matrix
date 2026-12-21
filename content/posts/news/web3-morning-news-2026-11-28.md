@@ -5,6 +5,7 @@ slug: web3-morning-news-2026-11-28
 description: "2026年11月28日 Web3 早报：现货比特币 ETF 本月净流出 53.9 亿美元刷新单月纪录，USDT 供应 60 天缩水 81 亿美元，日本央行官员要求稳定币以央行货币为锚，Tether 再买 1000 万美元比特小鹿股票，HYPE 于 12 月 1 日纳入富兰克林加密指数 ETF，币安披露代币化 IPO 计划。"
 draft: false
 categories: ["行业快讯"]
+series: "web3-morning-news"
 tags: ["比特币", "稳定币", "ETF", "代币化", "监管"]
 hiddenFromHomePage: true
 ---

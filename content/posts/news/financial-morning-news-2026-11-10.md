@@ -5,6 +5,7 @@ slug: financial-morning-news-2026-11-10
 description: "2026年11月10日经济财经早报：美伊就伊朗铀浓缩丰度达成初步共识，布伦特原油重挫5.37%至91.28美元；美股三大指数齐涨超2%，纳指涨2.74%；美国10月CPI因2025年政府停摆缺失同比数据；中国10月CPI同比涨0.7%、PPI同比涨5.7%创2022年6月以来最高。"
 draft: false
 categories: ["行业快讯"]
+series: "financial-morning-news"
 tags: ["美股", "原油", "美联储", "数据中心", "关税"]
 hiddenFromHomePage: true
 ---

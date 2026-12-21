@@ -16,8 +16,6 @@ topics: ["coding-agent"]
 tags: ["Codex", "OpenAI", "自动化", "工作流"]
 ---
 
-# Awesome Codex Skills：Codex CLI 的技能宝库，让 AI 代理真正替你干活
-
 ## 快速信息卡
 
 > **GitHub 仓库**: [composio-community/awesome-codex-skills](https://github.com/composio-community/awesome-codex-skills)

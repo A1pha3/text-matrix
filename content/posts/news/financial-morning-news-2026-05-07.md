@@ -5,6 +5,7 @@ slug: financial-morning-news-2026-05-07
 description: "2026年5月7日经济财经早报，汇总过去24小时内市场、宏观与加密资产动态。传统财经来源因技术限制不可用，本期以加密市场数据为主。"
 draft: false
 categories: ["行业快讯"]
+series: "financial-morning-news"
 tags: ["财经", "早报", "美股", "BTC", "ETH"]
 hiddenFromHomePage: true
 ---

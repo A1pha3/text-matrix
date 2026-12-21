@@ -11,6 +11,7 @@ topics = ["coding-agent"]
 tags = ['Claude', '自动化', '求职']
 +++
 
+
 ## 学习目标
 
 阅读本文后，你应该能够：
@@ -42,10 +43,6 @@ tags = ['Claude', '自动化', '求职']
 15. [练习](#十五练习)
 16. [进阶路径](#十六进阶路径)
 17. [资料口径说明](#十七资料口径说明)
-
----
-
-# Career-Ops：用 AI 打造智能化求职流水线
 
 > **项目地址：** [santifer/career-ops](https://github.com/santifer/career-ops) · MIT · 创建于 2026-04-04
 > **官方主页：** [career-ops.org](https://career-ops.org) · **Discord：** [discord.gg/8pRpHETxa4](https://discord.gg/8pRpHETxa4)

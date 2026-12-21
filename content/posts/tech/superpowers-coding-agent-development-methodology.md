@@ -13,8 +13,6 @@ tags: ["AI Coding Agent", "Superpowers", "TDD", "Claude Code"]
 relatedPosts: ["/posts/tech/superpowers-agentic-skills-framework/"]
 ---
 
-# Superpowers：把工程纪律编译进 Coding Agent 决策链的技能框架
-
 Superpowers 解决的不是「让 Agent 多写一点」，而是「让 Agent 在写代码之前先停下来」。它把一套完整的工程纪律——先问需求、再出设计、拆小步、每步验证、做完审查——编译进 Agent 的决策链：技能自动触发，流程没走完就不往下走。Claude Code、Codex、Cursor 等 16 种 harness（承载 Agent 的宿主工具）都能挂上它。
 
 2025 年 10 月 9 日，Anthropic 发布 Claude Code 插件系统；同一天，Jesse Vincent 发了 Superpowers 的[发布说明](https://blog.fsck.com/2025/10/09/superpowers/)，GitHub 仓库也创建于当天。到 2026 年 10 月，这个仓库已有约 29.6 万 star、2.6 万 fork（GitHub API，2026-10-06 时点），MIT 许可，由 Jesse Vincent 和 Prime Radiant 团队维护。Claude Code、Codex、Grok 的官方插件市场都收录了它。

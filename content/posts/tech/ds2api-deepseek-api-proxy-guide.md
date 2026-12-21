@@ -12,8 +12,6 @@ hiddenFromHomePage: false
 draft: false
 ---
 
-# DS2API：为 DeepSeek Web 对话装上 OpenAI/Claude/Gemini 兼容接口
-
 > **项目信息**
 >
 > - **GitHub**: [CJackHwang/ds2api](https://github.com/CJackHwang/ds2api)（仓库已归档，本数据以 GitHub API 2026-09-16 核验）

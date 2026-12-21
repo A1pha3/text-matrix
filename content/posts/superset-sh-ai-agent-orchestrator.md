@@ -9,8 +9,6 @@ description: "GitHub 12.8k stars 的 Superset 把 Claude Code、Codex、Cursor�
 slug : superset-sh-ai-agent-orchestrator
 ---
 
-# Superset：9 个月 12.8k stars 的 AI Agent 指挥舱是怎么长出来的
-
 `superset-sh/superset` 在 GitHub 上是 12.8k stars 的项目。
 
 2025-10-21 创建，到 2026-08-07 共 291 天——9.5 个月。Elastic 2.0 开源。CLI、TypeScript SDK、MCP Server 三件套一应俱全。

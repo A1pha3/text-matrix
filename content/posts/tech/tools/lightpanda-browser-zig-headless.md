@@ -13,8 +13,6 @@ topics: ["open-source-ai-tools"]
 tags: ["Zig", "CDP"]
 ---
 
-# Lightpanda Browser：25.5k Stars 从零构建的 Zig 无头浏览器
-
 > **学习目标**：读完本文后，你将能够：
 > - 理解 Lightpanda 的设计理念和技术优势
 > - 掌握 Lightpanda 的安装和基本使用

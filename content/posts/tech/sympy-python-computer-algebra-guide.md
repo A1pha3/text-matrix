@@ -11,8 +11,6 @@ topics: ["open-source-ai-tools"]
 tags: ["Python"]
 ---
 
-# SymPy：纯 Python 符号计算系统
-
 ## 为什么需要符号计算
 
 解 `x + 1 = 2`，要的答案是 `x == 1` 这个精确解，而不是一个近似数。这种"带着未知量推导"的需求，就是符号计算（Symbolic Computation）存在的理由：它把表达式当作对象来化简、求导、积分、解方程，结果仍是精确的符号表达式。

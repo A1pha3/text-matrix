@@ -5,6 +5,7 @@ slug: web3-morning-news-2026-05-19
 description: "2026年5月19日 Web3 早报，汇总过去 24 小时内主流币价格、监管动态、机构布局与链上市场变化。"
 draft: false
 categories: ["行业快讯"]
+series: "web3-morning-news"
 tags: ["Web3", "BTC", "ETH", "ETF", "监管"]
 hiddenFromHomePage: true
 ---

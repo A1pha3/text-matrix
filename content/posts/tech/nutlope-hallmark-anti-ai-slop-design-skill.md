@@ -13,8 +13,6 @@ description: "Hallmark 是 Together AI 出品的反 AI 同质化设计 skill（C
 relatedPosts: ["/posts/tech/nutlope-hallmark-invisible-watermark-2026/"]
 ---
 
-# Hallmark 项目导读：用反 AI 味规则让 Claude Code、Cursor、Codex 生成不一致的网页
-
 ## 核心判断
 
 Hallmark 解决的不是"让 AI 设计出好看的网页"的问题，而是"让 AI 设计出**不被一眼识破为 AI 设计**的网页"的问题。它的做法是**给 AI 写一套反 on-distribution（反默认分布）的设计规则集**——20 个主题、57 条 slop-test 闸门、Custom 分支的元规则——配合四个动词接口（默认创建、`audit`、`redesign`、`study`），把"如何让 AI 别生成千篇一律的渐变粉紫 + glassmorphism + 过度圆角"这件事变成可安装的 skill。从这个角度看它的规则结构，能立刻明白它和普通 AI 设计 prompt 之间的边界。

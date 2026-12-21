@@ -11,8 +11,6 @@ topics: ["open-source-ai-tools"]
 tags: ["LLM推理", "Android", "Gemma"]
 ---
 
-# LiteRT-LM：Google 生产级边缘设备 LLM 推理框架指南
-
 ## 这篇文章覆盖什么
 
 - LiteRT-LM 的项目定位与边缘 AI 推理的技术背景

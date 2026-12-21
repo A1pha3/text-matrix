@@ -11,8 +11,6 @@ topics: ["coding-agent"]
 tags: ["MCP", "AI Agent", "Claude", "Codex", "游戏开发"]
 ---
 
-# MCP for Unity 深度拆解：把 Unity Editor 暴露给 AI 编码代理的 MCP 桥接器
-
 **MCP for Unity 解决的问题不是"让 AI 读 Unity 代码"，而是"让 AI 能驱动 Unity Editor 本身"。47 个工具入口把场景、资产、脚本、测试、性能打包成 AI 可调用的能力，AI 写完脚本能自己建对象、挂组件、跑测试。**
 
 在浏览器、Node、Python 项目里，AI 编码代理基本能自主闭环：读代码、改代码、跑测试、删 bug。到了 Unity / Unreal 这类引擎，AI 被锁在"只能读、只能写、不能跑"的状态——它建不了 GameObject、切不了场景、跑不了 Play Mode。原因很简单：引擎的验证环在 Editor 里，不在终端里。MCP for Unity 想要打破的正是这道墙，它把 Unity Editor 的能力切片成 MCP 工具，让任何 MCP 客户端（Claude Desktop、Claude Code、Cursor、VS Code、Windsurf、Cline、Gemini CLI）都能驱动 Unity。

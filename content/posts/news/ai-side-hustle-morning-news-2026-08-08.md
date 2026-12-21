@@ -5,6 +5,7 @@ slug: ai-side-hustle-morning-news-2026-08-08
 description: "2026年8月8日 AI 副业早报，过去 24 小时 V2EX 酷工作出现多条 AI Agent、跨境电商、AI Native 团队方向的招聘；本期精选 5 条招聘机会。"
 draft: false
 categories: ["行业快讯"]
+series: "ai-side-hustle"
 tags: ["AI副业", "招聘", "AI Agent", "V2EX"]
 hiddenFromHomePage: true
 ---

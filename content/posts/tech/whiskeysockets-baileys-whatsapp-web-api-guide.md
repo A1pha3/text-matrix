@@ -10,8 +10,6 @@ tags: ["WhatsApp", "逆向工程", "WebSocket", "TypeScript"]
 description: "Baileys 是 WhiskeySockets 维护的 WhatsApp Web 逆向工程库，通过 WebSocket 长连接复用 WhatsApp Web 的 Noise 协议握手与 Signal 端到端加密体系，在 TypeScript/JavaScript 运行时中实现消息收发、群组管理和多设备同步。本文拆解其分层架构、加密握手流程、二进制协议编解码与认证状态管理。"
 ---
 
-# Baileys 深度拆解：WhatsApp Web 逆向工程与 WebSocket 协议实现
-
 ## 核心判断
 
 Baileys 不是一层薄封装。它把 WhatsApp Web 浏览器客户端的完整通信链路——从 WebSocket 建连、Noise XX 握手、Signal 协议加解密，到 WhatsApp 自定义二进制协议（Binary XML）的编解码——全部在 TypeScript 中重新实现了一遍。这意味着每一条消息的收发，实际上都在重复浏览器版 WhatsApp 的加密通信流程，而不是调用某个 REST API（REST 即表述性状态转移，API 即应用程序接口）式的 HTTP 接口。理解了这一点，才能理解 Baileys 为什么选择 WebSocket 长连接、为什么认证状态如此复杂、以及为什么它天然受到 WhatsApp 反自动化策略的约束。

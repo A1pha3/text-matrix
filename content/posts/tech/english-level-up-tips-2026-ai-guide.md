@@ -11,8 +11,6 @@ topics: ["open-source-ai-tools"]
 tags: ["Gemini", "ChatGPT", "Claude"]
 ---
 
-# 离谱的英语学习指南 2026：AI 时代全面升级
-
 ---
 
 ## 目录

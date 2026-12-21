@@ -12,8 +12,6 @@ topics: ["coding-agent"]
 tags: ["Claude", "工作流", "知识管理", "AI 工具"]
 ---
 
-# Claude 101 第五至七课：用 Projects、Artifacts 与 Skills 组织你的工作与知识
-
 > 预计阅读时间：35 分钟 | 难度：⭐⭐
 
 ---

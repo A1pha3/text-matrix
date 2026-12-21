@@ -5,6 +5,7 @@ slug: web3-morning-news-2026-06-06
 description: "2026年6月6日 Web3 早报：BTC 跌穿 6 万美元创 2024 年 10 月以来新低，XRP 跌至 1.10 美元附近，Zcash 因 Orchard 漏洞遭 Arthur Hayes 抛售，JPMorgan/BoA/Citi 联合推出代币化存款网络，美众议院筹款委员会审议 7 项加密税法案。"
 draft: false
 categories: ["行业快讯"]
+series: "web3-morning-news"
 tags: ["Web3", "BTC", "ETH", "SOL", "监管"]
 hiddenFromHomePage: true
 ---

@@ -11,8 +11,6 @@ topics: ["open-source-ai-tools"]
 tags: ["TypeScript"]
 ---
 
-# Zod 4.5：TypeScript 模式校验库的 AOT 编译快路径
-
 面向在写 TypeScript 接口边界的工程师，做请求参数校验、表单校验、API 响应校验的读者。前置知识：TypeScript 基础类型，运行时与编译期的差异，ESM 模块。
 
 读完本文能说清：Zod 解决什么矛盾；`parse` / `safeParse` / 异步变体怎么取舍；`z.compile()` 与全局 AOT 模式怎么用；编译为什么快、对什么输入快；哪些 schema 编不了、代价是什么；按自己的热点判断是否该开 AOT。

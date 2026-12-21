@@ -11,8 +11,6 @@ github_repo: "microsoft/terminal"
 source_key: "gh:microsoft/terminal"
 ---
 
-# microsoft/terminal：从 conhost 到 ConPTY，Windows Terminal 到底重构了什么
-
 ## 一句话判断
 
 microsoft/terminal 不是普通的「终端模拟器」项目。它同时承载两个产品：**Windows Terminal**（新终端应用，多 tab / 分窗格 / GPU 渲染）和 **Windows Console Host**（系统原生 `conhost.exe` 的现代化重写，保证老控制台应用兼容）。两者共用同一套终端核心（VT 解析、屏缓冲、渲染）。

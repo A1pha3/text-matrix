@@ -5,6 +5,7 @@ slug: web3-morning-news-2026-12-08
 description: "2026年12月8日 Web3 早报：ZK 生态就 BN254 预警集体迁移、Tornado Cash 单周净流出 4400 万美元、九家机构联署支持比特币后量子签名，另汇总上市公司持仓与稳定币抵押新规。"
 draft: false
 categories: ["行业快讯"]
+series: "web3-morning-news"
 tags: ["Web3", "比特币", "以太坊", "量子安全", "稳定币"]
 hiddenFromHomePage: true
 ---

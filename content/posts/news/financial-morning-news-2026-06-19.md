@@ -5,6 +5,7 @@ slug: financial-morning-news-2026-06-19
 description: "2026年6月19日经济财经早报，覆盖美伊临时协议落地霍尔木兹重开、沃什改革五大工作组启动、4月TIC中国持债再创2008年来新低、科威特增产布油承压、亚马逊剑指英伟达自研AI芯片外售、SpaceX IPO后首度发债200亿美元等关键政策与公司动态。"
 draft: false
 categories: ["行业快讯"]
+series: "financial-morning-news"
 tags: ["财经", "早报", "美股", "美联储", "原油"]
 hiddenFromHomePage: true
 ---

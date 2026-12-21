@@ -16,8 +16,6 @@ topics: ["ai-agent"]
 tags: ["OSINT", "Python", "Next.js", "FastAPI", "AI Agent"]
 ---
 
-# ShadowBroker：开源全球威胁情报平台，60+ 数据源实时聚合
-
 ## 学习目标
 
 - 了解 ShadowBroker 的项目定位与设计思路

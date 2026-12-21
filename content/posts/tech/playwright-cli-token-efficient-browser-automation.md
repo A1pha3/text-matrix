@@ -11,8 +11,6 @@ topics: ["coding-agent"]
 tags: ["Playwright", "浏览器自动化", "CLI", "Coding Agent", "TypeScript"]
 ---
 
-# Playwright CLI：Microsoft 出品的 Token 高效浏览器自动化利器——8.3K Stars 的 AI Coding Agent 首选
-
 > **目标读者**：AI Coding Agent 开发者、浏览器自动化工程师、需要在 AI 助手中集成浏览器操作的开发者
 > **预计阅读时间**：45-60 分钟
 > **前置知识**：Node.js 基础、命令行工具使用经验、对 AI Agent 有基本了解

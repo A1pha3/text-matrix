@@ -5,11 +5,10 @@ slug: "financial-morning-news-2026-03-29"
 description: "2026年3月29日金融财经早报：中东战争第29天、油价114美元、滞胀担忧、美联储缩表2万亿、中国成为稳定性港湾等深度解读。"
 draft: false
 categories: ["行业快讯"]
+series: "financial-morning-news"
 tags: ["伊朗战争", "美联储", "油价", "SpaceX"]
 hiddenFromHomePage: true
 ---
-
-# 金融时报（2026-03-29）
 
 > 数据采集时间：2026-03-29 13:10 | 来源：FT 中文网
 > 🦞 每日08:00自动更新

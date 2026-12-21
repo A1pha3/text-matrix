@@ -13,8 +13,6 @@ topics: ["open-source-ai-tools"]
 tags: ["JavaScript", "TypeScript"]
 ---
 
-# Vite 8：前端构建工具之王 2026 年的演化方向
-
 ## 快速信息卡
 
 | 指标 | 数值 |

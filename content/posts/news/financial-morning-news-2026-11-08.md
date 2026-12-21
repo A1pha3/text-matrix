@@ -5,6 +5,7 @@ slug: financial-morning-news-2026-11-08
 description: "2026年11月8日经济财经早报：伯克希尔哈撒韦第三季度现金储备增至 3774 亿美元、净利润 221.1 亿美元同比降 28%；美国中央司令部成立铁门特遣队阻止伊朗陆路运输；OPEC+ 维持 431 万桶/日产量上限；伊朗油轮在霍尔木兹海峡触雷起火；马斯克公开称热爱中国；新西兰执政联盟赢得足够议席。"
 draft: false
 categories: ["行业快讯"]
+series: "financial-morning-news"
 tags: ["伯克希尔", "美联储", "OPEC", "中东局势", "A股"]
 hiddenFromHomePage: true
 ---

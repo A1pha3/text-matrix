@@ -9,8 +9,6 @@ topics: ["open-source-ai-tools"]
 tags: ["Google", "Android", "Gemini", "LLM"]
 ---
 
-# Gemini Intelligence：Android 从操作系统进化为智能系统
-
 > **来源**：Google Blog | **发布日期**：2026-05-12 | **作者**：Mindy Brooks（VP, Product Management）
 
 ## 学习目标

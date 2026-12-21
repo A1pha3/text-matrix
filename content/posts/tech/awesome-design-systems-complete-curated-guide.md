@@ -12,8 +12,6 @@ topics: ["open-source-ai-tools"]
 tags: ["设计系统", "组件库", "前端"]
 ---
 
-# awesome-design-systems：163 个设计系统的资产开放度地图
-
 ## 先说结论
 
 [awesome-design-systems](https://github.com/alexpate/awesome-design-systems) 的独特之处不在"收录全"——163 个条目算不上全网最全——而在它记录资产的方式。每个条目用四个标签标注这个设计系统开放了什么：组件（Components）、语言规范（Voice & Tone）、设计文件（Designers Kit）、源码（Source code）。多数组件库清单只关心第一项，这份清单把"文案怎么写"与"代码怎么写"并排放在同一张表里。

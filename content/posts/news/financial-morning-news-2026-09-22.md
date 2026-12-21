@@ -5,6 +5,7 @@ slug: financial-morning-news-2026-09-22
 description: "2026年9月22日经济财经早报，汇总过去24小时全球市场、原油、加密货币与地缘政治关键变化。纳指创新高、AMD首破万亿，沙特管道事件扰动油市，比特币升破8.5万美元。"
 draft: false
 categories: ["行业快讯"]
+series: "financial-morning-news"
 tags: ["财经", "早报", "美股", "原油", "加密货币"]
 hiddenFromHomePage: true
 ---

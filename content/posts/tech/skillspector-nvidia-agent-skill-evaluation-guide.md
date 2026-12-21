@@ -12,8 +12,6 @@ tags: ["AI Agent", "NVIDIA", "LangGraph"]
 relatedPosts: ["/posts/tech/nvidia-skillspector-agent-skill-security-scanner/"]
 ---
 
-# SkillSpector 架构拆解：NVIDIA 怎么用 64 条规则 + LLM 给 agent skill 打 0-100 分
-
 GitHub: [NVIDIA/SkillSpector](https://github.com/NVIDIA/SkillSpector)（Apache 2.0，Python 3.12+）
 
 ## 一句话判断

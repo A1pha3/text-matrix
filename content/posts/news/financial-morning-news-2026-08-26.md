@@ -5,6 +5,7 @@ slug: financial-morning-news-2026-08-26
 description: "2026年8月26日经济财经早报，覆盖美股/美债/原油/黄金行情、美伊霍尔木兹停火谈判、加拿大50%对等反制关税、Anthropic 30万亿TAM IPO蓝图、铜价齐创历史新高、美联储内部分歧与9月会议焦点、SpaceX千亿美元路易斯安那新基地。"
 draft: false
 categories: ["行业快讯"]
+series: "financial-morning-news"
 tags: ["财经", "早报", "美股", "美债", "原油"]
 hiddenFromHomePage: true
 ---

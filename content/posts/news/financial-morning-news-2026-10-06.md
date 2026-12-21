@@ -5,6 +5,7 @@ slug: financial-morning-news-2026-10-06
 description: "2026年10月6日经济财经早报，汇总过去24小时美股纳指创历史新高、施耐德电气230亿美元收购PTC、OpenAI 300亿美元融资及中东地缘紧张等关键变化。"
 draft: false
 categories: ["行业快讯"]
+series: "financial-morning-news"
 tags: ["财经", "早报", "美股", "地缘政治"]
 hiddenFromHomePage: true
 ---

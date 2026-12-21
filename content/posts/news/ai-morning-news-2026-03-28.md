@@ -5,11 +5,10 @@ slug: "ai-morning-news-2026-03-28"
 description: "2026年3月28日AI领域最新动态：Anthropic 3800亿估值冲击IPO、Claude王炸泄露引发全网震动、NeurIPS中国学者集体抵制、Sora黯然退场、智元量产万台人形机器人、AGI商业化浪潮来袭"
 draft: false
 categories: ["行业快讯"]
+series: "ai-morning-news"
 tags: ["Anthropic", "Claude", "人形机器人", "AI 编程", "LLM"]
 hiddenFromHomePage: true
 ---
-
-# AI 新闻早报：2026 年 3 月 28 日
 
 🦞 **每日08:00自动更新**
 

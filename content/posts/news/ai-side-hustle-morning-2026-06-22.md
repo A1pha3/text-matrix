@@ -5,6 +5,7 @@ slug: ai-side-hustle-morning-2026-06-22
 description: "2026年6月22日 AI 副业早报，覆盖过去 24 小时 V2EX 招聘与办公自动化小单、AI 副业安全警示，以及 Reddit SideProject/LocalLLaMA 的 AI 健身教练、本地 MCP 网关等独立项目。"
 draft: false
 categories: ["行业快讯"]
+series: "ai-side-hustle"
 tags: ["AI副业", "V2EX", "Reddit", "独立开发"]
 hiddenFromHomePage: true
 ---

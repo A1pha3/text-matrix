@@ -12,8 +12,6 @@ tags: ["Python", "开源"]
 relatedPosts: ["/posts/tech/posthog-posthog-open-source-product-platform-architecture/"]
 ---
 
-# PostHog：开源产品工程平台
-
 PostHog 真正解决的不是"少装一个分析工具"，而是把分散在各处的产品数据，收拢到同一个事件模型上。Google Analytics 看流量、Mixpanel 看事件、FullStory 看回放、Sentry 看报错——各管一段，互不相通；PostHog 把这四段拼成了一条时间线，一次埋点，全平台通用。
 
 它给自己的定位是：**the open source platform for building self-driving products**——不仅把数据收拢到一处，还让 AI 代理直接消费这些数据，从报错、rage clicks、失败查询里自动生成报告甚至 pull request。主仓库 [PostHog/posthog](https://github.com/PostHog/posthog) 已有 4 万余 stars，MIT Expat 协议开源（`ee/` 目录的企业功能除外）。更少见的，是团队连自己的**公司手册（handbook）也开源了**——从战略到工作方式到流程全透明。

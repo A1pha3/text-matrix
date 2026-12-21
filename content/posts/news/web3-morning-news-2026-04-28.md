@@ -5,6 +5,7 @@ slug: web3-morning-news-2026-04-28
 description: "2026年4月28日 Web3 早报，汇总过去 24 小时内加密货币价格、机构动态、监管政策与链上生态变化。"
 draft: false
 categories: ["行业快讯"]
+series: "web3-morning-news"
 tags: ["Web3", "BTC", "ETH", "稳定币", "监管"]
 hiddenFromHomePage: true
 ---

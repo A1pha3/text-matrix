@@ -12,8 +12,6 @@ topics: ["ai-agent"]
 tags: ["LLM", "AI Agent", "RAG", "工作流", "Python"]
 ---
 
-# Dify 拆解：把 LLM 应用的工程外围收进一个可视化平台
-
 一个 LLM（Large Language Model，大语言模型）应用要上线，真正花在模型调用上的代码往往不多，大头是流程编排、知识检索、日志、权限、多环境配置这些工程外围。[Dify](https://github.com/langgenius/dify) 把这堆外围收进一个可视化平台：工作流编排、RAG（Retrieval-Augmented Generation，检索增强生成）管道、Agent、模型管理，从原型到生产在一个界面里完成。
 
 它的规模不小：约 15.8 万 Stars、2.5 万 Forks（2026 年 10 月，GitHub 实时数据），当前最新版本 v1.17.1（2026 年 9 月发布）。官方对模型支持的口径是「数十个推理提供商、数百个模型」，覆盖 GPT、Mistral、Llama3 等闭源与开源模型，以及任何 OpenAI API 兼容的服务。

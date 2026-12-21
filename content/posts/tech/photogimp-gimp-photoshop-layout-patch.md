@@ -12,8 +12,6 @@ tags: ["开源", "图像处理"]
 relatedPosts: ["/posts/tech/photogimp-gimp-3-photoshop-patch/"]
 ---
 
-# PhotoGIMP：把 Photoshop 的操作习惯搬进 GIMP 3
-
 > **事实边界**：本文整理自 [Diolinux/PhotoGIMP](https://github.com/Diolinux/PhotoGIMP) 仓库 README 与 GitHub Releases 页面，stars、forks、下载量与版本号采集自 GitHub API，日期为 2026-09-18。项目没有官方网站，GitHub 仓库是唯一权威来源，安装前请以 README 最新版为准。
 
 GIMP 的功能清单早就够长了：图层、蒙版、曲线、滤镜都有，3.0 又把底层工具包从 GTK2 迁到 GTK3。真正拦住 Photoshop 用户的从来不是功能，而是迁移成本——工具在别的位置，快捷键对不上，每个熟悉的动作都要重新找。PhotoGIMP（`Diolinux/PhotoGIMP`，GPL-3.0）解决的就是这件事：不改 GIMP 一行代码，只覆盖用户配置，把工具排列、面板布局、快捷键和启动画面对齐到 Photoshop 的习惯。1.8 万 star（fork 733）攒的不是"免费用 PS"的幻想，而是 Photoshop 用户迁移意愿的切片——仅 GitHub Releases 记录的下载，Windows/macOS 包就超过 24 万次，Linux 包超过 13 万次。

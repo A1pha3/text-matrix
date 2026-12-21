@@ -5,6 +5,7 @@ slug: ai-morning-news-2026-11-26
 description: "2026年11月26日 AI 新闻早报：Anthropic 上市五日破发、三季报营收近 170 亿美元营业亏损 5.67 亿美元，Sand.ai 发布 MAGI-2 登顶 I2V 全球第一、480B 参数、0.5 元/秒，Anthropic 用线上 API 当验证器把 Messages API 迁到 Rust，Google 开源 Cogentic 六篇数学论文含无条件整数分解，GPT-6.2 Astra 首破谷歌人类代码高尔夫纪录。"
 draft: false
 categories: ["行业快讯"]
+series: "ai-morning-news"
 tags: ["AI新闻", "Anthropic", "视频生成", "具身智能"]
 hiddenFromHomePage: true
 ---

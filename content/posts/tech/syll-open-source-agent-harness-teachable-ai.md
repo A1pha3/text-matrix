@@ -11,8 +11,6 @@ topics: ["ai-agent"]
 tags: ["AI Agent", "Agent Harness"]
 ---
 
-# Syll：一个开源多模态 Agent 驾驭框架，让 AI 成为"住在电脑里的小精灵"
-
 > **阅读时间**：约 18 分钟
 >
 > **适用读者**：对 AI Agent 架构、多模态交互、自托管 AI 伴侣感兴趣的开发者或研究人员

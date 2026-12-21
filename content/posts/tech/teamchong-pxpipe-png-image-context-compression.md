@@ -10,8 +10,6 @@ topics: ["coding-agent"]
 tags: ["Claude Code", "Token 优化", "代理", "VLM"]
 ---
 
-# teamchong/pxpipe：把 Claude Code 上下文塞进 PNG，省下 70% token
-
 > **GitHub**: [teamchong/pxpipe](https://github.com/teamchong/pxpipe)
 > **Stars**: 4,931 ⭐
 > **Forks**: 391

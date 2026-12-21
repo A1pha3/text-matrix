@@ -12,8 +12,6 @@ topics: ["open-source-ai-tools"]
 tags: ["Claude", "桌面应用", "开发工具", "AI 工具"]
 ---
 
-# Claude 101 第一课：Claude 桌面应用——Chat、Cowork、Code 三类工作方式
-
 > 预计阅读时间：20 分钟 | 难度：⭐
 
 ---

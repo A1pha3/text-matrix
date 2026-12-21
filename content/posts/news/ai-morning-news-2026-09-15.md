@@ -5,6 +5,7 @@ slug: ai-morning-news-2026-09-15
 description: "2026年9月15日 AI 新闻早报，汇总过去 24 小时内 Anthropic IPO 动向、物理AI基座模型、RSI 自我进化研究与 GPT-6 模型性价比实测等关键动态。"
 draft: false
 categories: ["行业快讯"]
+series: "ai-morning-news"
 tags: ["Anthropic", "RSI", "GPT-6"]
 hiddenFromHomePage: true
 ---

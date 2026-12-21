@@ -12,8 +12,6 @@ tags: ["Next.js", "LLM", "MCP", "Electron"]
 description: "36K stars 的 Next AI Draw.io 靠两个决定立足：让模型走 tool calling 输出 draw.io 原生 mxCell XML，生成结果直接可编辑；再用 MCP 把画图能力开放给 Claude Desktop 等外部 Agent。本文对照源码拆解其输出契约、多 Provider 配置与部署路径。"
 ---
 
-# Next AI Draw.io：把 draw.io 的 XML 当作 LLM 的输出契约
-
 AI 生成图表的工具不少，多数止步于输出一张图片。这个项目的思路不同：让模型生成 draw.io 的原生格式（mxCell XML），渲染在嵌入的 draw.io 编辑器里。图生出来就是可编辑的——拖动节点、改样式、导出文件，走的全是 draw.io 既有工作流。加上 MCP（Model Context Protocol）Server 之后，Claude Desktop、Cursor 这类外部 Agent 也能把图画进你的浏览器。
 
 36,095 stars（2026-10-03 GitHub API 读数；文章发表时约 33K，2026-06-08 Wayback 快照为 31,563）大体说明了社区对这条路线的态度。下面按源码拆它的输出契约、模型配置和部署形态，结论先行：这个项目值得关注的不是「AI 画图」这个方向，而是它把「模型的输出格式」当成第一设计约束来处理的做派。

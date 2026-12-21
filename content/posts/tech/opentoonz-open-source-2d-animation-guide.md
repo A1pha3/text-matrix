@@ -12,8 +12,6 @@ topics: ["open-source-ai-tools"]
 tags: ["动画", "开源软件"]
 ---
 
-# OpenToonz：开源工业级 2D 动画制作软件完全指南
-
 ## 学习目标
 
 读完本文后应能：

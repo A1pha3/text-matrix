@@ -12,8 +12,6 @@ coverImage: "https://plausible.io/assets/img/og-image.png"
 slug: plausible-analytics-privacy-friendly-web-analytics-guide
 ---
 
-# Plausible Analytics 全方位技术指南：隐私优先的开源网站统计平台
-
 ## 引言
 
 Plausible Analytics 的取舍很直接：放弃跨会话用户画像、放弃复杂维度报表、放弃与广告平台的深度集成，换来无 Cookie、无 PII、无隐私弹窗的聚合统计。这个取舍决定了它的适用边界——个人博客、企业官网、政务医疗教育类网站这类"只需要知道访问量和来源"的场景，Plausible 的指标集已经够用；需要漏斗分析、用户级留存、BigQuery 导出的场景，仍然得回到 Google Analytics 4。

@@ -5,6 +5,7 @@ slug: ai-side-hustle-morning-news-2026-11-22
 description: "2026年11月22日 AI 副业早报：Linkit 开源本地优先 AI 书签管理器（自动摘要 + 语义搜索 + 知识关联图谱，MIT 协议）；Enconvo 黑五 7 折送 10 个终身版，把电脑手机浏览器文件全连起来的 personal agent；Tools3000 开源轻量原生 Windows 工具箱替代常驻五六个托盘图标；Highlighter 网页划线高亮插件四周周活 49→77 订阅 $4.49/月；Claude 被连封两个账号的 KYC 避雷工具；黑五 AI 服务半价情报汇总。"
 draft: false
 categories: ["行业快讯"]
+series: "ai-side-hustle"
 tags: ["AI副业", "独立开发", "开源", "插件"]
 hiddenFromHomePage: true
 ---

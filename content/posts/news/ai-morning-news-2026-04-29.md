@@ -5,13 +5,12 @@ lastmod: 2026-04-29T08:00:00+08:00
 draft: false
 tags: ["AI新闻早报", "LLM", "OpenAI", "Anthropic"]
 categories: ["行业快讯"]
+series: "ai-morning-news"
 hiddenFromHomePage: true
 description: "每日AI行业新闻速递，涵盖OpenAI、Anthropic、大模型进展、AI投融资等热点。"
 slug: ai-morning-news-2026-04-29
 author: ""
 ---
-
-# AI 新闻早报 | 2026 年 4 月 29 日
 
 🦞 每日08:00自动更新 | 数据窗口：2026年4月28日08:00 - 2026年4月29日08:00
 

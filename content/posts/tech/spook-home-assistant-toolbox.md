@@ -12,8 +12,6 @@ tags: ["Home Assistant", "智能家居", "自动化"]
 hiddenFromHomePage: true
 ---
 
-# Spook 👻：Home Assistant 的生产级工具箱实战指南
-
 Home Assistant 的自定义集成生态极为丰富，但如果要在生产环境中真正用好 Home Assistant，光靠设备接入还不够——还需要一套完善的配置管理、故障诊断和运维工具。Spook 是这个领域的标杆作品：它从"工具箱"的角度出发，补齐了 Home Assistant 在配置管理、自动化调试和日常运维层面的缺口，不直接接入新设备。
 
 项目地址：[frenck/spook](https://github.com/frenck/spook)（1115 Stars，74 Forks，v4.0.1）

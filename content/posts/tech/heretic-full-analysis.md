@@ -16,8 +16,6 @@ toc: true
 image: "https://github.com/user-attachments/assets/d71a5efa-d6be-4705-a817-63332afb2d15"
 ---
 
-# Heretic：全自动大模型去审查工具
-
 > Heretic 不是又一个手动调参的 abliteration 脚本。它把拒绝方向计算、非对称权重核搜索、LoRA（Low-Rank Adaptation）注入和多目标贝叶斯优化串成一条全自动管线——你给一个模型 ID，它吐出来的是 Pareto 前沿上的一组消融方案，KL 散度比人工专家调参低一个数量级。
 
 ## 读完这篇文章你会知道

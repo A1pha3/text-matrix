@@ -11,8 +11,6 @@ topics = ["open-source-ai-tools"]
 tags = ['开源', 'Live2D', '自托管']
 +++
 
-# AIRI：自托管 AI 数字伴侣
-
 AIRI 是 moeru-ai 为复现 Neuro-sama 而做的开源项目：把 AI 角色装进 Live2D/VRM 的身体，能实时语音对话，也能进 Minecraft、Factorio 玩游戏。官方在 GitHub 上称它为「you-owned Grok Companion」「数字灵魂容器」；文档站的定位更直白：Neuro-sama 的开源复刻、Grok Companion 的开源替代，以及一个会玩游戏、能感知应用的 SillyTavern 替代品。
 
 把 AIRI 和只换皮肤的聊天壳子区分开的是工程结构。Web、桌面、移动三个 Stage 应用建在同一套共享层上：界面统一走 stage-ui，角色逻辑集中在 core-agent、core-character 两个领域包，Minecraft bot、Discord bot 这类集成通过 server SDK 接入，桌面端由 server-runtime 通道统一调度。聊天、看屏幕、玩游戏三条输入输出线汇进同一份角色状态，而不是各拉一套流程。

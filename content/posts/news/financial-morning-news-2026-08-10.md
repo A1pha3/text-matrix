@@ -5,6 +5,7 @@ slug: financial-morning-news-2026-08-10
 description: "2026年8月10日经济财经早报，覆盖上周五非农后的美股开盘走势、人民币三年半新高、中国7月CPI/PPI双回落、黄金右侧行情以及微软自研AI芯片、苹果被六家机构看空等关键市场信号。"
 draft: false
 categories: ["行业快讯"]
+series: "financial-morning-news"
 tags: ["财经", "早报", "美股", "人民币", "黄金"]
 hiddenFromHomePage: true
 ---

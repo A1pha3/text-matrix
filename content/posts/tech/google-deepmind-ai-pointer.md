@@ -9,8 +9,6 @@ topics = ["open-source-ai-tools"]
 tags = ['Google', 'DeepMind']
 +++
 
-# Google DeepMind AI Pointer：让鼠标指针理解语义
-
 > 2026 年 5 月 12 日，Google DeepMind 发布研究博客 **[Reimagining the mouse pointer for the AI era](https://deepmind.google/blog/ai-pointer/)**，由 Adrien Baranes 和 Rob Marchant 联合撰写。文章提出让鼠标指针在 AI 时代进化——它不再只追踪坐标，而是理解用户在指什么、以及为什么指。本文剖析这项研究的动机、四大交互原则、技术架构，以及它在人机交互演进中的位置。
 
 ---

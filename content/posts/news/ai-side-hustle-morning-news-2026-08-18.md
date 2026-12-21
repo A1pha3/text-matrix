@@ -5,6 +5,7 @@ slug: ai-side-hustle-morning-news-2026-08-18
 description: "2026年8月18日 AI 副业早报，精选过去 24 小时内远程 AI agent 岗位、大厂 AI Native 招聘、模型调用平台机会与独立开发者工具案例。"
 draft: false
 categories: ["行业快讯"]
+series: "ai-side-hustle"
 tags: ["AI副业", "招聘", "独立开发", "V2EX", "Reddit"]
 hiddenFromHomePage: true
 ---

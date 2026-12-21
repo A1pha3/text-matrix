@@ -5,6 +5,7 @@ slug: ai-morning-news-2026-09-13
 description: "2026年9月13日 AI 新闻早报：Kimi K2.8 全员开放百万上下文、GPT-6 Astra 攻破 FrontierMath Tier 4、25位菲尔兹奖得主联名发声、英伟达或百亿美元押注 Anthropic IPO、OpenAI 开放 Agents API。"
 draft: false
 categories: ["行业快讯"]
+series: "ai-morning-news"
 tags: ["LLM", "融资", "AI Agent"]
 hiddenFromHomePage: true
 ---

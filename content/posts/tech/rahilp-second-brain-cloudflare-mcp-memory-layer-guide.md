@@ -12,8 +12,6 @@ topics: ["coding-agent"]
 tags: ["Cloudflare", "MCP", "LLM", "第二大脑", "技术写作"]
 ---
 
-# 在 Cloudflare 免费层自托管一个跨 AI 工具的记忆层：rahilp/second-brain-cloudflare 仓库深度拆解
-
 `rahilp/second-brain-cloudflare` 是 2026 年 GitHub 上最值得拆解的 AI 工具型仓库之一——380 stars / 50 forks、TypeScript / MIT、上过 Product Hunt #3。它做了一件很多人想做但没做成的事：**在 Cloudflare 免费层上自托管一个跨 AI 工具共享记忆的 MCP 服务。**
 
 你用 Claude 写文档、ChatGPT 答问题、Cursor 写代码——但你的项目背景、过往决策、个人偏好，每次都要从头解释。这不是因为 AI 不够聪明，而是因为每个 AI 工具的记忆都锁在自己平台里。

@@ -12,8 +12,6 @@ tags: ["RAG", "AI Agent", "开源"]
 relatedPosts: ["/posts/tech/ai-agent/onyx-ai-platform-guide/"]
 ---
 
-# Onyx：开源 AI 平台，让你的团队拥有自己的 ChatGPT
-
 > 项目地址：[onyx-dot-app / onyx](https://github.com/onyx-dot-app/onyx)
 >
 > 今日 Star：23,499（今日 +1,852）| Forks：3,151 | 最新版本：v3.1.1

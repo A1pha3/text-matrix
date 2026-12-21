@@ -11,8 +11,6 @@ topics: ["ai-agent"]
 tags: ["Elasticsearch", "向量检索"]
 ---
 
-# Elasticsearch 9.x：老牌搜索引擎的 AI 时代改造现场
-
 ## 核心判断
 
 Elasticsearch 的自我定位已经写进 README 第一句：**分布式搜索与分析引擎、可扩展数据存储、为生产规模负载的速度与相关性优化的向量数据库**（vector database）。三个身份并列，最后一个是新加的筹码——RAG（检索增强生成）、向量搜索（vector search）、全文检索、日志、APM 都被列为一级用例。

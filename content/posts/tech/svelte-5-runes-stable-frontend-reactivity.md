@@ -13,8 +13,6 @@ topics: ["open-source-ai-tools"]
 tags: ["Svelte", "JavaScript"]
 ---
 
-# Svelte 5 Runes：稳定版两年后，前端响应式范式走到哪了
-
 > **目标读者**：在评估前端框架的工程师；对响应式编程范式感兴趣的人
 > **核心问题**：Svelte 5 的 Runes 范式解决了什么？稳定两年后，它凭什么还在持续吸引新用户？
 > **难度**：⭐⭐（中级）

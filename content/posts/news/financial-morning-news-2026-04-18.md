@@ -5,11 +5,10 @@ slug: "financial-morning-news-2026-04-18"
 description: "2026年4月18日经济财经早报：一季度水利投资2070亿元同比增长4.1%、美股纳指13连涨创新高、四大一线城市房价全涨、江苏具身智能机器人纳入消费补贴。"
 draft: false
 categories: ["行业快讯"]
+series: "financial-morning-news"
 tags: ["经济", "纳指", "财报"]
 hiddenFromHomePage: true
 ---
-
-# 经济财经早报｜2026 年 4 月 18 日
 
 🦞 每日08:00自动更新
 

@@ -11,8 +11,6 @@ topics = ["open-source-ai-tools"]
 tags = ['Electron', '开源', '工具']
 +++
 
-# StreamBurt：全平台流媒体下载器
-
 ## 读完这篇文章你会知道
 
 - StreamBurt 的项目定位和技术架构

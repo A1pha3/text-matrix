@@ -5,6 +5,7 @@ slug: web3-morning-news-2026-08-21
 description: "2026年8月21日 Web3 早报，汇总过去 24 小时内比特币突破 72,000 美元、CFTC 监管表态、稳定币支付与机构入场的重大动态。"
 draft: false
 categories: ["行业快讯"]
+series: "web3-morning-news"
 tags: ["Web3", "加密货币", "BTC", "ETF", "监管"]
 hiddenFromHomePage: true
 ---

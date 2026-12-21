@@ -5,6 +5,7 @@ slug: ai-side-hustle-morning-news-2026-11-08
 description: "2026年11月8日 AI副业早报：SHEIN 近两周新开 8 个技术岗，AI Agent 开发工程师南京 30-45K；远程居家 AI 工作流工程师 25-38K 招 3 人；Hipo Hipo 做 AI 时代的同步中枢招产品设计师与全栈工程师；上海算法负责人或 CTO 60k/月 15 薪；外企 AI Agent 应用开发工程师 15K；阿里巴巴 Token Foundry Infra 团队持续社招。"
 draft: false
 categories: ["行业快讯"]
+series: "ai-side-hustle"
 tags: ["AI副业", "AI Agent", "远程工作", "招聘"]
 hiddenFromHomePage: true
 ---

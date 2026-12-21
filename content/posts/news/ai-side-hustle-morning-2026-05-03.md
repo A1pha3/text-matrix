@@ -5,6 +5,7 @@ slug: ai-side-hustle-morning-news-2026-05-03
 description: "2026年5月3日 AI副业早报，汇总 V2EX 等平台上关于 AI 副业、远程工作、独立开发的第一手讨论。"
 draft: false
 categories: ["行业快讯"]
+series: "ai-side-hustle"
 tags: ["AI副业", "Codex", "API", "V2EX", "远程工作"]
 hiddenFromHomePage: true
 ---

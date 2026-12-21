@@ -9,8 +9,6 @@ description: "OpenAI 官方《Rethinking skills and prompts for GPT-6 Astra》�
 draft: false
 ---
 
-# GPT-6 Astra 把你的 skill/AGENTS.md 拆得只剩骨架：OpenAI 给 Coding Agent 维护者的反向提示词工程指南
-
 OpenAI 在 2026 年 9 月初发了一篇看起来很轻、读起来很重的工程博客 ——《[Rethinking skills and prompts for GPT-6 Astra](https://openai.com/index/rethinking-skills-and-prompts-for-gpt-6-astra/)》。轻在篇幅，重在结论：**给 GPT-5.6 Sol 写的所有约束、催办、风险提示，到了 GPT-6 Astra 这一代，有一半要倒过来重写。** 这不是一篇关于"怎么写 prompt"的入门文章，是给已经在维护 Codex / Cursor / Claude Code 等 Coding Agent 工程化配置库的工程师的一次反向 prompt 审计。
 
 如果过去一年你一直在自己的项目里堆 skill、写 AGENTS.md、加测试催办段落，那这篇文章会替你打开几个你不愿意承认的事实。

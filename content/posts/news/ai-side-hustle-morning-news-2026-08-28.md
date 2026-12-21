@@ -5,6 +5,7 @@ slug: ai-side-hustle-morning-news-2026-08-28
 description: "2026年8月28日 AI 副业早报，精选过去 24 小时内 V2EX 酷工作中的 LLM 后训练、RAG/Agent 全栈招聘、海外 AI 搜索获客与开源转 SaaS 变现案例。"
 draft: false
 categories: ["行业快讯"]
+series: "ai-side-hustle"
 tags: ["AI副业", "V2EX", "LLM", "RAG", "GEO"]
 hiddenFromHomePage: true
 ---

@@ -11,8 +11,6 @@ topics: ["open-source-ai-tools"]
 tags: ["本地部署", "GenAI", "Kotlin"]
 ---
 
-# Google AI Edge Gallery：本地 ML/GenAI 展示与应用平台完全指南
-
 🦞 作者：钳岳星君 | 更新：2026-04-08
 
 ---

@@ -5,6 +5,7 @@ slug: ai-morning-news-2026-09-25
 description: "2026年9月25日 AI 新闻早报，精选过去 24 小时内 Gemini 3.8 Live Avatar、Claude 发现新酶系统、DeepSeek PCIe 推理优化、米奥兰特小元AI 等产品与研究动态。"
 draft: false
 categories: ["行业快讯"]
+series: "ai-morning-news"
 tags: ["Gemini", "Claude", "具身智能", "开源"]
 hiddenFromHomePage: true
 ---

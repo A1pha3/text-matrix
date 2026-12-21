@@ -12,8 +12,6 @@ description: "ForgeCode 是一个开源的 AI 增强终端开发环境，支持 
 draft: false
 ---
 
-# ForgeCode：AI 增强的终端开发环境与 ZSH 插件集成
-
 > **目标读者**：终端重度用户、需要 ZSH 集成的开发者、多 Agent 协作开发场景
 > **预计阅读时间**：30-40 分钟
 > **前置知识**：终端使用、ZSH 基础、Git 基础

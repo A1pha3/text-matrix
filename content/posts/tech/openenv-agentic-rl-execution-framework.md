@@ -12,8 +12,6 @@ topics: ["ai-agent"]
 tags: ["AI Agent", "RL", "Docker", "Hugging Face"]
 ---
 
-# OpenEnv 复核：Agentic RL 的环境协议立住了，重心正转向「可验证、可训练」
-
 > 一句话判断：**OpenEnv 把 Gymnasium 的 `step()` / `reset()` / `state()` 风格搬进 Agentic RL，用 WebSocket + Docker 把"环境"变成可远程调用的标准服务，再借 HF Spaces 解决托管——协议这层已经立住（TRL、torchforge、SkyRL 等 8 个框架接了进来）；仓库简介最近改成了 "An interface library for RL post training with environments"，GOVERNANCE 里写明 scope 扩到完整的 agentic-RL 回路，重心正在从"让环境容易发布"转向"让环境可验证、可训练"。**
 
 本文 2026-06-13 首发于 OpenEnv 迁入 huggingface org 的当周；10 月初按 main 分支逐项复核，发文时点（下称 era，取 2026-06-08 的 commit `86819069`）与现状两条时间线分开陈述。这次复核修正了四处写作时的误读，也追到了几个官方动作——比如 Kubernetes Provider 从真实现被撤回成占位符。

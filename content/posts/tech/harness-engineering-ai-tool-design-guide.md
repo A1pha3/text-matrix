@@ -10,6 +10,7 @@ description: "Harness Engineering 是方法论级实战手册，7个深度案例
 draft: false
 ---
 
+
 ## 学习目标
 
 读完本文后，你应该能够：
@@ -31,10 +32,6 @@ draft: false
 7. [自测题](#自测题)
 8. [练习](#练习)
 9. [进阶路径](#进阶路径)
-
----
-
-# Harness Engineering：AI 时代的方法论级实战手册
 
 ## 1. 核心问题
 

@@ -12,8 +12,6 @@ github_repo: PrimeIntellect-ai/prime-agent
 source_key: gh:PrimeIntellect-ai/prime-agent
 ---
 
-# 当 Agent 学会用 IPython 当操作系统的全部家底：拆解 Prime Agent 的 RLM 编程模型与 Continual Harness
-
 > 来源：这个 agent（智能体）的 GitHub 仓库 `github.com/PrimeIntellect-ai/prime-agent`（截至 2026-08-19 06:51 GMT+8：17,177 stars / 1,846 forks / 68 open issues / 最新稳定 release v0.7.3 / 最新 commit（提交）`e7b8cae` ——"CI: require a linked Linear ticket on PRs" #1480 / 仓库创建约 3 个月）。
 >
 > 本文基于仓库 `README.md` 全文 + `packages/coding-agent/docs/{architecture, rlm, rlm-runtime, daemon, compaction, skills, long-running-agents, quickstart, usage}.md` 共 9 篇文档 + `AGENTS.md` 仓库自带的开发规范 + GitHub API（应用程序接口）+ 3 个最新 release tag 整合而成。所有提到的 commit hash（哈希）、配置项、命令行开关均与 `main` 分支当下保持一致。

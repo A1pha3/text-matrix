@@ -12,8 +12,6 @@ topics: ["ai-agent"]
 tags: ["AI Agent", "Agent Skills", "Google Cloud", "Gemini"]
 ---
 
-# google/skills 解读：Google 把产品知识做成了 Agent 技能库
-
 2026 年 3 月底，Google 开源了 [google/skills](https://github.com/google/skills) 仓库（Apache 2.0），收录官方维护的 Agent Skills。截至 2026 年 9 月，仓库里有 151 个技能，覆盖 Google Cloud、Ads、Analytics、Firebase 等产品线，还在以每周数个的速度增加。技能遵循 [Agent Skills](https://agentskills.io/home) 开放标准——一个 `SKILL.md` 加若干参考文档，装进 Claude Code、Codex、Antigravity 这类 Agent 工具后，Agent 在遇到相关任务时自动取用。
 
 它解决的不是"让 Agent 更聪明"。模型权重里的知识停在训练截止日，API 却每周都在变：google/skills 的 gemini-api 技能里有一句写给 Agent 的大写提醒——**"Your knowledge is outdated"**，紧接着列出当前该用的模型和已废弃的旧 SDK。知识跟着 git commit 走，而不是跟着模型版本走，这是它与 RAG、微调这些知识注入方案最本质的区别：改一处仓库，所有已安装的 Agent 同时更新。

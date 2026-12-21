@@ -13,8 +13,6 @@ description: "chrome-devtools-mcp 是 Chrome DevTools 团队官方出的 MCP 服
 relatedPosts: ["/posts/tech/chrome-devtools-mcp-ai-coding-agents-guide/"]
 ---
 
-# chrome-devtools-mcp：Chrome 团队把「浏览器自动化」做成 Google 级工程的 7 个选择
-
 ## 核心判断
 
 chrome-devtools-mcp 解决的不是「怎么让 AI 打开一个网页」的问题，而是「怎么让 AI 像 Chrome DevTools 一样可靠地调试一个网页」的问题。它给出的答案是：**用 MCP 协议把整个 DevTools 能力面切成 59 个小而确定的工具，配上一套 agent 会话模型和 7 个内置 skill，让 AI 编程助手在真实浏览器里完成「导航 → 等待 → 快照 → 交互」的闭环。**

@@ -5,6 +5,7 @@ slug: web3-morning-news-2026-12-01
 description: "2026年12月1日 Web3 早报：比特币 11 月收跌约 23%，为 2018 年以来最差 11 月，美国现货 ETF 单月净流出 57.8 亿美元创纪录；Strategy 上周增持 1,195 枚 BTC 至 85.25 万枚，周一被 MSCI 剔除出指数；WLFI 崩盘后 Dolomite 的 1.05 亿美元 USD1 池流动性近枯竭，Gate 理财池可提流动性降到 0.22 美元，Galaxy 牵头 1.03 亿美元买入 SKY 缓解 Sky 的 stUSDS 赎回压力；Bitmine 再买 7,640 枚 ETH，持仓占以太坊供应 4.98%；Binance 上线逾千只港交所代币化标的。"
 draft: false
 categories: ["行业快讯"]
+series: "web3-morning-news"
 tags: ["Web3", "比特币", "以太坊", "DeFi", "监管"]
 hiddenFromHomePage: true
 ---

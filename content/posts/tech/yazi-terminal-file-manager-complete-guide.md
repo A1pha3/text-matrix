@@ -11,8 +11,6 @@ topics: ["open-source-ai-tools"]
 tags: ["Rust", "终端", "TUI"]
 ---
 
-# Yazi：异步 I/O、内置图片预览与 Lua 插件同处一个终端
-
 ## 学习目标
 
 阅读本文后，你应该能够：

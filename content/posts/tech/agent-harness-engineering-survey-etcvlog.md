@@ -12,8 +12,6 @@ tags: ["AI Agent", "Harness Engineering", "Context Engineering"]
 lastmod: "2026-09-20T10:00:00+08:00"
 ---
 
-# Agent Harness Engineering：AI Agent 执行框架的系统化重构
-
 2026 年 CMU、耶鲁、亚马逊等机构的联合 Survey 给出了一个判断：当模型已经强到能尝试长任务时，制约 Agent 上生产的瓶颈从模型下移到了包裹模型的执行框架——论文称之为 agent execution harness（执行框架或驾驭层）。这套框架被拆成 ETCLOVG 七层，2022–2026 年的开源项目分布印证了行业的投入方向：工程资源集中在 L 层（Lifecycle & Orchestration），O 层（Observability & Operations）与 G 层（Governance & Security）在开源侧偏薄，C 层（Context & Memory）则多以嵌入框架内的形态存在。
 
 下文按 ETCLOVG 逐层拆解，再用一个"编程 Agent 修 GitHub Issue"的任务流把七层串起来。

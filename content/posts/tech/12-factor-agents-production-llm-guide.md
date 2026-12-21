@@ -11,8 +11,6 @@ description: "12-Factor Agents 是一组从生产环境里长出来的工程约�
 tags: ["AI Agent", "工程实践"]
 ---
 
-# 12-Factor Agents：构建生产级 LLM 应用的 12 条原则
-
 12-Factor Agents 是 HumanLayer 创始人 Dex（Dexter Horthy）在 2025 年 3 月底开源的一组工程原则，向经典的十二要素应用（12 Factor Apps）致敬。官方给它的定位是「构建可靠 LLM 应用的原则」（Principles for building reliable LLM applications），回答的问题只有一个：怎样做出足以交到生产用户手里的 LLM 软件。截至 2026 年 9 月 7 日，仓库获得 25,727 星标、1,957 次复刻；代码按 Apache 2.0 许可发布，文档内容按 CC BY-SA 4.0 许可发布。
 
 这组原则和 Agent（智能体）框架的区别在于：它不提供运行时，只提供约束。每条原则都在回答同一个问题——什么东西该由代码管，什么东西可以交给模型。

@@ -12,8 +12,6 @@ topics: ["open-source-ai-tools"]
 tags: ["逆向工程", "开源"]
 ---
 
-# Ghidra：NSA 开源的软件逆向工程框架，从安装到脚本扩展
-
 如果只允许在桌面端保留一个逆向工程工具，多数分析师的选择会是 Ghidra 或 IDA Pro。Ghidra（读音近“基德拉”）是美国国家安全局（NSA）研究部门（Research Directorate）创建并维护的软件逆向工程（Software Reverse Engineering，SRE）框架，2019 年 3 月开源，Apache 2.0 协议。截至 2026 年 12 月 6 日，仓库约 10.2 万 Star，主语言 Java，最新稳定版是 12.2（2026-10-22 发布）；近一年的版本节奏大致为一到三个月一版。
 
 它的定位不是单个反汇编器，而是一套覆盖**反汇编、汇编、反编译、调用图、脚本扩展**的完整分析工作台，支持 x86、ARM、MIPS、PowerPC、RISC-V、LoongArch、Dalvik 等大量处理器指令集与可执行文件格式，既能人机交互分析，也能无界面跑批。

@@ -11,8 +11,6 @@ github_repo: "1jehuang/jcode"
 source_key: "gh:1jehuang/jcode"
 ---
 
-# jcode：把内存压到 27.8 MB 的 Coding Agent Harness 怎么做到
-
 ## 一句话判断
 
 jcode 是 1jehuang 在 2026 年初开源的 Rust 系 coding agent harness。按 README 的实测，关掉本地 embedding 后，单 session 的 PSS（Proportional Set Size，把共享内存按比例分摊给进程后的物理内存占用）只有 **27.8 MB**；同一张表里 Claude Code 是 386.6 MB，OpenCode 是 371.5 MB，约为它的 14 倍和 13 倍。多 session 并行时，省下的内存就是同一台机器上能同时开的 agent 数。

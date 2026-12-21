@@ -12,8 +12,6 @@ topics: ["coding-agent"]
 tags: ["AI Agent", "Claude Code", "Agent Skills"]
 ---
 
-# claude-video：把视频变成 Agent 能"看"的输入
-
 你让 Claude 读过网页、读过 PDF、读过 GitHub 仓库，但你很少让它真正**看**一个视频——默认它只能拿到标题或一份残缺的自动字幕，屏幕上的图表、代码演示、UI 细节全都丢了。`bradautomates/claude-video`（17,971 stars / MIT，2026-10-03 GitHub API 读数）就是为这个缺口设计的：一个装进 Claude Code、Codex、Cursor、Copilot、Gemini CLI 等几十个 Agent Skills 宿主的 `/watch` 技能，把"看视频"做成一等公民。
 
 它现在有两条工作路线，选哪条取决于你有没有一把免费的 Google API key：

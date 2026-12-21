@@ -5,6 +5,7 @@ slug: financial-morning-news-2026-10-12
 description: "2026年10月12日经济财经早报，汇总过去24小时内美股期货/商品/中东地缘/AI基础设施融资/半导体定价权与中国科技股估值等关键变化。"
 draft: false
 categories: ["行业快讯"]
+series: "financial-morning-news"
 tags: ["财经", "早报", "美股", "中东", "AI基础设施"]
 hiddenFromHomePage: true
 ---

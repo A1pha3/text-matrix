@@ -14,8 +14,6 @@ topics: ["coding-agent"]
 tags: ["AI Agent", "开源"]
 ---
 
-# Scientific Agent Skills：把 AI 编码助手变成"AI 科学家"的 135 个科研技能集合
-
 ## 学习目标
 
 在阅读完本文后，你应该能够：

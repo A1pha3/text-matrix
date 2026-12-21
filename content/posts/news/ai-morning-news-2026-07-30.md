@@ -5,6 +5,7 @@ slug: ai-morning-news-2026-07-30
 description: "2026年7月30日 AI新闻早报：GCC禁止AI生成关键代码、谷歌AlphaFold诺奖团队解散、GPT-5.6自我优化实锤、李飞飞世界模型训练机器人、翁荔重返OpenAI、OpenAI科研流水线进ChatGPT、Hugging Face Agent入侵事件、Anthropic密码学新发现、Kimi K3-256k发布、DeepMind视觉提示工程。"
 draft: false
 categories: ["行业快讯"]
+series: "ai-morning-news"
 tags: ["OpenAI", "AlphaFold", "谷歌", "Anthropic", "Hugging Face"]
 hiddenFromHomePage: true
 ---

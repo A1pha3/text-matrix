@@ -5,6 +5,7 @@ slug: web3-morning-news-2026-04-16
 description: "2026年4月16日 Web3 早报，汇总过去 24 小时内主流加密货币行情、监管动态与机构布局。"
 draft: false
 categories: ["行业快讯"]
+series: "web3-morning-news"
 tags: ["Web3", "BTC", "ETH", "加密货币", "监管"]
 hiddenFromHomePage: true
 ---

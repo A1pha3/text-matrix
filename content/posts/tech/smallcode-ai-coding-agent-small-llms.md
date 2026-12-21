@@ -12,8 +12,6 @@ topics: ["coding-agent"]
 tags: ["Coding Agent", "本地模型", "JavaScript", "Node.js"]
 ---
 
-# SmallCode：为 8B-35B 本地小模型设计的终端编码 Agent
-
 > **核实口径**：GitHub API 2026-09-29 读数 2,031★ / 150 forks，MIT 协议，JavaScript；npm 线上 latest 为 1.6.0（2026-05-31 发布），自 0.1.0 起共 81 个版本；源码与机制描述对照 master 分支快照（README 最后更新 2026-08-06，仓库末次推送 2026-08-12）。文中行数、工具数量均以该快照实测为准。
 
 ## 一个先说清楚的判断

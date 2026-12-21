@@ -13,8 +13,6 @@ tags: ["AI Agent", "RLM", "Prime Intellect", "Rust"]
 relatedPosts: ["/posts/tech/primeintellect-prime-agent-rlm-continual-harness/"]
 ---
 
-# Prime Agent 拆解：上下文当变量、改进进状态，RLM 编程模型的落地样本
-
 Prime Agent 押了两个主张：上下文管理不该靠摘要压缩，而该交给模型用 Python 代码自己解决（RLM，递归语言模型）；智能体的持续改进不该动权重，而该写进 harness 的持久状态（Continual Harness）。这两个主张都有论文背书，而 Prime Agent 是它们目前最完整的产品化实现——README、主论文 arXiv:2608.23552 和 Continual Harness 论文 arXiv:2605.09998 三处互相印证。想理解 RLM 这一范式从实验脚手架走向日常工具的过程，读它的源码比读论文具体得多。
 
 这篇按 2026-10-01 的仓库实物（GitHub API 读数、`main` 分支浅克隆、安装脚本实测）拆解三件事：RLM 在产品里长什么样、Continual Harness 的改进机制实际怎么运转、以及 RLM 博客里那组消融数据能说明和不能说明什么。核到的写成事实，论文与源码对不上的地方单独指出。

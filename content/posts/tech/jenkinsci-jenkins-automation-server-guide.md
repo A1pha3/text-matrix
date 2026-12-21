@@ -11,8 +11,6 @@ topics: ["open-source-ai-tools"]
 tags: ["CI/CD", "Java", "DevOps"]
 ---
 
-# Jenkins 自动化服务器深度拆解：2000+ 插件、Java 实现与企业级 CI/CD 事实标准
-
 `jenkinsci/jenkins` 想回答的问题是"什么样的 CI/CD 才能撑住 20 年的演进"。Hudson 时代的代码从 2011 年 2 月起以 Jenkins 之名发行，到 2026 年已经在无数企业的产线里跑了 15 年。仓库 README 第一句话把它定位得很克制：
 
 > In a nutshell, Jenkins is the leading open-source automation server.

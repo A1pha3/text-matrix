@@ -5,6 +5,7 @@ slug: "ai-side-hustle-morning-2026-04-07"
 description: "2026年4月7日AI副业早报：社区可验证机会集中在 Web3/交易产品、预测市场测试和安全岗位，副业与自由职业需求更偏复合型与可独立交付。"
 draft: false
 categories: ["行业快讯"]
+series: "ai-side-hustle"
 hiddenFromHomePage: true
 tags: ["AI副业", "独立开发", "招聘", "V2EX", "远程"]
 ---

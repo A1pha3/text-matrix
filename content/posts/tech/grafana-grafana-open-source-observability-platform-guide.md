@@ -11,8 +11,6 @@ topics: ["open-source-ai-tools"]
 tags: ["可观测性", "开源"]
 ---
 
-# Grafana：开源可观测性平台不是 dashboard 工具，理解它的边界比记住功能更重要
-
 Grafana 常被当成"画 dashboard 的工具"，这个定位已经过时了。它现在做的事，是把数据源、面板、告警、探索四个模块编排成一个可观测性前端平台：数据留在 Prometheus、Loki、Tempo、Mimir、ES、CloudWatch 这些后端里，Grafana 负责在它们之上做查询、可视化和告警评估。仓库约 76k stars、AGPL-3.0、TypeScript 前端加 Go 后端，v13.0 已于 2026 年 4 月发布。判断它是否适合你的技术栈，问题不是"Grafana 能不能画图"，而是它在你的数据后端之上补了哪一块。
 
 ## 目录

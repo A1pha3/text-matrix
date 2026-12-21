@@ -14,8 +14,6 @@ aliases:
   - "/posts/tech/andrej-karpathy-skills"
 ---
 
-# Andrej Karpathy Skills：Claude Code 进化指南
-
 2026 年 1 月 26 日，Andrej Karpathy 在 X 上发帖，列举 LLM 写代码时的几类典型毛病：替你做错误假设还不检查、管理不好自己的困惑、酷爱过度工程、顺手改动它没真正理解的代码。帖子发出的第二天，开发者 forrestchang（X 账号 @jiayuan_jy）把针对性的行为规则整理成一份 CLAUDE.md 传上 GitHub。这个仓库后来迁到 multica-ai 组织名下，到 2026 年 9 月已经积累超过 21 万 stars——社区用 star 数投了票：这些毛病确实普遍，这份规则确实对症。
 
 这套规则被统称为 **Andrej Karpathy Skills**，本质是一份可安装到 Claude Code 的行为约束文件，通过 Think Before Coding、Simplicity First、Surgical Changes、Goal-Driven Execution 四条原则约束 LLM 的编码行为。它把"优秀工程师的思考纪律"翻译成了 LLM 可执行的指令。

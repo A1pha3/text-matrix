@@ -5,6 +5,7 @@ slug: ai-side-hustle-morning-news-2026-11-26
 description: "2026年11月26日 AI 副业早报：独立开发者用 iPhone Secure Enclave 公钥加密做出免注册收件箱 Stolnk，并支持一行 curl 把 AI 生成的 HTML 推到手机；开源桌面写作工具青幕 AI 写作 CE 从闭源前版本接手，专攻通用 AI 接不住前文的长篇连载，可直接调用本机 Claude Code / Codex / Cursor CLI；一台纯前端 PWA 的 1986 年 PDA 掌机 Lo-PDA，用 CSP 禁止联网、每个 app 就是一个 HTML 文件，内置 4-FSK 声学调制解调器让两台手机靠喇叭互发消息；做了十年程序员把压箱底的 9 个免费工具搬上网站 dagunr.com；因现有直播助手都收费而烧 token 自研开源；还有 Infini 虚拟卡回归美区 Apple Store 的完整开通流程与返现。"
 draft: false
 categories: ["行业快讯"]
+series: "ai-side-hustle"
 tags: ["AI副业", "独立开发", "开源", "iOS", "V2EX"]
 hiddenFromHomePage: true
 ---

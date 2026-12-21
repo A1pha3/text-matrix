@@ -9,8 +9,6 @@ topics = ["open-source-ai-tools"]
 tags = ['教程', '深度学习']
 +++
 
-# Transfer Learning：迁移学习全栈资源库
-
 > **难度**：⭐⭐⭐（中级，需要深度学习基础）
 > **预计阅读时间**：15 分钟
 

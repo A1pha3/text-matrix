@@ -5,6 +5,7 @@ slug: financial-morning-news-2026-10-11
 description: "2026年10月11日经济财经早报，覆盖美股集中度风险警示、港股反弹展望、前三季基金业绩、汽车行业监管新规与9月销量、化债尾声下的债市、险资增持券商股等过去 24 小时内重要变化。"
 draft: false
 categories: ["行业快讯"]
+series: "financial-morning-news"
 tags: ["财经", "美股", "港股", "基金", "汽车"]
 hiddenFromHomePage: true
 ---

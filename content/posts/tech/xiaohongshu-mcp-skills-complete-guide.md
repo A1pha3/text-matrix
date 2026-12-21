@@ -12,6 +12,7 @@ tags: ["小红书", "MCP", "Agent Skills", "OpenClaw"]
 draft: false
 ---
 
+
 ## 目录
 
 - [这套 Skills 解决什么问题](#这套-skills-解决什么问题)
@@ -24,10 +25,6 @@ draft: false
 - [实践建议与适用边界](#实践建议与适用边界)
 - [常见问题](#常见问题)
 - [项目地址](#项目地址)
-
----
-
-# 小红书 MCP Skills 全集：让 AI Agent 照着规程操作小红书
 
 ## 这套 Skills 解决什么问题
 

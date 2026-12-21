@@ -5,6 +5,7 @@ slug: ai-morning-news-2026-09-02
 description: "2026年9月2日 AI 新闻早报：MiniMax H3 Max 实时视频生成、Google Gemini 智能体视频理解、Claude 水印与额度调整、OpenAI Path to Astra 安全路线图、开源 Archify 与清华 Zeva 具身新范式。"
 draft: false
 categories: ["行业快讯"]
+series: "ai-morning-news"
 tags: ["新闻", "LLM", "具身智能", "开源"]
 hiddenFromHomePage: true
 ---

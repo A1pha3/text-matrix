@@ -12,8 +12,6 @@ topics = ["ai-agent"]
 tags = ["Project NOMAD", "Ollama", "Docker", "知识管理", "开源"]
 +++
 
-# Project NOMAD 深度解析：38K Stars 的离线优先知识服务器，断网也能查维基、上课、问本地 AI
-
 Project NOMAD 回答的问题很具体：断网之后，你的知识库还剩多少？它把维基百科、可汗学院课程、药品参考、地形地图这些日常依赖网络的东西，连同本地大模型一起，编排成一台开箱即用的服务器。AI 反而是可选件——官方描述写得很清楚，这是一个 "offline-first knowledge and education server"，本地 AI 只是 "optional"。
 
 这个取舍决定了项目的气质。它的真功夫不在模型，而在内容编排：每个知识包按 Essential/Standard/Comprehensive 分层，维基百科按体积分六档，更新有预检和冷却期。这些枯燥的运维细节，才是它和网上那些「一堆 docker run 命令合集」的区别。

@@ -11,8 +11,6 @@ topics: ["open-source-ai-tools"]
 description: "yarb (Yet Another Rss Bot) 用 242 + 327 行 Python 单体,撑起 5 个启用 RSS 源 + 6 个推送通道 + 5 年每日自动化的中文安全资讯聚合。本文逐层拆开。"
 ---
 
-# yarb 深度解构:5 年 800+ stars 的中文安全资讯聚合机器人到底在做什么
-
 仓库:[github.com/Vu1nT0tal/yarb](https://github.com/Vu1nT0tal/yarb)(README 内 clone URL 指向 `VulnTotal-Team/yarb`)
 代码量:`yarb.py` 242 行 + `bot.py` 327 行 + `utils.py` ≈ 600 行 Python 单体
 维护方:VulnTotal安全 / Vu1nT0tal

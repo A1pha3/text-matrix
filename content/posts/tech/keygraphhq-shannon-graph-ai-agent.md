@@ -12,8 +12,6 @@ tags = ['安全', '渗透测试', 'AI Agent', '开源']
 relatedPosts = ["/posts/tech/shannon-keygraph-multi-agent-framework-guide/"]
 +++
 
-# Shannon：开源 AI 渗透测试引擎
-
 团队用 Claude Code 和 Cursor 日以继夜地发版，渗透测试却一年只做一次——剩下 364 天，漏洞可能正随每次发布悄悄进入生产环境。KeygraphHQ 在 2025 年 9 月底开源的 [Shannon](https://github.com/KeygraphHQ/shannon) 对准的正是这段空档：一款自主运行的白盒 AI 渗透测试工具，读你的源码找攻击路径，再对运行中的应用真实执行利用，报告里只收有可复现 PoC 的漏洞。项目一年拿下 48,456 stars（2026-09-29 核实），增速背后是同一个痛点在大量团队身上重演。
 
 本文数据按 v3.3.0（2026-09-21 发布）核实。Shannon 迭代极快，5 月写作本文时的 v1.2 与今天的 3.x 已是两代产品，文中会注明关键分野。

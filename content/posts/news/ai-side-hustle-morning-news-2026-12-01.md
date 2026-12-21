@@ -5,6 +5,7 @@ slug: ai-side-hustle-morning-news-2026-12-01
 description: "2026年12月1日 AI 副业早报：一条纯远程资深 Agent 工程师/全栈工程师岗位把「设计与开发后端 Agent 与 Agent Harness」写进职责——负责 Agent 的执行流程、上下文管理、工具调用、权限和任务状态管理，建设对话引擎、游戏运行时等多场景 Agent，薪资 18-35K 每月 5 号发薪含季度奖金，采用项目看板+日报+agent 的内部管理形态；Kimi AI 招 Design Engineer 全职，要求 3 年以上设计经验、扎实的交互设计背景、有丰富 AI 项目落地经验并熟练使用 Figma 与 AI 设计工具，明确提出「共同创造 AI-native 工作流，打破职能边界」与「Build your own job」；杭州之江实验室科学数据枢纽研究中心 20 个岗位在招，覆盖大模型训练（分布式训练优化、强化学习训练框架含 RLHF 方向工程实现）、搜索（召回排序、大规模数据处理）、多模态（多模态模型、OCR 模型算法）、数据（语料策略、元数据治理、数据安全）与平台运维，待遇市场化薪酬一人一议。"
 draft: false
 categories: ["行业快讯"]
+series: "ai-side-hustle"
 tags: ["AI副业", "远程办公", "AI设计", "招聘"]
 hiddenFromHomePage: true
 ---

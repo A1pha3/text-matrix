@@ -13,8 +13,6 @@ tags: ["Claude Code", "Agent Skills", "OpenAI Codex", "MCP"]
 author: text-matrix
 ---
 
-# alirezarezvani/claude-skills 深度拆解：26,000+ Stars 的 388 个 AI Agent（智能体） Skills 大库是怎么组织的
-
 ## 学习目标
 
 读完这篇，你将能够：

@@ -12,8 +12,6 @@ topics: ["open-source-ai-tools"]
 tags: ["P2P", "C++", "开源"]
 ---
 
-# qBittorrent：开源全平台 BitTorrent 客户端完全指南
-
 > **目标读者**：有网络基础、了解 P2P 概念，想搭建私有种子下载环境的开发者或高级用户
 > **前置知识**：命令行基础；Docker 或 CMake 二选一（按安装路线）
 > **GitHub**：https://github.com/qbittorrent/qBittorrent | **Stars**：约 39.6K

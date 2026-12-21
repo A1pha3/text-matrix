@@ -12,8 +12,6 @@ tags: ["Windows"]
 description: "全面解析 Bulk Crap Uninstaller (BCU)：18.1k Stars 的免费开源 Windows 程序卸载器。支持 NSIS、InnoSetup、MSI、Steam、Windows Store Apps 等多种卸载系统，批量卸载、自动清理残留、检测孤儿应用。Apache-2.0 开源许可证。"
 ---
 
-# Bulk Crap Uninstaller：Windows 批量程序卸载使用指南
-
 ## §1 学习目标
 
 完成本文档后，你将能够：

@@ -5,6 +5,7 @@ slug: ai-side-hustle-morning-2026-05-29
 description: "2026年5月29日 AI 副业早报，精选过去 24 小时内 V2EX 酷工作版块的 AI/区块链招聘与外包机会。"
 draft: false
 categories: ["行业快讯"]
+series: "ai-side-hustle"
 tags: ["AI副业", "招聘", "区块链", "V2EX", "远程工作"]
 hiddenFromHomePage: true
 ---

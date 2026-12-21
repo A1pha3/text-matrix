@@ -13,8 +13,6 @@ tags: ["AI Agent", "Claude Code", "Agent Skills", "内容创作"]
 description: "宝玉（JimLiu）开源的 26k Stars AI Agent 技能集：21 个技能覆盖内容生成、多平台发布与效率工具，含 11 家图像 API 统一入口、微信公众号三通道发布与 EXTEND.md 定制机制。本文以 v2.5.2 为口径拆解其结构、机制与工程取舍。"
 ---
 
-# baoyu-skills：宝玉的 AI Agent 内容创作技能集
-
 在 Agent Skills 生态里，绝大多数技能仓库解决的是"怎么让 Agent 写好代码"；[JimLiu/baoyu-skills](https://github.com/JimLiu/baoyu-skills) 解决的是另一件事——怎么让 Agent 替你产出和分发内容。宝玉（Jim Liu）把日常用 AI Agent 做内容的工作流拆成了 21 个技能：从小红书图文卡片、信息图、漫画、幻灯片，到微信公众号、微博、X 的一键发布，再到长文翻译、YouTube 字幕下载、Electron 应用源码提取。仓库 2026 年 1 月创建，8 个多月拿到 26,000+ Stars——在内容创作方向的技能集里，这个体量很少见。
 
 本文以 v2.5.2（2026-06-18 发布）为口径，数据时点 2026-09-21。

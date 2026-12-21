@@ -12,8 +12,6 @@ topics: ["coding-agent"]
 tags: ["Agent Skills", "AI 助手", "记忆系统", "Claude Code", "开源"]
 ---
 
-# Awesome Persona Distill Skills：人格蒸馏 Agent Skills 的完整指南
-
 2026 年 3 月 30 日，一个叫"同事.skill"的仓库出现在 GitHub 上，作者的想法很直接：把前同事的工作习惯、沟通方式整理成 AI 可复用的 Skill。一周之内，这个想法长出了一整套生态——自己.skill（4 月 1 日）、女娲.skill（4 月 5 日），以及把这些散落仓库收拢起来的收录清单 [awesome-persona-distill-skills](https://github.com/xixu-me/awesome-persona-distill-skills)（4 月 6 日）。本文写作时（4 月 9 日），清单收录 45 个 Skills；到 2026 年 10 月 5 日复查时，已经涨到 71 个，主仓库拿了 4,675 个 star。
 
 清单作者 xixu-me 对"人格蒸馏"的定义写得很克制：从对话、作品、资料或数字痕迹中提炼**表达风格、决策框架与交互方式**，"不默认等同于对真实个体的完整还原"。这句话划清了整个项目的边界——蒸馏的是方法论视角，不是人格本身。

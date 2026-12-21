@@ -14,8 +14,6 @@ topics: ["ai-agent"]
 tags: ["AI Agent", "ReAct", "MCP", "Multi-Agent"]
 ---
 
-# AgentScope 2.0：生产级 AI Agent 框架完全指南
-
 ---
 
 ## 一、AgentScope 解决了什么问题

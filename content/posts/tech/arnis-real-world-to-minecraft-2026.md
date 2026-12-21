@@ -13,8 +13,6 @@ tags: ["Rust", "Tauri", "OpenStreetMap", "Minecraft"]
 hiddenFromHomePage: false
 ---
 
-# Arnis：把地球表面装进 Minecraft
-
 ## 学习目标
 
 读完本文，可以：

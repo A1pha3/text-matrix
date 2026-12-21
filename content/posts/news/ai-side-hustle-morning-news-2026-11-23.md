@@ -5,6 +5,7 @@ slug: ai-side-hustle-morning-news-2026-11-23
 description: "2026年11月23日 AI 副业早报：Gemini Pro 黑五 99 美元年订阅的完整实操流程（手机 App 切换包年 + 退差价 + 取消自动续费）；用 Neon 优化的选股与策略收益跟踪项目 Alphasift 求 star；开源 Pierdesk 让多台 Windows 电脑共享剪贴板、跨屏键鼠、直连局域网传文件；3 小时用 DeepSeek 从 0 造出 iOS 代理工具；Etsy 卖家把成熟的风控方案平移到 Claude 账号；一个关于 AI 时代天才与普通人的思辨引发热议。"
 draft: false
 categories: ["行业快讯"]
+series: "ai-side-hustle"
 tags: ["AI副业", "独立开发", "工具", "订阅"]
 hiddenFromHomePage: true
 ---

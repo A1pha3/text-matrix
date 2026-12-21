@@ -10,8 +10,6 @@ topics: ["open-source-ai-tools"]
 tags: ["C++", "测试框架", "TDD"]
 ---
 
-# Catch2 v3 深度拆解：C++ 单元测试框架的自然选择
-
 ## 目录
 
 - 核心判断

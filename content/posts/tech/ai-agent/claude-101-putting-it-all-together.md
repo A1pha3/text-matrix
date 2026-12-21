@@ -12,8 +12,6 @@ topics: ["coding-agent"]
 tags: ["Claude", "工作流", "Anthropic"]
 ---
 
-# Claude 101 第十一至十二课：融会贯通——把一切组合起来
-
 > 预计阅读时间：28 分钟 | 难度：⭐⭐⭐
 
 ---

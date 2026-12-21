@@ -13,8 +13,6 @@ tags: ["CLI", "AI Agent", "开源"]
 relatedPosts: ["/posts/tech/cli-anything-command-line-interface-ai-guide/"]
 ---
 
-# CLI-Anything：真正的资产不是那堆 CLI，而是把软件改造成 Agent 接口的七阶段方法论
-
 AI Agent 会写代码、会查资料，但让它操作 GIMP 修图、用 Blender 渲染一段动画，路只有两条：要么对着截图点鼠标，要么等软件官方开放 API。香港大学数据智能实验室（HKU Data Intelligence Lab，GitHub 组织 HKUDS）开源的 CLI-Anything 走了第三条路：只要软件有源码，就用 Agent 自己把整个软件改造成一套命令行接口——一条 `/cli-anything ./gimp`，跑完七个阶段，装进 PATH 的就是一个 Agent 能直接调用的 `cli-anything-gimp`。
 
 这个项目常被概括成"给软件自动生成 CLI 的工具"。看完仓库会发现这个概括漏了重点：仓库里躺着 79 个现成的 CLI（registry.json 口径，2026-06 快照），但它们更像方法论的样例集。真正的资产是 `cli-anything-plugin/HARNESS.md`——一份 747 行的标准作业程序（SOP），把"分析代码库、设计接口、写实现、补测试、发 PyPI"每一步都写成可检验的标准，再由 Claude Code 这类编码 Agent 逐步执行。CLI 可以过时，方法论可以复制到任何新软件上，这才是它拿下 51,217 star（GitHub API，2026-10-02 读数）的原因。

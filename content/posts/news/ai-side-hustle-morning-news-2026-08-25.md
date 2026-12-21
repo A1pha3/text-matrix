@@ -5,6 +5,7 @@ slug: ai-side-hustle-morning-news-2026-08-25
 description: "2026年8月25日 AI 副业早报，精选过去 24 小时内 V2EX 酷工作招聘、Reddit SideProject 独立开发变现机会与 Product Hunt AI 工具新品。"
 draft: false
 categories: ["行业快讯"]
+series: "ai-side-hustle"
 tags: ["AI副业", "远程工作", "独立开发", "AI 编程"]
 hiddenFromHomePage: true
 ---

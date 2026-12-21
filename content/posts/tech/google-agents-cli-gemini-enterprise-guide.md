@@ -12,8 +12,6 @@ topics: ["coding-agent"]
 tags: ["Google Cloud", "Gemini", "AI Agent", "CLI", "Claude Code"]
 ---
 
-# google/agents-cli：把 ADK 智能体的上线流程拆成命令和技能
-
 让编程助手写一个 ADK（Agent Development Kit，智能体开发套件）智能体，它写得挺像样。让它把这个智能体部署到 Cloud Run、配好 CI/CD（持续集成/持续部署）里的评估门禁、事后再补上调用链追踪，它就开始编了——编一套 `gcloud` 命令，或者干脆生成一个 Makefile。难的不是代码，是代码之外那圈工程动作：该按什么顺序做、哪一步不能改、报 403 该翻哪个文件。
 
 [google/agents-cli](https://github.com/google/agents-cli) 就是冲着这圈来的。它由两层组成：一层是 CLI（命令行工具），把创建、评估、部署、注册收敛成 `agents-cli` 一个入口；另一层是 Skill（技能，写给编程助手读的结构化指令集），把那圈工程判断写成文本装进编程助手。装完之后你在 Claude Code 里说“给我搭一个部署到 Cloud Run 的智能体”，它调的是 `agents-cli`，走的是 Skill 里定的流程。

@@ -13,8 +13,6 @@ description: "Claude Cookbooks 是 Anthropic 官方维护的实战代码库，�
 relatedPosts: ["/posts/tech/ai-application-technology-learning-path-guide/"]
 ---
 
-# Claude Cookbooks 深度拆解：Anthropic 官方的 53K stars 实战模式库
-
 ## 核心判断
 
 Claude Cookbooks 是 Anthropic 官方维护的 Jupyter（交互式笔记本）实战代码库。它最值得信任的一点不是 notebook 数量多，而是官方维护这一属性：官方最新 API 的用法通常先落到这些 notebook，再扩散到第三方博客。也正因为是「最小可用示例」，它不是生产框架，照着抄会在错误处理、缓存、监控上缺一块。真正值得反复对照的，集中在 RAG（检索增强生成）、Tool Use（工具调用）、Prompt Caching（提示缓存）这一个子集上。

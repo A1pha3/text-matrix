@@ -5,6 +5,7 @@ slug: financial-morning-news-2026-09-01
 description: "2026年9月1日经济财经早报，覆盖8月31日霍尔木兹海峡冲突升级推升油价、农产品创十四年最大单月涨幅、美元连跌两月、10年期美债收益率创近20个月新高、中美利差倒挂300基点人民币逆势升值。"
 draft: false
 categories: ["行业快讯"]
+series: "financial-morning-news"
 tags: ["财经", "早报", "美股", "大宗商品", "外汇"]
 hiddenFromHomePage: true
 ---

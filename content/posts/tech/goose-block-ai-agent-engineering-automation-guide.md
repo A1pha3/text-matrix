@@ -13,8 +13,6 @@ topics: ["ai-agent"]
 tags: ["AI Agent", "Rust", "MCP", "开源"]
 ---
 
-# Goose：aaif-goose 出品的本地可扩展 AI 工程自动化 Agent 完全指南
-
 ## 学习目标
 
 读完本文，你将能够：

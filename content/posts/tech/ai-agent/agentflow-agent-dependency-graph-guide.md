@@ -13,8 +13,6 @@ tags: ["Claude", "Codex", "Kimi", "AI Agent", "编排"]
 description: "用 DAG + 管道符把 codex、claude、kimi、pi 等编程 agent 编排成依赖图，支持并行扇出、迭代循环、Docker/SSH/EC2/ECS 执行与模型路由。"
 ---
 
-# AgentFlow：把几十个 AI 编程 agent 编排成一张可并行、可迭代的图
-
 真正难的不是让一个 agent 干活，而是让几十个 agent 按依赖关系同时开工、失败了自己重来、结果最后汇总成一份。AgentFlow 解决的是后一个问题：它把"调度并发、处理重试、归并结果"这些手写脚本才做的事，收进一张用 `>>` 连起来的依赖图里。
 
 这个项目由 [agentenv](https://github.com/agentenv) 组织维护，配套论文《Synthesizing Multi-Agent Harnesses for Vulnerability Discovery》（Yu Feng 团队，arXiv:2604.20801，2026-04-22 发布）。它把 codex、claude、kimi、pi 等编程 agent 当成图中的节点，用几组原语（`fanout`、`merge`、`on_failure`）表达并行、汇总和循环。下面先给一张系统地图，再逐条拆。

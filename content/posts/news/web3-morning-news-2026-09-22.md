@@ -5,6 +5,7 @@ slug: web3-morning-news-2026-09-22
 description: "2026年9月22日 Web3 早报：比特币突破 8.6 万美元创 1 月以来新高，Strategy 再购 950 枚 BTC，欧洲央行启动 Pontes 代币化结算平台，汇总行情、监管与机构动态。"
 draft: false
 categories: ["行业快讯"]
+series: "web3-morning-news"
 tags: ["Web3", "BTC", "ETH", "RWA", "监管"]
 hiddenFromHomePage: true
 ---

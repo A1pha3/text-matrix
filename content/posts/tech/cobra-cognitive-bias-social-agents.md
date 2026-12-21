@@ -11,8 +11,6 @@ topics: ["ai-agent"]
 tags: ["AI Agent"]
 ---
 
-# CoBRA：用经典社会心理学实验编程 AI 认知偏差
-
 ## 学习目标
 
 阅读本文后，你将能够：

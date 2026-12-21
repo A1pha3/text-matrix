@@ -5,6 +5,7 @@ slug: web3-morning-news-2026-09-04
 description: "比特币突破 8.1 万美元、加密总市值升至 2.82 万亿美元；Coinbase 申请上线股票永续合约，Revolut 获 OCC 有条件批准，渣打银行在阿联酋上线 BTC/ETH 现货交易，Polymarket 向公众开放 20 倍杠杆永续。"
 draft: false
 categories: ["行业快讯"]
+series: "web3-morning-news"
 tags: ["比特币", "永续合约", "稳定币", "DeFi"]
 hiddenFromHomePage: true
 ---

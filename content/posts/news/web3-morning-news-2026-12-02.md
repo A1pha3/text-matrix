@@ -5,6 +5,7 @@ slug: web3-morning-news-2026-12-02
 description: "2026年12月2日 Web3 早报：比特币重返 6 万美元上方，但企业增持停滞、现货 ETF 11 月净流出 62 亿美元创纪录；Coinbase 与 Bitget 认为 Anthropic 量子研究不构成实际破解，Fireblocks 把抗量子交易成本压到约 3 美元；Hut 8 签下 18 年 72 亿美元 AI 数据中心租约；RLUSD 流通量反超 USD1 约 2.87 亿枚。"
 draft: false
 categories: ["行业快讯"]
+series: "web3-morning-news"
 tags: ["Web3", "比特币", "ETF", "量子计算", "稳定币"]
 hiddenFromHomePage: true
 ---

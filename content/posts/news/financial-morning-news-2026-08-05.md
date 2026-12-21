@@ -5,6 +5,7 @@ slug: financial-morning-news-2026-08-05
 description: "2026年8月5日经济财经早报：道指首破54000创历史新高，AMD与SpaceX财报后盘后大跌，卡特彼勒营收首破200亿，国际油价重挫逾5%，Anthropic拟再筹360亿美元。"
 draft: false
 categories: ["行业快讯"]
+series: "financial-morning-news"
 tags: ["美股", "油价", "AMD", "SpaceX"]
 hiddenFromHomePage: true
 ---

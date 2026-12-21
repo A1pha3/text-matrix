@@ -9,8 +9,6 @@ topics: ["open-source-ai-tools"]
 tags: ["Python"]
 ---
 
-# RLM 推理范式拆解：让 LLM 在 REPL 里递归处理超长上下文
-
 `alexzhang13/rlm` 改造的对象是"如何调用 LLM"这件事本身。传统接口 `llm.completion(prompt, model)` 把整段 prompt 塞进上下文窗口；RLM（Recursive Language Models，递归语言模型）提供的 `rlm.completion(prompt, model)` 把长文本当成代码环境里的变量，让 LLM 在 REPL（Read-Eval-Print Loop，交互式代码执行环境）里写代码来检查、拆解输入，并在代码中递归调用自己。
 
 截至 2026 年 9 月，这个由 MIT OASYS 实验室开源的项目（约 5.6k Stars、900 Forks、MIT 许可证，论文作者 Alex L. Zhang、Tim Kraska、Omar Khattab，编号 arXiv:2512.24601）已经支持 7 种 REPL 环境（local / ipython / docker / modal / prime / daytona / e2b），并附带基于 Prime Intellect `verifiers` 与 `prime-rl` 的训练环境。

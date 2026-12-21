@@ -12,8 +12,6 @@ tags: ["LLM", "推理加速", "推测解码"]
 relatedPosts: ["/posts/tech/dflash-block-diffusion-speculative-decoding/"]
 ---
 
-# DFlash：块扩散加速的 LLM 推测解码技术
-
 DFlash 想解决的，不是把 LLM 生成加速一圈，而是推测解码里最靠串行的那一段——草案生成。传统推测解码用一个小自回归模型来起草，起草本身仍要一步步走；DFlash 把草案模型换成块扩散模型，一次前向就"恢复"出一整块 Token，再由目标模型并行验收。论文报告在多组模型与任务上做到超过 6 倍的无损加速，比当下 SOTA 的 EAGLE-3 最多快 2.5 倍。
 
 数据与代码来自 [z-lab/dflash](https://github.com/z-lab/dflash)、论文 [arXiv:2602.06036](https://arxiv.org/abs/2602.06036) 与 Hugging Face 模型集合，本次核验日期 2026-09-14。

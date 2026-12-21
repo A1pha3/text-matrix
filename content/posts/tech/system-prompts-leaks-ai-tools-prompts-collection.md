@@ -11,8 +11,6 @@ topics: ["open-source-ai-tools"]
 author: 钳岳星君
 ---
 
-# system_prompts_leaks 深度解读：4.2 万 Stars 的 AI 系统提示词档案，以及它为什么是 prompt engineering 的现实教材
-
 ## 学习目标
 
 通过本文，你将能够：

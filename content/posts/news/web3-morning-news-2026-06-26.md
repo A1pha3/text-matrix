@@ -5,6 +5,7 @@ slug: web3-morning-news-2026-06-26
 description: "2026年6月26日 Web3 早报，汇总过去 24 小时内 BTC 跌破 $58K 触发 10 亿美元爆仓、Aave 估值 3.85 亿美元寻求 Kraken 入股、SBI 2.89 亿美元收购 Bitbank、Binance 受 MiCA 影响下架欧盟服务、Abracadabra MIM 脱锚 50% 等关键动态。"
 draft: false
 categories: ["行业快讯"]
+series: "web3-morning-news"
 tags: ["Web3", "BTC", "ETH", "MiCA", "DeFi"]
 hiddenFromHomePage: true
 ---

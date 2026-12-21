@@ -13,8 +13,6 @@ source_key: "gh:abhigyanpatwari/GitNexus"
 author: ""
 ---
 
-# GitNexus：为零服务器代码智能分析而生的知识图谱引擎
-
 ## GitNexus 做什么
 
 [GitNexus](https://github.com/abhigyanpatwari/GitNexus)（Akon Labs）把代码仓库索引成交互式知识图谱，再通过 MCP 协议把图结构暴露给 AI 编程工具，让它们能查到调用关系、依赖结构和影响范围。

@@ -13,8 +13,6 @@ slug: kronos-financial-market-foundation-model
 relatedPosts: ["/posts/tech/kronos-financial-ai-from-zero-to-expert/"]
 ---
 
-# Kronos：把 K 线当语言来做的基础模型
-
 通用时间序列基础模型（TSFM）在金融 K 线上一直表现平平，论文摘要里甚至直言它们"常常跑不过非预训练架构"。Kronos 的思路是不跟通用模型硬拼，而是为 K 线专门造一套"语言"：先用分词器把连续的 OHLCV 量化成离散 Token，再用自回归 Transformer 学这套语言的统计规律。预训练语料是 45 个全球交易所、超过 120 亿条 K 线记录。
 
 结果是：零样本设定下，价格序列预测的 RankIC 比最强 TSFM 基线高 93%，比最佳非预训练模型高 87%；波动率预测 MAE 低 9%，合成 K 线的生成保真度高 22%。论文已被 AAAI 2026 接收（[arXiv:2508.02739](https://arxiv.org/abs/2508.02739)），代码 MIT 协议开源，GitHub 39,825 星（2026-10-03 读数）。

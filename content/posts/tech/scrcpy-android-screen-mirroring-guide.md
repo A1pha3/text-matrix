@@ -13,8 +13,6 @@ tags = ['Android', '开源', '工具']
 relatedPosts = ["/posts/tech/scrcpy-android-screen-mirror-guide/"]
 +++
 
-# scrcpy：开源 Android 屏幕投射与设备控制
-
 ## 读完你会做什么
 
 这篇文档按「先跑通、再调优、后排错」的顺序组织。读完之后，你应该能：

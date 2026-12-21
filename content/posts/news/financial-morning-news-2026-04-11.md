@@ -5,11 +5,10 @@ slug: financial-morning-news-2026-04-11
 description: "每日经济财经早报，涵盖国内外金融市场最新动态。"
 draft: false
 categories: ["行业快讯"]
+series: "financial-morning-news"
 tags: ["经济", "金融"]
 hiddenFromHomePage: true
 ---
-
-# 经济财经早报：2026 年 4 月 11 日
 
 🦞 每日08:00自动更新
 

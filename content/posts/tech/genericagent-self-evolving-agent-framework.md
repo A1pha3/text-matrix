@@ -11,8 +11,6 @@ topics: ["ai-agent"]
 tags: ["AI Agent", "Python", "LLM"]
 ---
 
-# GenericAgent：仅 3K 行代码的自我进化 Agent 框架——6 倍 Token 节省、9 个原子工具、Skill 树自增长
-
 > **目标读者**：AI Agent 研究者、LLM 应用开发者、对 Agent 架构感兴趣的工程师
 > **预计阅读时间**：45-60 分钟
 > **前置知识**：Python 基础、对 LLM 和 Agent 概念有了解

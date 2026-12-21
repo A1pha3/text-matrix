@@ -14,8 +14,6 @@ topics: ["ai-agent"]
 tags: ["AI Agent", "Claude", "TypeScript", "Bun", "自我改进"]
 ---
 
-# Personal AI Infrastructure：你的 AI 生活操作系统
-
 Personal AI Infrastructure（PAI）是 Daniel Miessler 开源的一套 AI 个人基础设施。它的设计起点来自软件工程的 PRD 概念——先定义"完成是什么样"，再反推执行路径。PAI 把这个思路搬到生活的各个领域，让 AI 从问答工具变成持续了解你、帮你达成目标的助手。
 
 ## 项目速览

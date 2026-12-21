@@ -5,6 +5,7 @@ slug: web3-morning-news-2026-05-06
 description: "2026年5月6日Web3早报，汇总过去24小时内加密货币价格走势与行业动态。"
 draft: false
 categories: ["行业快讯"]
+series: "web3-morning-news"
 tags: ["Web3", "BTC", "ETH", "加密货币", "行业动态"]
 hiddenFromHomePage: true
 ---

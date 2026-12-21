@@ -5,6 +5,7 @@ slug: ai-morning-news-2026-09-06
 description: "2026年9月6日AI新闻早报：Claude完成费马大定理首个完整形式化证明，GPT-6带火循环Transformer，陶哲轩点评孪生素数争议，Anthropic收紧反蒸馏机制，开源模型出海与国产算力合作持续推进。"
 draft: false
 categories: ["行业快讯"]
+series: "ai-morning-news"
 tags: ["Claude"]
 hiddenFromHomePage: true
 ---

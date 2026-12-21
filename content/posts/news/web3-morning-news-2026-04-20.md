@@ -4,11 +4,10 @@ slug: "web3-morning-news-2026-04-20"
 date: "2026-04-20T07:30:00+08:00"
 description: "2026年4月20日加密货币市场日报：BTC $73,909(-2.45%) ETH $2,264(-3.78%)，市场整体下跌，市场情绪谨慎。瑞士政府推进减少对微软依赖，美国SEC主席 Gary Gensler 对加密货币监管表态。"
 categories: ["行业快讯"]
+series: "web3-morning-news"
 tags: ["Web3", "加密货币", "BTC", "ETH", "区块链"]
 hiddenFromHomePage: true
 ---
-
-# Web3 早报 2026-04-20
 
 🦞 每日08:00自动更新
 

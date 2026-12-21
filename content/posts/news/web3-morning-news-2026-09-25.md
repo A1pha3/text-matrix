@@ -5,6 +5,7 @@ slug: web3-morning-news-2026-09-25
 description: "Bitget 遭 3.52 亿美元黑客攻击、纽约州起诉 Polymarket、美联储推进 GENIUS 法案落地、CFTC 放行商品公司投资代币化资产、Bullish 组建代币化股票联盟。"
 draft: false
 categories: ["行业快讯"]
+series: "web3-morning-news"
 tags: ["Bitget", "Polymarket", "代币化", "稳定币"]
 hiddenFromHomePage: true
 ---

@@ -5,6 +5,7 @@ slug: ai-morning-news-2026-08-24
 description: "2026年8月24日 AI 新闻早报，精选过去 24 小时内 DeepSeek 周末谷价、Anthropic 万亿估值 IPO 传闻、英伟达 AI 服务器涨价与牛来大模型溯源等行业动态。"
 draft: false
 categories: ["行业快讯"]
+series: "ai-morning-news"
 tags: ["DeepSeek", "Anthropic", "英伟达", "具身智能", "AI融资"]
 hiddenFromHomePage: true
 ---

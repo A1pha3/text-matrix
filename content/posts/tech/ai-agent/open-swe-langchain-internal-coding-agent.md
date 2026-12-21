@@ -14,8 +14,6 @@ topics: ["coding-agent"]
 tags: ["open-swe", "LangChain"]
 ---
 
-# open-swe：LangChain 开源的企业编程 Agent 框架
-
 open-swe 解决的不是"让 AI 写代码"的问题——那是基础模型已经做到的事。它解决的是"把 AI 写代码变成工程团队可控、可审计、可嵌入现有工作流的系统能力"。本文从架构决策、模块边界和任务流转三个角度拆解这套框架。文中机制描述以 2026 年 9 月的 main 分支为口径。
 
 ---

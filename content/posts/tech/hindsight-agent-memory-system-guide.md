@@ -11,8 +11,6 @@ topics: ["ai-agent"]
 tags: ["AI Agent", "记忆系统", "RAG", "PostgreSQL"]
 ---
 
-# Hindsight：让 Agent 记住之后还要学会——四类记忆与 Retain/Recall/Reflect 拆解
-
 面向要给 Agent 加长期记忆的工程师和选型者。前置知识：RAG 的基本流程（切块、向量化、相似度检索）、LLM API 调用、Docker 基础。
 
 读完本文能说清：Hindsight 与"存对话、查对话"式记忆系统的工程差异；World、Experience、Observation、Mental Model 四类记忆各存什么、怎么协作；Retain、Recall、Reflect 三个操作背后各自的流水线；五种部署方式怎么选；LongMemEval 上的 SOTA 分数能说明什么、不能说明什么；以及什么场景值得引入这套系统。

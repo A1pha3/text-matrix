@@ -12,8 +12,6 @@ topics: ["coding-agent"]
 tags: ["Claude", "Anthropic", "LLM"]
 ---
 
-# Anthropic 官方 Claude 课程与认证全览：22 门免费课程、4 门认证考试
-
 Anthropic 把自家的学习内容集中放在官方平台 [anthropic.skilljar.com](https://anthropic.skilljar.com)（页面标题就是 "Anthropic courses"）。截至 2026 年 9 月 21 日，这里共有 **22 门免费课程**，从 Claude 日常使用一路讲到 MCP 进阶与云上部署；另设 **4 门 Claude 认证考试**，面向 Anthropic 合作伙伴，考试收费（99–175 美元），备考课程免费。课程均为英文授课，注册账号即可自学。
 
 官方课程里有一句产品分工的口诀：Chat 负责思考，Cowork 负责委托，Code 负责软件。下面按这条线索整理全部课程。

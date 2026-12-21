@@ -10,8 +10,6 @@ topics: ["coding-agent"]
 tags: ["Coding Agent", "TypeScript", "VS Code", "CLI"]
 ---
 
-# Continue 终局观察：README 写着 read-only，仓库却从未挂上 Archived 标志
-
 2026 年 6 月，Continue 团队在仓库 README 开头放了一句斜体：
 
 > _Note: The `continuedev/continue` repository is no longer actively maintained and is read-only for all users._

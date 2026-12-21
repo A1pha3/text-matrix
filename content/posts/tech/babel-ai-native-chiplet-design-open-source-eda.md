@@ -12,8 +12,6 @@ topics: ["coding-agent"]
 tags: ["AI Agent", "芯片设计"]
 ---
 
-# Babel：开源 EDA 工具链驱动的 AI 原生 Chiplet 设计流程
-
 Babel 把 Claude Code 这类 AI coding agent 引入芯片设计流程，用 labeled issue 驱动 5 个 agent 串联走完 PRD 到 GDSII 的全流程。它复用 Yosys、OpenSTA、Magic、Netgen 等开源 EDA 工具，把"设计师 → RTL → 验证 → 综合 → PD"的人工接力改写成 agent 间的状态机 handoff。项目创建于 2026-05-22，到 2026 年 10 月初 48 星，最后一次代码提交停在 2026-08-04，仍处于早期阶段；README 自述已到 v1.3，除了 5-agent 流水线，还包含三层 Spec-Code 追溯体系、寄存器映射 pipeline 和提交质量门禁。
 
 | 指标 | 数值 |

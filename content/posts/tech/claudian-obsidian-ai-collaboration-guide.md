@@ -12,8 +12,6 @@ topics: ["coding-agent"]
 tags: ["Obsidian", "Claude Code", "知识管理", "MCP", "第二大脑"]
 ---
 
-# Claudian：把 Claude Code、Codex 等编码 Agent 嵌入 Obsidian 笔记库
-
 大多数 Obsidian AI 插件止步于"问答 + 生成文字"，笔记库对模型来说只是一段被粘贴进上下文的文本。Claudian 换了一条路：它把现成的编码 Agent（Claude Code、Codex CLI、Grok Build、OpenCode、Pi）直接嵌进 Obsidian，让笔记库成为 Agent 的工作目录——读文件、写文件、搜索、跑 shell 命令、多步工作流，开箱即用。模型对笔记的修改直接落在 vault 的文件系统里，你能用 Obsidian 本身的版本管理去审查它。
 
 这个定位带来的分工很清晰：Claudian 只做界面、会话管理和 Agent 适配，不实现任何模型逻辑；推理、工具调用、审批这些事全部交给底层的 Agent CLI 或 SDK。理解了这个分工，就理解了它所有的功能形态，也理解了它的边界——底层 CLI 跑不了的环境（比如移动端），它就无能为力；模型对笔记的每一处修改都直接落在 vault 的文件里，审查和回滚走你已有的文件级工具（Git、备份、Obsidian 的文件恢复快照都行）。

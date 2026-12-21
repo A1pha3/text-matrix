@@ -5,6 +5,7 @@ slug: financial-morning-news-2026-06-13
 description: "2026年6月13日经济财经早报，汇总 SpaceX 创纪录首日上市、美伊和谈临近、油价连跌、美股全线收涨、欧洲央行重启加息与中港楼市回暖等过去 24 小时关键市场变化。"
 draft: false
 categories: ["行业快讯"]
+series: "financial-morning-news"
 tags: ["财经", "早报", "美股", "SpaceX", "美伊协议"]
 hiddenFromHomePage: true
 ---

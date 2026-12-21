@@ -11,8 +11,6 @@ topics: ["open-source-ai-tools"]
 tags: ["Git", "Go", "终端", "TUI"]
 ---
 
-# LazyGit：Git 终端可视化的日常操作指南
-
 LazyGit 解决的问题很具体：Git 命令行能做所有事，但交互式变基（interactive rebase）、逐行暂存、Cherry-pick 这类操作要记一堆参数，敲错了只能重来。LazyGit 把这些操作放进一个终端里的 TUI（Text User Interface，文本用户界面），用面板分开展示，按一个键就执行对应的 `git` 命令。
 
 它没有重新实现 Git，而是把你常用的 Git 操作封装成不到一两个按键的动作，并实时展示执行结果。本文针对「已经会用 `git`，想在日常开发里取代命令行」的读者，按面板介绍快捷键，再带你把提交、变基、冲突解决走一遍。

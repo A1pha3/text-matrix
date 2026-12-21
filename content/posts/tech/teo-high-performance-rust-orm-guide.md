@@ -12,8 +12,6 @@ tags: ["Rust", "数据库", "PostgreSQL", "ORM"]
 hiddenFromHomePage: true
 ---
 
-# TEO 0.4：从多语言框架收缩成纯 Rust ORM
-
 ## 核心判断
 
 TEO 值得关注的地方不在"又一个高性能 Rust ORM（对象关系映射）"，而在 0.4 这次方向性重写。它原本同时维护 Rust、Node.js、Python 三套服务端实现，是 schema（模式）驱动的 Web 框架。现在被收缩成**纯 Rust ORM**。MySQL、PostgreSQL、SQLite、MongoDB 统一到一套 API（应用程序接口）上。

@@ -5,6 +5,7 @@ slug: web3-morning-news-2026-06-13
 description: "2026年6月13日 Web3 早报，汇总过去 24 小时内 BTC/ETH 行情、SBF 上诉被驳回、波兰三次否决 MiCA、SEC 拟废止 Rule 611、BlackRock 比特币收益 ETF 递表、SpaceX 代币化 IPO 等关键事件。"
 draft: false
 categories: ["行业快讯"]
+series: "web3-morning-news"
 tags: ["Web3", "BTC", "ETH", "监管", "代币化"]
 hiddenFromHomePage: true
 ---

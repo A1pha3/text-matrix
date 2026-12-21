@@ -5,6 +5,7 @@ slug: financial-morning-news-2026-09-03
 description: "2026年9月3日经济财经早报，覆盖美股终结三连跌戴尔暴涨16%、博通AI芯片收入同比增221%、荷兰央行120亿美元黄金转存伦敦、OPEC+或维持产量配额不变、特朗普称对伊打击不会持续太久等过去24小时重要变化。"
 draft: false
 categories: ["行业快讯"]
+series: "financial-morning-news"
 tags: ["财经", "早报", "美股", "AI芯片"]
 hiddenFromHomePage: true
 ---

@@ -5,6 +5,7 @@ slug: financial-morning-news-2026-09-05
 description: "2026年9月5日经济财经早报，聚焦美国8月非农爆表与加息预期升温、美股存储与光通信逆势走强、伊朗冲突升级推高油价及AI基建信用警报。"
 draft: false
 categories: ["行业快讯"]
+series: "financial-morning-news"
 tags: ["财经", "早报", "美股", "非农", "AI基建"]
 hiddenFromHomePage: true
 ---

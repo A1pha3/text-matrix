@@ -11,8 +11,6 @@ tags: ["Astro", "Tailwind CSS"]
 draft: false
 ---
 
-# 潮流周刊 Weekly：用六年 278 期写出来的个人品牌
-
 ## 学习目标
 
 读完本文，你会知道：

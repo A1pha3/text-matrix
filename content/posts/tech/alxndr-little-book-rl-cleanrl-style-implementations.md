@@ -12,8 +12,6 @@ topics: ["open-source-ai-tools"]
 tags: ["强化学习", "PyTorch", "Python", "开源"]
 ---
 
-# The Little Book of RL：从零到 PPO 的 CleanRL 风格实现解析
-
 > 仓库：[alxndrTL/little-book-rl](https://github.com/alxndrTL/little-book-rl)
 > 配套书 PDF：[book.pdf](https://github.com/alxndrTL/little-book-rl/blob/main/book.pdf) — 约 20MB / V1 (June 2026)
 > 作者：Alexandre Torres Leguet（[alxndrTL](https://github.com/alxndrTL)）/ 约 1.6k stars / 书以 CC BY-SA 4.0（非商业）分发

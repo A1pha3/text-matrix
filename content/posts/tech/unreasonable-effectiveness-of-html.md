@@ -12,8 +12,6 @@ topics: ["open-source-ai-tools"]
 tags: ["HTML", "Markdown", "浏览器"]
 ---
 
-# 为什么单文件 HTML 又变得实用了
-
 如果把 [html-effectiveness](https://github.com/ThariqS/html-effectiveness) 只看成一组"AI 生成网页"的展示页，会错过它真正有价值的部分。这个项目讨论的是一类被低估的中间产物：有些工作天然带着空间关系、交互状态和回写动作，硬塞进线性文本之后，信息虽然还在，判断链路却被拉长了。
 
 项目作者是 GitHub 上的 ThariqS，仓库文件版权标注 Anthropic PBC。主页对它的定义很克制：20 个由 agent 生成的、自包含的单文件 HTML，用来替代一堵 Markdown 文字墙。它们可以直接在浏览器里打开，围绕一项具体任务组织内容，像一块临时但可工作的面板：打开就能看，能点，能拖，能展开，做完判断之后还能把结果复制回 PR、配置文件、设计稿或下一轮 prompt。主页的总括语是：把原本会被匆匆扫过的文档，换成更愿意真正读完的界面。

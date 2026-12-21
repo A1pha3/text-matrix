@@ -14,8 +14,6 @@ aliases:
   - "/posts/sim-studio-ai-agent-workflow-platform"
 ---
 
-# Sim Studio AI 完全指南：从零构建 AI Agent 工作流
-
 ## 学习目标
 
 在阅读完本文后，你应该能够：

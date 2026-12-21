@@ -5,6 +5,7 @@ slug: web3-morning-news-2026-09-28
 description: "2026年9月28日 Web3 早报：Vitalik 发布 2030 密码学世界计算机愿景，美国 Clarity Act 立法搁浅，比特币 ETF 单周吸金 28 亿美元，Magic Eden 遗留授权漏洞曝光。"
 draft: false
 categories: ["行业快讯"]
+series: "web3-morning-news"
 tags: ["Web3", "以太坊", "BTC", "监管", "ETF"]
 hiddenFromHomePage: true
 ---

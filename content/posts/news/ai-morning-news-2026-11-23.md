@@ -5,6 +5,7 @@ slug: ai-morning-news-2026-11-23
 description: "2026年11月23日 AI 新闻早报：Anthropic 数学家 Levent Alpöge 与纽约大学教授 Tristan Buckmaster 公布用 Claude 证明三维 Navier-Stokes 方程无外力有限时间爆破（第二个千禧难题），陶哲轩称策略已清楚但需整理为规范证明文本；Lean 与 Mathlib 社区联合声明正式认证黎曼猜想形式化证明；马斯克称 AI 行业明年可能面临严重资金短缺；报道称 AI 服务器厂商涨价幅度最高达 45%；iPhone 18 大更新明年春天见；MiniMax 进军 AI4S 公布密码分析成果。"
 draft: false
 categories: ["行业快讯"]
+series: "ai-morning-news"
 tags: ["AI新闻", "Claude", "Lean", "算力"]
 hiddenFromHomePage: true
 ---

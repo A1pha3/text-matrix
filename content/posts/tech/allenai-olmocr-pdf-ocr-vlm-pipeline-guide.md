@@ -12,8 +12,6 @@ tags: ["OCR", "VLM", "PDF", "vLLM"]
 draft: false
 ---
 
-# olmOCR：用 7B VLM 把 PDF 线性化成 LLM 训练语料
-
 做 LLM 预训练或 SFT 数据准备时，几乎都会被 PDF 卡住：arXiv 论文双栏加公式，PyMuPDF 提出来的纯文本读不通；旧扫描件没有文字层，tesseract 认错或漏掉；财报、杂志的多列表格和嵌入图表，页眉页脚还干扰阅读顺序。传统 OCR 管"识别字符"不管"理解版面"，单字准确率再高，跨段落、跨栏、跨页的自然阅读顺序也很难还原。
 
 Ai2（Allen Institute for AI）的答案是换一条路：直接用 7B 视觉语言模型把整页渲染图当输入，端到端输出"自然阅读顺序"的纯文本或 Markdown。这就是 olmOCR。它不做发票、车牌这类狭义 OCR，目标是给 LLM 训练语料线性化 PDF，把零散文档变成干净的 token 流。

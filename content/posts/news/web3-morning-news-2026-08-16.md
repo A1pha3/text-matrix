@@ -5,6 +5,7 @@ slug: web3-morning-news-2026-08-16
 description: "2026年8月16日 Web3 早报：瑞银比特币 ETF 看涨期权季度暴增24倍、哈佛13F持仓与金仓对比、宇树IPO前永续合约溢价4倍、特朗普周三出席白宫加密高管会议、Cboe申请美国首批3倍杠杆BTC/ETH ETP。"
 draft: false
 categories: ["行业快讯"]
+series: "web3-morning-news"
 tags: ["Web3", "BTC", "ETF", "监管", "IPO"]
 hiddenFromHomePage: true
 ---

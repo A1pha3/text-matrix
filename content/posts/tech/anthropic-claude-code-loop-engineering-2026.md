@@ -10,8 +10,6 @@ tags: ["Anthropic", "Claude Code", "Loop Engineering", "Hooks", "MCP"]
 hiddenFromHomePage: false
 ---
 
-# Anthropic Claude Code 101：一门免费课把 Loop Engineering 讲透
-
 ## 目录
 
 - 1. 这门课

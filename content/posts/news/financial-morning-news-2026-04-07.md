@@ -5,6 +5,7 @@ slug: "financial-morning-news-2026-04-07"
 description: "2026年4月7日经济财经早报：伊朗局势牵动油价与美股，高盛判断系统化资金或转买入，三星利润大增，博通受 AI 基建订单提振。"
 draft: false
 categories: ["行业快讯"]
+series: "financial-morning-news"
 hiddenFromHomePage: true
 tags: ["美股", "原油", "高盛"]
 ---

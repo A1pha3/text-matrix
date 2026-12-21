@@ -5,11 +5,10 @@ slug: financial-morning-news-2026-04-04
 description: "汇总4月4日全球金融市场动态，涵盖美伊局势急剧升级、美军机被击落、原油价格飙涨等人事件。"
 draft: false
 categories: ["行业快讯"]
+series: "financial-morning-news"
 tags: ["财经", "中东战争", "原油", "美股", "黄金"]
 hiddenFromHomePage: true
 ---
-
-# 经济财经早报：2026 年 4 月 4 日
 
 **采集时间：** 2026-04-04 08:30 UTC+8  
 **数据来源：** 华尔街见闻 + 金十数据 + 新浪财经 + FT 中文网

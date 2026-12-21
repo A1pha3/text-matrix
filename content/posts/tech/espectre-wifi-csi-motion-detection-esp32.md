@@ -12,8 +12,6 @@ topics = ["open-source-ai-tools"]
 tags = ['Home Assistant', '智能家居', '隐私', '开源']
 +++
 
-# 从 ESPHome 组件到 Wi-Fi 感知平台：espectre 四个月复盘
-
 > 本文首发于 2026-06-09，当时项目最新版本是 v2.8.0，形态是"一个 ESPHome 组件 + 一个 Python 研发端"。2026-10-04 复核时，espectre 已经走到 v3.0.0-rc3，仓库、检测器、部署方式全部换代。正文按双时点写：先讲现在是什么，再讲四个月里换了什么，涉及已退役机制的地方明确标注 v2 口径（原文留档见 [2.8.0 tag](https://github.com/francescopace/espectre/blob/2.8.0/README.md)）。
 
 espectre（GitHub：[francescopace/espectre](https://github.com/francescopace/espectre)，官网 [espectre.dev](https://espectre.dev)）是 Francesco Pace 在 2025 年 10 月 26 日建仓开发的 Wi-Fi CSI 动检系统，GPL-3.0。它做的事一句话能说完：用一块约 10 欧元的 ESP32 开发板，检测房间里有没有人在动——不装摄像头、不装麦克风、不戴任何设备、数据不出内网。
