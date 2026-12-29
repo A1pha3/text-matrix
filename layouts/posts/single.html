@@ -20,7 +20,7 @@
         {{- $tocHTML = $merged.toc -}}
         {{- $legacy = $merged.legacy -}}
     {{- end -}}
-    <article class="page single reading-page{{ if and $hasOutline (not $toc.keepStatic) }} with-outline{{ end }}">
+    <article class="page single reading-page{{ if and $hasOutline (not $toc.keepStatic) }} with-outline{{ end }}{{ if in (.Params.categories | default slice) "羊毛战记" }} wool-report{{ end }}">
         <div class="pagefind-document" data-pagefind-body>
             <div class="article-mast">
                 {{- partialCached "skyline.html" "inner" "inner" -}}

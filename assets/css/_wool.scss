@@ -1,0 +1,94 @@
+// 「羊毛战记」专栏专属样式（仅 .wool-report 生效，不影响其他分类表格）。
+// 桌面端保持完整 7 列对比表；手机窄屏（<=680px）将每个优惠行渲染为带字段标签的纵向卡片，
+// 解决 7 列表格在手机 390px 宽度下被压缩成逐字竖排断行的问题。
+.wool-report.reading-page.single .reading-body .content > table td:last-child a {
+  white-space: nowrap;
+}
+
+@media (max-width: 680px) {
+  .wool-report.reading-page.single .reading-body .content > table {
+    display: block;
+    width: 100%;
+    border: 0;
+    background: transparent;
+    box-shadow: none;
+    margin: 1rem 0 1.5rem;
+
+    thead {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip: rect(0 0 0 0);
+      white-space: nowrap;
+    }
+
+    tbody {
+      display: block;
+    }
+
+    tbody tr {
+      display: block;
+      margin: 0 0 0.9rem;
+      padding: 0.8rem 0.95rem;
+      border: 1px solid var(--rule);
+      border-radius: 0.65rem;
+      background: transparent;
+    }
+
+    tbody td {
+      display: grid;
+      grid-template-columns: 3.8em minmax(0, 1fr);
+      column-gap: 0.65rem;
+      align-items: baseline;
+      padding: 0.26rem 0;
+      border: 0;
+      min-width: 0;
+      font-size: 0.94rem;
+      line-height: 1.65;
+      overflow-wrap: break-word;
+      word-break: normal;
+
+      &::before {
+        font-size: 0.86rem;
+        font-weight: 600;
+        color: var(--muted);
+      }
+
+      &:nth-child(1) {
+        display: block;
+        font-size: 1.03rem;
+        font-weight: 650;
+        line-height: 1.45;
+        padding: 0 0 0.4rem;
+        margin-bottom: 0.35rem;
+        border-bottom: 1px solid var(--rule);
+
+        &::before {
+          content: none;
+        }
+      }
+
+      &:nth-child(2)::before { content: "配置"; }
+      &:nth-child(3) {
+        font-weight: 600;
+        &::before { content: "价格"; }
+      }
+      &:nth-child(4)::before { content: "资格"; }
+      &:nth-child(5)::before { content: "续费"; }
+      &:nth-child(6)::before { content: "截止"; }
+      &:nth-child(7)::before { content: "来源"; }
+    }
+
+    tbody td:nth-child(7) a {
+      display: inline-block;
+      margin: 0.12rem 0.4rem 0.12rem 0;
+      padding: 0.12rem 0.65rem;
+      border: 1px solid var(--teal);
+      border-radius: 999px;
+      font-size: 0.85rem;
+      line-height: 1.6;
+      text-decoration: none;
+    }
+  }
+}

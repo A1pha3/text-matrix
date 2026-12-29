@@ -63,7 +63,7 @@ def list_values(fm: str, key: str) -> list[str]:
 def classify(path: Path, fm: str) -> str | None:
     categories = list_values(fm, "categories")
     primary = categories[0] if categories else ""
-    if primary in {"行业快讯", "财富自由"}:
+    if primary in {"行业快讯", "财富自由", "羊毛战记"}:
         return None
 
     haystack = " ".join(

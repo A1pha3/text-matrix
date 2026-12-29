@@ -152,10 +152,10 @@ def check_categories_whitelist(path: Path, data: dict) -> list[str]:
     """全局拦截非白名单 categories（所有 posts 文章）。
 
     首页 layouts/index.html 只策展 5 个分类：技术笔记 / 视频精读 / 思考与随笔 /
-    行业快讯 / 财富自由。文章误标其他分类（"技术文章"、"tech"、"技术"、论文类、
-    播客反写 等）会已上线但首页永不显示（2026-08-08 实证 51 篇，见 memory
-    text-matrix-homepage-curated-categories）。白名单以外的词说明写作时偏离了
-    skill 契约（categories 必须是 ["技术笔记"] 或 ["视频精读"]），fatal 拦截。
+    行业快讯 / 财富自由；另有独立专栏分类「羊毛战记」（content/posts/wool 云主机羊毛日报）。
+    文章误标其他分类（"技术文章"、"tech"、"技术"、论文类、播客反写 等）会已上线但
+    首页/栏目永不显示（2026-08-08 实证 51 篇，见 memory text-matrix-homepage-curated-categories）。
+    白名单以外的词说明写作时偏离了分类契约，fatal 拦截。
     """
     cats = data.get("categories")
     if not cats:
@@ -167,13 +167,12 @@ def check_categories_whitelist(path: Path, data: dict) -> list[str]:
         return [
             f"categories 必须是列表或字符串，实际是 {type(cats).__name__}: {cats!r}"
         ]
-    allowed = {"技术笔记", "视频精读", "思考与随笔", "行业快讯", "财富自由"}
+    allowed = {"技术笔记", "视频精读", "思考与随笔", "行业快讯", "财富自由", "羊毛战记"}
     bad = [c for c in cats if c not in allowed]
     if bad:
         return [
-            f"categories 含非白名单分类 {bad}（首页只策展 技术笔记/视频精读/"
-            f"思考与随笔/行业快讯/财富自由），文章将不上首页；请改回 "
-            f"['技术笔记'] 或 ['视频精读']（视频/播客/访谈类），其余细分词放 tags"
+            f"categories 含非白名单分类 {bad}（允许 技术笔记/视频精读/思考与随笔/"
+            f"行业快讯/财富自由/羊毛战记）；请改回合法分类，其余细分词放 tags"
         ]
     return []
 

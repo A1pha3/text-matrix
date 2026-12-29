@@ -138,3 +138,8 @@ enableRobotsTXT = true
     name = "思考与随笔"
     url = "/categories/思考与随笔/"
     weight = 5
+  [[menu.main]]
+    identifier = "wool"
+    name = "羊毛战记"
+    url = "/categories/羊毛战记/"
+    weight = 6

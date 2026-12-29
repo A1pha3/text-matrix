@@ -41,6 +41,7 @@ CATEGORY_BY_DIR: tuple[tuple[str, tuple[str, ...]], ...] = (
     ("posts/tech", ("技术笔记",)),
     ("posts/wealth", ("财富自由",)),
     ("posts/thoughts", ("思考与随笔",)),
+    ("posts/wool", ("羊毛战记",)),
     ("posts/video", ("视频精读",)),
     ("posts/news", ("行业快讯",)),
     ("docs", ("技术笔记",)),
