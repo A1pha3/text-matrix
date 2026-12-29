@@ -66,7 +66,7 @@ python3 skills/github-article-writer/scripts/run_daily.py finish --online-timeou
 
 `finish` 内部依次执行：
 
-（线上确认以文章页 HTTP 200 与 `category_online.tech_ascii.ok` 为最终判定标准；返回里的 `category_online.legacy_cn` 只是旧中文编码地址的辅助观测，Cloudflare Pages 边缘旧部署缓存过渡期内可能局部 404，不影响 `done` 结论，汇报时以 `/categories/tech/` 为专栏地址即可。）
+（线上确认以文章页 HTTP 200 与 `category_online.tech_ascii.ok` 为唯一判定标准。已选定方案 1：专栏入口统一为 `https://txtmix.com/categories/tech/`，旧中文编码 URL 不再请求或参与验收，汇报专栏地址时也只写 `/categories/tech/`。）
 
 1. 读取 `plan.json` 与已写好的 `draft.json`，**自动跳过当日已发布篇**，优先用无静态错误的草稿填满当日剩余额度（不足再用候补补位）。
 2. 每篇静态质量门禁：结构/字数/关键词/禁词/链接白名单/版本白名单/git clone 目标/本机路径 → `check_ai_tone.py` AI 味门禁 → 仓库五维评分器（要求 ≥95，正常构造即 100/100）。

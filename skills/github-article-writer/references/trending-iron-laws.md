@@ -52,5 +52,5 @@
 
 ### 铁律 6：线上确认必须「文章页 + 分类页收录」双达成
 - 文章页：`https://txtmix.com/posts/tech/<slug>/` 返回 HTTP 200，含 `data-article-end`、`<title>` 非 404、正文含 slug 与项目名。
-- 分类页：canonical ASCII 地址 `https://txtmix.com/categories/tech/` HTTP 200 且时间线包含新文章链接；同时记录用户常用的旧中文地址 `https://txtmix.com/categories/%E6%8A%80%E6%9C%AC%E7%AC%94%E8%AE%B0/`（301 跳转后）状态供参考。
+- 分类页：canonical ASCII 地址 `https://txtmix.com/categories/tech/` HTTP 200 且时间线包含新文章链接；旧中文编码 URL 已按方案 1 停用（不再请求或等待，避免浪费轮询时间），汇报专栏地址统一写 `https://txtmix.com/categories/tech/`。
 - 只有 git push 成功而轮询超时：如实报 `published_pending_deploy` 并写明 commit SHA，绝不说成「已上线」。

@@ -1126,9 +1126,11 @@ def verify_online(slugs: list[str], repos: dict[str, str], timeout_s: int = 900,
             break
         time.sleep(min(poll_interval, max(1, timeout_s - int(time.time() - t0))))
 
+    # 方案 1（用户拍板 2026-12-29）：技术笔记专栏唯一验收入口固定为纯 ASCII canonical /categories/tech/，
+    # 不再请求或等待旧中文百分号编码地址（消除旧地址不稳定导致每次额外空等最多 4 分钟的问题）。
     cat_deadline = min(240, max(60, int(timeout_s * 0.4)))
     cat_t0 = time.time()
-    tech_url, legacy_url = CATEGORY_CANONICAL_URL, CATEGORY_LEGACY_URL
+    tech_url = CATEGORY_CANONICAL_URL
     while time.time() - cat_t0 < cat_deadline:
         c1, h1 = _http_get_text(tech_url, timeout=20)
         ascii_ok = (c1 == 200 and "技术笔记" in h1 and all(f"/posts/tech/{s}/" in h1 for s in slugs))
@@ -1137,16 +1139,14 @@ def verify_online(slugs: list[str], repos: dict[str, str], timeout_s: int = 900,
             "listed": [s for s in slugs if f"/posts/tech/{s}/" in h1],
             "missing": [s for s in slugs if f"/posts/tech/{s}/" not in h1],
         }
-        c2, h2 = _http_get_text(legacy_url, timeout=20)
-        category_state["legacy_cn"] = {
-            "url": legacy_url, "http_code": c2,
-            "ok": c2 == 200 and all(f"/posts/tech/{s}/" in h2 for s in slugs),
-        }
-        if category_state["tech_ascii"]["ok"] and category_state["legacy_cn"]["ok"]:
+        if ascii_ok:
             break
         time.sleep(15)
 
-    category_state["legacy_cn"]["note"] = "辅助观测项：Cloudflare 非 ASCII 路径边缘负缓存/部署清单过渡期内可能局部 404，不影响 tech_ascii 判定"
+    category_state["legacy_cn"] = {
+        "url": CATEGORY_LEGACY_URL, "checked": False, "ok": None,
+        "note": "已按方案 1 停用旧中文编码 URL 作为验收入口，专栏统一使用 https://txtmix.com/categories/tech/",
+    }
     all_ok = (not pending) and all(a.get("ok") for a in articles.values()) and category_state["tech_ascii"]["ok"]
     return {"articles": articles, "category": category_state, "all_ok": all_ok}
 
