@@ -2,7 +2,7 @@
 """每日云主机羊毛汇总 → txtmix.com「羊毛战记」专栏转换与幂等发布脚本。
 
 用途：
-1. 把 `cadence` 仓库 `.workbuddy/reports/cloud-deals/YYYY-MM-DD.md` 里的每日云主机羊毛报告
+1. 把仓库自身 `.workbuddy/reports/cloud-deals/YYYY-MM-DD.md` 里的每日云主机羊毛报告
    转换为符合 text-matrix Hugo 规范的 Markdown，写入 `content/posts/wool/cloud-deals-YYYY-MM-DD.md`，
    frontmatter `categories: ["羊毛战记"]`。
 2. 接入仓库现有发布链路：pre-commit 钩子（frontmatter 校验）→ 只提交目标 wool 文件 → push origin main
@@ -17,10 +17,8 @@
 - 绝不执行 `git add -A` / `git commit -a` / `--no-verify` / `git push --force`；rebase 带 `autoStash` 保护工作区无关脏文件。
 
 用法：
-  # 导入 cadence 目录下全部历史日报并发布（可重复执行，幂等）
-  python3 scripts/publish_wool.py \
-    --from-dir /Volumes/mini_matrix/github/a1pha3/web/cadence/.workbuddy/reports/cloud-deals \
-    --all --build-check
+  # 处理 .workbuddy/reports/cloud-deals/ 下全部历史日报并发布（可重复执行，幂等）
+  python3 scripts/publish_wool.py --all --build-check
 
   # 只转换落盘，不 commit / push（本地预览）
   python3 scripts/publish_wool.py --date 2026-12-29 --no-commit
@@ -47,7 +45,7 @@ CATEGORY = "羊毛战记"
 WOOL_DIR_REL = "content/posts/wool"
 SLUG_PREFIX = "cloud-deals"
 LOCAL_PATH_PREFIXES = ("/Volumes/mini_matrix", "/Volumes/damon", "/Users/matrix", "/Users/damon")
-DEFAULT_SOURCE_DIR = Path("/Volumes/mini_matrix/github/a1pha3/web/cadence/.workbuddy/reports/cloud-deals")
+DEFAULT_SOURCE_DIR_REL = Path(".workbuddy/reports/cloud-deals")  # 相对于仓库根目录（仓库自包含，不依赖外部仓库）
 
 
 def yq(s: object) -> str:
@@ -564,7 +562,7 @@ def commit_and_push_if_changed(
 
 def main() -> int:
     ap = argparse.ArgumentParser(description="每日云主机羊毛汇总 → 羊毛战记 专栏转换与幂等发布")
-    ap.add_argument("--from-dir", default=str(DEFAULT_SOURCE_DIR), help="源报告目录（含 YYYY-MM-DD.md）")
+    ap.add_argument("--from-dir", default=None, help="源报告目录（默认仓库内 .workbuddy/reports/cloud-deals；相对路径按仓库根目录解析）")
     ap.add_argument("--date", action="append", default=[], help="指定日期 YYYY-MM-DD（可多次传）")
     ap.add_argument("--dates", default="", help="逗号分隔的多个日期 YYYY-MM-DD,YYYY-MM-DD")
     ap.add_argument("--all", action="store_true", help="处理 --from-dir 下所有 YYYY-MM-DD.md 源报告")
@@ -578,9 +576,9 @@ def main() -> int:
     args = ap.parse_args()
 
     root = Path(git(Path.cwd(), "rev-parse", "--show-toplevel", check=True).stdout.strip())
-    src_dir = Path(args.from_dir)
+    src_dir = Path(args.from_dir) if args.from_dir else DEFAULT_SOURCE_DIR_REL
     if not src_dir.is_absolute():
-        src_dir = (Path.cwd() / src_dir).resolve()
+        src_dir = (root / src_dir).resolve()
 
     dates: list[str] = []
     for d in args.date:
