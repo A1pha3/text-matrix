@@ -9,7 +9,7 @@
 #   与合并提交说明交叉印证；ai-infra/技术深潜/播客反写/硅谷101 依提交说明归位。
 # tags：已消失的 tag 列表页一次性 301 到 /tags/ 索引，之后不再逐条维护。
 
-# ========== 1. 分类静态（40） ==========
+# ========== 1. 分类静态（41） ==========
 /categories/agent-工程/  /categories/tech/  301
 /categories/agent-框架/  /categories/tech/  301
 /categories/ai-agent-基础设施/  /categories/tech/  301
@@ -50,8 +50,8 @@
 /categories/论文解读/  /categories/tech/  301
 /categories/项目解读/  /categories/tech/  301
 
-# 注：/categories/技术笔记/ 精确路径由 Hugo aliases 生成的静态跳转页承接（避免静态文件与 _redirects 竞争导致边缘节点行为不一）；
-# 其子路径（分页等）走下方动态规则 301 到 /categories/tech/。
+# /categories/技术笔记/ 双保险：命中静态键时返回 Hugo aliases 0s 跳转页；未命中静态键（大写百分号编码）时由下方静态 301 规则兜底。
+/categories/技术笔记/  /categories/tech/  301
 
 /categories/技术笔记/index.xml  /categories/tech/index.xml  301
 
