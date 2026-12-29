@@ -41,3 +41,4 @@ tags/index.html
 # Search assets
 pagefind/pagefind.js
 pagefind/pagefind-entry.json
+pagefind/catalog.json

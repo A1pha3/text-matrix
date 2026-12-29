@@ -167,6 +167,44 @@ ignore:
   - "跨平台"
 # 以下宽泛概念需要其他具体技术或任务作为共同依据。
 broad:
+  - bun
+  - zig
+  - flutter
+  - tauri
+  - 世界模型
+  - powertoys
+  - vercel
+  - 字节跳动
+  - 微软
+  - youtube
+  - .net
+  - 隐私
+  - 桌面应用
+  - 助手
+  - assistant
+  - plugin
+  - 前端
+  - 课程
+  - 多模态
+  - 最佳实践
+  - 方法论
+  - 金融
+  - 机器人
+  - 代理
+  - agi
+  - genai
+  - cli
+  - facebook
+  - karpathy
+  - cloudflare workers
+  - deepseek
+  - hugging face
+  - prompt engineering
+  - 3blue1brown
+  - 命令行工具
+  - 数据集
+  - 原生应用
+  - 源码阅读
   - cpu
   - deepmind
   - monorepo
@@ -352,3 +390,23 @@ concepts:
   - 长期记忆
   - 静态分析
   - 音频生成
+# 两篇文章都出现下列概念时，说明读者可以继续做什么。
+tasks:
+  langgraph: 探索工作流编排
+  浏览器自动化: 比较浏览器控制方案
+  文档解析: 对比解析流程
+  tts: 对比语音合成方案
+  rag: 对比检索与生成流程
+  ocr: 对比文字识别方案
+  推测解码: 对比解码加速方法
+  osint: 比较公开信息分析工具
+  视频生成: 比较视频生成方法
+  知识图谱: 对比知识图谱构建方法
+  时间序列: 对比预测方法
+  语音识别: 对比转写方案
+  网页抓取: 对比抓取方案
+  代码审查: 对比审查流程
+  模型量化: 比较量化方法
+  向量数据库: 比较存储与检索方案
+  视频剪辑: 对比剪辑流程
+  seo: 对比搜索优化流程

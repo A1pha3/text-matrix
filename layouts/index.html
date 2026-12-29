@@ -7,6 +7,7 @@
         {{- if ne .Site.Params.home.profile.enable false -}}
             {{- partial "home/profile.html" . -}}
         {{- end -}}
+        {{- partial "reading-resume.html" . -}}
         <div class="portal-grid home-grid" data-pagefind-ignore="all">
             {{- $tech := first 4 (where $visiblePosts.ByDate.Reverse "Params.categories" "intersect" (slice "技术笔记")) -}}
             {{- partial "home/feed.html" (dict "name" "技术笔记" "posts" $tech) -}}

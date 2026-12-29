@@ -74,6 +74,11 @@ def check_recommendations(page, base):
 
     # 相同平台或算法名称不足以证明读者的任务相同。
     for source, unrelated in [
+        ('facebook-astryx-design-system-guide', 'facebook-docusaurus'),
+        ('karpathy-llm-wiki-agent-skill-guide', 'karpathy-nn-zero'),
+        ('fxembed-fix-x-twitter-bluesky-embeds-cloudflare-worker', 'cfnew-'),
+        ('ds2api-deepseek-api-proxy-guide', 'deepseek-v3'),
+        ('lark-cli-feishu-command-line-tool-guide', 'autocli-'),
         ('google-research-timesfm-time-series-foundation-model-guide', 'lingbot-map'),
         ('cloudflare-temp-email-complete-guide', 'cfnew-'),
         ('mtplx-native-mtp-speculative-decoding-apple-silicon', 'vphone-cli'),
@@ -87,6 +92,13 @@ def check_recommendations(page, base):
 def check_search(page, base):
     page.set_viewport_size({'width': 390, 'height': 844})
     links = page.locator('.pagefind-ui__result-title a')
+    for term, keyword in [('Claude Code', 'claude code'), ('Git', 'git'), ('网页抓取', '爬虫')]:
+        page.goto(base + 'search/?q=' + quote(term))
+        expect(links).to_have_count(8, timeout=15000)
+        top = links.all_inner_texts()[:3]
+        assert all(keyword in title.lower() for title in top), top
+        if term == 'Claude Code':
+            assert all(title.lower().startswith(keyword) for title in top), top
     groups = set()
     for term in ['C#', 'C++', 'C', 'LangGraph']:
         page.goto(base + 'search/?q=' + quote(term))
@@ -111,6 +123,71 @@ def check_search(page, base):
     expect(item).to_be_in_viewport()
     expect(chapters).to_have_attribute('open', '')
     print('符号检索、首屏密度和第 15 条返回位置正常')
+
+
+def check_resume(page, base):
+    path = 'posts/tech/langgraph-stateful-agents-framework/'
+    page.set_viewport_size({'width': 320, 'height': 720})
+    page.goto(base + path)
+    bar = page.locator('.reading-resume')
+    page.evaluate("""() => {
+        window.dispatchEvent(new Event('touchmove'));
+        const rect = document.querySelector('#content').getBoundingClientRect();
+        window.scrollBy(0, rect.top + rect.height * .43);
+    }""")
+    page.wait_for_function("""() => document.querySelector('.chapter-jump')?.textContent.includes('%')""")
+    page.goto(base)
+    expect(bar).to_be_visible()
+    page.set_viewport_size({'width': 390, 'height': 844})
+    bar.locator('a').click()
+    page.wait_for_function("() => scrollY > innerHeight && document.activeElement.matches('#content *')")
+    page.wait_for_selector('#fixed-buttons #view-comments', state='attached')
+    page.evaluate('scrollBy(0, 120)')
+    page.wait_for_function("() => document.querySelector('#header-mobile').classList.contains('animate__fadeOutUp')")
+    page.evaluate('scrollBy(0, -150)')
+    jump = page.locator('.chapter-jump')
+    jump.click()
+    picker = page.locator('.chapter-picker')
+    expect(picker.locator('[aria-current]')).to_be_focused()
+    expect(picker.locator('a[href="#discussion-title"]')).to_be_visible()
+    expect(page.locator('#fixed-buttons')).to_be_hidden()
+    page.keyboard.press('Escape')
+    expect(jump).to_be_focused()
+    jump.click()
+    picker.locator('nav a').nth(2).click()
+    page.wait_for_function("""() => {
+        const target = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+        const top = target?.getBoundingClientRect().top;
+        return target === document.activeElement && top >= 40 && top < 140;
+    }""")
+    page.goto(base + path)
+    expect(bar).to_be_visible()
+    bar.locator('button').click()
+    expect(bar).to_be_hidden()
+    page.goto(base)
+    # Clearing one article leaves any other saved positions intact.
+    assert path not in (bar.locator('a').get_attribute('href') or '')
+    print('跨页续读、移动目录、键盘操作和进度清除正常')
+
+
+def check_recovery(page, base):
+    def unavailable(route):
+        route.abort()
+
+    page.route('**/pagefind/catalog.json', unavailable)
+    page.goto(base + 'search/?q=LangGraph')
+    expect(page.locator('.pagefind-ui__result-title a')).to_have_count(8, timeout=15000)
+    page.unroute('**/pagefind/catalog.json', unavailable)
+    page.route('**/mermaid.min*.js', unavailable)
+    page.goto(base + 'posts/tech/langgraph-stateful-agents-framework/')
+    diagram = page.locator('.article-diagram').first
+    diagram.scroll_into_view_if_needed()
+    expect(diagram.locator('details[open]')).to_be_visible()
+    page.unroute('**/mermaid.min*.js', unavailable)
+    diagram.get_by_role('button', name='重试加载图表').click()
+    expect(diagram.locator('svg')).to_be_visible(timeout=16000)
+    expect(diagram.locator('details')).to_be_hidden()
+    print('排序索引不可用时仍有全文结果，图表失败后可重试')
 
 
 def check_preferences(page, base):
@@ -152,6 +229,8 @@ if __name__ == '__main__':
         check_articles(page, base)
         check_recommendations(page, base)
         check_search(page, base)
+        check_resume(page, base)
+        check_recovery(page, base)
         check_preferences(page, base)
         assert not errors, errors
         browser.close()

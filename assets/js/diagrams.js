@@ -7,7 +7,11 @@
       const script = document.createElement('script');
       script.src = figures[0].dataset.library;
       script.onload = () => resolve(window.mermaid);
-      script.onerror = reject;
+      script.onerror = () => {
+        script.remove();
+        library = null;
+        reject(new Error('Mermaid unavailable'));
+      };
       document.head.append(script);
     });
     return library;
@@ -58,6 +62,8 @@
       svg.style.setProperty('--diagram-width', width + 'px');
       svg.setAttribute('aria-label', svg.querySelector('title')?.textContent || '文章图表');
       fallback.hidden = true;
+      button.textContent = '放大查看';
+      button.hidden = true;
       if (!dialog.showModal || !window.ResizeObserver) {
         preview.classList.add('natural-size');
         preview.tabIndex = 0;
@@ -82,10 +88,22 @@
       };
     } catch {
       if (figure.dataset.render !== String(token)) return;
-      preview.textContent = '图表加载失败，可查看下方源码。';
+      figure.observer?.disconnect();
+      preview.innerHTML = '<span role="status">图表加载失败，可查看下方源码。</span>';
       fallback.hidden = false;
       fallback.open = true;
-      button.hidden = true;
+      button.hidden = false;
+      button.textContent = '重试加载图表';
+      button.onclick = async () => {
+        button.disabled = true;
+        preview.querySelector('span').textContent = '正在加载图表…';
+        await draw(figure);
+        button.disabled = false;
+        if (button.hidden) {
+          preview.tabIndex = -1;
+          preview.focus({ preventScroll: true });
+        } else button.focus({ preventScroll: true });
+      };
     }
   };
   let sequence = 0;

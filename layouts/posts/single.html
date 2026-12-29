@@ -72,6 +72,7 @@
                 <span hidden data-pagefind-meta="tags">{{ delimit . ", " }}</span>
             {{- end -}}
 
+            {{- partial "reading-resume.html" . -}}
             <div class="reading-layout">
                 {{- if $hasOutline -}}
                     {{- /* 保留 Hugo 的锚点链接，目录由原生 details 和 CSS 定位，避免主题再搬移 DOM。 */ -}}

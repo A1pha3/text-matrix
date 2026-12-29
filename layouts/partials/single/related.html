@@ -4,7 +4,7 @@
 {{- $index := newScratch -}}
 {{- $features := newScratch -}}
 {{- $evidence := newScratch -}}
-{{- $names := newScratch -}}
+{{- $repos := newScratch -}}
 {{- $posts := where site.RegularPages "Type" "posts" -}}
 {{- $automatic := slice -}}
 {{- range $posts -}}
@@ -26,11 +26,10 @@
     {{- $concepts := findRE (delimit hugo.Data.reading.concepts "|") $title -}}
     {{- range .Params.tags -}}{{- $concepts = $concepts | append (lower .) -}}{{- end -}}
     {{- $evidence.Set $key $concepts -}}
-    {{- $words := findRE "[a-z][a-z0-9+.-]{2,}" $title -}}
-    {{- /* 标题开头的工具名称可用于识别同一项目的不同教程。 */ -}}
-    {{- with findRE "^[a-z][a-z0-9+.-]{2,}" $title 1 -}}
-      {{- $names.Set $key (index . 0) -}}
+    {{- with .Params.github_repo -}}
+      {{- $repos.Add (lower .) (slice $key) -}}
     {{- end -}}
+    {{- $words := findRE "[a-z][a-z0-9+.-]{2,}" $title -}}
     {{- $terms := complement hugo.Data.reading.ignore (uniq ($words | append $concepts)) -}}
     {{- $features.Set $key $terms -}}
     {{- if ne .Params.recommend false -}}
@@ -52,6 +51,9 @@
   {{- range findRE "\\]\\(/posts/[^) #?]+" $source.RawContent -}}
     {{- with site.GetPage (substr . 2) -}}{{- $scores.Add .RelPermalink 1000 -}}{{- end -}}
   {{- end -}}
+  {{- with $source.Params.github_repo -}}
+    {{- range $repos.Get (lower .) -}}{{- $scores.Add . 3000 -}}{{- end -}}
+  {{- end -}}
   {{- $best := 0 -}}
   {{- /* Go 模板遍历字符串键时按字典序，分数相同保留首项。 */ -}}
   {{- range $target, $score := $scores.Values -}}
@@ -62,30 +64,29 @@
     {{- if not $candidate -}}{{- continue -}}{{- end -}}
     {{- if ne (index $source.Params.categories 0) (index $candidate.Params.categories 0) -}}{{- continue -}}{{- end -}}
     {{- if not (intersect $source.Params.topics $candidate.Params.topics) -}}{{- continue -}}{{- end -}}
-    {{- /* 单个宽泛标签容易造成误荐。仅认可正文引用、标题对应的术语或多项交集。 */ -}}
-    {{- $shared := intersect ($features.Get $key) ($features.Get $target) -}}
-    {{- /* 旧文末的泛读清单也在正文中。引用至少要有一个技术交集。 */ -}}
-    {{- $specific := complement hugo.Data.reading.broad $shared -}}
-    {{- $name := $names.Get $key -}}
-    {{- $sameTool := and $name (eq $name ($names.Get $target)) (in $specific $name) -}}
-    {{- if $sameTool -}}{{- $score = add $score 1500 -}}{{- end -}}
-    {{- if not $specific -}}{{- continue -}}{{- end -}}
     {{- if le $score $best -}}{{- continue -}}{{- end -}}
-    {{- if and (not $sameTool) (lt ($scores.Get $target) 1000) -}}
-      {{- $mentioned := false -}}
+    {{- $reason := "同一项目" -}}
+    {{- if not (and $source.Params.github_repo (eq (lower $source.Params.github_repo) (lower ($candidate.Params.github_repo | default "")))) -}}
+      {{- /* 共同标签或受控概念须在标题中有依据。排除厂商名、运行平台与偶然重合的词。 */ -}}
+      {{- $shared := intersect ($evidence.Get $key) ($evidence.Get $target) -}}
+      {{- $specific := intersect ($features.Get $key) (complement hugo.Data.reading.broad $shared) -}}
+      {{- $topic := "" -}}
+      {{- $frequency := add 1 (len $posts) -}}
       {{- range $specific -}}
-        {{- if or (in (lower $source.Title) .) (in (lower $candidate.Title) .) -}}
-          {{- $mentioned = true -}}
-          {{- break -}}
-        {{- end -}}
+        {{- $count := len ($index.Get . | default slice) -}}
+        {{- if index hugo.Data.reading.tasks . -}}{{- $count = sub $count (len $posts) -}}{{- end -}}
+        {{- if ge $count $frequency -}}{{- continue -}}{{- end -}}
+        {{- $first := in (lower $source.Title) . -}}
+        {{- $second := in (lower $candidate.Title) . -}}
+        {{- if not (or $first $second) -}}{{- continue -}}{{- end -}}
+        {{- if and (not (and $first $second)) (lt (len $specific) 2) (lt ($scores.Get $target) 1000) -}}{{- continue -}}{{- end -}}
+        {{- $topic = . -}}
+        {{- $frequency = $count -}}
       {{- end -}}
-      {{- if not $mentioned -}}{{- continue -}}{{- end -}}
-      {{- if eq (len $shared) 1 -}}
-        {{- $term := index $shared 0 -}}
-        {{- /* 英文单词只在两边标题中偶然重合时，须有标签或受控概念佐证。 */ -}}
-        {{- if not (or (in ($evidence.Get $key) $term) (in ($evidence.Get $target) $term)) -}}{{- continue -}}{{- end -}}
-        {{- if not (and (in (lower $source.Title) $term) (in (lower $candidate.Title) $term)) -}}{{- continue -}}{{- end -}}
-      {{- end -}}
+      {{- if not $topic -}}{{- continue -}}{{- end -}}
+      {{- $label := $topic -}}
+      {{- range $candidate.Params.tags -}}{{- if eq (lower .) $topic -}}{{- $label = . -}}{{- end -}}{{- end -}}
+      {{- $reason = index hugo.Data.reading.tasks $topic | default (printf "延伸阅读 · %s" $label) -}}
     {{- end -}}
     {{- $cursor := $target -}}
     {{- $seen := newScratch -}}
@@ -98,7 +99,7 @@
     {{- end -}}
     {{- if not ($seen.Get $cursor) -}}
       {{- $best = $score -}}
-      {{- $graph.Set $key (dict "page" $candidate "reason" "同主题" "kind" "related") -}}
+      {{- $graph.Set $key (dict "page" $candidate "reason" $reason "kind" "related") -}}
     {{- end -}}
   {{- end -}}
   {{- with $graph.Get $key -}}{{- $incoming.Add .page.RelPermalink 1 -}}{{- end -}}

@@ -16,6 +16,46 @@ self.addEventListener('unhandledrejection', event => {
   event.preventDefault();
   self.postMessage({ failed: true });
 });
+// A missing or slow catalog must never turn a full-text match into an error.
+async function loadCatalog(path) {
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), 3000);
+  try {
+    const response = await request(path + 'catalog.json', { signal: controller.signal });
+    return response.ok ? await response.json() : null;
+  } catch {
+    return null;
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+const normalize = text => text.normalize('NFKC').toLowerCase().trim().replace(/\s+/g, ' ');
+function rank(results, catalog, term) {
+  const query = normalize(term);
+  if (!catalog || !query) return results;
+  const word = /[a-z0-9_+#]/;
+  const tiers = [[], [], [], [], [], [], []];
+  function tier(meta) {
+    if (!Array.isArray(meta) || typeof meta[0] !== 'string') return 6;
+    const title = normalize(meta[0]);
+    if (title === query) return 0;
+    const tagged = normalize(String(meta[1])).split(/,\s*/).includes(query);
+    for (let i = title.indexOf(query); i >= 0; i = title.indexOf(query, i + 1)) {
+      if (word.test(query[0]) && word.test(title.charAt(i - 1))) continue;
+      if (word.test(query.slice(-1)) && word.test(title.charAt(i + query.length))) continue;
+      if (query === 'c' && title.charAt(i - 1) === '.') continue;
+      if (i === 0) return 1;
+      return tagged ? 2 : 3;
+    }
+    if (tagged) return 4;
+    return title.includes(query) ? 5 : 6;
+  }
+  // Preserve Pagefind relevance within each tier, then paginate once.
+  for (const result of results) tiers[tier(catalog[result.id])].push(result);
+  return tiers.flat();
+}
+let catalog;
 let engine;
 let results;
 let current;
@@ -23,15 +63,23 @@ self.onmessage = async ({ data: { id, path, term, start, limit } }) => {
   current = id;
   try {
     if (!engine) {
+      catalog = loadCatalog(path);
       engine = await import(path + 'pagefind.js');
       await engine.options({ basePath: path, language: 'zh-cn', excerptLength: 24 });
     }
     if (!start) {
       const query = term.replace(/(^|[^a-z0-9_.])c(\+\+|#)?(?![a-z0-9_+#])/gi,
         (_, prefix, suffix) => prefix + (suffix === '#' ? 'tmtermcsharp' : suffix ? 'tmtermcplusplus' : 'tmtermclangonly'));
-      const found = await engine.search(query);
+      // Include terminology used by the articles without dropping literal matches.
+      const alias = new Map([['网页抓取', '爬虫'], ['网页爬取', '爬虫'], ['web scraping', '爬虫']]).get(normalize(term));
+      const [found, metadata, extra] = await Promise.all([engine.search(query), catalog, alias && engine.search(alias)]);
       if (id !== current) return;
-      results = found.results;
+      const hits = found.results;
+      if (extra) {
+        const related = rank(extra.results, metadata, alias);
+        const combined = new Map([...related, ...hits].map(item => [item.id, item]));
+        results = rank([...combined.values()], metadata, term);
+      } else results = rank(hits, metadata, term);
     }
     const batch = await Promise.allSettled(results.slice(start, limit).map(item => item.data()));
     if (id !== current) return;
@@ -44,17 +92,6 @@ self.onmessage = async ({ data: { id, path, term, start, limit } }) => {
         .map(part => ({ title: part.anchor.text, url: part.url }));
       entries.push({ url, title: meta.title, description: meta.description, date: meta.date?.slice(0, 10),
         category: meta.category, excerpt, chapters });
-    }
-    // Prefer exact title matches within each batch, preserving the order of
-    // earlier pages when the reader loads more.
-    const exact = entry => {
-      const title = (entry.title || '').toLowerCase();
-      if (term.toLowerCase() === 'c') return /(^|[^a-z0-9_.])c(?![a-z0-9_+#])/.test(title);
-      return title.includes(term.toLowerCase());
-    };
-    for (let i = 0; i < entries.length; i += 8) {
-      const group = entries.slice(i, i + 8).sort((a, b) => Number(exact(b)) - Number(exact(a)));
-      entries.splice(i, group.length, ...group);
     }
     self.postMessage({ id, entries, total: results.length, partial: entries.length < batch.length });
   } catch {

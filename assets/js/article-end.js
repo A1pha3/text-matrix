@@ -70,26 +70,90 @@
       if (!desktop.matches && !event.metaKey && !event.ctrlKey && !event.shiftKey &&
           event.target.closest('a[href^="#"]')) outline.open = false;
     });
-    let current;
-    return (rect) => {
-      if (!desktop.matches && !outline.open) return;
-      const start = 80;
-      const progress = Math.max(0, Math.min(1, (start - rect.top) / Math.max(1, rect.height - innerHeight + start)));
-      const label = Math.round(progress * 100) + '%';
-      if (desktop.matches && percent.textContent !== label) {
-        percent.textContent = label;
-        outline.style.setProperty('--progress', label);
-      }
-      if (!outline.open) return;
-      // Hugo 按正文顺序输出目录。长文滚动时只需测量少数标题。
+    // Keep the document outline available without JavaScript. Build the mobile
+    // navigator only on demand, without duplicating any heading IDs.
+    const menu = document.getElementById('menu-toggle-mobile');
+    const mobile = matchMedia('(max-width: 680px)');
+    const jump = document.createElement('button');
+    const dialog = document.createElement('dialog');
+    if (menu && dialog.showModal) {
+      jump.type = 'button';
+      jump.className = 'chapter-jump';
+      jump.hidden = true;
+      jump.setAttribute('aria-haspopup', 'dialog');
+      menu.before(jump);
+      document.body.classList.add('has-chapter-picker');
+      dialog.className = 'chapter-picker';
+      dialog.setAttribute('aria-label', '本文目录');
+      dialog.innerHTML = '<div>本文目录<button type="button">关闭</button></div><nav aria-label="跳转到章节"></nav>';
+      dialog.querySelector('button').onclick = () => dialog.close();
+      const actions = document.createElement('footer');
+      const shortcut = (text, hash) => {
+        const a = document.createElement('a');
+        a.href = hash;
+        a.textContent = text;
+        a.onclick = () => dialog.close();
+        actions.append(a);
+      };
+      shortcut('返回顶部', '#');
+      if (document.getElementById('discussion-title')) shortcut('参与讨论', '#discussion-title');
+      dialog.append(actions);
+      dialog.onclose = () => document.documentElement.classList.remove('choosing-chapter');
+      mobile.addEventListener('change', () => { if (dialog.open) dialog.close(); });
+      jump.onclick = () => {
+        if (!dialog.isConnected) {
+          const list = dialog.querySelector('nav');
+          for (const { link, heading } of items) {
+            const a = document.createElement('a');
+            a.href = link.hash;
+            a.textContent = link.textContent;
+            a.style.paddingInlineStart = (1 + Math.max(0, Number(heading.tagName[1]) - 2)) + 'rem';
+            a.onclick = event => {
+              if (event.metaKey || event.ctrlKey || event.shiftKey) return;
+              dialog.close();
+              outline.open = false;
+              heading.tabIndex = -1;
+              heading.focus({ preventScroll: true });
+            };
+            list.append(a);
+          }
+          document.body.append(dialog);
+        }
+        const links = dialog.querySelectorAll('nav a');
+        dialog.querySelector('[aria-current]')?.removeAttribute('aria-current');
+        const selected = links[activeIndex()];
+        selected.setAttribute('aria-current', 'location');
+        document.documentElement.classList.add('choosing-chapter');
+        dialog.showModal();
+        selected.focus({ preventScroll: true });
+        selected.scrollIntoView({ block: 'center', behavior: 'instant' });
+      };
+    }
+    const start = 80;
+    const activeIndex = () => {
       let low = 0, high = items.length;
       while (low + 1 < high) {
         const mid = Math.floor((low + high) / 2);
         if (items[mid].heading.getBoundingClientRect().top <= start) low = mid;
         else high = mid;
       }
+      return low;
+    };
+    let current;
+    return (rect) => {
+      const progress = Math.max(0, Math.min(1, (start - rect.top) / Math.max(1, rect.height - innerHeight + start)));
+      const label = Math.round(progress * 100) + '%';
+      if (jump.isConnected) {
+        jump.hidden = !mobile.matches || rect.top >= 0;
+        if (!jump.hidden && jump.textContent !== '目录 · ' + label) jump.textContent = '目录 · ' + label;
+      }
+      if (percent.textContent !== label) {
+        percent.textContent = label;
+        outline.style.setProperty('--progress', label);
+      }
+      if (!outline.open) return;
       if (nav.matches(":focus-within")) return;
-      const { link } = items[low];
+      const { link } = items[activeIndex()];
       if (current === link) return;
       current?.removeAttribute('aria-current');
       current = link;
