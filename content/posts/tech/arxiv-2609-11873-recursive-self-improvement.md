@@ -63,16 +63,16 @@ Anthropic 的可解释性研究、DeepSeek 的训练流水线、字节的自动�
 ```mermaid
 flowchart TB
     subgraph L5["L5 递归继承自主"]
-        L5A["改"自己改自己的流程"<br/>STOP / DGM / Gödel Agent<br/>A-Evolve-Training / HyperAgents"]
+        L5A["改「自己改自己的流程」<br/>STOP / DGM / Gödel Agent<br/>A-Evolve-Training / HyperAgents"]
     end
     subgraph L4["L4 部署与环境适应自主"]
         L4A["把线上交互证据固化为持久状态<br/>PANDO / Metis / Ouroboros<br/>Evo-Harness / SHAPER"]
     end
     subgraph L3["L3 学习经验获取自主"]
-        L3A["决定"下一步该学什么"<br/>SSP / AZR / R-Zero / STP<br/>VOYAGER / SIMA 2 / SEAgent"]
+        L3A["决定「下一步该学什么」<br/>SSP / AZR / R-Zero / STP<br/>VOYAGER / SIMA 2 / SEAgent"]
     end
     subgraph L2["L2 改进策略自主"]
-        L2A["决定"下一步该改什么"<br/>Self-Harness / GEPA / ADAS<br/>AFlow / AgentNAS / AutoKernel"]
+        L2A["决定「下一步该改什么」<br/>Self-Harness / GEPA / ADAS<br/>AFlow / AgentNAS / AutoKernel"]
     end
     subgraph L1["L1 改进执行自主"]
         L1A["人写流程, AI 执行<br/>FineWeb-Edu / NeMo Curator<br/>Capacity Efficiency / HealthBench"]

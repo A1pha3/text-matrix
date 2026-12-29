@@ -1,0 +1,31 @@
+{{- /* 仅在报头日期匹配当天时省略日期，保留标题中的其他日期和期号。 */ -}}
+{{- $iso := .Date.Format "2006-01-02" -}}
+{{- $zh := .Date.Format "2006年1月2日" -}}
+{{- $prefix := printf "^(.+?[早午晚]报|.*?时间线精选|金融时报)[ ·：:｜|]*(?:%s|%s)" $iso $zh -}}
+{{- $title := replaceRE (printf "%s([：:｜| ]|$)" $prefix) "$1$2" .Title -}}
+{{- /* 纯日期标题或多条快讯合集，优先摘取完整小标题，不按顿号截断句子。 */ -}}
+{{- if and (ne .Title $title) (or (gt (strings.RuneCount $title) 45) (not (findRE "[：:｜|]" $title))) -}}
+    {{- $name := replaceRE (printf "%s.*$" $prefix) "$1" .Title -}}
+    {{- $headings := findRE "(?m)^#{2,3} +[^\\n]+" .RawContent 12 -}}
+    {{- $bold := findRE "(?m)^\\*\\*[^*\\n]{14,}\\*\\*" .RawContent 4 -}}
+    {{- range $headings | append $bold -}}
+        {{- $line := replaceRE "^\\*\\*([0-9]+[.、] *)?(.+)\\*\\*$" "$2" . -}}
+        {{- $headline := replaceRE "^#{2,3} +(?:[^[:alnum:]\\p{Han}「《【（]+ +|[0-9]+[.、] +|① +)?" "" $line | plainify | strings.TrimSpace -}}
+        {{- if and (ge (strings.RuneCount $headline) 14) (not (in $headline $zh)) (not (in $headline $iso)) (not (findRE "https?:|[*#]|\\[.+\\]\\(|^市场速览|^全球市场|^行情总览" $headline)) -}}
+            {{- $title = printf "%s：%s" $name $headline -}}
+            {{- break -}}
+        {{- end -}}
+    {{- end -}}
+{{- end -}}
+{{- if and (ne $title .Title) (not (findRE "[：:｜|]" $title)) .Description -}}
+    {{- $summary := replaceRE "^.{1,30}(早报|晚报)[：:]" "" .Description -}}
+    {{- if and (ne $summary .Description) (not (in $summary $iso)) -}}
+        {{- $title = printf "%s：%s" $title (index (split $summary "。") 0) -}}
+    {{- end -}}
+{{- end -}}
+{{- if and (ne $title .Title) (not (findRE "[：:｜|]" $title)) -}}
+    {{- with first 3 .Params.tags -}}
+        {{- $title = printf "%s：%s" $title (delimit . " · ") -}}
+    {{- end -}}
+{{- end -}}
+{{- return $title -}}

@@ -33,7 +33,7 @@ flowchart LR
   H -->|build| S[Simulator Pool]
   S -->|replay| D[Dreaming: candidate π' evaluate]
   D -->|feedback| DEV[Policy-Dev Agent]
-  DEV -->|revise| P2[New Policy π_{t+1}]
+  DEV -->|revise| P2["New Policy π_{t+1}"]
   P2 --> A
   H --> A
 ```

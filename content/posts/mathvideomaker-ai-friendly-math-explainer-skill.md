@@ -30,7 +30,7 @@ flowchart TD
     D -->|纯网页可跳过| G
     E --> F[D1. 视频 Manim 渲染]
     C --> G[D2. 网页 HTML 生成]
-    F --> F1[SafeScene 自动布局检查<br/>[layout] WARN/DONE]
+    F --> F1["SafeScene 自动布局检查<br/>[layout] WARN/DONE"]
     F --> F2[check_text.py 字体字形]
     F1 --> H[render.sh 渲染 MP4]
     F2 --> H

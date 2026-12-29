@@ -1,7 +1,28 @@
 # Core entry points
 index.html
 about/index.html
+404.html
+posts/tech/index.html
+series/index.html
 search/index.html
+
+# Shared artwork
+images/matrix-wave.svg
+images/topic-scenes.webp
+images/weekly/home-1.webp
+images/weekly/inner-1.webp
+images/weekly/home-2.webp
+images/weekly/inner-2.webp
+images/weekly/home-3.webp
+images/weekly/inner-3.webp
+images/weekly/home-4.webp
+images/weekly/inner-4.webp
+images/weekly/home-5.webp
+images/weekly/inner-5.webp
+images/weekly/home-6.webp
+images/weekly/inner-6.webp
+images/weekly/home-7.webp
+images/weekly/inner-7.webp
 
 # Topic landing pages
 ai-agent/index.html
@@ -10,9 +31,13 @@ open-source-ai-tools/index.html
 
 # Discovery surfaces
 categories/index.html
+categories/技术笔记/index.html
+categories/视频精读/index.html
+categories/财富自由/index.html
+categories/思考与随笔/index.html
 categories/行业快讯/index.html
 tags/index.html
 
 # Search assets
-pagefind/pagefind-ui.js
-pagefind/pagefind-ui.css
+pagefind/pagefind.js
+pagefind/pagefind-entry.json

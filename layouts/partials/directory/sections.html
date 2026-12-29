@@ -1,0 +1,26 @@
+{{- $page := . -}}
+{{- $seen := slice -}}
+{{- $items := slice -}}
+{{- range site.Menus.main -}}
+    {{- if in .URL "/categories/" -}}
+        {{- with site.GetPage (printf "/categories/%s" .Name) -}}
+            {{- $items = $items | append . -}}
+            {{- $seen = $seen | append .RelPermalink -}}
+        {{- end -}}
+    {{- end -}}
+{{- end -}}
+{{- range site.Taxonomies.categories.Alphabetical -}}
+    {{- if not (in $seen .Page.RelPermalink) -}}
+        {{- $items = $items | append .Page -}}
+    {{- end -}}
+{{- end -}}
+<nav class="section-directory" aria-label="文章分类">
+    {{- range $items -}}
+        <a href="{{ .RelPermalink }}"{{ if eq $page.RelPermalink .RelPermalink }} aria-current="page"{{ end }}>
+            <span class="section-name">{{ .Title }}</span>
+            {{- with index hugo.Data.sections .Title -}}<span class="section-summary">{{ . }}</span>{{- end -}}
+            <span class="section-total">{{ len .Pages }} 篇</span>
+            <span aria-hidden="true">↗</span>
+        </a>
+    {{- end -}}
+</nav>

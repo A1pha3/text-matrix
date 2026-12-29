@@ -1,0 +1,7 @@
+{{- /* Preserve escapes, query and fragment when mounting root-relative Markdown links below a subdirectory. */ -}}
+{{- $path := . -}}
+{{- $root := site.Home.RelPermalink -}}
+{{- if and (strings.HasPrefix $path "/") (not (strings.HasPrefix $path "//")) (not (strings.HasPrefix $path $root)) -}}
+    {{- $path = printf "%s%s" $root (strings.TrimPrefix "/" $path) -}}
+{{- end -}}
+{{- return $path -}}

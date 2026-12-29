@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 208" fill="none">
+  <defs>
+    <linearGradient id="line">
+      <stop stop-color="#558bb2" stop-opacity="0"/>
+      <stop offset=".37" stop-color="#6fd6e3"/>
+      <stop offset=".64" stop-color="#729cdb"/>
+      <stop offset="1" stop-color="#5896ac" stop-opacity="0"/>
+    </linearGradient>
+    <path id="wave" d="M0 136C119 122 125 30 228 97S335 223 446 94Q539 -12 600 23"/>
+    <g id="ripple" stroke="url(#line)" stroke-dasharray="1 5" stroke-width="1.4">
+      <use href="#wave"/>
+      <use href="#wave" transform="rotate(2 205 100) translate(4 -3)"/>
+      <use href="#wave" transform="rotate(4 205 100) translate(8 -6)"/>
+      <use href="#wave" transform="rotate(6 205 100) translate(12 -9)"/>
+      <use href="#wave" transform="rotate(8 205 100) translate(16 -12)"/>
+    </g>
+  </defs>
+  <use href="#ripple" opacity=".5" transform="rotate(-11 240 100) translate(-22 19)"/>
+  <use href="#ripple" opacity=".8"/>
+  <use href="#ripple" opacity=".5" transform="rotate(11 240 100) translate(22 -19)"/>
+  <use href="#wave" stroke="url(#line)" opacity=".6" stroke-width=".9"/>
+  <g fill="#9fe7f0"><circle cx="228" cy="97" r="2.4"/><circle cx="446" cy="94" r="2.4"/></g>
+</svg>

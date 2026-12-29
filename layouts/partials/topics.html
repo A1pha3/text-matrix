@@ -1,0 +1,12 @@
+<nav id="topics" class="topic-scenes" aria-label="精选专题">
+    <h2 class="portal-heading">{{ partialCached "section-icon.html" "专题" "专题" }}精选专题</h2>
+    {{- range $slug, $topic := hugo.Data.topics -}}
+        {{- with site.GetPage $topic.url -}}
+            <a class="scene scene-{{ $slug }}" href="{{ .RelPermalink }}">
+                <span class="scene-art" aria-hidden="true"><img alt="" loading="lazy" src="{{ "images/topic-scenes.webp" | relURL }}" width="768" height="768"></span>
+                <span class="scene-title">{{ $topic.title }}</span>
+                <span class="scene-caption">{{ $topic.caption }}</span>
+            </a>
+        {{- end -}}
+    {{- end -}}
+</nav>

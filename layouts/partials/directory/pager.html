@@ -1,0 +1,14 @@
+{{- /* 先按列表的实际集合分组，供页头和正文共享同一分页器。 */ -}}
+{{- $posts := .Pages -}}
+{{- $limit := site.Params.list.paginate -}}
+{{- if eq .Kind "section" -}}
+    {{- $posts = .RegularPagesRecursive -}}
+    {{- $news := where $posts "Params.categories" "intersect" (slice "行业快讯") -}}
+    {{- $posts = complement $news $posts -}}
+    {{- $limit = site.Params.section.paginate -}}
+{{- end -}}
+{{- $pager := false -}}
+{{- if $posts -}}
+    {{- $pager = .Paginate ($posts.GroupByDate "2006") ($limit | default site.Params.paginate) -}}
+{{- end -}}
+{{- return dict "posts" $posts "pager" $pager -}}

@@ -1,0 +1,34 @@
+{{- /* 仅合并纯锚点列表。包含导读、额外目标或自定义结构时保留原文。 */ -}}
+{{- $body := .body -}}
+{{- $toc := .toc -}}
+{{- $legacy := "" -}}
+{{- $pattern := "(?s)<h[2-6] id=\"([^\"]+)\">(目录|文章目录|本文目录|内容目录)</h[2-6]>\\s*<[ou]l>.*?</[ou]l>\\s*(?:<h[1-6] |<hr|<p>|<blockquote>|$)" -}}
+{{- with findRE $pattern $body 1 -}}
+    {{- $block := replaceRE "(<h[1-6] |<hr|<p>|<blockquote>)$" "" (index . 0) -}}
+    {{- $id := replaceRE "(?s)^<h. id=\"([^\"]+)\".*$" "$1" $block -}}
+    {{- $anchor := printf "href=\"#%s\"" $id -}}
+    {{- $list := replaceRE "^<h. [^>]+>[^<]+</h.>" "" $block -}}
+    {{- $links := findRE "<a href=\"#[^\"]+\"[^>]*>" $list -}}
+    {{- $extra := replaceRE "(?s)<a href=\"#[^\"]+\"[^>]*>.*?</a>|</?(?:li|ol|ul)>|\\s+" "" $list -}}
+    {{- if and $links (in $toc $anchor) (not (findRE "<(?:h[1-6]|p|div|section|blockquote)[ >]" $list)) -}}
+        {{- $covered := true -}}
+        {{- range $links -}}
+            {{- $href := replaceRE "^<a href=\"([^\"]+)\".*$" "$1" . -}}
+            {{- $dest := (urls.Parse $href).Fragment -}}
+            {{- if and (in $body (printf "id=\"%s\"" $dest)) (not (in $toc (printf "href=\"#%s\"" $dest))) -}}
+                {{- $covered = false -}}
+            {{- end -}}
+        {{- end -}}
+        {{- if and $covered (not $extra) -}}
+            {{- $legacy = $id -}}
+            {{- $body = replace $body $block "" 1 -}}
+            {{- $toc = replaceRE (printf "<li><a %s>[^<]+</a></li>" $anchor) "" $toc -}}
+        {{- else -}}
+            {{- /* 带说明的选读清单保留原位置和深链，默认折叠。 */ -}}
+            {{- $guide := printf "<details class=\"reading-guide\" id=\"%s\"><summary>章节导读</summary>%s</details>" $id $list -}}
+            {{- $body = replace $body $block $guide 1 -}}
+            {{- $toc = replaceRE (printf "<li><a %s>[^<]+</a></li>" $anchor) "" $toc -}}
+        {{- end -}}
+    {{- end -}}
+{{- end -}}
+{{- return dict "body" $body "toc" $toc "legacy" $legacy -}}

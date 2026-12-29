@@ -4,83 +4,39 @@
 
 {{- define "content" -}}
     {{- $taxonomy := .Data.Singular -}}
-    <div class="page archive" data-pagefind-ignore="all">
-        <div class="discovery-hero">
-            <h2 class="single-title">
-                {{- if eq $taxonomy "category" -}}
-                    {{ .Title }}
-                {{- else if eq $taxonomy "tag" -}}
-                    {{ .Title }}
-                {{- else -}}
-                    {{- printf "%v - %v" (T $taxonomy | default $taxonomy) .Title -}}
-                {{- end -}}
-            </h2>
-            <p class="discovery-intro">
-                {{- if eq $taxonomy "category" -}}
-                    {{- if eq .Title "技术笔记" -}}
-                        适合长期回看的深度文章。可以先走专题路径，再按时间往下翻。
-                    {{- else if eq .Title "行业快讯" -}}
-                        高频快讯集中在这里，按日期倒序。
-                    {{- else if eq .Title "视频精读" -}}
-                        高价值视频的结构化笔记。
-                    {{- else if eq .Title "财富自由" -}}
-                        长期复利的工具、方法与记录。
-                    {{- else if eq .Title "思考与随笔" -}}
-                        更新慢，但值得慢读。
-                    {{- else -}}
-                        本分类全部内容，按时间倒序。
+    {{- $category := eq $taxonomy "category" -}}
+    <div class="page {{ if $category }}portal{{ else }}archive{{ end }}" data-pagefind-ignore="all">
+        {{- if $category -}}
+            {{- partial "directory/mast.html" . -}}
+        {{- else -}}
+            <div class="discovery-hero">
+                <h1 class="single-title">{{ .Title }}</h1>
+                <p class="discovery-intro">共 {{ len .Pages }} 篇 <a href="{{ "tags/" | relURL }}">全部标签</a></p>
+            </div>
+        {{- end -}}
+        {{- if and $category (eq .Title "行业快讯") -}}
+            <nav class="bulletins" aria-label="早报系列">
+                <div class="portal-heading">
+                    <h2>{{ partialCached "section-icon.html" "行业快讯" "行业快讯" }}早报系列</h2>
+                    <a href="{{ "series/" | relURL }}">全部 →</a>
+                </div>
+                {{- with site.GetPage "/series" -}}
+                    {{- range .Pages.ByTitle -}}
+                        <a class="feed-row" href="{{ .RelPermalink }}">{{ .Title }}<span aria-hidden="true">↗</span></a>
                     {{- end -}}
-                {{- else if eq $taxonomy "tag" -}}
-                    带有这个标签的文章，按时间倒序。共 {{ len .Pages }} 篇。
-                    <a href="{{ "/tags/" | relURL }}">返回全部标签</a>
-                {{- else -}}
-                    按时间倒序浏览。
                 {{- end -}}
-            </p>
+            </nav>
+        {{- end -}}
+        <div{{ if $category }} class="portal-grid"{{ end }}>
+            {{ partial "directory/timeline.html" . }}
+            {{- if $category -}}
+                <aside class="portal-side">
+                    {{- if eq .Title "技术笔记" -}}
+                        {{- partialCached "topics.html" . -}}
+                    {{- end -}}
+                    {{- partial "directory/sections.html" . -}}
+                </aside>
+            {{- end -}}
         </div>
-
-        {{- if and (eq $taxonomy "category") (eq .Title "技术笔记") -}}
-        <nav class="home-topic-strip archive-topic-strip" aria-label="专题">
-            <span class="home-topic-label">专题</span>
-            <a href="{{ with .Site.GetPage "/ai-agent" }}{{ .RelPermalink }}{{ end }}">AI Agent 学习路径 →</a>
-            <a href="{{ with .Site.GetPage "/coding-agent" }}{{ .RelPermalink }}{{ end }}">Coding Agent 工作流 →</a>
-            <a href="{{ with .Site.GetPage "/open-source-ai-tools" }}{{ .RelPermalink }}{{ end }}">开源 AI 工具 →</a>
-        </nav>
-        {{- end -}}
-
-        {{- if and (eq $taxonomy "category") (eq .Title "行业快讯") -}}
-        <nav class="home-topic-strip archive-topic-strip" aria-label="早报系列">
-            <span class="home-topic-label">系列</span>
-            {{- range (slice "ai-morning-news" "financial-morning-news" "web3-morning-news" "ai-side-hustle" "web3-evening-news") -}}
-                {{- with site.GetPage (printf "/series/%s" .) -}}
-                    <a href="{{ .RelPermalink }}">{{ .Title }} →</a>
-                {{- end -}}
-            {{- end -}}
-            <a href="{{ "/series/" | relURL }}">全部系列 →</a>
-        </nav>
-        {{- end -}}
-
-        {{- if .Pages -}}
-            {{- $pages := .Pages.GroupByDate "2006" -}}
-            {{- with .Site.Params.list.paginate | default .Site.Params.paginate -}}
-                {{- $pages = $.Paginate $pages . -}}
-            {{- else -}}
-                {{- $pages = .Paginate $pages -}}
-            {{- end -}}
-            {{- range $pages.PageGroups -}}
-                <h3 class="group-title">{{ .Key }}</h3>
-                {{- range .Pages -}}
-                    <article class="archive-item">
-                        <time class="archive-item-date" datetime="{{ .Date.Format "2006-01-02" }}">
-                            {{- .Date.Format "2006-01-02" -}}
-                        </time>
-                        <a href="{{ .RelPermalink }}" class="archive-item-link">
-                            {{- .Title | emojify -}}
-                        </a>
-                    </article>
-                {{- end -}}
-            {{- end -}}
-            {{- partial "paginator.html" . -}}
-        {{- end -}}
     </div>
 {{- end -}}

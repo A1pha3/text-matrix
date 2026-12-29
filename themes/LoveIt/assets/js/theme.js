@@ -432,33 +432,61 @@ var Theme = /*#__PURE__*/function () {
   }, {
     key: "initHighlight",
     value: function initHighlight() {
-      Util.forEach(document.querySelectorAll('.code-block'), function ($codeBlock) {
-        var $codeTitle = $codeBlock.querySelector('.code-header > .code-title');
-        if ($codeTitle) {
-          $codeTitle.addEventListener('click', function () {
-            $codeBlock.classList.toggle('open');
-          }, false);
-        }
-        var $ellipses = $codeBlock.querySelector('.code-header .ellipses');
-        if ($ellipses) {
-          $ellipses.addEventListener('click', function () {
-            $codeBlock.classList.toggle('open');
-          }, false);
-        }
-        var $copy = $codeBlock.querySelector('.code-header .copy');
-        if ($copy) {
-          var $code = $codeBlock.querySelector('code');
-          $copy.setAttribute('data-clipboard-text', $code.innerText);
-          var clipboard = new ClipboardJS($copy);
-          var $codeLines = $code.querySelectorAll('span.cl');
-          clipboard.on('success', function (_e) {
-            if ($codeLines) {
-              Util.forEach($codeLines, function ($codeLine) {
-                return Util.animateCSS($codeLine, 'animate__flash');
-              });
-            }
-          });
-        }
+      Util.forEach(document.querySelectorAll('.code-block'), function (block) {
+        var toggle = block.querySelector('.code-title');
+        var code = block.querySelector('code');
+        if (!toggle || !code) return;
+        var update = function update(open) {
+          block.classList.toggle('open', open);
+          toggle.setAttribute('aria-expanded', String(open));
+          code.closest('pre').hidden = !open;
+        };
+        update(!block.hasAttribute('data-collapsed'));
+        toggle.disabled = false;
+        toggle.addEventListener('click', function () {
+          return update(!block.classList.contains('open'));
+        });
+        var copy = block.querySelector('.copy');
+        if (!copy) return;
+        copy.hidden = false;
+        var status = block.querySelector('[role=status]');
+        var timer;
+        var report = function report(ok) {
+          window.clearTimeout(timer);
+          status.textContent = ok ? '已复制' : '请手动选择代码复制';
+          timer = window.setTimeout(function () {
+            status.textContent = '';
+          }, 3000);
+        };
+        copy.addEventListener('click', function () {
+          // innerText adds a newline for every block-level Chroma line.
+          var content = code.textContent;
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(content).then(function () {
+              return report(true);
+            }, function () {
+              return report(false);
+            });
+            return;
+          }
+          var field = document.createElement('textarea');
+          field.value = content;
+          field.readOnly = true;
+          field.style.position = 'fixed';
+          field.style.opacity = '0';
+          document.body.appendChild(field);
+          try {
+            field.select();
+            report(document.execCommand('copy'));
+          } catch (error) {
+            report(false);
+          } finally {
+            field.remove();
+            copy.focus({
+              preventScroll: true
+            });
+          }
+        });
       });
     }
   }, {
@@ -466,8 +494,13 @@ var Theme = /*#__PURE__*/function () {
     value: function initHeaderLink() {
       for (var num = 1; num <= 6; num++) {
         Util.forEach(document.querySelectorAll('.single .content > h' + num), function ($header) {
+          if (!$header.id) return;
           $header.classList.add('headerLink');
-          $header.insertAdjacentHTML('afterbegin', "<a href=\"#".concat($header.id, "\" class=\"header-mark\"></a>"));
+          var anchor = document.createElement('a');
+          anchor.className = 'header-mark';
+          anchor.href = '#' + encodeURIComponent($header.id);
+          anchor.setAttribute('aria-label', '章节链接 · ' + $header.textContent.trim());
+          $header.prepend(anchor);
         });
       }
     }
@@ -968,7 +1001,11 @@ var Theme = /*#__PURE__*/function () {
         this.initSearch();
         this.initDetails();
         this.initLightGallery();
-        this.initHighlight();
+        try {
+          this.initHighlight();
+        } catch (error) {
+          console.error(error);
+        }
         this.initHeaderLink();
         this.initMath();
         this.initMermaid();

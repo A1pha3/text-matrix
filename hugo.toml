@@ -23,16 +23,6 @@ enableRobotsTXT = true
   # 用于系列索引页与文章底部「上一期 / 下一期」导航。由 scripts/assign_series.py 补齐。
   series = "series"
 
-# 相关推荐只由受控 topics 字段建立候选；标签、分类和日期不能单独制造推荐。
-[related]
-  includeNewer = true
-  threshold = 80
-  toLower = true
-
-  [[related.indices]]
-    name = "topics"
-    weight = 100
-
 [params]
   title = "Text Matrix"
   description = "面向中文开发者的 AI Agent、AI 开发工作流与开源工具知识库。"

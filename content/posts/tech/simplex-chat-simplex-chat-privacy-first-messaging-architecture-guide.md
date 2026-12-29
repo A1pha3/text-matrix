@@ -47,7 +47,7 @@ graph TB
     BQ1[发送队列 S2<br/>NaCl 加密层]
     BQ2[接收队列 R2<br/>NaCl 加密层]
   end
-  subgraph SMP 代理
+  subgraph smp["SMP 代理"]
     S1[Alice 用 SMP-A<br/>SMP 内存存储]
     S2[Bob 用 SMP-B<br/>SMP 内存存储]
   end
@@ -75,7 +75,7 @@ graph TB
   A -->|大文件| XFTP
   B -->|拉取| XFTP
 
-  style SMP 代理 fill:#f5f5f5
+  style smp fill:#f5f5f5
   style 一次性资源 fill:#fff5e6
 ```
 

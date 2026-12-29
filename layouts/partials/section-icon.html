@@ -1,0 +1,15 @@
+<svg class="section-icon" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+    {{- if eq . "技术笔记" -}}
+        <path d="m7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16"/>
+    {{- else if eq . "专题" -}}
+        <path d="m12 2 10 5-10 5L2 7zM2 12l10 5 10-5M2 17l10 5 10-5"/>
+    {{- else if eq . "行业快讯" -}}
+        <path d="M2 13h5l3-9 4 16 3-10 2 3h3"/>
+    {{- else if eq . "视频精读" -}}
+        <rect x="2" y="4" width="20" height="16" rx="3"/><path d="m10 9 5 3-5 3z"/>
+    {{- else if eq . "财富自由" -}}
+        <path d="M3 19h18M3 15l6-6 4 4 8-9m-6 0h6v6"/>
+    {{- else -}}
+        <path d="M4 16 17 3l4 4L8 20l-5 1zm10-10 4 4M13 21h8"/>
+    {{- end -}}
+</svg>

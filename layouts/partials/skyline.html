@@ -1,0 +1,6 @@
+{{- $base := printf "images/weekly/%s-" . | relURL -}}
+<span class="harbor" data-scene-base="{{ $base }}" aria-hidden="true" data-pagefind-ignore="all">
+    <noscript><img src="{{ $base }}1.webp" alt=""></noscript>
+</span>
+{{- $scene := resources.Get "js/weekly-scene.js" | minify | fingerprint -}}
+<script defer src="{{ $scene.RelPermalink }}"></script>

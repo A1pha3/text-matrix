@@ -223,7 +223,7 @@ LoRA 分解：A (100×2 = 200 参数) × B (2×100 = 200 参数)
 
 ```mermaid
 graph LR
-subgraph 原始权重 W (d×d)
+subgraph weights["原始权重 W (d×d)"]
 W0[冻结的 W₀]
 end
 

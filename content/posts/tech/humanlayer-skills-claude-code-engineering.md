@@ -11,7 +11,7 @@ topics: ["coding-agent"]
 tags: ["Claude Code", "开源"]
 ---
 
-# 当 skills 合集开始做减法
+## 当 skills 合集开始做减法
 
 Agent skills 生态正在经历一场数量竞赛，而 HumanLayer 的这个合集反其道而行：**只有六个技能，每一个都对应一个可验证的工程痛点**。HumanLayer 是 12-Factor Agents 的作者团队——那份把 agent 可靠性写成十二条工程原则的指南，在 GitHub 上已获逾两万星。这个背景决定了合集的取向：不追花哨能力，专注让 coding agent 在真实代码库里更可控。
 

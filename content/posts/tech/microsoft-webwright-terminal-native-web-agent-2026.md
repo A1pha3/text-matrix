@@ -34,12 +34,12 @@ hiddenFromHomePage: false
 
 | 你在找什么 | 跳到 |
 |------------|------|
-| 架构总览，它和传统 web agent 的分歧在哪 | [§2 系统总览](#§2-系统总览webwright-和传统-web-agent-的根本分歧) |
-| 一次任务怎么从自然语言流到最终 Python 脚本 | [§6 一次任务的完整生命周期](#§6-一次任务的完整生命周期从自然语言到-python-脚本) |
-| benchmark 数字怎么读，哪些结论不能直接推 | [§9 Benchmark 解读](#§9-benchmark-解读867-和-601-测的是什么) |
-| Claude Code / Codex / OpenClaw / Hermes 怎么接入 | [§7 Plugin 集成](#§7-plugin-集成claude-code--codex--openclaw--hermes-共享一个-skill) |
-| 我的场景适不适合用 Webwright | [§11 适用边界](#§11-适用边界long-horizon-是甜区其他场景有代价) |
-| 现在要不要试，从哪开始 | [§13 采用顺序](#§13-采用顺序谁该先用谁可以等等) |
+| 架构总览，它和传统 web agent 的分歧在哪 | [§2 系统总览](#2-系统总览webwright-和传统-web-agent-的根本分歧) |
+| 一次任务怎么从自然语言流到最终 Python 脚本 | [§6 一次任务的完整生命周期](#6-一次任务的完整生命周期从自然语言到-python-脚本) |
+| benchmark 数字怎么读，哪些结论不能直接推 | [§9 Benchmark 解读](#9-benchmark-解读867-和-601-测的是什么) |
+| Claude Code / Codex / OpenClaw / Hermes 怎么接入 | [§7 Plugin 集成](#7-plugin-集成claude-code--codex--openclaw--hermes-共享一个-skill) |
+| 我的场景适不适合用 Webwright | [§11 适用边界](#11-适用边界long-horizon-是甜区其他场景有代价) |
+| 现在要不要试，从哪开始 | [§13 采用顺序](#13-采用顺序谁该先用谁可以等等) |
 
 ---
 

@@ -34,20 +34,22 @@ relatedPosts: ["/posts/tech/evomap-evolver-self-evolution-engine-guide/"]
 
 ## 目录
 
-- [背景与动机](#§2-背景与动机为何-ai-需要自进化)：当前困境、传统局限、GEP 解决思路
-- [§4 核心概念：GEP 三元素体系](#§4-核心概念gep-三元素体系)：Gene、Capsule、EvolutionEvent
-- [§5 Evolver 工作原理](#§5-evolver-工作原理)：整体流程、Signal 提取、Gene Selection、Solidify 验证
-- [§6 Strategy Presets：进化策略配置](#§6-strategy-presets进化策略配置)：四大策略、动态调整
-- [§7 部署模式](#§7-部署模式)：独立运行、接入 OpenClaw、生命周期管理、Cron 定时任务
-- [§8 EvoMap Hub：网络协作](#§8-evomap-hub网络协作)：Hub 连接配置、功能、Worker Pool 模式
-- [§9 安全模型](#§9-安全模型)：命令白名单、验证命令安全矩阵、A2A 资产摄入安全
-- [§10 与 OpenClaw 集成](#§10-与-openclaw-集成)：集成架构、本地覆盖机制
-- [§11 完整使用示例](#§11-完整使用示例)：修复重复错误、系统加固、紧急修复
-- [§12 FAQ](#§12-faq)
-- [§13 自测题](#自测题)
-- [§14 进阶路径](#进阶路径)
+- [背景与动机](#2-背景与动机为何-ai-需要自进化)：当前困境、传统局限、GEP 解决思路
+- [§3 核心概念：GEP 三元素体系](#3-核心概念gep-三元素体系)：Gene、Capsule、EvolutionEvent
+- [§4 Evolver 工作原理](#4-evolver-工作原理)：整体流程、Signal 提取、Gene Selection、Solidify 验证
+- [§5 Strategy Presets：进化策略配置](#5-strategy-presets进化策略配置)：四大策略、动态调整
+- [§6 部署模式](#6-部署模式)：独立运行、接入 OpenClaw、生命周期管理、Cron 定时任务
+- [§7 EvoMap Hub：网络协作](#7-evomap-hub网络协作)：Hub 连接配置、功能、Worker Pool 模式
+- [§8 安全模型](#8-安全模型)：命令白名单、验证命令安全矩阵、A2A 资产摄入安全
+- [§9 与 OpenClaw 集成](#9-与-openclaw-集成)：集成架构、本地覆盖机制
+- [§10 完整使用示例](#10-完整使用示例)：修复重复错误、系统加固、紧急修复
+- [§11 自测题](#11-自测题)
+- [§12 进阶路径](#12-进阶路径)
+- [§13 FAQ](#13-faq)
 
 ---
+
+## §2 背景与动机：为何 AI 需要自进化
 
 ### 2.1 当前 AI Agent 的困境
 

@@ -371,7 +371,7 @@ sequenceDiagram
 
     rect rgb(240, 255, 240)
         Note right of C: Round 3
-        C->>L: tool: "/usr/local/go/bin/mp-read"<br/>tool: "skey=xxx;p_skey=yyy..."
+        C->>L: tool: "/usr/local/go/bin/mp-read"<br/>tool: "skey=xxx#59;p_skey=yyy..."
         L-->>C: assistant.tool_calls<br/>[Shell("mp-read cookie.txt URL",<br/>block_until_ms=120000)]
     end
 

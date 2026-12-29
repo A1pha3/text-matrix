@@ -1,110 +1,37 @@
 {{- define "title" }}{{ .Title }} - {{ .Site.Title }}{{ end -}}
-
 {{- define "content" -}}
-  {{- $regularPages := .Site.RegularPages -}}
-  {{- $postsCount := len (where $regularPages "Section" "posts") -}}
-  {{- $pagesCount := len $regularPages -}}
-  {{- $tagsCount := len .Site.Taxonomies.tags -}}
-  {{- $suggestions := slice "AI Agent" "Claude Code" "MCP" "Codex" "RAG" "开源" -}}
-  {{- $popularTags := first 12 .Site.Taxonomies.tags.ByCount -}}
-  {{- $featuredDiscovery := slice
-    (dict "title" "AI Agent 学习路径" "url" "/ai-agent/" "description" "从概念、框架、记忆到生产化，按顺序进入站内 Agent 内容。")
-    (dict "title" "Coding Agent 工作流" "url" "/coding-agent/" "description" "聚焦 Claude Code、Codex、Cline 与 MCP/Skills 的工程实践。")
-    (dict "title" "开源 AI 工具解读" "url" "/open-source-ai-tools/" "description" "从工具发现、框架选型到工作流组合，建立长期工具栈视角。")
-  -}}
+    {{- $worker := resources.Get "js/search-worker.js" | minify | fingerprint -}}
     <div class="page single special pagefind-search-page" data-pagefind-ignore="all">
-    <div class="pagefind-hero">
-      <div class="pagefind-hero-copy">
-        <p class="pagefind-kicker">SEARCH MATRIX</p>
-        <h1 class="single-title">
-          {{- .Title -}}
-        </h1>
-
-        <h2 class="single-subtitle">跨栏目检索文章与页面内容。</h2>
-
-        <div class="pagefind-search-wrap">
-          <div id="pagefind-search"></div>
-          <noscript>
-            <p class="pagefind-search-unavailable">搜索功能需要启用 JavaScript。</p>
-          </noscript>
+        <div class="pagefind-hero">
+            <h1 class="single-title">{{ .Title }}</h1>
+            <div id="pagefind-search" data-worker="{{ $worker.RelPermalink }}" data-index="{{ "pagefind/" | relURL }}">
+                <form role="search" hidden>
+                    <label for="fulltext"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="M15 15l7 7"/></svg></label>
+                    <input type="search" id="fulltext" class="pagefind-ui__search-input" name="q" aria-label="站内搜索" placeholder="搜索标题、标签或正文…" spellcheck="false" autocomplete="off">
+                    <button type="button" class="pagefind-ui__search-clear" hidden>清空</button>
+                </form>
+                <noscript>全文搜索需要启用 JavaScript，可通过下方分类和专题浏览。</noscript>
+                <nav class="pagefind-suggestion-row" aria-label="常用搜索">
+                    {{- range slice "AI Agent" "Claude Code" "MCP" "Codex" "RAG" "开源" -}}
+                        <a class="pagefind-suggestion-chip" href="?q={{ . | urlquery }}">{{ . }}</a>
+                    {{- end -}}
+                </nav>
+                <div class="search-info">
+                    <span class="pagefind-ui__message" role="status"></span>
+                    {{- range .Site.Taxonomies.tags -}}
+                        {{- if in (slice "C#" "C++" "C") .Page.Title -}}
+                            <a data-exact="{{ .Page.Title }}" href="{{ .Page.RelPermalink }}" hidden>{{ .Page.Title }} 标签 · {{ .Count }} 篇 →</a>
+                        {{- end -}}
+                    {{- end -}}
+                </div>
+                <div id="search-results"></div>
+                <button type="button" class="pagefind-ui__button" hidden>加载更多结果</button>
+            </div>
         </div>
-
-        <div class="pagefind-suggestion-row">
-          {{- range $suggestions -}}
-            <a class="pagefind-suggestion-chip" href="?q={{ . | urlquery }}">{{ . }}</a>
-          {{- end -}}
-        </div>
-
-        <p class="pagefind-stat-line" aria-label="站内收录统计">
-          已收录 <strong>{{ $postsCount }}</strong> 篇文章 · <strong>{{ $pagesCount }}</strong> 个页面 · <strong>{{ $tagsCount }}</strong> 个标签
-        </p>
-      </div>
-    </div>
-
-        <div class="content" id="content">
-            <section class="search-discovery-grid">
-              {{- range $featuredDiscovery -}}
-              <article class="search-discovery-card">
-                <p class="search-discovery-kicker">专题入口</p>
-                <h3><a href="{{ with $.Site.GetPage .url }}{{ .RelPermalink }}{{ end }}">{{ .title }}</a></h3>
-                <p>{{ .description }}</p>
-              </article>
-              {{- end -}}
-            </section>
-            {{- with $popularTags -}}
-            <section class="search-popular-tags" aria-label="常用标签">
-              <p class="search-popular-label">常用标签</p>
-              <div class="search-popular-list">
-                {{- range . -}}
-                  <a href="{{ .Page.RelPermalink }}">{{ .Page.Title }} <span>{{ .Count }}</span></a>
-                {{- end -}}
-              </div>
-            </section>
-            {{- end -}}
-        </div>
-
-        <script src="{{ "pagefind/pagefind-ui.js" | relURL }}"></script>
-        <script>
-          window.addEventListener('DOMContentLoaded', function () {
-            var searchElement = document.getElementById('pagefind-search');
-            var params = new URLSearchParams(window.location.search);
-            var presetQuery = params.get('q');
-            if (!searchElement) return;
-
-            if (!window.PagefindUI) {
-              searchElement.innerHTML = '<p class="pagefind-search-unavailable">搜索索引尚未生成，请先执行完整构建。</p>';
-              return;
-            }
-
-            var search = new window.PagefindUI({
-              element: '#pagefind-search',
-              bundlePath: '{{ "pagefind/" | relURL }}',
-              autofocus: true,
-              resetStyles: false,
-              showImages: false,
-              showSubResults: true,
-              debounceTimeoutMs: 200,
-              excerptLength: 18,
-              pageSize: 8,
-              translations: {
-                placeholder: '搜索标题、标签或正文关键词',
-                clear_search: '清空',
-                load_more: '加载更多结果',
-                zero_results: '没有找到 “[SEARCH_TERM]” 相关结果',
-                searching: '正在检索…',
-                search_label: '站内搜索',
-                many_results: '[COUNT] 条结果',
-                one_result: '[COUNT] 条结果',
-                alt_search: '切换搜索输入',
-                filters: '筛选',
-                sort: '排序'
-              }
-            });
-
-            if (presetQuery) {
-              search.triggerSearch(presetQuery);
-            }
-          });
-        </script>
+        <nav class="explore-links" aria-label="浏览分类与专题">
+            <a href="{{ "categories/" | relURL }}">全部分类</a>
+            <a href="{{ "tags/" | relURL }}">全部标签</a>
+            {{ partial "topic-links.html" . }}
+        </nav>
     </div>
 {{- end -}}

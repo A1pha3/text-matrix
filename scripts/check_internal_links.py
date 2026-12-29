@@ -19,6 +19,7 @@
 from __future__ import annotations
 
 import argparse
+from functools import lru_cache
 import html
 import re
 import sys
@@ -39,7 +40,7 @@ SRCSET_RE = re.compile(
 )
 SKIP_PREFIXES = (
     "http://", "https://", "//", "mailto:", "tel:", "javascript:",
-    "data:", "#", "sms:", "ftp:", "about:",
+    "data:", "sms:", "ftp:", "about:",
 )
 SKIP_PATH_PREFIXES = ("/pagefind/",)
 SCHEME_RE = re.compile(r"^[a-zA-Z][a-zA-Z0-9+.-]*:")
@@ -49,12 +50,27 @@ def first_group(m: re.Match) -> str | None:
     return next((g for g in m.groups() if g), None)
 
 
+# Hugo 的压缩输出常省略属性引号。只提取真实标签的 ID 和旧式命名锚点。
+TARGET_RE = re.compile(
+    r"""<(?:[a-z][\w:-]*(?:\s[^>]*?)?\sid|a(?:\s[^>]*?)?\sname)\s*=\s*(?:"([^"]+)"|'([^']+)'|([^\s>]+))""",
+    re.I,
+)
+
+
+@lru_cache(maxsize=128)
+def fragment_targets(path: Path) -> set[str]:
+    text = path.read_text(encoding="utf-8", errors="replace")
+    return {html.unescape(first_group(m) or "") for m in TARGET_RE.finditer(text)}
+
+
 class LinkChecker:
     def __init__(self, site_dir: Path, base: str):
         self.site_dir = site_dir
         self.base = base.rstrip("/")
         self.broken: dict[str, set[str]] = defaultdict(set)
         self.checked = 0
+        self.fragments = 0
+        self.prefix = urllib.parse.urlsplit(self.base).path.rstrip("/")
 
     def resolve(self, site_path: str) -> bool:
         path = site_path.split("#", 1)[0].split("?", 1)[0]
@@ -78,23 +94,38 @@ class LinkChecker:
         self.checked += 1
         if not self.resolve(url):
             self.broken[url].add(source)
+            return
+        path, _, fragment = url.partition("#")
+        fragment = urllib.parse.unquote(fragment.split(":~:text=", 1)[0])
+        if not fragment or not source.endswith(".html"):
+            return
+        target = self.site_dir / urllib.parse.unquote(path.split("?", 1)[0]).lstrip("/")
+        if target.is_dir():
+            target /= "index.html"
+        elif not target.is_file():
+            target = Path(str(target) + ".html")
+        if target.suffix == ".html" and target.is_file():
+            self.fragments += 1
+            if fragment not in fragment_targets(target) and fragment.lower() != "top":
+                self.broken[url].add(source)
 
-    def normalize(self, u: str) -> str | None:
-        """返回站内绝对路径；外部链接返回 None。"""
-        u = u.strip()
-        # ⚠️ 9-12 bugfix: Hugo 渲染时会对内部 href 做 XML entity encoding
-        # (e.g. /tags/c++/ → /tags/c&#43;&#43;/)，不还原会把字面 `&#43;` 拼到路径
-        # 上做 is_file()，导致 tag slug 含 + 的页面被误报 404。
-        u = html.unescape(u)
-        if u.startswith(self.base + "/"):
-            return u[len(self.base):]
-        if u.startswith("http://") or u.startswith("https://") or u.startswith("//"):
+    def normalize(self, url: str, source: str) -> str | None:
+        url = html.unescape(url.strip())
+        if not url or url == "#" or url.startswith("//"):
             return None
-        if SCHEME_RE.match(u) or any(u.lower().startswith(p) for p in SKIP_PREFIXES):
+        if url.startswith(self.base + "/"):
+            return url[len(self.base):]
+        if SCHEME_RE.match(url) or url.lower().startswith(SKIP_PREFIXES):
             return None
-        if u.startswith("/"):
-            return u
-        return None  # 相对链接由调用方按源目录处理
+        # 把文件路径中的字面 # 编码后再解析相对 URL，例如 tags/c#/index.html。
+        base = self.prefix + urllib.parse.quote(source)
+        absolute = urllib.parse.urljoin(base, url)
+        if self.prefix:
+            if not absolute.startswith(self.prefix + "/"):
+                self.broken[url].add(source)
+                return None
+            absolute = absolute[len(self.prefix):]
+        return absolute
 
     def check_html(self, f: Path) -> None:
         text = f.read_text(encoding="utf-8", errors="replace")
@@ -111,30 +142,9 @@ class LinkChecker:
                 v = first_group(sm) or ""
                 candidates.extend(c.strip().split(" ")[0] for c in v.split(",") if c.strip())
         for u in candidates:
-            u = u.strip()
-            abs_path = self.normalize(u)
+            abs_path = self.normalize(u, source)
             if abs_path is not None:
                 self.record(abs_path, source)
-            elif not any(u.lower().startswith(p) for p in SKIP_PREFIXES) and not SCHEME_RE.match(u):
-                # 相对链接：按浏览器语义解析到源页面目录
-                if any(c.isspace() for c in u):
-                    continue
-                path = u.split("#", 1)[0].split("?", 1)[0]
-                if not path:
-                    continue
-                self.checked += 1
-                try:
-                    tp = f.parent / urllib.parse.unquote(path)
-                    ok = (
-                        tp.is_file()
-                        or (tp.is_dir() and (tp / "index.html").is_file())
-                        or (self.site_dir.parent / tp.with_suffix(".html")).is_file()
-                        or Path(str(tp) + ".html").is_file()
-                    )
-                except OSError:
-                    ok = True  # 无法判定时不阻塞
-                if not ok:
-                    self.broken[u].add(source)
 
     def check_sitemap(self) -> None:
         sm = self.site_dir / "sitemap.xml"
@@ -190,7 +200,7 @@ def main() -> int:
     checker = LinkChecker(site_dir, args.base)
     n_html = checker.run()
 
-    print(f"扫描 {n_html} 个 HTML + sitemap + feeds，共校验 {checker.checked} 条站内链接")
+    print(f"扫描 {n_html} 个 HTML + sitemap + feeds，共校验 {checker.checked} 条站内链接，其中 {checker.fragments} 处 HTML 片段")
     if not checker.broken:
         print("✅ 站内链接全部有效")
         return 0
@@ -199,7 +209,7 @@ def main() -> int:
     print(f"\n❌ 发现 {len(checker.broken)} 个断链目标（{occurrences} 处引用）:\n")
     for target in sorted(checker.broken):
         sources = sorted(checker.broken[target])
-        print(f"404: {target}")
+        print(f"目标缺失: {target}")
         for s in sources[:3]:
             print(f"     from {s}")
         if len(sources) > 3:

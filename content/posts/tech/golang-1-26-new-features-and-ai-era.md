@@ -52,13 +52,13 @@ Go 1.26 是 1.22 以来改动面最宽的一个版本。语言层补了两处长
 | **标准库** | `crypto/hpke` | RFC 9180 混合公钥加密，含后量子 KEM | [`crypto/hpke`](#cryptohpke) |
 | **标准库** | 实验性 `simd/archsimd` | amd64 上 128/256/512-bit SIMD | [实验性 `simd/archsimd`](#实验性-simdarchsimd) |
 | **标准库** | 实验性 `runtime/secret` | 擦除寄存器/栈/堆上的敏感残留 | [实验性 `runtime/secret`](#实验性-runtimesecret) |
-| **标准库** | `errors.AsType[E]` | 类型安全的错误检查 | [`errors.AsType`：类型安全的错误检查](#errorsastypet类型安全的错误检查) |
+| **标准库** | `errors.AsType[E]` | 类型安全的错误检查 | [`errors.AsType`：类型安全的错误检查](#errorsastypee类型安全的错误检查) |
 
 ### 按读者角色的阅读路径
 
 不同读者关心的部分差别很大，直接跳到对应章节即可：
 
-- **普通 Go 开发者**：先看 [语言层](#newexpr可选字段指针一行写完) 和 [`errors.AsType`](#errorsastypet类型安全的错误检查)。这两处对日常代码影响最直接。
+- **普通 Go 开发者**：先看 [语言层](#newexpr可选字段指针一行写完) 和 [`errors.AsType`](#errorsastypee类型安全的错误检查)。这两处对日常代码影响最直接。
 - **后端 / SRE**：直奔 [运行时](#运行时green-tea-gc-转正cgo-加速泄漏检测) 和 [升级建议](#升级建议)。Green Tea GC 和 cgo 加速是这次版本里最影响线上指标的两项。
 - **AI Infra 工程师**：重点看 [Go 在 AI 时代的生态位](#go-在-ai-时代的生态位) 的「请求流过系统」案例，然后看 [Green Tea GC](#green-tea-gc-默认启用) 和 [`simd/archsimd`](#实验性-simdarchsimd)——RAG、向量检索、推理服务都对延迟和吞吐敏感。
 - **平台 / 库作者**：读 [`go fix` 改写为 modernizer](#go-fix-改写为-modernizer) 和 [`runtime/secret`](#实验性-runtimesecret)。这两个直接决定你能不能用 1.26 的能力给下游做迁移和安全加固。

@@ -39,6 +39,8 @@ tags: ["C#", ".NET", "AI Agent", "Agent Skills", "微软"]
 
 ---
 
+## 项目概览
+
 **dotnet/skills**（https://github.com/dotnet/skills）是微软官方 `.NET` 团队维护的 AI 编码智能体技能库，为主流 AI 编程工具提供针对 .NET 生态的专项能力扩展。截至目前仓库拥有 **2,575 Stars**、**202 Forks**，持续活跃维护中。
 
 该仓库的关键价值在于：它将 `.NET` 开发中的专业知识封装为标准化的"技能"（Skills），使 AI 编码智能体能够准确处理 `.NET` 特有的工程问题——而不是给出泛泛的通用建议。

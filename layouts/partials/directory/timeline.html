@@ -1,0 +1,22 @@
+{{- $page := . -}}
+<div class="timeline">
+    {{- with (.Scratch.Get "directory").pager -}}
+        {{- range .PageGroups -}}
+            <h2 class="portal-heading year">{{ .Key }}</h2>
+            {{- range .Pages -}}
+                {{- $title := .Title -}}
+                {{- if in (.Params.categories | default slice) "行业快讯" -}}
+                    {{- $title = partial "news-title.html" . -}}
+                    {{- if eq $page.Data.Singular "series" -}}
+                        {{- $title = replaceRE "^.{1,14}(早报|午报|晚报|时间线精选|金融时报)[：:] *" "" $title -}}
+                    {{- end -}}
+                {{- end -}}
+                <a href="{{ .RelPermalink }}" class="timeline-row">
+                    <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "01-02" }}</time>
+                    <span>{{ $title | emojify }}</span>
+                </a>
+            {{- end -}}
+        {{- end -}}
+        {{- partial "paginator.html" $page -}}
+    {{- end -}}
+</div>

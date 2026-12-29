@@ -1,0 +1,7 @@
+{{- range $topic := hugo.Data.topics -}}
+    {{- with site.GetPage $topic.url -}}
+        {{- if ne $.RelPermalink .RelPermalink -}}
+            <a href="{{ .RelPermalink }}">{{ $topic.title }}</a>
+        {{- end -}}
+    {{- end -}}
+{{- end -}}

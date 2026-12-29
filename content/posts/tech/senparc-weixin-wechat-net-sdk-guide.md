@@ -352,7 +352,7 @@ sequenceDiagram
     SDK->>Cache: 存入缓存
     Note over SDK,Cache: 设置缓存过期时间 = 7100秒<br/>(提前100秒刷新)
     
-    2小时后
+    Note over SDK,Cache: 2小时后
     SDK->>Cache: 检查 Token
     Cache->>SDK: Token 已过期
     SDK->>Weixin: 刷新 AccessToken

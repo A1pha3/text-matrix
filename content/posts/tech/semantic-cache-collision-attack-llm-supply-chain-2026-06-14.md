@@ -45,9 +45,9 @@ flowchart LR
     P1[用户查询 p1<br/>语义: A]
     P2[相似查询 p2<br/>语义: A 附近]
     P3[恶意查询 p3<br/>语义: B 完全不同]
-    K1[Cache Key K1<br/>f(p1) ≈ f(p2)]
+    K1["Cache Key K1<br/>f(p1) ≈ f(p2)"]
     Hit1[Cache Hit<br/>合法复用]
-    P3 --> P3c[Cache Key K1<br/>f(p3) ≈ f(p1)]
+    P3 --> P3c["Cache Key K1<br/>f(p3) ≈ f(p1)"]
     P3c --> Hit2[False-Positive Cache Hit<br/>响应被劫持]
     P1 --> K1
     P2 --> K1

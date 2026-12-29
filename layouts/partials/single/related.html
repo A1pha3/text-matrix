@@ -1,62 +1,106 @@
-{{- $page := . -}}
-{{- $recommendation := dict -}}
-{{- $seen := newScratch -}}
-{{- $seen.Set $page.RelPermalink true -}}
-
-{{- $topics := $page.Params.topics | default slice -}}
-{{- if and $topics (not (reflect.IsSlice $topics)) -}}
-  {{- errorf "%s: topics 必须是数组" $page.File.Path -}}
-{{- end -}}
-{{- range $topic := $topics -}}
-  {{- if not (index hugo.Data.topics $topic) -}}
-    {{- errorf "%s: topics 包含未登记值 %q" $page.File.Path $topic -}}
+{{- /* 先固定编辑路径。自动边按站点日期顺序生成，加入前检查已有路径是否回到起点。 */ -}}
+{{- $graph := newScratch -}}
+{{- $pages := newScratch -}}
+{{- $index := newScratch -}}
+{{- $features := newScratch -}}
+{{- $evidence := newScratch -}}
+{{- $names := newScratch -}}
+{{- $posts := where site.RegularPages "Type" "posts" -}}
+{{- $automatic := slice -}}
+{{- range $posts -}}
+  {{- $key := .RelPermalink -}}
+  {{- $choice := partial "single/editorial.html" . -}}
+  {{- with .Params.next -}}
+    {{- with site.GetPage . -}}
+      {{- $choice = dict "page" . "reason" "下一篇" "kind" "next" -}}
+    {{- end -}}
+  {{- end -}}
+  {{- if $choice -}}
+    {{- $graph.Set $key $choice -}}
+  {{- else if and .Params.topics .Params.categories -}}
+    {{- $automatic = $automatic | append . -}}
+  {{- end -}}
+  {{- if and .Params.topics .Params.categories -}}
+    {{- /* 同一专题下仍需具体技术交集。通用词与单纯编程语言不单独构成依据。 */ -}}
+    {{- $title := lower .Title -}}
+    {{- $concepts := findRE (delimit hugo.Data.reading.concepts "|") $title -}}
+    {{- range .Params.tags -}}{{- $concepts = $concepts | append (lower .) -}}{{- end -}}
+    {{- $evidence.Set $key $concepts -}}
+    {{- $words := findRE "[a-z][a-z0-9+.-]{2,}" $title -}}
+    {{- /* 标题开头的工具名称可用于识别同一项目的不同教程。 */ -}}
+    {{- with findRE "^[a-z][a-z0-9+.-]{2,}" $title 1 -}}
+      {{- $names.Set $key (index . 0) -}}
+    {{- end -}}
+    {{- $terms := complement hugo.Data.reading.ignore (uniq ($words | append $concepts)) -}}
+    {{- $features.Set $key $terms -}}
+    {{- if ne .Params.recommend false -}}
+      {{- range $terms -}}{{- $index.Add . (slice $key) -}}{{- end -}}
+      {{- $pages.Set $key . -}}
+    {{- end -}}
   {{- end -}}
 {{- end -}}
-
-{{- $explicit := $page.Params.relatedPosts | default slice -}}
-{{- if and $explicit (not (reflect.IsSlice $explicit)) -}}
-  {{- errorf "%s: relatedPosts 必须是数组" $page.File.Path -}}
-{{- end -}}
-{{- range $ref := $explicit -}}
-  {{- $candidate := site.GetPage $ref -}}
-  {{- if not $candidate -}}
-    {{- $want := $ref -}}
-    {{- if not (strings.HasSuffix $want "/") -}}
-      {{- $want = printf "%s/" $want -}}
-    {{- end -}}
-    {{- range site.RegularPages -}}
-      {{- if eq .RelPermalink $want -}}
-        {{- $candidate = . -}}
+{{- $incoming := newScratch -}}
+{{- range $source := $automatic | collections.Reverse -}}
+  {{- $key := $source.RelPermalink -}}
+  {{- $scores := newScratch -}}
+  {{- range $term := $features.Get $key -}}
+    {{- $hits := $index.Get $term | default slice -}}
+    {{- /* 对较少见的术语给予更高权重。 */ -}}
+    {{- $weight := add 1 (div 100 (add 4 (len $hits))) -}}
+    {{- range $hits -}}{{- $scores.Add . $weight -}}{{- end -}}
+  {{- end -}}
+  {{- range findRE "\\]\\(/posts/[^) #?]+" $source.RawContent -}}
+    {{- with site.GetPage (substr . 2) -}}{{- $scores.Add .RelPermalink 1000 -}}{{- end -}}
+  {{- end -}}
+  {{- $best := 0 -}}
+  {{- /* Go 模板遍历字符串键时按字典序，分数相同保留首项。 */ -}}
+  {{- range $target, $score := $scores.Values -}}
+    {{- if eq $target $key -}}{{- continue -}}{{- end -}}
+    {{- /* 每次重复选用降低一个排序分，避免同分目标长期集中。 */ -}}
+    {{- $score = sub $score ($incoming.Get $target | default 0) -}}
+    {{- $candidate := $pages.Get $target -}}
+    {{- if not $candidate -}}{{- continue -}}{{- end -}}
+    {{- if ne (index $source.Params.categories 0) (index $candidate.Params.categories 0) -}}{{- continue -}}{{- end -}}
+    {{- if not (intersect $source.Params.topics $candidate.Params.topics) -}}{{- continue -}}{{- end -}}
+    {{- /* 单个宽泛标签容易造成误荐。仅认可正文引用、标题对应的术语或多项交集。 */ -}}
+    {{- $shared := intersect ($features.Get $key) ($features.Get $target) -}}
+    {{- /* 旧文末的泛读清单也在正文中。引用至少要有一个技术交集。 */ -}}
+    {{- $specific := complement hugo.Data.reading.broad $shared -}}
+    {{- $name := $names.Get $key -}}
+    {{- $sameTool := and $name (eq $name ($names.Get $target)) (in $specific $name) -}}
+    {{- if $sameTool -}}{{- $score = add $score 1500 -}}{{- end -}}
+    {{- if not $specific -}}{{- continue -}}{{- end -}}
+    {{- if le $score $best -}}{{- continue -}}{{- end -}}
+    {{- if and (not $sameTool) (lt ($scores.Get $target) 1000) -}}
+      {{- $mentioned := false -}}
+      {{- range $specific -}}
+        {{- if or (in (lower $source.Title) .) (in (lower $candidate.Title) .) -}}
+          {{- $mentioned = true -}}
+          {{- break -}}
+        {{- end -}}
+      {{- end -}}
+      {{- if not $mentioned -}}{{- continue -}}{{- end -}}
+      {{- if eq (len $shared) 1 -}}
+        {{- $term := index $shared 0 -}}
+        {{- /* 英文单词只在两边标题中偶然重合时，须有标签或受控概念佐证。 */ -}}
+        {{- if not (or (in ($evidence.Get $key) $term) (in ($evidence.Get $target) $term)) -}}{{- continue -}}{{- end -}}
+        {{- if not (and (in (lower $source.Title) $term) (in (lower $candidate.Title) $term)) -}}{{- continue -}}{{- end -}}
       {{- end -}}
     {{- end -}}
-  {{- end -}}
-  {{- if not $candidate -}}
-    {{- errorf "%s: relatedPosts 指向不存在页面 %q" $page.File.Path $ref -}}
-  {{- else if $seen.Get $candidate.RelPermalink -}}
-    {{- errorf "%s: relatedPosts 包含自身或重复页面 %q" $page.File.Path $ref -}}
-  {{- else if eq $candidate.Params.recommend false -}}
-    {{- errorf "%s: relatedPosts 指向 recommend=false 页面 %q" $page.File.Path $ref -}}
-  {{- else -}}
-    {{- $seen.Set $candidate.RelPermalink true -}}
-    {{- if not $recommendation -}}
-      {{- $recommendation = dict "page" $candidate "reason" "编辑推荐" "kind" "editorial" -}}
+    {{- $cursor := $target -}}
+    {{- $seen := newScratch -}}
+    {{- $seen.Set $key true -}}
+    {{- range $posts -}}
+      {{- $edge := $graph.Get $cursor -}}
+      {{- if or (not $edge) ($seen.Get $cursor) -}}{{- break -}}{{- end -}}
+      {{- $seen.Set $cursor true -}}
+      {{- $cursor = $edge.page.RelPermalink -}}
+    {{- end -}}
+    {{- if not ($seen.Get $cursor) -}}
+      {{- $best = $score -}}
+      {{- $graph.Set $key (dict "page" $candidate "reason" "同主题" "kind" "related") -}}
     {{- end -}}
   {{- end -}}
+  {{- with $graph.Get $key -}}{{- $incoming.Add .page.RelPermalink 1 -}}{{- end -}}
 {{- end -}}
-
-{{- if and (not $recommendation) (gt (len $topics) 0) -}}
-  {{- $categories := $page.Params.categories | default slice -}}
-  {{- if gt (len $categories) 0 -}}
-    {{- $primaryCategory := index $categories 0 -}}
-    {{- $pool := where site.RegularPages "Params.categories" "intersect" (slice $primaryCategory) -}}
-    {{- $options := dict "document" $page "indices" (slice "topics") -}}
-    {{- range $candidate := $pool.Related $options -}}
-      {{- if and (not ($seen.Get $candidate.RelPermalink)) (ne $candidate.Params.recommend false) -}}
-        {{- $recommendation = dict "page" $candidate "reason" "同主题" "kind" "related" -}}
-        {{- break -}}
-      {{- end -}}
-    {{- end -}}
-  {{- end -}}
-{{- end -}}
-
-{{- return $recommendation -}}
+{{- return $graph.Values -}}

@@ -53,7 +53,7 @@ flowchart TB
     E -->|端口扫描| F[UFW / iptables]
     E -->|通过| G{文件系统层}
     G -->|提权| H[sudo 限制 / PAM]
-    G -->|信息收集| I[/proc 隔离]
+    G -->|信息收集| I["/proc 隔离"]
     G -->|持久化| J[Lynis / OSSEC / Rkhunter]
     J --> K[运行时检测层]
     C --> L[告警 / 封禁 / 审计报告]

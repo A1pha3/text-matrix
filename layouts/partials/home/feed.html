@@ -1,0 +1,36 @@
+{{- $name := .name -}}
+{{- $tech := eq $name "技术笔记" -}}
+{{- with .posts -}}
+<section class="feed-block">
+    <div class="portal-heading">
+        <h2>{{ partialCached "section-icon.html" $name $name }}{{ if $tech }}最新技术笔记{{ else }}{{ $name }}{{ end }}</h2>
+        {{- with site.GetPage (printf "/categories/%s" $name) -}}
+            <a href="{{ .RelPermalink }}" aria-label="全部{{ $name }}">全部 <span aria-hidden="true">→</span></a>
+        {{- end -}}
+    </div>
+    {{- range $i, $post := . -}}
+        {{- if and $tech (eq $i 0) -}}
+        <article class="lead-post">
+            <h3><a href="{{ .RelPermalink }}">
+                {{- /* 以标点为换行机会，长分句仍可在窄屏内折行。 */ -}}
+                {{- range findRE "[^，：]*[，：]|[^，：]+$" .Title -}}
+                    <span>{{ . }}</span>
+                {{- end -}}
+            </a></h3>
+            {{- $summary := .Description | default (.Summary | plainify) -}}
+            <p>{{ replaceRE "。.*$" "。" $summary }}</p>
+            <div class="lead-meta">
+                <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006-01-02" }}</time>
+                <span class="duration"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>{{ partial "reading-time.html" . }} 分钟</span>
+                {{- range first 2 (.GetTerms "tags") -}}<a href="{{ .RelPermalink }}">{{ .Title }}</a>{{- end -}}
+            </div>
+        </article>
+        {{- else -}}
+            <a class="feed-row" href="{{ .RelPermalink }}">
+                <span>{{ if eq $name "行业快讯" }}{{ partial "news-title.html" . }}{{ else }}{{ .Title }}{{ end }}</span>
+                <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "01-02" }}</time>
+            </a>
+        {{- end -}}
+    {{- end -}}
+</section>
+{{- end -}}

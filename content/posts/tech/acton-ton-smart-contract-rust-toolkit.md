@@ -30,7 +30,7 @@ relatedPosts: ["/posts/tech/acton-ton-smart-contract-toolchain-guide/"]
    - 3.2 [脚本部署与钱包](#脚本部署与钱包)
    - 3.3 [语言与生态支持](#语言与生态支持)
 4. [任务流案例：NFT 合约从创建到部署](#任务流案例nft-合约从创建到部署)
-5. [FunC、Tact 与 Tolk](#func-tact-与-tolk)
+5. [FunC、Tact 与 Tolk](#functact-与-tolk)
 6. [适用场景与采用顺序](#适用场景与采用顺序)
 7. [决策建议](#决策建议)
 8. [常见问题与排查](#常见问题与排查)

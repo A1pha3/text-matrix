@@ -29,14 +29,13 @@ hiddenFromHomePage: true
 1. [一句话定位](#一句话定位)
 2. [为什么这个项目经久不衰？](#为什么这个项目经久不衰)
 3. [核心内容速览](#核心内容速览)
-4. [与 Cracking the Coding Interview（CTCI）的差异](#与-cracking-the-coding-interviewcracking-the-coding-interview的差异)
+4. [与 Cracking the Coding Interview（CTCI）的差异](#与-cracking-the-coding-interviewctci的差异)
 5. [适用人群](#适用人群)
 6. [快速上手（4 周冲刺计划）](#快速上手4-周冲刺计划)
-7. [自测题](#自测题)
-8. [练习](#练习)
-9. [进阶路径](#进阶路径)
-10. [资料口径说明](#资料口径说明)
-11. [总结](#总结)
+7. [国内借鉴意义](#国内借鉴意义)
+8. [项目生态](#项目生态)
+9. [链接](#链接)
+10. [常见问题](#常见问题)
 
 ---
 

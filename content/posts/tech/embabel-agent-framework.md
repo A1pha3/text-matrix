@@ -75,7 +75,7 @@ graph TB
 
     A -->|读写| DM
     C -->|评估| DM
-    A -->|@AchievesGoal 宣告达成| G
+    A -->|"@AchievesGoal 宣告达成"| G
     P -->|编排执行| A
     A -->|完成后：条件重估 + 重新规划| P
     P -.->|服务于| G

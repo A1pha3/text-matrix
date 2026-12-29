@@ -48,6 +48,15 @@ VALID_PAGE = """<!DOCTYPE html><html><body>
 </body></html>"""
 
 
+class RecommendationGraphTests(unittest.TestCase):
+    def test_converging_paths(self):
+        self.assertEqual(MODULE.recommendation_cycles({"a": "b", "b": "c", "d": "c"}), [])
+
+    def test_shared_cycle_reported_once(self):
+        errors = MODULE.recommendation_cycles({"a": "b", "b": "c", "c": "b", "d": "c"})
+        self.assertEqual(errors, ["推荐循环 b → c → b"])
+
+
 class ValidateArticleEndTests(unittest.TestCase):
     def setUp(self):
         self._tmp = tempfile.TemporaryDirectory()
@@ -71,6 +80,11 @@ class ValidateArticleEndTests(unittest.TestCase):
 
     def test_valid_page_passes(self):
         self.assertEqual(self.run_html(VALID_PAGE), [])
+
+    def test_topic_link_cannot_promise_full_archive(self):
+        html = VALID_PAGE.replace('class="post-context-link"', 'class="post-context-link" data-target-kind="topic"')
+        self.assertTrue(any("专题导读" in e for e in self.run_html(html)))
+        self.assertEqual(self.run_html(html.replace("查看全部文章", "查看 AI Agent 学习路径")), [])
 
     def test_icon_only_link_without_accessible_name_is_blocked(self):
         html = VALID_PAGE.replace(

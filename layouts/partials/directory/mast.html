@@ -1,0 +1,16 @@
+{{- $overview := eq .Kind "taxonomy" -}}
+<div class="article-mast directory-mast">
+    {{- partialCached "skyline.html" "inner" "inner" -}}
+    <div class="mast-copy">
+        <div class="article-section">
+            {{- if $overview -}}
+                <a href="{{ site.Home.RelPermalink }}">首页</a>
+            {{- else -}}
+                <a href="{{ "categories/" | relURL }}">全部分类</a>
+                {{- if eq .Title "技术笔记" -}}<a class="jump-topics" href="#topics">按专题 ↓</a>{{- end -}}
+            {{- end -}}
+        </div>
+        <h1>{{ if $overview }}全部分类{{ else }}{{ .Title }}{{ end }}</h1>
+        <p>{{ if $overview }}{{ len .Pages }} 个分类 · {{ len (where site.RegularPages "Type" "posts") }} 篇文章{{ else }}{{ len .Pages }} 篇文章{{ with index hugo.Data.sections .Title }}<span> · {{ . }}</span>{{ end }}{{ end }}</p>
+    </div>
+</div>

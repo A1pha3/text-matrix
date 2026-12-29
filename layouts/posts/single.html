@@ -10,107 +10,107 @@
         {{- $toc = dict "enable" false -}}
     {{- end -}}
 
-    {{- /* Auto TOC */ -}}
-    {{- if ne $toc.enable false -}}
-        <div class="toc" id="toc-auto">
-            <h2 class="toc-title">{{ T "contents" }}</h2>
-            <div class="toc-content{{ if eq $toc.auto false }} always-active{{ end }}" id="toc-content-auto"></div>
-        </div>
+    {{- $hasOutline := and (ne $toc.enable false) (strings.Contains .TableOfContents "<a ") -}}
+    {{- $body := .Content -}}
+    {{- $tocHTML := .TableOfContents -}}
+    {{- $legacy := "" -}}
+    {{- if and $hasOutline (in $body "目录</h") -}}
+        {{- $merged := partial "single/outline.html" (dict "body" $body "toc" $tocHTML) -}}
+        {{- $body = $merged.body -}}
+        {{- $tocHTML = $merged.toc -}}
+        {{- $legacy = $merged.legacy -}}
     {{- end -}}
-
-    <article class="page single">
+    <article class="page single reading-page{{ if and $hasOutline (not $toc.keepStatic) }} with-outline{{ end }}">
         <div class="pagefind-document" data-pagefind-body>
-        {{- /* Title */ -}}
-        <h1 class="single-title" data-pagefind-meta="title">{{ .Title | emojify }}</h1>
+            <div class="article-mast">
+                {{- partialCached "skyline.html" "inner" "inner" -}}
+                <div class="mast-copy">
+                    {{- with .GetTerms "categories" -}}
+                        <div class="article-section">
+                            {{- range . -}}<a href="{{ .RelPermalink }}">{{ .Title }}</a>{{- end -}}
+                        </div>
+                    {{- end -}}
+                    {{- $longIssue := and .Params.series (gt (strings.RuneCount .Title) 45) (in .Title "：") -}}
+                    <h1 class="single-title{{ if $longIssue }} issue-title{{ end }}" data-pagefind-meta="title">
+                        {{- if $longIssue -}}
+                            {{- $parts := split .Title "：" -}}
+                            <span>{{ index $parts 0 }}：</span>{{ delimit (after 1 $parts) "：" | emojify }}
+                        {{- else -}}
+                            {{- .Title | emojify -}}
+                        {{- end -}}
+                    </h1>
+                    {{- with $params.subtitle -}}<p class="single-subtitle">{{ . }}</p>{{- end -}}
 
-        {{- /* Subtitle */ -}}
-        {{- with $params.subtitle -}}
-            <h2 class="single-subtitle">{{ . }}</h2>
-        {{- end -}}
-
-        <span hidden data-pagefind-meta="section">{{ .Section }}</span>
-        <span hidden data-pagefind-meta="type">{{ .Type }}</span>
-        <span hidden data-pagefind-meta="date">{{ .PublishDate.Format "2006-01-02T15:04:05Z07:00" }}</span>
-        {{- with .Description -}}
-            <span hidden data-pagefind-meta="description">{{ . | plainify }}</span>
-        {{- end -}}
-        {{- with .Params.categories -}}
-            <span hidden data-pagefind-meta="category">{{ delimit . ", " }}</span>
-        {{- end -}}
-        {{- with .Params.tags -}}
-            <span hidden data-pagefind-meta="tags">{{ delimit . ", " }}</span>
-        {{- end -}}
-
-        {{- /* Meta */ -}}
-        <div class="post-meta">
-            <div class="post-meta-line">
-                {{- $author := $params.author | default .Site.Params.Author.name | default (T "author") -}}
-                {{- $authorLink := $params.authorlink | default .Site.Params.Author.link | default .Site.Home.RelPermalink -}}
-                <span class="post-author">
-                    {{- $options := dict "Class" "author" "Destination" $authorLink "Title" "Author" "Rel" "author" "Icon" (dict "Class" "fas fa-user-circle") "Content" $author -}}
-                    {{- partial "plugin/a.html" $options -}}
-                </span>
-
-                {{- $categories := slice -}}
-                {{- range .Params.categories -}}
-                    {{- $category := partialCached "function/path.html" . . | printf "/categories/%v" | $.Site.GetPage -}}
-                    {{- $categories = $categories | append (printf `<a href="%v"><i class="far fa-folder" aria-hidden="true"></i>%v</a>` $category.RelPermalink $category.Title) -}}
-                {{- end -}}
-                {{- with delimit $categories "&nbsp;" -}}
-                    &nbsp;<span class="post-category">
-                        {{- dict "Categories" . | T "includedInCategories" | safeHTML -}}
-                    </span>
-                {{- end -}}
-            </div>
-            <div class="post-meta-line">
-                {{- with .Site.Params.dateformat | default "2006-01-02" | .PublishDate.Format -}}
-                    <i class="far fa-calendar-alt" aria-hidden="true"></i>&nbsp;<time datetime="{{ . }}">{{ . }}</time>&nbsp;
-                {{- end -}}
-                {{- $readingTime := partial "reading-time.html" . -}}
-                <i class="far fa-clock" aria-hidden="true"></i>&nbsp;{{ T "readingTime" $readingTime }}&nbsp;
-                {{- $comment := .Scratch.Get "comment" | default dict -}}
-                {{- if $comment.enable | and $comment.valine.enable | and $comment.valine.visitor -}}
-                    <span id="{{ .RelPermalink }}" class="leancloud_visitors" data-flag-title="{{ .Title }}">
-                        <i class="far fa-eye" aria-hidden="true"></i>&nbsp;<span class=leancloud-visitors-count></span>&nbsp;{{ T "views" }}
-                    </span>&nbsp;
-                {{- end -}}
-            </div>
-        </div>
-
-        {{- /* Featured image */ -}}
-        {{- $image := $params.featuredimage -}}
-        {{- with .Resources.GetMatch "featured-image" -}}
-            {{- $image = .RelPermalink -}}
-        {{- end -}}
-        {{- with $image -}}
-            <div class="featured-image">
-                {{- dict "Src" . "Title" $.Description "Resources" $.Resources | partial "plugin/img.html" -}}
-            </div>
-        {{- end -}}
-
-        {{- /* Static TOC */ -}}
-        {{- if ne $toc.enable false -}}
-            <div class="details toc" id="toc-static"  data-kept="{{ if $toc.keepStatic }}true{{ end }}">
-                <div class="details-summary toc-title">
-                    <span>{{ T "contents" }}</span>
-                    <span><i class="details-icon fas fa-angle-right" aria-hidden="true"></i></span>
-                </div>
-                <div class="details-content toc-content" id="toc-content-static">
-                    {{- dict "Content" .TableOfContents "Ruby" $params.ruby "Fraction" $params.fraction "Fontawesome" $params.fontawesome | partial "function/content.html" | safeHTML -}}
+                    <div class="post-meta">
+                        {{- $author := $params.author | default .Site.Params.Author.name | default (T "author") -}}
+                        {{- $authorLink := $params.authorlink | default .Site.Params.Author.link | default .Site.Home.RelPermalink -}}
+                        {{- partial "plugin/a.html" (dict "Class" "author" "Destination" $authorLink "Rel" "author" "Content" $author) -}}
+                        {{- if not (and $longIssue (in .Title (.PublishDate.Format "2006-01-02"))) -}}
+                            <time datetime="{{ .PublishDate.Format "2006-01-02" }}">{{ .PublishDate.Format (.Site.Params.dateformat | default "2006-01-02") }}</time>
+                        {{- end -}}
+                        <span><i class="far fa-clock" aria-hidden="true"></i> {{ T "readingTime" (partial "reading-time.html" .) }}</span>
+                        {{- $comment := .Scratch.Get "comment" | default dict -}}
+                        {{- if and $comment.enable $comment.valine.enable $comment.valine.visitor -}}
+                            <span id="{{ .RelPermalink }}" class="leancloud_visitors" data-flag-title="{{ .Title }}">
+                                <i class="far fa-eye" aria-hidden="true"></i> <span class="leancloud-visitors-count"></span> {{ T "views" }}
+                            </span>
+                        {{- end -}}
+                    </div>
                 </div>
             </div>
-        {{- end -}}
+            {{- partial "single/search-symbols.html" . -}}
+            <span hidden data-pagefind-meta="section">{{ .Section }}</span>
+            <span hidden data-pagefind-meta="type">{{ .Type }}</span>
+            <span hidden data-pagefind-meta="date">{{ .PublishDate.Format "2006-01-02T15:04:05Z07:00" }}</span>
+            {{- with .Description -}}
+                <span hidden data-pagefind-meta="description">{{ . | plainify }}</span>
+            {{- end -}}
+            {{- with .Params.categories -}}
+                <span hidden data-pagefind-meta="category">{{ delimit . ", " }}</span>
+            {{- end -}}
+            {{- with .Params.tags -}}
+                <span hidden data-pagefind-meta="tags">{{ delimit . ", " }}</span>
+            {{- end -}}
 
-        {{- /* Content */ -}}
-        <div class="content" id="content">
-            {{- dict "Content" .Content "Ruby" $params.ruby "Fraction" $params.fraction "Fontawesome" $params.fontawesome | partial "function/content.html" | safeHTML -}}
+            <div class="reading-layout">
+                {{- if $hasOutline -}}
+                    {{- /* 保留 Hugo 的锚点链接，目录由原生 details 和 CSS 定位，避免主题再搬移 DOM。 */ -}}
+                    <details class="reading-outline{{ if eq $toc.auto false }} show-all{{ end }}" data-pagefind-ignore="all">
+                        <summary{{ with $legacy }} id="{{ . }}"{{ end }}>
+                            <svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M6 4h10M6 9h10M6 14h7M2 4h.2M2 9h.2M2 14h.2"/></svg>
+                            本文目录
+                            <span class="reading-percent"></span>
+                        </summary>
+                        <a href="#content" class="skip-to-content">跳过目录</a>
+                        <button class="outline-mode" type="button" hidden aria-controls="article-outline" aria-expanded="false">展开全部层级</button>
+                        {{- $outline := dict "Content" $tocHTML "Ruby" $params.ruby "Fraction" $params.fraction "Fontawesome" $params.fontawesome | partial "function/content.html" -}}
+                        {{- replace $outline `id="TableOfContents"` `id="article-outline" aria-label="本文目录"` | safeHTML -}}
+                    </details>
+                {{- end -}}
+                <div class="reading-body">
+                    {{- /* Featured image */ -}}
+                    {{- $image := $params.featuredimage -}}
+                    {{- with .Resources.GetMatch "featured-image" -}}
+                        {{- $image = .RelPermalink -}}
+                    {{- end -}}
+                    {{- with $image -}}
+                        <div class="featured-image">
+                            {{- dict "Src" . "Title" $.Description "Resources" $.Resources | partial "plugin/img.html" -}}
+                        </div>
+                    {{- end -}}
+
+                    {{- /* Content */ -}}
+                    <div class="content" id="content" tabindex="-1">
+                        {{- dict "Content" $body "Ruby" $params.ruby "Fraction" $params.fraction "Fontawesome" $params.fontawesome | partial "function/content.html" | safeHTML -}}
+                    </div>
+                </div>
+            </div>
         </div>
+        <div class="reading-end">
+            {{- partial "single/footer.html" . -}}
+
+            {{- /* Comment */ -}}
+            {{- partial "comment.html" . -}}
         </div>
-
-        {{- /* Footer */ -}}
-        {{- partial "single/footer.html" . -}}
-
-        {{- /* Comment */ -}}
-        {{- partial "comment.html" . -}}
     </article>
 {{- end -}}

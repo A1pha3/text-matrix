@@ -5,9 +5,9 @@
 {{- define "content" -}}
     <div class="page archive series-terms" data-pagefind-ignore="all">
         <div class="discovery-hero">
-            <h2 class="single-title">早报系列</h2>
+            <h1 class="single-title">早报系列</h1>
             <p class="discovery-intro">
-                每日更新的早报按系列归档。进入任一可以按时间连续翻阅，每期底部都有上一期 / 下一期。
+                共 {{ len .Pages }} 个系列
             </p>
         </div>
 
@@ -17,9 +17,9 @@
                 {{- with site.GetPage (printf "/series/%s" .) -}}
                     <a class="series-card" href="{{ .RelPermalink }}">
                         <span class="series-card-title">{{ .Title }}</span>
-                        <span class="series-card-desc">{{ .Description | default (.Summary | plainify) }}</span>
+                        <span class="series-card-desc">{{ .Description | default (.Summary | plainify) | replaceRE "，按日期倒序。$" "。" }}</span>
                         <span class="series-card-meta">共 {{ len .Pages }} 期 →
-                        <span class="series-card-latest">最近：{{ with index (.Pages.ByDate.Reverse) 0 }}{{ .Date.Format "2006-01-02" }}{{ end }}</span></span>
+                        <span class="series-card-latest">最近更新 {{ with index (.Pages.ByDate.Reverse) 0 }}{{ .Date.Format "2006-01-02" }}{{ end }}</span></span>
                     </a>
                 {{- end -}}
             {{- end -}}

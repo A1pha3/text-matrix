@@ -43,7 +43,7 @@ Go 1.27 于 2026 年 8 月 19 日正式发布，按半年节奏接在 1.26 之�
 | **语言** | 泛型方法（generic methods） | 已落地 | 方法可声明自己的类型参数 | [二、1](#21-泛型方法generic-methods) |
 | **语言** | 结构体字面量 key 支持字段选择器（#9859） | 已落地 | 嵌入结构体的字段直接初始化 | [二、2](#22-结构体字面量-key-支持字段选择器9859) |
 | **语言** | 函数类型推导泛化（#77245） | 已落地 | 泛型函数赋值到更多上下文免写类型参数 | [二、3](#23-函数类型推导泛化77245) |
-| **标准库** | `crypto/tls` 移除 5 个遗留 GODEBUG | 已落地 | `tls10server`、`tls3des`、`tlsrsakex`、`tlsunsafeekm`、`x509keypairleaf` 强制启用安全配置 | [三、1](#31-cryptotls-清理遗留-godebug) |
+| **标准库** | `crypto/tls` 移除 5 个遗留 GODEBUG | 已落地 | `tls10server`、`tls3des`、`tlsrsakex`、`tlsunsafeekm`、`x509keypairleaf` 强制启用安全配置 | [三、1](#31-清理遗留-godebug) |
 | **标准库** | 新增 `crypto/mldsa`（ML-DSA 后量子签名） | 已落地 | NIST FIPS 204 标准化，进入 x509 与 TLS 1.3 | [三、2](#32-ml-dsa-后量子签名落地) |
 | **标准库** | `MLKEM1024` 密钥交换 | 已落地 | 更高安全等级的后量子密钥交换 | [三、3](#33-mlkem1024-密钥交换) |
 | **标准库** | `crypto/tls.Config.Rand` 标记为 Deprecated | 已落地 | 1.28 计划删除；确定性测试改用 `testing/cryptotest` | [三、4](#34-configrand-标记为-deprecated) |
@@ -61,7 +61,7 @@ Go 1.27 于 2026 年 8 月 19 日正式发布，按半年节奏接在 1.26 之�
 - **普通 Go 开发者**：先看 [二、1 泛型方法](#21-泛型方法generic-methods)，再扫一眼 [二、2](#22-结构体字面量-key-支持字段选择器9859) 和 [二、3](#23-函数类型推导泛化77245)。这三处对日常代码影响最直接。
 - **库作者 / 框架作者**：[二、1](#21-泛型方法generic-methods) 必读；「包级泛型函数 + receiver 作首参」的旧模式现在可以收敛成方法。[五、json/v2](#五encodingjsonv2-正式转正v1-重写为基于-v2-实现) 也要看——依赖错误消息文本的代码需要过一遍。
 - **后端 / SRE**：[四、运行时变更](#四运行时清理过渡期开关) 是重点——5 个 TLS GODEBUG 永久移除意味着旧 TLS 行为无法回退；size-specialized malloc 带来二进制体积增加；[七、平台要求](#七平台要求macos-13-ventura-起跳) 影响 CI 镜像策略。
-- **安全 / 密码学**：[三、crypto/tls 变更](#三cryptotls-清理--后量子路线) 全章；从遗留 GODEBUG 移除到 ML-DSA、MLKEM1024 落地，整条 TLS 安全边界都向前推一档。
+- **安全 / 密码学**：[三、crypto/tls 变更](#三cryptotls清理--后量子路线) 全章；从遗留 GODEBUG 移除到 ML-DSA、MLKEM1024 落地，整条 TLS 安全边界都向前推一档。
 - **AI Infra 工程师**：泛型方法对编排层的状态机、向量检索的 generic 容器、Agent workflow 的参数化都直接相关；`goroutineleak` 转正（[四、1](#41-goroutineleak-profile-正式可用)）对长跑 goroutine 密集型服务是免费可观测性；json Unmarshal 提速（[五](#五encodingjsonv2-正式转正v1-重写为基于-v2-实现)）直接利好 LLM 结构化输出的解析。
 
 ---
@@ -337,7 +337,7 @@ P-384 是 FIPS 认可的曲线——X25519 不在 FIPS 认可范围内，所以�
 
 ### 3.4 `Config.Rand` 标记为 Deprecated
 
-1.27 标记 `crypto/tls.Config.Rand` 为 Deprecated，1.28 计划删除。原因是 1.26 已经在多个密码学包里把「传入随机源」参数改为忽略、统一使用安全随机源（见 [Go 1.26 标准库 5.5 节]({{< relref "golang-1-26-new-features-and-ai-era.md#55-其他值得注意的标准库变更" >}})）。`tls.Config.Rand` 这次跟上。
+1.27 标记 `crypto/tls.Config.Rand` 为 Deprecated，1.28 计划删除。原因是 1.26 已经在多个密码学包里把「传入随机源」参数改为忽略、统一使用安全随机源（见 [Go 1.26 标准库 5.5 节]({{< relref "golang-1-26-new-features-and-ai-era.md#其他值得注意的标准库变更" >}})）。`tls.Config.Rand` 这次跟上。
 
 迁移建议：
 
@@ -369,7 +369,7 @@ func TestTLSHandshake(t *testing.T) {
 
 ### 4.1 `goroutineleak` profile 正式可用
 
-1.26 引入 `goroutineleak` profile，需要 `GOEXPERIMENT=goroutineleakprofile` 开启（详见姊妹篇 [3.4 实验性 goroutine 泄漏 profile]({{< relref "golang-1-26-new-features-and-ai-era.md#34-实验性-goroutine-泄漏-profile" >}})）。1.27 正式将其纳入 `runtime/pprof`，并作为 `net/http/pprof` 的 `/debug/pprof/goroutineleak` 端点提供；`goroutineleakprofile` 这个 GOEXPERIMENT 设置随之删除。
+1.26 引入 `goroutineleak` profile，需要 `GOEXPERIMENT=goroutineleakprofile` 开启（详见姊妹篇 [3.4 实验性 goroutine 泄漏 profile]({{< relref "golang-1-26-new-features-and-ai-era.md#实验性-goroutine-泄漏-profile" >}})）。1.27 正式将其纳入 `runtime/pprof`，并作为 `net/http/pprof` 的 `/debug/pprof/goroutineleak` 端点提供；`goroutineleakprofile` 这个 GOEXPERIMENT 设置随之删除。
 
 检测原理建立在垃圾回收的可达性分析上：如果一个 goroutine 阻塞在某个并发原语（channel、`sync.Mutex`、`sync.Cond` 等）上，而该原语从任何可运行的 goroutine（以及这些 goroutine 能解锁的对象）出发都不可达，那它永远不可能被解锁——这个 goroutine 就是泄漏。官方同时说明了检测边界：通过全局变量、或可运行 goroutine 的局部变量可达的原语，泄漏会被漏报。
 

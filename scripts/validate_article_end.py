@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import argparse
+from collections import Counter
 import re
 import sys
 from html.parser import HTMLParser
@@ -119,6 +120,7 @@ class ArticleEndParser(HTMLParser):
             if self.current_anchor is None:
                 self.current_anchor = {
                     "href": href,
+                    "context": data.get("data-target-kind") if "post-context-link" in classes else None,
                     "named": bool(data.get("aria-label") or data.get("aria-labelledby")),
                     "text": [],
                 }
@@ -146,6 +148,11 @@ class ArticleEndParser(HTMLParser):
         if tag == "a" and self.current_anchor is not None:
             anchor = self.current_anchor
             self.current_anchor = None
+            text = "".join(anchor["text"])
+            if anchor["context"] == "topic" and "全部" in text:
+                self.errors.append("专题导读不能标为全部文章")
+            if anchor["context"] == "category" and not text.startswith("全部"):
+                self.errors.append("分类入口应标明全部及分类名称")
             if not anchor["named"] and not "".join(anchor["text"]).strip():
                 self.errors.append(
                     f"文章结束区存在只有图标而没有可访问名称的链接: {anchor['href'] or '(空)'}"
@@ -230,7 +237,8 @@ def current_page_path(html_path: Path, public_root: Path, site_prefix: str = "")
     return f"{prefix}/{relative.as_posix().strip('/')}"
 
 
-def validate_html(path: Path, public_root: Path, site_prefix: str = "") -> tuple[list[str], bool]:
+def validate_html(path: Path, public_root: Path, site_prefix: str = "", *,
+                  graph: Optional[dict[str, str]] = None) -> tuple[list[str], bool]:
     raw = path.read_text(encoding="utf-8")
     if "data-article-end" not in raw:
         return [], False
@@ -252,7 +260,7 @@ def validate_html(path: Path, public_root: Path, site_prefix: str = "") -> tuple
     if parser.recommendation_reason_count != len(parser.recommendation_links):
         errors.append("每条后续推荐必须有且仅有一个准确来源标签")
     if parser.context_link_count != 1:
-        errors.append(f"主题全集入口数量应为 1，实际为 {parser.context_link_count}")
+        errors.append(f"专题或分类入口数量应为 1，实际为 {parser.context_link_count}")
     if parser.share_button_count != 1:
         errors.append(f"系统分享按钮数量应为 1，实际为 {parser.share_button_count}")
     if sorted(parser.social_share_kinds) != ["weibo", "x"]:
@@ -280,6 +288,8 @@ def validate_html(path: Path, public_root: Path, site_prefix: str = "") -> tuple
     page_path = current_page_path(path, public_root, site_prefix)
     for href in parser.recommendation_links:
         href_path = unquote(urlsplit(href).path)
+        if graph is not None:
+            graph[page_path.rstrip("/")] = href_path.rstrip("/")
         if href_path.rstrip("/") == page_path.rstrip("/"):
             errors.append(f"后续推荐包含当前文章: {href}")
 
@@ -302,7 +312,7 @@ def validate_html(path: Path, public_root: Path, site_prefix: str = "") -> tuple
     elif parser.discussion_link_count:
         errors.append("评论关闭时仍存在正文后讨论入口")
 
-    for control_id in ("back-to-top", "view-comments"):
+    for control_id in (("back-to-top", "view-comments") if parser.discussion_count else ("back-to-top",)):
         if not parser.fixed_controls.get(control_id, False):
             errors.append(f"#{control_id} 缺少 aria-label")
 
@@ -459,6 +469,23 @@ def validate_content(
     return errors
 
 
+def recommendation_cycles(graph: dict[str, str]) -> list[str]:
+    """每条边只访问一次，汇报完整环，不重复报告汇入环的路径。"""
+    done = set()
+    errors = []
+    for node in graph:
+        path = {}
+        while node in graph and node not in done:
+            if node in path:
+                cycle = list(path)[path[node]:] + [node]
+                errors.append("推荐循环 " + " → ".join(cycle))
+                break
+            path[node] = len(path)
+            node = graph[node]
+        done.update(path)
+    return errors
+
+
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(description="校验文章结束区的内容契约与生成 HTML")
     parser.add_argument("site_dir", nargs="?", default="public")
@@ -476,12 +503,19 @@ def main() -> int:
 
     failures = validate_content(content_root, topics_path, public_root, site_prefix)
     checked_html = 0
+    graph = {}
     for path in sorted((public_root / "posts").rglob("index.html")):
-        html_failures, checked = validate_html(path, public_root, site_prefix)
+        html_failures, checked = validate_html(path, public_root, site_prefix, graph=graph)
         if checked:
             checked_html += 1
         failures.extend(f"{path}: {message}" for message in html_failures)
 
+    failures.extend(recommendation_cycles(graph))
+    counts = Counter(graph.values())
+    if not checked_html or not counts:
+        failures.append("未发现文章或推荐路径，请检查构建产物")
+    print(f"主推荐覆盖 {len(graph)}/{checked_html} 篇，目标 {len(counts)} 篇，"
+          f"单篇最多被推荐 {max(counts.values(), default=0)} 次")
     if failures:
         print("文章结束区校验失败:")
         for failure in failures:

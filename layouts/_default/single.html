@@ -9,6 +9,7 @@
                 <h2 class="single-subtitle">{{ . }}</h2>
             {{- end -}}
 
+            {{- partial "single/search-symbols.html" . -}}
             <span hidden data-pagefind-meta="section">{{ .Section }}</span>
             <span hidden data-pagefind-meta="type">{{ .Type }}</span>
             <span hidden data-pagefind-meta="date">{{ .PublishDate.Format "2006-01-02T15:04:05Z07:00" }}</span>

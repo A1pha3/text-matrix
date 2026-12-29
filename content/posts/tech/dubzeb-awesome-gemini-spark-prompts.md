@@ -92,7 +92,7 @@ graph TB
 
 每个 prompt 都遵循同一个结构：
 
-```markdown
+````markdown
 > **Target:** Gemini Spark Skill / Gem Personalizado  
 > **Use Case:** 用一句话说明这个 prompt 解决哪个业务问题
 
@@ -103,7 +103,7 @@ Act as [角色]. Mi situación es [情境]. El objetivo es [目标]. ...
 2. 第二步动作
 ...
 ```
-```
+````
 
 这意味着读者拿到一个 prompt 块不需要再"猜它能干嘛"，Target + Use Case 已经把适用边界写在最前面。
 
@@ -112,7 +112,6 @@ Act as [角色]. Mi situación es [情境]. El objetivo es [目标]. ...
 仓库里 03-09、03-10、07-06、09 全部包含 "Modular Skills for Spark" 的模块，每个模块都有 `SKILL.md` 蓝图。规范很简单：
 
 ```markdown
-```
 ---
 name: <skill_name>          # 必填
 description: <一句话说清做什么 + 触发场景>  # 必填
@@ -134,7 +133,6 @@ description: <一句话说清做什么 + 触发场景>  # 必填
 
 ## 使用示例
 - 一个最小例子
-```
 ```
 
 这与 Anthropic 的 Skill 规范同构（frontmatter + steps + verification + example），所以同一份 skill 可以同时落到 Gemini Spark 与 Claude / OpenClaw 等其他支持 SKILL.md 的环境。
@@ -208,7 +206,6 @@ Verification: 每段 Notes 必须有引用回原录音的 timestamp [MM:SS]
 **Step 3：包成 SKILL.md**。按仓库 `02-07` 的 `turn-a-recurring-task` 模板，把这个 prompt 包成：
 
 ```markdown
-```
 ---
 name: audio-directors-notes
 description: 把任意时长会议/播客录音转写为带 Director's Notes 的可发布稿件；触发方式为 file-change（音频文件落地）
@@ -233,7 +230,6 @@ description: 把任意时长会议/播客录音转写为带 Director's Notes 的
 ## 示例
 - 输入：30 分钟中文播客
 - 输出：docs/Directors_Notes_2026-09-07.md
-```
 ```
 
 **Step 4：放进 Spark**。把上面这份 SKILL.md 拷到 Spark skills 目录，第一次手动 kickoff 一次确认它跑得通，再切到 `@drive` 文件落地触发。

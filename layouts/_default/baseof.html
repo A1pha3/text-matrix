@@ -1,12 +1,18 @@
 {{- partial "init.html" . -}}
 
+{{- $pageNumber := 1 -}}
+{{- if in (slice "section" "term") .Kind -}}
+    {{- $directory := partial "directory/pager.html" . -}}
+    {{- .Scratch.Set "directory" $directory -}}
+    {{- with $directory.pager -}}{{- $pageNumber = .PageNumber -}}{{- end -}}
+{{- end -}}
 <!DOCTYPE html>
 <html lang="{{ .Site.Language.Lang }}">
     <head>
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
         <meta name="robots" content="noodp" />
-        <title>{{ block "title" . }}{{ .Site.Title }}{{ end }}</title>
+        <title>{{ block "title" . }}{{ .Site.Title }}{{ end }}{{ if gt $pageNumber 1 }} · 第 {{ $pageNumber }} 页{{ end }}</title>
 
         {{- partial "head/meta.html" . -}}
         {{- partial "head/link.html" . -}}
@@ -14,7 +20,7 @@
         {{- partial "gtag/head.html" . -}}
         {{- partial "adsense/head.html" . -}}
     </head>
-    <body data-header-desktop="{{ .Site.Params.header.desktopMode }}" data-header-mobile="{{ .Site.Params.header.mobileMode }}">
+    <body class="matrix-site" data-header-desktop="{{ .Site.Params.header.desktopMode }}" data-header-mobile="{{ .Site.Params.header.mobileMode }}">
         {{- /* Check theme isDark before body rendering */ -}}
         {{- $theme := .Site.Params.defaulttheme -}}
         <script>
@@ -30,12 +36,9 @@
           applyTheme();
           query.addEventListener('change', applyTheme);
 
-          /* theme-color 跟随实际主题（含手动切换）：观察 body[theme] 属性变化 */
-          const metaThemeColor = document.querySelector('meta[name="theme-color"]');
           const syncThemeChrome = () => {
             const isDark = document.body.getAttribute('theme') === 'dark';
             document.documentElement.style.colorScheme = isDark ? 'dark' : 'light';
-            metaThemeColor?.setAttribute('content', isDark ? '#131211' : '#faf9f7');
           };
           syncThemeChrome();
           new MutationObserver(syncThemeChrome)
@@ -46,7 +49,7 @@
 
         {{- /* Body wrapper */ -}}
         <div class="wrapper">
-          <a href="#main-content" class="skip-to-content">跳到正文</a>
+          <a href="{{ if and .IsPage (eq .Type "posts") }}#content{{ else }}#main-content{{ end }}" class="skip-to-content">跳到正文</a>
           <div data-pagefind-ignore="all">
             {{- partial "header.html" . -}}
           </div>
@@ -67,6 +70,7 @@
             </a>
         </div>
 
+        {{- if (.Scratch.Get "this").hasDiscussion }}
         <div id="fixed-buttons-hidden" data-pagefind-ignore="all">
             {{- /* comment button */ -}}
             <a href="#discussion-title" id="view-comments" class="fixed-button" title="{{ T `viewComments` }}" aria-label="{{ T `viewComments` }}">
@@ -74,6 +78,7 @@
             </a>
         </div>
 
+        {{- end }}
         {{- /* Load JavaScript scripts and CSS */ -}}
         {{- partial "assets.html" . -}}
     </body>

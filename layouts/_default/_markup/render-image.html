@@ -1,0 +1,11 @@
+{{- $src := partial "function/site-path.html" .Destination -}}
+{{- $alt := .Text | plainify -}}
+{{- $options := dict "Src" $src "Title" $alt "Alt" $alt "Resources" .Page.Resources -}}
+{{- if .Title -}}
+    <figure>
+        {{- merge $options (dict "Caption" .Title "Linked" true) | partial "plugin/img.html" -}}
+        <figcaption class="image-caption">{{ .Title | safeHTML }}</figcaption>
+    </figure>
+{{- else -}}
+    {{- partial "plugin/img.html" $options -}}
+{{- end -}}

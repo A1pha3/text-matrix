@@ -2,94 +2,40 @@
 
 {{- define "content" -}}
     {{- $params := .Scratch.Get "params" -}}
-    {{- $current := .RelPermalink -}}
-    {{- $starterPack := .Params.starterPack -}}
-    {{- $topicLinks := slice
-        (dict "title" "AI Agent 学习路径" "url" "/ai-agent/" "label" "学习路径")
-        (dict "title" "Coding Agent 工作流" "url" "/coding-agent/" "label" "工程工作流")
-        (dict "title" "开源 AI 工具解读" "url" "/open-source-ai-tools/" "label" "工具索引")
-    -}}
-    {{- $activeLabel := "专题页" -}}
-    {{- /* RelPermalink 在镜像站带 /text-matrix/ 前缀，用 HasSuffix 判当前专题，
-          跨 baseURL 形态都正确（2026-08-17 对抗审查：eq 字面量在子路径部署下失效） */ -}}
-    {{- if strings.HasSuffix $current "/ai-agent/" -}}
-        {{- $activeLabel = "学习路径" -}}
-    {{- else if strings.HasSuffix $current "/coding-agent/" -}}
-        {{- $activeLabel = "工程工作流" -}}
-    {{- else if strings.HasSuffix $current "/open-source-ai-tools/" -}}
-        {{- $activeLabel = "工具索引" -}}
-    {{- end -}}
-
+    {{- $slug := .File.ContentBaseName -}}
+    {{- $topic := index hugo.Data.topics $slug -}}
+    {{- $posts := where site.RegularPages "Type" "posts" -}}
+    {{- $recent := first 8 (where $posts "Params.topics" "intersect" (slice $slug)).ByDate.Reverse -}}
     <div class="page single special topic-page">
         <section class="topic-hero" data-pagefind-ignore="all">
-            <div class="topic-hero-copy">
-                <p class="topic-kicker">{{ $activeLabel }}</p>
-                <h1 class="single-title" data-pagefind-meta="title">
-                    {{- .Title -}}
-                </h1>
-                {{- with .Description -}}
-                    <p class="topic-intro">{{ . }}</p>
-                {{- end -}}
-
-                {{- with $starterPack -}}
-                <div class="topic-starter">
-                    <span class="topic-starter-label">如果时间有限，从这里开始</span>
-                    <ol class="topic-starter-list">
-                        {{- range . -}}
-                            <li>
-                                <a href="{{ with $.Site.GetPage .url }}{{ .RelPermalink }}{{ end }}">{{ .title }}</a>
-                                {{- with .note -}}<span>{{ . }}</span>{{- end -}}
-                            </li>
-                        {{- end -}}
-                    </ol>
-                </div>
-                {{- end -}}
-            </div>
-        </section>
-
-        <nav class="topic-switcher" data-pagefind-ignore="all" aria-label="专题切换">
-            {{- range $topicLinks -}}
-                <a class="topic-switcher-link{{ if strings.HasSuffix $current .url }} active{{ end }}" href="{{ with $.Site.GetPage .url }}{{ .RelPermalink }}{{ end }}">
-                    <span class="topic-switcher-label">{{ .label }}</span>
-                    <strong>{{ .title }}</strong>
-                </a>
+            <h1 class="single-title" data-pagefind-meta="title">{{ $topic.title }}</h1>
+            <p class="topic-intro">{{ $topic.description }}</p>
+            <nav class="explore-links" aria-label="专题导读">
+                <a href="#按目标选读">按目标选读 ↓</a>
+                <a href="#推荐阅读顺序">推荐阅读顺序 ↓</a>
+            </nav>
+            {{- with .Params.starterPack -}}
+                <h2 class="topic-starter-label">从这三篇开始</h2>
+                <ol class="topic-starter-list">
+                    {{- range . -}}
+                        <li>
+                            <a href="{{ with site.GetPage .url }}{{ .RelPermalink }}{{ end }}">{{ .title }}</a>
+                            {{- with .note -}}<span>{{ . }}</span>{{- end -}}
+                        </li>
+                    {{- end -}}
+                </ol>
             {{- end -}}
-        </nav>
-
-        {{- $topicSlug := "" -}}
-        {{- if strings.HasSuffix $current "/ai-agent/" -}}
-            {{- $topicSlug = "ai-agent" -}}
-        {{- else if strings.HasSuffix $current "/coding-agent/" -}}
-            {{- $topicSlug = "coding-agent" -}}
-        {{- else if strings.HasSuffix $current "/open-source-ai-tools/" -}}
-            {{- $topicSlug = "open-source-ai-tools" -}}
-        {{- end -}}
-        {{- $topicPosts := slice -}}
-        {{- if $topicSlug -}}
-            {{- $topicPosts = first 8 (sort (where (where .Site.RegularPages "Type" "posts") "Params.topics" "intersect" (slice $topicSlug)) "Date" "desc") -}}
-        {{- end -}}
-        {{- with $topicPosts -}}
-        <section class="topic-recent" data-pagefind-ignore="all">
-            <div class="topic-recent-heading">
-                <h2>这个专题最近更新</h2>
-                <a href="{{ "/search/" | relURL }}">去搜索 →</a>
-            </div>
-            <div class="topic-recent-list">
-                {{- range . -}}
-                <a class="topic-recent-item" href="{{ .RelPermalink }}">
-                    <span class="topic-recent-title">{{ .Title }}</span>
-                    <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006-01-02" }}</time>
-                </a>
-                {{- end -}}
-            </div>
         </section>
-        {{- end -}}
+        <nav class="explore-links topic-switcher" data-pagefind-ignore="all" aria-label="其他专题">
+            {{ partial "topic-links.html" . }}
+        </nav>
 
         <div class="pagefind-document topic-content-shell" data-pagefind-body>
             {{- with $params.subtitle -}}
                 <h2 class="single-subtitle">{{ . }}</h2>
             {{- end -}}
 
+            {{- partial "single/search-symbols.html" . -}}
             <span hidden data-pagefind-meta="section">{{ .Section }}</span>
             <span hidden data-pagefind-meta="type">{{ .Type }}</span>
             <span hidden data-pagefind-meta="date">{{ .PublishDate.Format "2006-01-02T15:04:05Z07:00" }}</span>
@@ -107,6 +53,23 @@
                 {{- dict "Content" .Content "Ruby" $params.ruby "Fraction" $params.fraction "Fontawesome" $params.fontawesome | partial "function/content.html" | safeHTML -}}
             </div>
         </div>
+
+        {{- with $recent -}}
+        <section class="topic-recent" data-pagefind-ignore="all">
+            <div class="topic-recent-heading">
+                <h2>专题更新</h2>
+                <a href="{{ "search/" | relURL }}">去搜索 →</a>
+            </div>
+            <div class="topic-recent-list">
+                {{- range . -}}
+                <a class="topic-recent-item" href="{{ .RelPermalink }}">
+                    <span class="topic-recent-title">{{ .Title }}</span>
+                    <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006-01-02" }}</time>
+                </a>
+                {{- end -}}
+            </div>
+        </section>
+        {{- end -}}
 
     </div>
 {{- end -}}

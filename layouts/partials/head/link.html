@@ -3,41 +3,38 @@
 
 {{- if not .Site.Params.app.noFavicon -}}
     {{- with .Site.Params.app.svgFavicon -}}
-        <link rel="icon" type="image/svg+xml" href="{{ . }}">
+        <link rel="icon" type="image/svg+xml" href="{{ strings.TrimPrefix "/" . | relURL }}">
     {{- end -}}
     {{- if fileExists "static/favicon.ico" -}}
-        <link rel="shortcut icon" type="image/x-icon" href="/favicon.ico" />
+        <link rel="shortcut icon" type="image/x-icon" href="{{ "favicon.ico" | relURL }}" />
     {{- end -}}
     {{- if fileExists "static/favicon-32x32.png" -}}
-        <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+        <link rel="icon" type="image/png" sizes="32x32" href="{{ "favicon-32x32.png" | relURL }}">
     {{- end -}}
     {{- if fileExists "static/favicon-16x16.png" -}}
-        <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+        <link rel="icon" type="image/png" sizes="16x16" href="{{ "favicon-16x16.png" | relURL }}">
     {{- end -}}
     {{- if fileExists "static/apple-touch-icon.png" -}}
-        <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+        <link rel="apple-touch-icon" sizes="180x180" href="{{ "apple-touch-icon.png" | relURL }}">
     {{- end -}}
     {{- with .Site.Params.app.iconColor -}}
         {{- if fileExists "static/safari-pinned-tab.svg" -}}
-            <link rel="mask-icon" href="/safari-pinned-tab.svg" color="{{ . }}">
+            <link rel="mask-icon" href="{{ "safari-pinned-tab.svg" | relURL }}" color="{{ . }}">
         {{- end -}}
     {{- end -}}
     {{- if fileExists "static/site.webmanifest" -}}
-        <link rel="manifest" href="/site.webmanifest">
+        <link rel="manifest" href="{{ "site.webmanifest" | relURL }}">
     {{- end -}}
 {{- end -}}
 
-{{- /* canonical：镜像站（environment=github-pages）必须指向主域，否则 github.io
-       子路径 URL 与 txtmix.com 构成重复内容稀释权重。github-pages 下 .RelPermalink
-       携带 /text-matrix/ 子路径前缀，需用 .Site.Home.RelPermalink 剥离后再拼主域，
-       否则首页 canonical 会错误变成 https://txtmix.com/text-matrix/ */ -}}
-{{- if eq hugo.Environment "github-pages" -}}
-    {{- $path := strings.TrimPrefix .Site.Home.RelPermalink .RelPermalink -}}
-    {{- /* $path 剥离子路径后无前导斜杠（首页为空），统一以斜杠拼接补回 */ -}}
-    <link rel="canonical" href="{{ printf "https://txtmix.com/%s" $path }}" />
-{{- else -}}
-    <link rel="canonical" href="{{ .Permalink }}" />
+{{- $url := .RelPermalink -}}
+{{- with .Scratch.Get "directory" -}}
+    {{- with .pager -}}{{- if gt .PageNumber 1 -}}{{- $url = .URL -}}{{- end -}}{{- end -}}
 {{- end -}}
+{{- $path := strings.TrimPrefix .Site.Home.RelPermalink $url -}}
+{{- $origin := .Site.Home.Permalink -}}
+{{- if eq hugo.Environment "github-pages" -}}{{- $origin = "https://txtmix.com/" -}}{{- end -}}
+<link rel="canonical" href="{{ printf "%s%s" $origin $path }}" />
 {{- if .PrevInSection -}}
     <link rel="prev" href="{{ .PrevInSection.Permalink }}" />
 {{- end -}}
@@ -70,7 +67,3 @@
 {{- $source := $cdn.animateCSS | default "lib/animate/animate.min.css" -}}
 {{- $options := dict "Source" $source "Fingerprint" $fingerprint "Preload" true -}}
 {{- partial "plugin/style.html" $options -}}
-
-{{- if eq .Type "search" -}}
-    <link rel="stylesheet" href="{{ "pagefind/pagefind-ui.css" | relURL }}">
-{{- end -}}

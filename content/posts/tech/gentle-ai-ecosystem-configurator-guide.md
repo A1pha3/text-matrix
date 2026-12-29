@@ -22,7 +22,7 @@ tags = ['AI Agent', 'Claude Code', 'OpenClaw', '工具']
 
 ## 📑 目录
 
-1. [从「装好的 chatbot」说起](#从装好的-chatbot-说起)
+1. [从「装好的 chatbot」说起](#从装好的-chatbot说起)
 2. [Gentle-AI 是什么](#gentle-ai-是什么一个生态配置器而不是新安装器)
 3. [核心判断](#核心判断它在-agent-之上装了一层什么)
 4. [15 个 Agent 的适配矩阵](#15-个-agent-的适配矩阵与-3-种委派形态)
@@ -31,7 +31,7 @@ tags = ['AI Agent', 'Claude Code', 'OpenClaw', '工具']
 7. [实战路径](#实战在一台空机器上从零跑通)
 8. [SDD Profiles 实战](#sdd-profiles-实战让-sdd-apply-跑便宜模型)
 9. [Engram 实战](#engram-实战跨-session-记忆的最小闭环)
-10. [Community Integrations](#community-integrations-装好之后还能加的两个插件)
+10. [Community Integrations](#community-integrations装好之后还能加的两个插件)
 11. [备份与回滚](#备份与回滚每次写文件前先-targz)
 12. [同类项目边界](#和同类项目的边界)
 13. [FAQ](#常见问题)

@@ -22,6 +22,84 @@
     }
   };
 
+  const initOutline = (requestUpdate) => {
+    const outline = document.querySelector('.with-outline .reading-outline');
+    if (!outline) return;
+    const desktop = window.matchMedia('(min-width: 961px)');
+    const summary = outline.querySelector('summary');
+    const followLegacy = () => {
+      let fragment = location.hash.slice(1);
+      try { fragment = decodeURIComponent(fragment); } catch { return; }
+      if (!fragment) return;
+      if (summary.id === fragment) outline.open = true;
+      const guide = document.getElementById(fragment);
+      if (guide?.matches('details.reading-guide')) guide.open = true;
+    };
+    const adapt = () => {
+      outline.open = desktop.matches;
+      followLegacy();
+    };
+    window.addEventListener('hashchange', followLegacy);
+    adapt();
+    desktop.addEventListener('change', adapt);
+    outline.addEventListener('toggle', requestUpdate);
+    const percent = outline.querySelector('.reading-percent');
+    const nav = outline.querySelector('nav');
+    const items = [];
+    for (const link of nav.querySelectorAll('a[href^="#"]')) {
+      let id = link.hash.slice(1);
+      try { id = decodeURIComponent(id); } catch { /* 保留含字面百分号的锚点 */ }
+      const heading = document.getElementById(id);
+      if (heading) items.push({ link, heading });
+    }
+    if (!items.length) return;
+    const mode = outline.querySelector('.outline-mode');
+    if (items.length > 10 && nav.querySelector('li > a + ul')) {
+      outline.classList.add('tracking');
+      const setMode = full => {
+        outline.classList.toggle('show-all', full);
+        mode.setAttribute('aria-expanded', String(full));
+        mode.textContent = full ? '只看主要章节' : '展开全部层级';
+      };
+      mode.hidden = false;
+      setMode(outline.classList.contains('show-all'));
+      mode.addEventListener('click', () => setMode(!outline.classList.contains('show-all')));
+    }
+    // 跳转前收起手机目录，浏览器据最终布局定位目标章节。
+    nav.addEventListener('click', event => {
+      if (!desktop.matches && !event.metaKey && !event.ctrlKey && !event.shiftKey &&
+          event.target.closest('a[href^="#"]')) outline.open = false;
+    });
+    let current;
+    return (rect) => {
+      if (!desktop.matches && !outline.open) return;
+      const start = 80;
+      const progress = Math.max(0, Math.min(1, (start - rect.top) / Math.max(1, rect.height - innerHeight + start)));
+      const label = Math.round(progress * 100) + '%';
+      if (desktop.matches && percent.textContent !== label) {
+        percent.textContent = label;
+        outline.style.setProperty('--progress', label);
+      }
+      if (!outline.open) return;
+      // Hugo 按正文顺序输出目录。长文滚动时只需测量少数标题。
+      let low = 0, high = items.length;
+      while (low + 1 < high) {
+        const mid = Math.floor((low + high) / 2);
+        if (items[mid].heading.getBoundingClientRect().top <= start) low = mid;
+        else high = mid;
+      }
+      if (nav.matches(":focus-within")) return;
+      const { link } = items[low];
+      if (current === link) return;
+      current?.removeAttribute('aria-current');
+      current = link;
+      link.setAttribute('aria-current', 'location');
+      if (nav.scrollHeight <= nav.clientHeight || nav.matches(':focus-within, :hover')) return;
+      const offset = link.getBoundingClientRect().top - nav.getBoundingClientRect().top;
+      if (offset < 0 || offset + link.offsetHeight > nav.clientHeight) nav.scrollTop += offset - nav.clientHeight / 3;
+    };
+  };
+
   const initAnalytics = () => {
     if ('IntersectionObserver' in window) {
       const exposureObserver = new IntersectionObserver((entries) => {
@@ -60,6 +138,7 @@
       const rect = content.getBoundingClientRect();
       const viewed = Math.max(0, Math.min(content.scrollHeight, window.innerHeight - rect.top));
       readingProgress = content.scrollHeight > 0 ? viewed / content.scrollHeight : 0;
+      updateOutline?.(rect);
     };
 
     const requestProgressUpdate = () => {
@@ -67,6 +146,7 @@
       framePending = true;
       window.requestAnimationFrame(updateProgress);
     };
+    const updateOutline = initOutline(requestProgressUpdate);
 
     const currentVisibleDuration = () => visibleDuration + (
       visibleStarted === null ? 0 : performance.now() - visibleStarted
@@ -163,7 +243,6 @@
     let state = 'idle';
     let attempt = 0;
     let timeoutID = 0;
-    let iframeObserver = null;
     let messageHandler = null;
     let loadStartedAt = 0;
 
@@ -176,8 +255,6 @@
     const clearWatchers = () => {
       window.clearTimeout(timeoutID);
       timeoutID = 0;
-      iframeObserver?.disconnect();
-      iframeObserver = null;
       if (messageHandler) window.removeEventListener('message', messageHandler);
       messageHandler = null;
     };
@@ -212,14 +289,8 @@
       root.setAttribute('aria-busy', 'false');
       setStatus('');
       if (fallback) fallback.hidden = false;
+      if (document.activeElement === heading && attempt > 1) retryButton?.focus({ preventScroll: true });
       emitCommentState('failed');
-    };
-
-    const watchIframe = (iframe) => {
-      if (iframe.dataset.articleEndObserved === 'true') return;
-      iframe.dataset.articleEndObserved = 'true';
-      iframe.addEventListener('load', markReady, { once: true });
-      iframe.addEventListener('error', markFailed, { once: true });
     };
 
     const startGiscus = () => {
@@ -234,15 +305,11 @@
       setStatus('正在加载讨论…');
 
       messageHandler = (event) => {
-        if (event.origin !== 'https://giscus.app' || !event.data?.giscus) return;
-        markReady();
+        // 浏览器在 iframe 加载失败时也会触发 load，等待评论实际渲染后的尺寸消息。
+        if (event.origin !== 'https://giscus.app' || !(event.data?.giscus?.resizeHeight > 0)) return;
+        if (event.source === root.querySelector('iframe.giscus-frame')?.contentWindow) markReady();
       };
       window.addEventListener('message', messageHandler, false);
-
-      iframeObserver = new MutationObserver(() => {
-        root.querySelectorAll('iframe.giscus-frame').forEach(watchIframe);
-      });
-      iframeObserver.observe(root, { childList: true, subtree: true });
 
       const script = document.createElement('script');
       script.src = 'https://giscus.app/client.js';
@@ -288,7 +355,10 @@
       focusDiscussionHeading();
     }, false);
 
-    retryButton?.addEventListener('click', startGiscus, false);
+    retryButton?.addEventListener('click', () => {
+      heading.focus({ preventScroll: true });
+      startGiscus();
+    });
 
     const themeObserver = new MutationObserver(() => {
       const iframe = root.querySelector('iframe.giscus-frame');

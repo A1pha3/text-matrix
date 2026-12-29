@@ -1,0 +1,16 @@
+{{- define "title" }}未找到页面 - {{ .Site.Title }}{{ end -}}
+{{- define "content" -}}
+    <div class="page archive missing-page" data-pagefind-ignore="all">
+        <div class="discovery-hero">
+            <small>404</small>
+            <h1 class="single-title">未找到页面</h1>
+            <p class="discovery-intro">链接可能已失效。试试搜索文章标题或工具名。</p>
+            {{ partial "home/search.html" . }}
+        </div>
+        <nav class="explore-links" aria-label="继续浏览">
+            <a href="{{ site.Home.RelPermalink }}">返回首页</a>
+            <a href="{{ "categories/" | relURL }}">全部分类</a>
+            {{ partial "topic-links.html" . }}
+        </nav>
+    </div>
+{{- end -}}

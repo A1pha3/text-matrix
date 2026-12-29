@@ -79,7 +79,7 @@ jobs:
       - name: Validate article end experience
         run: npm run validate:article-end
       - name: Check internal links
-        run: npm run validate:internal-links
+        run: python3 scripts/check_internal_links.py --site-dir public --base "${{ steps.pages.outputs.base_url }}/"
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:

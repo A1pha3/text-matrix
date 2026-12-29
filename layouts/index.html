@@ -1,111 +1,35 @@
 {{- define "content" -}}
     {{- $params := .Scratch.Get "params" -}}
-    {{- $profile := .Site.Params.home.profile -}}
     {{- $posts := .Site.Params.home.posts -}}
     {{- $allPosts := where .Site.RegularPages "Type" "posts" -}}
     {{- $visiblePosts := where $allPosts "Params.hiddenfromhomepage" "!=" true -}}
-    {{- $techPosts := first 4 (sort (where $visiblePosts "Params.categories" "intersect" (slice "技术笔记")) "Date" "desc") -}}
-    {{- $videoPosts := first 3 (sort (where $visiblePosts "Params.categories" "intersect" (slice "视频精读")) "Date" "desc") -}}
-    {{- $thoughtPosts := first 3 (sort (where $visiblePosts "Params.categories" "intersect" (slice "思考与随笔")) "Date" "desc") -}}
-    {{- /* 行业快讯：每日早报多带 hiddenFromHomePage，若沿用 $visiblePosts 会先被过滤掉、只剩旧内容；这里直接在全量文章里按日期取最新 */ -}}
-    {{- $latestNews := first 5 (sort (where $allPosts "Params.categories" "intersect" (slice "行业快讯")) "Date" "desc") -}}
-    {{- $featuredPost := index $techPosts 0 -}}
-
-    <div class="page home home-curated"{{ if ne $posts.enable false }} data-home="posts"{{ end }}>
-        {{- if ne $profile.enable false -}}
+    <div class="page portal"{{ if ne $posts.enable false }} data-home="posts"{{ end }}>
+        {{- if ne .Site.Params.home.profile.enable false -}}
             {{- partial "home/profile.html" . -}}
         {{- end -}}
-
-        {{- with $featuredPost -}}
-        <section class="home-featured" data-pagefind-ignore="all">
-            <div class="home-kicker-row">
-                <span class="home-kicker">最近更新</span>
-                <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006-01-02" }}</time>
+        <div class="portal-grid home-grid" data-pagefind-ignore="all">
+            {{- $tech := first 4 (where $visiblePosts.ByDate.Reverse "Params.categories" "intersect" (slice "技术笔记")) -}}
+            {{- partial "home/feed.html" (dict "name" "技术笔记" "posts" $tech) -}}
+            {{- partialCached "topics.html" . -}}
+            <div class="feed">
+                {{- range $name := slice "视频精读" "财富自由" "思考与随笔" -}}
+                    {{- $posts := first 3 (where $visiblePosts.ByDate.Reverse "Params.categories" "intersect" (slice $name)) -}}
+                    {{- partial "home/feed.html" (dict "name" $name "posts" $posts) -}}
+                {{- end -}}
             </div>
-            <h3 class="home-featured-title"><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
-            <p class="home-featured-summary">{{ .Description | default (.Summary | plainify) }}</p>
-            <p class="home-featured-meta">{{ with .Params.categories }}{{ index . 0 }} · {{ end }}{{ partial "reading-time.html" . }} 分钟阅读</p>
-        </section>
-        {{- end -}}
-
-        <section class="home-sections-grid" data-pagefind-ignore="all">
-            <div class="home-section-block">
-                <div class="home-block-heading">
-                    <h2>技术笔记</h2>
-                    <a class="home-more" href="{{ with .Site.GetPage "/categories/技术笔记" }}{{ .RelPermalink }}{{ end }}">全部 →</a>
-                </div>
-                <div class="home-row-list">
-                    {{- range after 1 $techPosts -}}
-                    <a class="home-row" href="{{ .RelPermalink }}">
-                        <span class="home-row-title">{{ .Title }}</span>
-                        <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006-01-02" }}</time>
-                    </a>
-                    {{- end -}}
-                </div>
-            </div>
-
-            <div class="home-section-block">
-                <div class="home-block-heading">
-                    <h2>视频精读</h2>
-                    <a class="home-more" href="{{ with .Site.GetPage "/categories/视频精读" }}{{ .RelPermalink }}{{ end }}">全部 →</a>
-                </div>
-                <div class="home-row-list">
-                    {{- range $videoPosts -}}
-                    <a class="home-row" href="{{ .RelPermalink }}">
-                        <span class="home-row-title">{{ .Title }}</span>
-                        <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006-01-02" }}</time>
-                    </a>
-                    {{- end -}}
-                </div>
-            </div>
-        </section>
-
-        <section class="home-sections-grid" data-pagefind-ignore="all">
-            <div class="home-section-block">
-                <div class="home-block-heading">
-                    <h2>行业快讯</h2>
-                    <a class="home-more" href="{{ with .Site.GetPage "/categories/行业快讯" }}{{ .RelPermalink }}{{ end }}">全部 →</a>
-                </div>
-                <div class="home-row-list">
-                    {{- range $latestNews -}}
-                    <a class="home-row" href="{{ .RelPermalink }}">
-                        <span class="home-row-title">{{ .Title }}</span>
-                        <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006-01-02" }}</time>
-                    </a>
-                    {{- end -}}
-                </div>
-            </div>
-
-            <div class="home-section-block">
-                <div class="home-block-heading">
-                    <h2>思考与随笔</h2>
-                    <a class="home-more" href="{{ with .Site.GetPage "/categories/思考与随笔" }}{{ .RelPermalink }}{{ end }}">全部 →</a>
-                </div>
-                <div class="home-row-list">
-                    {{- range $thoughtPosts -}}
-                    <a class="home-row" href="{{ .RelPermalink }}">
-                        <span class="home-row-title">{{ .Title }}</span>
-                        <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006-01-02" }}</time>
-                    </a>
-                    {{- end -}}
-                    {{- if not $thoughtPosts -}}
-                    <a class="home-row" href="{{ with .Site.GetPage "/categories/思考与随笔" }}{{ .RelPermalink }}{{ end }}">
-                        <span class="home-row-title">品牌表达、长期观察与慢思考</span>
-                    </a>
-                    {{- end -}}
-                </div>
-            </div>
-        </section>
-
-        <nav class="home-topic-strip" data-pagefind-ignore="all" aria-label="专题">
-            <span class="home-topic-label">专题</span>
-            <a href="{{ with .Site.GetPage "/ai-agent" }}{{ .RelPermalink }}{{ end }}">AI Agent 学习路径 →</a>
-            <a href="{{ with .Site.GetPage "/coding-agent" }}{{ .RelPermalink }}{{ end }}">Coding Agent 工作流 →</a>
-            <a href="{{ with .Site.GetPage "/open-source-ai-tools" }}{{ .RelPermalink }}{{ end }}">开源 AI 工具 →</a>
-        </nav>
-
+            <aside class="portal-side">
+                {{- /* 快讯可独立进入专栏，保留其 hiddenFromHomePage 设置。 */ -}}
+                {{- $news := first 5 (where $allPosts.ByDate.Reverse "Params.categories" "intersect" (slice "行业快讯")) -}}
+                {{- partial "home/feed.html" (dict "name" "行业快讯" "posts" $news) -}}
+                <nav class="directory-links" aria-label="更多内容">
+                    <a href="{{ "categories/" | relURL }}">全部分类</a>
+                    <a href="{{ "tags/" | relURL }}">标签</a>
+                    <a href="{{ "index.xml" | relURL }}">RSS 订阅</a>
+                </nav>
+            </aside>
+        </div>
         {{- if .Content -}}
-            <div class="single">
+            <div class="single portal-extra">
                 <div class="content" id="content">
                     {{- dict "Content" .Content "Ruby" $params.ruby "Fraction" $params.fraction "Fontawesome" $params.fontawesome | partial "function/content.html" | safeHTML -}}
                 </div>

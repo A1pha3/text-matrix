@@ -45,6 +45,7 @@
 {{- end -}}
 {{- with .Params.next -}}
   {{- $nextPage = site.GetPage . -}}
+  {{- if and $nextPage (eq $nextPage.Params.recommend false) -}}{{- errorf "%s: next 目标禁止推荐" $.File.Path -}}{{- end -}}
   {{- if not $nextPage -}}{{- errorf "%s: next 指向不存在页面 %q" $.File.Path . -}}{{- end -}}
 {{- end -}}
 {{- if and $prevPage (eq $prevPage.RelPermalink .RelPermalink) -}}
@@ -57,12 +58,8 @@
   {{- errorf "%s: prev 与 next 不能指向同一页面" .File.Path -}}
 {{- end -}}
 
-{{- $recommendation := dict -}}
-{{- if $nextPage -}}
-  {{- $recommendation = dict "page" $nextPage "reason" "下一篇" "kind" "next" -}}
-{{- else -}}
-  {{- $recommendation = partial "single/related.html" . -}}
-{{- end -}}
+{{- $graph := partialCached "single/related.html" . -}}
+{{- $recommendation := index $graph .RelPermalink -}}
 
 {{- /* 内容类型 = 第一分类（设计 §5.2），供埋点分层分析；无分类时回退 post */ -}}
 {{- $contentType := "post" -}}
@@ -90,7 +87,10 @@
         data-share-title="{{ .Title }}"
         data-share-url="{{ .Permalink }}"
         hidden
-      >分享</button>
+      >
+        <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M12 15V3m-5 5 5-5 5 5M5 12H3v9h18v-9h-2"/></svg>
+        分享
+      </button>
       <a
         class="post-social"
         href="https://service.weibo.com/share/share.php?{{ $weiboShare }}"
@@ -98,6 +98,7 @@
         rel="noopener noreferrer"
         data-event="article_share"
         data-target-kind="weibo"
+        aria-label="分享到微博"
         data-target="weibo"
       >微博</a>
       <a
@@ -107,10 +108,11 @@
         rel="noopener noreferrer"
         data-event="article_share"
         data-target-kind="x"
+        aria-label="分享到 X"
         data-target="x"
       >X</a>
-      <span class="post-share-status" role="status" aria-live="polite"></span>
     </span>
+    <span class="post-share-status" role="status" aria-live="polite"></span>
   </div>
 
   <nav class="post-continuation" aria-label="后续阅读">
@@ -139,7 +141,7 @@
       data-target-kind="{{ $contextKind }}"
       data-target="{{ $contextURL }}"
       data-topic="{{ with $topics }}{{ index . 0 }}{{ end }}"
-    >{{ $contextTitle }}中的全部文章 <span aria-hidden="true">→</span></a>
+    >{{ if eq $contextKind "topic" }}查看 {{ else }}全部{{ end }}{{ $contextTitle }} <span aria-hidden="true">→</span></a>
   </nav>
 
   {{- /* 早报系列导航：仅当文章属于某个 series 时渲染（快讯；技术文章无 series 不受影响）。 */ -}}

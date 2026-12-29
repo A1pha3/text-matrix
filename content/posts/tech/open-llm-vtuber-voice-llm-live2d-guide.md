@@ -43,12 +43,12 @@ Open-LLM-VTuber（[仓库地址](https://github.com/Open-LLM-VTuber/Open-LLM-VTu
 
 ```mermaid
 graph TB
-    subgraph 客户端 "前端 (Live2D Web SDK + Web Audio)"
+    subgraph client["前端 (Live2D Web SDK + Web Audio)"]
         MIC[麦克风采样<br/>Web Audio API]
         FE[Live2D 模型<br/>Cubism 5]
     end
 
-    subgraph 服务端 "Python (FastAPI + WebSocket)"
+    subgraph server["Python (FastAPI + WebSocket)"]
         WS[websocket_handler<br/>消息路由]
         SC[service_context<br/>每客户端一份]
         VAD[vad/silero<br/>语音活动检测]
@@ -59,7 +59,7 @@ graph TB
         TTS[tts/*<br/>19 种实现]
     end
 
-    subgraph 后端 "可插拔的外部服务"
+    subgraph backend["可插拔的外部服务"]
         OLL[Ollama / OpenAI / Claude / Gemini]
         ASRE[sherpa-onnx / Whisper / FunASR]
         TTSE[Edge TTS / CosyVoice / GPTSoVITS]

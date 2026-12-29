@@ -1,0 +1,47 @@
+{{- $page := . -}}
+{{- $recommendation := dict -}}
+{{- $seen := newScratch -}}
+{{- $seen.Set $page.RelPermalink true -}}
+
+{{- $topics := $page.Params.topics | default slice -}}
+{{- if and $topics (not (reflect.IsSlice $topics)) -}}
+  {{- errorf "%s: topics 必须是数组" $page.File.Path -}}
+{{- end -}}
+{{- range $topic := $topics -}}
+  {{- if not (index hugo.Data.topics $topic) -}}
+    {{- errorf "%s: topics 包含未登记值 %q" $page.File.Path $topic -}}
+  {{- end -}}
+{{- end -}}
+
+{{- $explicit := $page.Params.relatedPosts | default slice -}}
+{{- if and $explicit (not (reflect.IsSlice $explicit)) -}}
+  {{- errorf "%s: relatedPosts 必须是数组" $page.File.Path -}}
+{{- end -}}
+{{- range $ref := $explicit -}}
+  {{- $candidate := site.GetPage $ref -}}
+  {{- if not $candidate -}}
+    {{- $want := $ref -}}
+    {{- if not (strings.HasSuffix $want "/") -}}
+      {{- $want = printf "%s/" $want -}}
+    {{- end -}}
+    {{- range site.RegularPages -}}
+      {{- if eq (strings.TrimPrefix site.Home.RelPermalink .RelPermalink) (strings.TrimPrefix "/" $want) -}}
+        {{- $candidate = . -}}
+      {{- end -}}
+    {{- end -}}
+  {{- end -}}
+  {{- if not $candidate -}}
+    {{- errorf "%s: relatedPosts 指向不存在页面 %q" $page.File.Path $ref -}}
+  {{- else if $seen.Get $candidate.RelPermalink -}}
+    {{- errorf "%s: relatedPosts 包含自身或重复页面 %q" $page.File.Path $ref -}}
+  {{- else if eq $candidate.Params.recommend false -}}
+    {{- errorf "%s: relatedPosts 指向 recommend=false 页面 %q" $page.File.Path $ref -}}
+  {{- else -}}
+    {{- $seen.Set $candidate.RelPermalink true -}}
+    {{- if not $recommendation -}}
+      {{- $recommendation = dict "page" $candidate "reason" "编辑推荐" "kind" "editorial" -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+
+{{- return $recommendation -}}

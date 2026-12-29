@@ -1,8 +1,10 @@
-{{- $postCount := len (where .Site.RegularPages "Type" "posts") -}}
-<div class="home-profile home-hero">
-    <h1 class="hero-title">面向中文开发者的 AI Agent 知识库</h1>
-    <p class="hero-sub">覆盖 Agent 架构、Coding Agent 工作流与开源工具选型。</p>
-    <p class="hero-meta">
-        <a href="{{ "index.xml" | relURL }}">RSS 订阅</a>
-    </p>
+<div class="article-mast home-mast">
+    {{- partialCached "skyline.html" "home" "home" -}}
+    <div class="mast-copy">
+        <h1>AI Agent <span>知识库</span></h1>
+        <p>架构设计、编程实践与开源工具</p>
+        {{- if .Site.Params.pagefind.enable -}}
+        {{ partial "home/search.html" . }}
+        {{- end -}}
+    </div>
 </div>

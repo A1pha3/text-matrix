@@ -25,7 +25,7 @@ tags: ["iOS", "YouTube"]
 - [核心判断](#核心判断) - YTLite 是否值得装
 - [项目背景与版本现状](#项目背景与版本现状) - 最新版本与商业模式
 - [iOS Tweak 的工作原理](#ios-tweak-的工作原理注入-youtube-二进制) - method swizzling 与 Theos 构建
-- [与 uYouPlus、YouTubeReborn 的对比](#与-uYouPlusyoutubereborn-的对比) - 三个主流 tweak 的差异
+- [与 uYouPlus、YouTubeReborn 的对比](#与-uyouplusyoutubereborn-的对比) - 三个主流 tweak 的差异
 - [Sideload 签名机制与 7 天续签](#sideload-签名机制与-7-天续签) - 签名机制决定使用成本
 - [SponsorBlock 集成方式](#sponsorblock-集成方式) - 社区众包跳过赞助片段
 - [订阅制后的免费版本边界](#订阅制后的免费版本边界) - 5.2b4 还能用多久

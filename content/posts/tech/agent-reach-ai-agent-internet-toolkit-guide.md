@@ -72,7 +72,7 @@ graph TB
  D[doctor<br/>逐渠道探测,报告 active_backend]
  E[configure<br/>保存手工导出的凭据]
  end
- subgraph 上游工具层（有序后端链）
+ subgraph upstream["上游工具层（有序后端链）"]
  F[twitter-cli ▸ OpenCLI ▸ bird]
  G[bili-cli ▸ OpenCLI ▸ 搜索 API]
  H[OpenCLI ▸ xiaohongshu-mcp ▸ xhs-cli]

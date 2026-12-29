@@ -1,59 +1,22 @@
-{{- define "title" }}
-    {{- .Params.Title | default .CurrentSection.Title | default .Section }} - {{ .Site.Title -}}
+{{- define "title" -}}
+    {{ if eq .Path "/posts" }}文章{{ else }}{{ .Title }}{{ end }}归档 - {{ site.Title }}
 {{- end -}}
-
 {{- define "content" -}}
-    {{- $sectionName := .Params.Title | default .CurrentSection.Title | default .Section -}}
-    {{- $sectionKey := .CurrentSection.Path -}}
-    {{- $sectionDescription := "本栏目全部内容，按时间倒序。" -}}
-    {{- if eq $sectionKey "/posts" -}}
-        {{- $sectionDescription = "全部文章，按时间倒序。日报类快讯在「行业快讯」栏目。" -}}
-    {{- else if eq $sectionKey "/posts/news" -}}
-        {{- $sectionDescription = "高频快讯集中在这里。" -}}
-    {{- else if eq $sectionKey "/posts/tech" -}}
-        {{- $sectionDescription = "系统化的深度内容，适合长期回看。" -}}
-    {{- else if eq $sectionKey "/posts/video" -}}
-        {{- $sectionDescription = "高价值视频的结构化笔记。" -}}
-    {{- else if eq $sectionKey "/posts/thoughts" -}}
-        {{- $sectionDescription = "更新慢，但值得慢读。" -}}
-    {{- else if eq $sectionKey "/posts/wealth" -}}
-        {{- $sectionDescription = "长期复利的工具、方法与记录。" -}}
-    {{- end -}}
+    {{- /* 旧归档保留原集合与分页地址。分类页按文章分类聚合，跨目录收录。 */ -}}
+    {{- $posts := (.Scratch.Get "directory").posts -}}
     <div class="page archive" data-pagefind-ignore="all">
         <div class="discovery-hero">
-            <h2 class="single-title">
-                {{- $sectionName -}}
-            </h2>
-            <p class="discovery-intro">{{ $sectionDescription }}</p>
-        </div>
-
-        {{- $sectionPages := .RegularPagesRecursive -}}
-        {{- if eq .Section "posts" -}}
-            {{- /* 归档页聚焦长内容，日报类快讯从 /categories/行业快讯/ 进入 */ -}}
-            {{- $news := where $sectionPages "Params.categories" "intersect" (slice "行业快讯") -}}
-            {{- $sectionPages = complement $news $sectionPages -}}
-        {{- end -}}
-        {{- if $sectionPages -}}
-            {{- $pages := $sectionPages.GroupByDate "2006" -}}
-            {{- with .Site.Params.section.paginate | default .Site.Params.paginate -}}
-                {{- $pages = $.Paginate $pages . -}}
-            {{- else -}}
-                {{- $pages = .Paginate $pages -}}
-            {{- end -}}
-            {{- range $pages.PageGroups -}}
-                <h3 class="group-title">{{ .Key }}</h3>
-                {{- range .Pages -}}
-                    <article class="archive-item">
-                        <time class="archive-item-date" datetime="{{ .Date.Format "2006-01-02" }}">
-                            {{- .Date.Format "2006-01-02" -}}
-                        </time>
-                        <a href="{{ .RelPermalink }}" class="archive-item-link">
-                            {{- .Title | emojify -}}
-                        </a>
-                    </article>
+            <h1 class="single-title">{{ if eq .Path "/posts" }}文章{{ else }}{{ .Title }}{{ end }}归档</h1>
+            <p class="discovery-intro">
+                {{- if eq .Path "/posts" -}}
+                    共 {{ len $posts }} 篇长文
+                    {{ with site.GetPage "/categories/行业快讯" }}<a href="{{ .RelPermalink }}">行业快讯 →</a>{{ end }}
+                {{- else -}}
+                    本目录 {{ len $posts }} 篇
+                    {{ with site.GetPage (printf "/categories/%s" .Title) }}<a href="{{ .RelPermalink }}">按分类浏览{{ .Title }} →</a>{{ end }}
                 {{- end -}}
-            {{- end -}}
-            {{- partial "paginator.html" . -}}
-        {{- end -}}
+            </p>
+        </div>
+        {{ partial "directory/timeline.html" . }}
     </div>
 {{- end -}}

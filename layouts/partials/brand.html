@@ -1,0 +1,10 @@
+{{- $name := site.Params.header.title.name | default site.Title -}}
+{{- $parts := split $name " " -}}
+<a class="header-brand" href="{{ site.Home.RelPermalink }}" aria-label="{{ $name }}">
+    <svg viewBox="0 0 28 28" width="28" height="28" fill="currentColor" aria-hidden="true">
+        <path d="M1 2h6v6H1zM8 2h6v6H8zM15 2h6v6h-6zM8 9h6v6H8zM8 16h6v6H8z"/>
+        <path fill="var(--cyan)" d="M15 9h6v6h-6zM22 9h5v6h-5zM15 16h6v6h-6zM22 16h5v6h-5z"/>
+        <path fill="var(--cyan)" opacity=".5" d="M22 2h5v6h-5zM1 9h6v6H1zM8 23h6v4H8z"/>
+    </svg>
+    <span>{{ index $parts 0 }}{{ with after 1 $parts }} <span class="accent">{{ delimit . " " }}</span>{{ end }}</span>
+</a>

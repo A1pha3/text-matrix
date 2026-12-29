@@ -1,0 +1,8 @@
+{{- /* 中文分词会把技术名中的标点分开。单独索引完整技术名，避免三个词都按 c 召回。 */ -}}
+{{- $text := printf "%s %s %s" .Title (delimit (.Params.tags | default slice) " ") .Plain -}}
+{{- range $term, $pattern := dict "csharp" "(?i)(^|[^a-z0-9_])c#" "cplusplus" "(?i)(^|[^a-z0-9_])c[+][+]" "clangonly" "(?i)(^|[^a-z0-9_.])c($|[^a-z0-9_+#])" -}}
+    {{- if findRE $pattern $text 1 -}}
+        {{- $primary := or (findRE $pattern (delimit ($.Params.tags | default slice) " ") 1) (findRE $pattern $.Title 1) -}}
+        <span hidden data-pagefind-weight="{{ if $primary }}10{{ else }}1{{ end }}"> tmterm{{ $term }} </span>
+    {{- end -}}
+{{- end -}}

@@ -65,9 +65,9 @@ Claude Code 在很长一段时间里靠复制 `.claude/` 目录来分享配置�
 ```mermaid
 graph TD
     A[claude-plugins-official 仓库] --> B[.claude-plugin/marketplace.json<br/>插件目录的目录]
-    A --> C[/plugins<br/>Anthropic 内部插件]
-    A --> D[/external_plugins<br/>第三方插件副本]
-    B --> E[plugins[] 条目<br/>name + source + category]
+    A --> C["/plugins<br/>Anthropic 内部插件"]
+    A --> D["/external_plugins<br/>第三方插件副本"]
+    B --> E["plugins[] 条目<br/>name + source + category"]
     E --> F[相对路径 ./plugins/...<br/>仓库内直接引用]
     E --> G[git-subdir / url / github<br/>指向各厂商仓库]
     E --> H[npm]

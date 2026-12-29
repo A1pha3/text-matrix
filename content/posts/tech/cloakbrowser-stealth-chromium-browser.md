@@ -34,7 +34,7 @@ CloakBrowser 解决的是"补丁打在哪一层"的问题。`playwright-stealth`
 - [学习目标](#学习目标)
 - [浏览器指纹检测的六个维度](#浏览器指纹检测的六个维度)
 - [三层 stealth 方案对比](#三层-stealth-方案对比)
-- [58 个 C++ patch 覆盖什么](#58-个-c- patch-覆盖什么)
+- [58 个 C++ patch 覆盖什么](#58-个-c-patch-覆盖什么)
 - [任务如何流过系统：一次反爬请求的完整路径](#任务如何流过系统一次反爬请求的完整路径)
 - [Playwright/Puppeteer 接入代码](#playwrightpuppeteer-接入代码)
 - [Cloudflare Turnstile 实测](#cloudflare-turnstile-实测)

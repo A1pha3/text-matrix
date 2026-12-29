@@ -1,0 +1,7 @@
+{{- .Page.Scratch.SetInMap "this" "mermaid" true -}}
+{{- $lib := resources.Get "lib/mermaid/mermaid.min.js" | fingerprint -}}
+<figure class="article-diagram" data-library="{{ $lib.RelPermalink }}" data-pagefind-ignore="all">
+    <div class="diagram-preview"></div>
+    <button type="button" class="diagram-expand" hidden>放大查看</button>
+    <details open><summary>图表源码</summary><pre tabindex="0"><code>{{ .Content }}</code></pre></details>
+</figure>
