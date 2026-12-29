@@ -349,6 +349,8 @@
 
 .chapter-picker footer {
   display: flex;
+  height: auto;
+  padding: 0;
   border-top: 1px solid var(--rule);
   a {
     flex: 1;
@@ -361,5 +363,9 @@
 }
 @media (max-width: 680px) {
   body.has-chapter-picker #fixed-buttons { display: none !important; }
-  #header-mobile:focus-within { transform: none; opacity: 1; animation: none; }
+  body.has-chapter-picker #header-mobile, #header-mobile:focus-within {
+    transform: none;
+    opacity: 1;
+    animation: none;
+  }
 }

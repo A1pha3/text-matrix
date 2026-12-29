@@ -55,6 +55,21 @@ function rank(results, catalog, term) {
   for (const result of results) tiers[tier(catalog[result.id])].push(result);
   return tiers.flat();
 }
+// Chinese word segmentation can omit a literal title match. Pagefind's null
+// search returns handles only, without fetching every article's fragment.
+let allPages;
+async function completeTitles(hits, catalog, term) {
+  const query = normalize(term);
+  if (!catalog || query.length < 2 || !/[\u3400-\u9fff]/.test(query)) return hits;
+  const missing = new Set(Object.keys(catalog).filter(id => {
+    const title = catalog[id]?.[0];
+    return typeof title === 'string' && normalize(title).includes(query);
+  }));
+  for (const item of hits) missing.delete(item.id);
+  if (!missing.size) return hits;
+  if (!allPages) allPages = (await engine.search(null)).results;
+  return hits.concat(allPages.filter(item => missing.has(item.id)));
+}
 let catalog;
 let engine;
 let results;
@@ -74,7 +89,8 @@ self.onmessage = async ({ data: { id, path, term, start, limit } }) => {
       const alias = new Map([['网页抓取', '爬虫'], ['网页爬取', '爬虫'], ['web scraping', '爬虫']]).get(normalize(term));
       const [found, metadata, extra] = await Promise.all([engine.search(query), catalog, alias && engine.search(alias)]);
       if (id !== current) return;
-      const hits = found.results;
+      const hits = await completeTitles(found.results, metadata, term);
+      if (id !== current) return;
       if (extra) {
         const related = rank(extra.results, metadata, alias);
         const combined = new Map([...related, ...hits].map(item => [item.id, item]));

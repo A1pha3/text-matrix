@@ -99,6 +99,8 @@ def check_search(page, base):
         assert all(keyword in title.lower() for title in top), top
         if term == 'Claude Code':
             assert all(title.lower().startswith(keyword) for title in top), top
+    page.goto(base + 'search/?q=' + quote('数据可视化'))
+    expect(links.first).to_contain_text('数据可视化', timeout=15000)
     groups = set()
     for term in ['C#', 'C++', 'C', 'LangGraph']:
         page.goto(base + 'search/?q=' + quote(term))
@@ -143,13 +145,13 @@ def check_resume(page, base):
     page.wait_for_function("() => scrollY > innerHeight && document.activeElement.matches('#content *')")
     page.wait_for_selector('#fixed-buttons #view-comments', state='attached')
     page.evaluate('scrollBy(0, 120)')
-    page.wait_for_function("() => document.querySelector('#header-mobile').classList.contains('animate__fadeOutUp')")
-    page.evaluate('scrollBy(0, -150)')
     jump = page.locator('.chapter-jump')
+    expect(jump).to_be_in_viewport()
     jump.click()
     picker = page.locator('.chapter-picker')
     expect(picker.locator('[aria-current]')).to_be_focused()
     expect(picker.locator('a[href="#discussion-title"]')).to_be_visible()
+    assert picker.evaluate('dialog => dialog.scrollHeight <= dialog.clientHeight + 1')
     expect(page.locator('#fixed-buttons')).to_be_hidden()
     page.keyboard.press('Escape')
     expect(jump).to_be_focused()
