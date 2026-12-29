@@ -63,7 +63,8 @@ def wrap_long_lines(text: str, width: int = 600) -> str:
 
 
 def _fetch_file_raw(repo: str, path: str) -> str:
-    code, out = gh_rest(f"repos/{repo}/contents/{quote(path)}", raw_accept=True, timeout=35)
+    # 单个文件补证不宜死等：20s 超时 + 2 次尝试，整体由并发池总时限与 cancel_futures 兜底
+    code, out = gh_rest(f"repos/{repo}/contents/{quote(path)}", raw_accept=True, timeout=20, retries=2)
     if code != 0 or not out:
         return ""
     return out.decode("utf-8", "replace")
@@ -183,24 +184,32 @@ def collect_repo_evidence(candidate: dict[str, Any], out_dir: Path) -> dict[str,
                 selected_docs.append(p)
                 break
 
-    with ThreadPoolExecutor(max_workers=5) as ex2:
+    from concurrent.futures import TimeoutError as FuturesTimeoutError
+    ex2 = ThreadPoolExecutor(max_workers=5)
+    try:
         futs = {}
         for m in manifests_present:
             futs[ex2.submit(_fetch_file_raw, repo, m)] = ("manifest", m)
         for p in selected_docs:
             futs[ex2.submit(_fetch_file_raw, repo, p)] = ("doc", p)
-        for fut in as_completed(futs, timeout=45):
-            kind, name = futs[fut]
-            try:
-                txt = fut.result(timeout=5) or ""
-            except Exception:  # noqa: BLE001
-                txt = ""
-            txt = txt.strip()
-            if txt:
-                if kind == "manifest":
-                    manifests[name] = txt[:9000]
-                else:
-                    docs_texts[name] = txt[:12000]
+        try:
+            for fut in as_completed(futs, timeout=50):
+                kind, name = futs[fut]
+                try:
+                    txt = fut.result(timeout=3) or ""
+                except Exception:  # noqa: BLE001
+                    txt = ""
+                txt = txt.strip()
+                if txt:
+                    if kind == "manifest":
+                        manifests[name] = txt[:9000]
+                    else:
+                        docs_texts[name] = txt[:12000]
+        except FuturesTimeoutError:
+            # 50s 未完成的次要补证直接放弃，保住已完成的清单/文档结果，绝不拖垮整个候选取证
+            pass
+    finally:
+        ex2.shutdown(wait=False, cancel_futures=True)
 
     releases_raw = fetched.get("releases")
     releases = []
@@ -241,6 +250,7 @@ def collect_repo_evidence(candidate: dict[str, Any], out_dir: Path) -> dict[str,
     write_json(out_dir / "meta.json", meta_full)
     write_text_atomic(out_dir / "readme.md", readme_text or "（未获取到 README）\n")
     write_text_atomic(out_dir / "tree.txt", tree_txt + "\n")
+    write_json(out_dir / "paths.json", sorted(set(clean_paths))[:12000])
     write_json(out_dir / "manifests.json", manifests)
     write_json(out_dir / "releases.json", releases)
     write_json(out_dir / "commits.json", commits)

@@ -43,7 +43,7 @@
 - 发布脚本只用 `git add -- <显式文件>` 与 `git commit -F <消息文件> -- <显式文件>`，正常走 `.githooks/pre-commit`（绝不 `--no-verify`）。
 - commit 后立即 `git diff-tree` 校验 commit 文件集合 ⊆ 目标集合，发现多余文件立刻中止 push。
 - 若本地存在运行前未推送提交且涉及目标以外文件 → 写文件前就拒绝并报告，绝不代推别人的半成品。
-- rebase 带 `-c rebase.autoStash=true`，冲突立即 `git rebase --abort` 保护现场，永不 `push --force`。
+- rebase 前强制「本地未提交/已暂存/未跟踪非忽略文件 ∩ 远端变更文件」重叠预检（有重叠直接拒绝、零改动，因为 Apple Git 2.50.1 实测 autostash pop 冲突时 rebase 返回码可能仍为 0 并留下 UU 标记）；rebase 后复查无未合并项与残留 autostash。永不 `push --force`。预发布 Hugo 构建一律在隔离临时 `git worktree` 中执行，构建通过后才把文件写回真实工作区。
 
 ### 铁律 5：选题质量与候选池防枯竭
 - **主三榜** `daily` / `weekly` / `monthly` 合并去重；若新鲜候选不足自动补 `python / typescript / go / rust / java` 语言周榜和 GitHub Search API（近 45 天新创高星、近 14 天活跃高星）。

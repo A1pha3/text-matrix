@@ -1,46 +1,48 @@
 #!/usr/bin/env python3
-"""草稿组装、质量门禁、Hugo 构建隔离验证与幂等安全发布。
+"""草稿组装、质量门禁、隔离 worktree 构建验证与幂等安全发布（v2.1 对抗审查加固版）。
 
-核心安全不变量（全部代码强制，不依赖模型自觉）：
-1. frontmatter 由脚本生成，不由模型写 YAML：
-   - `categories: ["技术笔记"]`、单行内联数组 tags/topics、全字段双引号转义；
-   - `github_repo` 用 GraphQL 规范名（大小写精确），`source_key = "gh:" + github_repo`，`github_repo_id` 记 node_id；
-   - `date` 默认取当前北京时间 -5 分钟并加双引号（绝不未来时间）；重试修订已存在文件时保留原 date；
-   - 绝不输出 `weight` 与 `hiddenFromHomePage`；`slug` 确定性生成且全库唯一、非 `index`。
-2. 目录（TOC）由脚本从正文 `##` 标题自动生成，并在 Hugo 构建后用真实 HTML `id` 二次核验与自动修复。
-3. 先逐篇静态门禁（字数/结构/关键词/AI 味/100 分评分器/链接白名单/版本白名单/禁本地路径）→
-   写盘 → 仓库 frontmatter_lint + future-dates + no-local-paths → Hugo production 构建 →
-   仅对本次页面与分类页跑文末结构门禁（validate_article_end.validate_html）与内部链接检查（check_internal_links）。
-   任一单篇失败只回滚该篇（恢复原文或删除新建文件），重新构建确认剩余篇目全绿——绝不污染工作区其它文件。
-4. Git 发布：
-   - 只 `git add -- <显式文件>`、`git commit -F <消息文件> -- <显式文件>`（正常执行 .githooks/pre-commit，绝不 --no-verify）；
-   - commit 后用 `git diff-tree` 复核 commit 内文件集合严格等于目标文件集合，多一个文件都立即中止 push；
-   - 推前 fetch + `rebase.autoStash=true` rebase，远端若已被其它机器写入同一 repo（node_id / canonical repo 命中）则放弃本稿防跨机重复；
-   - 永不 `git add -A` / `git commit -a` / `--force` / `--no-verify`；
-   - 若 `origin/main..HEAD` 在运行前就已有非本次提交，默认拒绝 push（防误推用户未推半成品），可用参数显式覆盖。
-5. 幂等：
-   - 目标文件内容与 HEAD 完全一致则跳过 commit/push（只补线上核验）；
-   - push 后轮询线上真实 URL：文章页 HTTP 200 且标题/仓库链接正确 + `https://txtmix.com/categories/tech/`（及旧中文地址跟随跳转）
-     HTTP 200 且时间线包含新文章链接，才算确认上线；超时未确认也如实记录 `deployment_pending` 与 commit SHA，绝不谎报。
+核心安全不变量（全部代码强制）：
+1. frontmatter 由脚本生成：全字段双引号转义、单行内联数组、`categories: ["技术笔记"]`、精确大小写 `github_repo`、
+   `source_key = "gh:" + github_repo`、`github_repo_id`（node_id）、`date` = 北京时间 -5 分钟且带双引号
+   （原地修订保留原 date），绝不输出 `weight` / `hiddenFromHomePage`。
+2. 目录（TOC）由脚本从正文 `##` 标题生成，并在隔离 worktree 构建后用真实 HTML `<h2 id>` 校准与全页锚点核验。
+3. **隔离构建预检**：内存静态门禁 → 基于最新 `HEAD` 创建临时 `git worktree`，在其中写入候选文件、跑仓库门禁、
+   Hugo production 构建、逐篇隔离 HTML 门禁（任何失败只清理 worktree，绝不碰真实 `content/` 与 `public/`，
+   也不受工作区里 02:00 改稿或其它未提交脏文件影响）→ 全部通过后才拷贝回真实工作区做显式文件提交。
+4. **Git 安全与回滚**：
+   - rebase 前强制「本地脏文件 ∩ 远端变更文件」重叠预检（大小写不敏感比对），有重叠直接拒绝且零文件改动；
+     绝不用 autoStash 赌用户未提交改稿不与远端冲突（Apple Git 2.50.1 实测 autostash pop 冲突 rebase 返回 0 并留 UU 标记）。
+   - rebase 后复查未合并项、rebase 状态目录与新增 `autostash` stash；只对真实在途 rebase 执行 `rebase --abort`。
+   - 只 `git add -- <显式文件>` 与 `git commit -F <msg> -- <显式文件>`（正常走 pre-commit，绝不 `--no-verify`）。
+     commit 被拒绝时：只恢复本次目标文件在 index 的条目 + 按快照恢复磁盘文件，绝不留下孤儿文章污染 `content/`。
+   - commit 后 `diff-tree` 复核范围；若被污染用 `git reset --soft <提交前HEAD>` 精确退回本次提交（不动工作区文件），绝不 `--hard`。
+   - push 结果以**远端祖先关系**为准（`git fetch` + `merge-base --is-ancestor <sha> origin/main`），防本地超时误报。
+   - push 失败但本地 commit 已落盘：保留本地提交并记台账 `committed_not_pushed`（不写入已发布 repo 去重集合），
+     下次 `prepare`/`finish` 通过 `ensure_pushed_and_verify` 自动补推并续验线上，绝不丢弃或重造第二篇。
+5. 所有子进程超时由 `common.run` 统一收敛为退出码 124，绝不抛裸 `TimeoutExpired` 绕过回滚路径。
 """
 from __future__ import annotations
 
 import argparse
+import contextlib
 import importlib.util
 import json
+import os
 import re
 import shutil
 import sys
 import time
 import urllib.parse
+import uuid
 from datetime import datetime, timezone
 from pathlib import Path
-from typing import Any
+from typing import Any, Iterator
+from urllib.parse import urlsplit
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from common import (  # noqa: E402
     BASE_URL, CATEGORY, CATEGORY_CANONICAL_URL, CATEGORY_LEGACY_URL, LOCAL_PATH_FORBIDDEN,
-    PipelineError, curl_fetch, find_hugo_bin, gh_graphql_batch, git, hugo_slug, iso_cn,
+    PipelineError, curl_fetch, find_hugo_bin, git, hugo_slug, iso_cn, normalize_repo,
     now_cn, parse_iso_dt, publish_date_str, python_with_yaml_cmd, read_json, repo_root,
     run, split_frontmatter, state_dir, write_json, write_text_atomic, yq,
 )
@@ -54,75 +56,77 @@ MIN_BODY_CJK = 1200
 MIN_TOTAL_SCORE = 95
 ALLOWED_TEMPLATES_MAX = 1
 
-
-# ---------------------------------------------------------------------------
-# Markdown 围栏感知扫描与清理
-# ---------------------------------------------------------------------------
-
 FENCE_RE = re.compile(r"^(\s*)(`{3,}|~{3,})\s*([^\s`~]*)")
+SHORTCUT_BAN_TITLE = ("神器", "YYDS", "yyds", "吊打", "碾压", "震惊", "最强")
 
 
-def _is_closing_fence(line: str, ch: str, length: int) -> bool:
-    s = line.strip()
-    return bool(s) and set(s) == {ch} and len(s) >= length
+# ---------------------------------------------------------------------------
+# 统一围栏解析（所有 Markdown 处理共用同一状态机）
+# ---------------------------------------------------------------------------
 
+def iter_fenced_lines(text: str) -> Iterator[tuple[str, bool, bool, str | None]]:
+    """逐行产出 (line, in_code, is_fence_line, lang_if_opener)。
 
-def extract_code_blocks(text: str) -> tuple[list[dict[str, str]], bool]:
-    """提取代码块 [{lang, content}]，并返回围栏是否全部闭合。"""
-    blocks: list[dict[str, str]] = []
-    in_code = False
+    严格跟踪围栏字符（` vs ~）与长度（闭合串长度必须 >= 起始长度）；
+    闭合围栏行标记为 is_fence_line=True 且 in_code=True，起始围栏行标记 is_fence_line=True 且 in_code=False。
+    """
     ch, ln_len = "", 0
-    lang = ""
-    buf: list[str] = []
-    closed = True
+    in_code = False
     for line in text.split("\n"):
-        m = FENCE_RE.match(line)
-        if not in_code:
-            if m:
-                tok = m.group(2)
-                in_code, ch, ln_len = True, tok[0], len(tok)
-                lang = (m.group(3) or "").strip()
-                buf = []
-        else:
-            stripped = line.strip()
-            if stripped and set(stripped) == {ch} and len(stripped) >= ln_len:
-                blocks.append({"lang": lang.lower(), "content": "\n".join(buf)})
-                in_code = False
-            else:
-                buf.append(line)
-    if in_code:
-        closed = False
-        blocks.append({"lang": lang.lower(), "content": "\n".join(buf)})
-    return blocks, closed
-
-
-def prose_only(text: str) -> str:
-    """去掉 frontmatter 与代码块后的纯文本（用于禁词/字数/套话检测）。严格跟踪围栏字符与长度。"""
-    sp = split_frontmatter(text)
-    body = sp[2] if sp else text
-    lines_out: list[str] = []
-    ch, ln_len = "", 0
-    in_code = False
-    for line in body.split("\n"):
         if not in_code:
             m = FENCE_RE.match(line)
             if m:
                 tok = m.group(2)
-                in_code, ch, ln_len = True, tok[0], len(tok)
-                continue
-            lines_out.append(line)
+                ch, ln_len = tok[0], len(tok)
+                lang = (m.group(3) or "").strip().lower()
+                in_code = True
+                yield line, False, True, lang
+            else:
+                yield line, False, False, None
         else:
-            if _is_closing_fence(line, ch, ln_len):
+            s = line.strip()
+            is_close = bool(s) and set(s) == {ch} and len(s) >= ln_len
+            if is_close:
+                yield line, True, True, None
                 in_code = False
-    return "\n".join(lines_out)
+            else:
+                yield line, True, False, None
 
 
-def prose_lines_only(text: str) -> list[str]:
-    return prose_only(text).split("\n")
+def extract_code_blocks(text: str) -> tuple[list[dict[str, str]], bool]:
+    blocks: list[dict[str, str]] = []
+    ch, ln_len = "", 0
+    in_code = False
+    lang, buf = "", []
+    for line in text.split("\n"):
+        if not in_code:
+            m = FENCE_RE.match(line)
+            if m:
+                tok = m.group(2)
+                ch, ln_len = tok[0], len(tok)
+                lang = (m.group(3) or "").strip().lower()
+                buf = []
+                in_code = True
+        else:
+            s = line.strip()
+            if s and set(s) == {ch} and len(s) >= ln_len:
+                blocks.append({"lang": lang, "content": "\n".join(buf)})
+                in_code = False
+            else:
+                buf.append(line)
+    closed = not in_code
+    if in_code:
+        blocks.append({"lang": lang, "content": "\n".join(buf)})
+    return blocks, closed
+
+
+def prose_only(text: str) -> str:
+    sp = split_frontmatter(text)
+    body = sp[2] if sp else text
+    return "\n".join(line for line, in_code, is_fence, _ in iter_fenced_lines(body) if not in_code and not is_fence)
 
 
 def strip_inline_code_and_urls(line: str) -> str:
-    # 去掉行内反引号代码、markdown 链接 URL 部分、裸 URL，避免把代码里的英文/URL 当中文套话检测或误加空格
     s = re.sub(r"`[^`]*`", " ", line)
     s = re.sub(r"(\]\()\s*[^)]+\)", r"\1 ", s)
     s = re.sub(r"https?://[^\s)>]+", " ", s)
@@ -133,27 +137,21 @@ def count_cjk(text: str) -> int:
     return len(re.findall(r"[\u4e00-\u9fff]", text))
 
 
+def _map_prose_text(text: str, fn) -> str:
+    return "\n".join(line if (in_code or is_fence) else fn(line) for line, in_code, is_fence, _ in iter_fenced_lines(text))
+
+
 def cjk_spacing_on_prose(text: str) -> str:
-    """非代码行做中英文之间空格规整，保护行内代码与 URL 不被破坏。"""
-    out: list[str] = []
-    in_code = False
-    for line in text.split("\n"):
-        if FENCE_RE.match(line):
-            in_code = not in_code
-            out.append(line)
-            continue
-        if in_code or line.lstrip().startswith(("---", "+++")) and line.strip() in ("---", "+++"):
-            out.append(line)
-            continue
-        # 切出代码段和链接整体（含括号内 URL）保护
+    def fix(line: str) -> str:
         tokens = re.split(r"(`[^`]+`|\[[^\]]*\]\([^)]*\)|https?://[^\s)]+)", line)
         for i in range(0, len(tokens), 2):
             seg = tokens[i]
             seg = re.sub(r"(?<=[\u4e00-\u9fff])(?=[A-Za-z0-9])", " ", seg)
             seg = re.sub(r"(?<=[A-Za-z0-9])(?=[\u4e00-\u9fff])", " ", seg)
             tokens[i] = seg
-        out.append("".join(tokens))
-    return "\n".join(out)
+        return "".join(tokens)
+
+    return _map_prose_text(text, fix)
 
 
 def _looks_like_shell(content: str) -> bool:
@@ -165,131 +163,99 @@ def _looks_like_shell(content: str) -> bool:
 
 
 def clean_body_markdown(raw_body: str) -> str:
-    """清洗模型输出的正文：剥误带的 frontmatter / 首行 H1 / 手写目录，补全代码围栏语言标签与块间空行。"""
     text = raw_body.replace("\r\n", "\n").lstrip("\ufeff").strip()
     sp = split_frontmatter(text)
     if sp:
         text = sp[2].strip()
 
-    # 去首行 H1（只处理开头位置的一个 `# ` 标题，正文其余 H1 交由门禁报错）
-    lines0 = text.split("\n")
-    head_seen_content = False
-    h1_removed = False
-    tmp_lines: list[str] = []
-    in_c = False
-    for ln in lines0:
-        if FENCE_RE.match(ln):
-            in_c = not in_c
-            tmp_lines.append(ln)
-            head_seen_content = True
-            continue
-        if not in_c and not h1_removed and ln.startswith("# ") and not head_seen_content:
+    # 1) 只剥正文开头位置的最多一个 H1
+    step1: list[str] = []
+    h1_removed, seen_nonblank = False, False
+    for line, in_code, is_fence, _ in iter_fenced_lines(text):
+        if not in_code and not is_fence and not h1_removed and line.startswith("# ") and not seen_nonblank:
             h1_removed = True
             continue
-        if ln.strip():
-            head_seen_content = True
-        tmp_lines.append(ln)
-    text = "\n".join(tmp_lines)
+        if line.strip():
+            seen_nonblank = True
+        step1.append(line)
 
-    # 删除模型手写的「## 目录 / ## 📋 目录」整段（脚本统一生成精确目录）
-    out_lines: list[str] = []
+    # 2) 删除模型手写的「## ...目录...」整段（脚本统一生成精确目录）
+    step2: list[str] = []
     skipping_toc = False
-    in_code = False
-    for ln in text.split("\n"):
-        if FENCE_RE.match(ln):
-            in_code = not in_code
-            skipping_toc = False if not in_code else skipping_toc
-            if not in_code:
-                skipping_toc = False
-            out_lines.append(ln)
-            continue
-        if in_code:
-            out_lines.append(ln)
-            continue
-        if re.match(r"^##\s+.*目录.*$", ln):
-            skipping_toc = True
-            continue
-        if skipping_toc:
-            if ln.startswith("## "):
-                skipping_toc = False
-            else:
+    for line, in_code, is_fence, _ in iter_fenced_lines("\n".join(step1)):
+        if not in_code and not is_fence:
+            if re.match(r"^##\s+.*目录.*$", line):
+                skipping_toc = True
                 continue
-        out_lines.append(ln)
+            if skipping_toc:
+                if line.startswith("## "):
+                    skipping_toc = False
+                else:
+                    continue
+        elif skipping_toc:
+            continue
+        step2.append(line)
 
-    # 给未标语言的代码块补 `bash` / `text`；并做块间空行规整
-    out_lines2: list[str] = []
-    in_code = False
-    block_buf: list[str] = []
-    fence_open_idx = -1
-
-    def flush_block(closing_line: str) -> None:
-        nonlocal out_lines2, block_buf, fence_open_idx
-        if fence_open_idx >= 0 and not out_lines2[fence_open_idx].lstrip()[3:].strip():
-            joined = "\n".join(block_buf)
-            tag = "bash" if _looks_like_shell(joined) else "text"
-            chs = out_lines2[fence_open_idx].lstrip()
-            prefix = out_lines2[fence_open_idx][:len(out_lines2[fence_open_idx]) - len(chs)]
-            out_lines2[fence_open_idx] = f"{prefix}{chs}{tag}"
-
-    for ln in out_lines:
-        if FENCE_RE.match(ln):
-            if not in_code:
-                if out_lines2 and out_lines2[-1].strip() != "":
-                    out_lines2.append("")
-                fence_open_idx = len(out_lines2)
-                out_lines2.append(ln)
-                block_buf = []
-                in_code = True
-            else:
-                out_lines2.append(ln)
-                flush_block(ln)
-                in_code = False
-                fence_open_idx = -1
-                out_lines2.append("")  # 代码块后统一留空行（后续重复空行会被折叠）
+    # 3) 补无语言围栏 tag、块间空行规整（单遍状态机，不重复跑 iter_fenced_lines 互相错位）
+    out_lines: list[str] = []
+    open_fence_idx = -1
+    buf: list[str] = []
+    for line, in_code, is_fence, _ in iter_fenced_lines("\n".join(step2)):
+        if is_fence and not in_code:
+            if out_lines and out_lines[-1].strip() != "":
+                out_lines.append("")
+            open_fence_idx = len(out_lines)
+            out_lines.append(line)
+            buf = []
+            continue
+        if is_fence and in_code:
+            if open_fence_idx >= 0:
+                cur = out_lines[open_fence_idx]
+                stripped = cur.lstrip()
+                if not stripped[3:].strip():
+                    indent = cur[:len(cur) - len(stripped)]
+                    out_lines[open_fence_idx] = f"{indent}{stripped}{'bash' if _looks_like_shell(chr(10).join(buf)) else 'text'}"
+            out_lines.append(line)
+            out_lines.append("")
+            open_fence_idx = -1
             continue
         if in_code:
-            block_buf.append(ln)
-            out_lines2.append(ln)
+            buf.append(line)
+            out_lines.append(line)
             continue
-        s = ln.strip()
-        is_heading = ln.startswith("#")
-        is_table = s.startswith("|")
-        prev_nonempty = ""
-        for prev in reversed(out_lines2):
-            if prev.strip():
-                prev_nonempty = prev.strip()
-                break
-        if is_heading:
-            if out_lines2 and out_lines2[-1].strip() != "":
-                out_lines2.append("")
-            out_lines2.append(ln.rstrip())
-            out_lines2.append("")
-            continue
-        if is_table and prev_nonempty and not prev_nonempty.startswith("|"):
-            out_lines2.append("")
-        out_lines2.append(ln.rstrip())
 
-    # 去掉开头/结尾的分隔线残渣并折叠多余空行
-    joined = "\n".join(out_lines2)
-    joined = re.sub(r"\n{3,}", "\n\n", joined).strip()
+        s = line.strip()
+        prev_nonempty = next((p.strip() for p in reversed(out_lines) if p.strip()), "")
+        if line.startswith("#"):
+            if out_lines and out_lines[-1].strip() != "":
+                out_lines.append("")
+            out_lines.append(line.rstrip())
+            out_lines.append("")
+            continue
+        if s.startswith("|") and prev_nonempty and not prev_nonempty.startswith("|"):
+            out_lines.append("")
+        out_lines.append(line.rstrip())
+
+    joined = re.sub(r"\n{3,}", "\n\n", "\n".join(out_lines)).strip()
     joined = re.sub(r"^(?:---\s*\n\s*)+", "", joined)
     joined = re.sub(r"(?:\n\s*---\s*)+$", "", joined)
     return cjk_spacing_on_prose(joined.strip()) + "\n"
 
 
 # ---------------------------------------------------------------------------
-# 证据 URL / 版本语料库（用于反幻觉校验）
+# 证据 URL / 文件路径语料库（反幻觉白名单）
 # ---------------------------------------------------------------------------
 
-def load_evidence_corpus(evidence_dir: Path) -> tuple[set[str], str]:
+def load_evidence_corpus(evidence_dir: Path) -> tuple[set[str], str, set[str]]:
     urls: set[str] = set()
     raw_chunks: list[str] = []
     meta = read_json(evidence_dir / "meta.json", {}) or {}
+    repo_canon = str(meta.get("repo") or "")
     if meta.get("url"):
         urls.add(str(meta["url"]).rstrip("/"))
-    if meta.get("repo"):
-        urls.add(f"https://github.com/{meta['repo']}")
-        urls.add(f"https://github.com/{meta['repo'].lower()}")
+    if repo_canon:
+        urls.add(f"https://github.com/{repo_canon}")
+        urls.add(f"https://github.com/{repo_canon.lower()}")
     if meta.get("homepage"):
         hp = str(meta["homepage"]).strip().rstrip("/")
         if hp.startswith("http"):
@@ -300,10 +266,8 @@ def load_evidence_corpus(evidence_dir: Path) -> tuple[set[str], str]:
         if fp.is_file():
             t = fp.read_text(encoding="utf-8", errors="ignore")
             raw_chunks.append(t)
-            # Markdown 链接目标
             for m in re.finditer(r"\]\(\s*(https?://[^\s)]+)\s*\)", t):
                 urls.add(m.group(1).rstrip("/"))
-            # 裸 URL（排除徽章图片与常见追踪跳转）
             for m in re.finditer(r"https?://[^\s<>\"')]+", t):
                 u = m.group(0).rstrip(".,;，。；")
                 if re.search(r"\.(svg|png|jpg|jpeg|gif|webp|ico)(\?|$)", u, re.I):
@@ -324,36 +288,50 @@ def load_evidence_corpus(evidence_dir: Path) -> tuple[set[str], str]:
 
     if meta.get("latest_release"):
         raw_chunks.append(str(meta["latest_release"]))
-    corpus_text = "\n".join(raw_chunks)
-    return urls, corpus_text
+    repo_files = set(read_json(evidence_dir / "paths.json", []) or [])
+    return urls, "\n".join(raw_chunks), repo_files
 
 
-def _url_allowed(url: str, allowed_urls: set[str], repo_canonical: str) -> bool:
+def _url_allowed(url: str, allowed_urls: set[str], repo_canonical: str,
+                 repo_files: set[str] | None = None, branch: str = "main") -> bool:
     u = url.strip().rstrip("/")
     if not u.startswith(("http://", "https://")):
-        return False  # 外链必须是完整 http(s)
-    # 规范化尾部斜杠比较；允许 canonical repo 任意子路径（如 /tree/..., /releases/... 只要在证据 URL 或官方仓库下？严格点：子路径也需在 allowed 或以 canonical repo 为前缀）
+        return False
     allowed_norm = {a.rstrip("/") for a in allowed_urls}
     if u in allowed_norm:
         return True
     low = u.lower()
-    # 官方仓库及其子路径（GitHub 页面稳定存在，如 /tree/<branch>/<path> 文件在 tree 里出现过）
-    gh_prefixes = (
-        f"https://github.com/{repo_canonical.lower()}",
-        f"https://github.com/{repo_canonical}",
-    )
-    for p in gh_prefixes:
-        if low.startswith(p.lower() + "/") or low == p.lower():
-            return True
-    # 允许证据里已知 URL 的查询参数或锚点变体（同一页面）
     for a in allowed_norm:
         if low == a.lower() or low.startswith(a.lower() + "#") or low.startswith(a.lower() + "?"):
             return True
+
+    parsed = urlsplit(u)
+    if parsed.scheme == "https" and parsed.netloc.lower() == "github.com":
+        parts = [p for p in parsed.path.split("/") if p]
+        if len(parts) >= 2 and f"{parts[0]}/{parts[1]}".lower() == repo_canonical.lower():
+            if len(parts) == 2:
+                return True
+            rest = parts[2:]
+            if rest == ["releases"]:
+                return True
+            if len(rest) >= 2 and rest[0] in ("blob", "tree"):
+                sub_ref = rest[1]
+                rel_parts = rest[2:]
+                rel_path = "/".join(rel_parts)
+                files = repo_files or set()
+                if rel_parts and files:
+                    if rest[0] == "blob" and rel_path in files:
+                        return True
+                    if rest[0] == "tree" and any(p.startswith(rel_path + "/") for p in files):
+                        return True
+                if not rel_parts and sub_ref in (branch, "main", "master"):
+                    return True
+            return False
     return False
 
 
 # ---------------------------------------------------------------------------
-# Draft JSON 静态校验（输出可执行的修改建议，供写作 agent 修正后重交）
+# Draft JSON 静态质量门禁
 # ---------------------------------------------------------------------------
 
 def validate_payload(
@@ -367,26 +345,19 @@ def validate_payload(
     if not isinstance(payload, dict):
         return {}, [f"draft JSON 顶层必须是对象，实际是 {type(payload).__name__}"]
 
-    # title
-    title = str(payload.get("title") or "").strip()
-    title = re.sub(r"\s*\n\s*", " ", title)
+    title = re.sub(r"\s*\n\s*", " ", str(payload.get("title") or "").strip())
     if not (10 <= len(title) <= 60):
         errors.append(f"title 长度需 10~60 字符（当前 {len(title)}）：{title!r}")
-    # 项目名检查：repo 名或其字母数字主干出现在标题里（大小写不敏感）
     base_key = re.sub(r"[^a-z0-9]", "", repo_name.lower())
     title_key = re.sub(r"[^a-z0-9]", "", title.lower())
     if repo_name.lower() not in title.lower() and (len(base_key) < 3 or base_key not in title_key):
         errors.append(f"title 必须包含项目名 `{repo_name}`（保持官方写法）")
-    for bad_w in ("神器", "YYDS", "yyds", "吊打", "碾压", "震惊", "最强"):
+    for bad_w in SHORTCUT_BAN_TITLE:
         if bad_w in title:
             errors.append(f"title 含标题党词汇 {bad_w!r}，请改为具体机制/收益判断")
     clean["title"] = title
 
-    # description
-    desc = str(payload.get("description") or "").strip()
-    desc_clean = re.sub(r"\s+", " ", desc)
-    if desc != desc_clean:
-        desc = desc_clean
+    desc = re.sub(r"\s+", " ", str(payload.get("description") or "").strip())
     if not (50 <= len(desc) <= 100):
         errors.append(f"description 需 50~100 字符（当前 {len(desc)} 字），请压缩/扩写为完整纯文本摘要")
     if re.search(r"\[[^\]]*\]\([^)]*\)|\*\*|`|^#", desc):
@@ -395,13 +366,11 @@ def validate_payload(
         errors.append(f"description 结尾不能停在半句标点 {desc[-1]!r}，请写完整句子")
     clean["description"] = desc
 
-    # tags
     raw_tags = payload.get("tags") or []
+    tags: list[str] = []
     if not isinstance(raw_tags, list):
         errors.append("tags 必须是字符串数组")
-        tags: list[str] = []
     else:
-        tags = []
         for t in raw_tags:
             s = str(t).strip()
             if not s:
@@ -409,14 +378,13 @@ def validate_payload(
             if not (1 <= len(s) <= 24):
                 errors.append(f"标签长度应在 1~24 字符：{s!r}")
             if s.lower() in GENERIC_TAGS_BAN:
-                errors.append(f"标签 {s!r} 过于空泛（hugo-writer 禁用空泛标签），请换成具体技术/领域名词")
+                errors.append(f"标签 {s!r} 过于空泛，请换成具体技术/领域名词")
             if not any(s.lower() == x.lower() for x in tags):
                 tags.append(s)
     if not (2 <= len(tags) <= 5):
         errors.append(f"有效 tags 需 2~5 个（去重后当前 {len(tags)} 个）")
     clean["tags"] = tags[:5]
 
-    # topics
     topics = payload.get("topics")
     if topics is None:
         topics = candidate.get("topics_auto") or []
@@ -430,161 +398,124 @@ def validate_payload(
             valid_topics.append(ts)
         elif ts:
             errors.append(f"topics 含未登记值 {ts!r}（只允许 {list(ALLOWED_TOPICS)}，或不填）")
-    clean["topics"] = valid_topics[:1]  # 模板只取第一个 topic，写 1 个最精准
+    clean["topics"] = valid_topics[:1]
 
-    # shape
     shape = str(payload.get("shape") or candidate.get("shape_hint") or "项目导读").strip()
     if shape not in ALLOWED_SHAPES:
         shape = str(candidate.get("shape_hint") or "项目导读")
     clean["shape"] = shape
 
-    # lead
-    lead_raw = str(payload.get("lead") or "").strip()
-    lead_clean = clean_body_markdown(lead_raw).strip()
+    lead_clean = clean_body_markdown(str(payload.get("lead") or "").strip()).strip()
     lead_cjk = count_cjk(prose_only(lead_clean))
+    lead_prose_plain = "\n".join(strip_inline_code_and_urls(ln) for ln in lead_clean.split("\n"))
     if lead_cjk < 80:
         errors.append(f"lead 导语过短（中文字符 {lead_cjk}，建议 150~350 字核心判断）")
     if lead_cjk > 480:
         errors.append(f"lead 导语过长（中文字符 {lead_cjk}，请精简到 150~350 字）")
     if re.search(r"^#{1,6}\s", lead_clean, re.M):
         errors.append("lead 导语里不能写 Markdown 标题（用纯段落）")
-    if re.search(r"^- |\|", lead_clean, re.M):
+    if re.search(r"^\s*[-*]\s|^\s*\|", lead_prose_plain, re.M):
         errors.append("lead 导语保持纯段落，不要写列表或表格（速览表与目录由脚本生成）")
     clean["lead"] = lead_clean
 
-    # body
-    body_raw = str(payload.get("body") or "")
-    body_clean = clean_body_markdown(body_raw)
+    body_clean = clean_body_markdown(str(payload.get("body") or ""))
     code_blocks, fences_closed = extract_code_blocks(body_clean)
     if not fences_closed:
-        errors.append("body 存在未闭合的代码块围栏（``` 数量不匹配），请检查每个代码块都有收尾 ```")
+        errors.append("body 存在未闭合的代码块围栏（``` 或 ~~~ 未正确收尾）")
     prose = prose_only(body_clean)
     prose_no_inline = "\n".join(strip_inline_code_and_urls(ln) for ln in prose.split("\n"))
 
-    h1s = re.findall(r"^#\s+.+", prose, re.M)
-    if h1s:
-        errors.append(f"body 禁止出现 H1（`# ...`），主标题由 frontmatter 渲染，发现 {len(h1s)} 处")
-
-    shortcodes = re.findall(r"\{\{[<{]", body_clean)
-    if shortcodes:
+    if re.search(r"^#\s+.+", prose, re.M):
+        errors.append("body 禁止出现 H1（`# ...`），主标题由 frontmatter 渲染")
+    if re.findall(r"\{\{[<{]", body_clean):
         errors.append("body 禁止包含 Hugo shortcode（{{< ... >}} 或 {{% ... %}}）")
-
     html_tags = re.findall(r"<(div|picture|svg|img|source|h[1-6]|table|thead|tbody|section|article)\b", prose, re.I)
     if html_tags:
-        errors.append(f"body 不要粘贴 README 里的原始 HTML 标签 {sorted(set(html_tags))}（徽章/居中 div 等无用信息请去掉，表格用 Markdown）")
-
-    # 内部锚点链接（目录以外）：一律检查不能手写 # 锚点
+        errors.append(f"body 不要粘贴 README 里的原始 HTML 标签 {sorted(set(html_tags))}（请用 Markdown）")
     manual_anchors = re.findall(r"\[[^\]]+\]\(#[^)]+\)", prose)
     if manual_anchors:
-        errors.append(f"body 里不要手写 `[文字](#锚点)` 内部跳转链接（共 {len(manual_anchors)} 处，锚点统一由脚本生成的目录提供）")
+        errors.append(f"body 里不要手写 `[文字](#锚点)` 内部跳转链接（共 {len(manual_anchors)} 处）")
 
-    h2s = re.findall(r"^##\s+(.+?)\s*$", prose, re.M)
-    h2s = [h for h in h2s if h.strip()]
+    h2s = [h for h in re.findall(r"^##\s+(.+?)\s*$", prose, re.M) if h.strip()]
     if not (5 <= len(h2s) <= 12):
         errors.append(f"body 的 `##` 章节数需在 5~12 个之间（当前 {len(h2s)} 个）")
 
-    # 模板标题门槛
     tpl_hits = []
     for ln in prose.split("\n"):
         m = re.match(r"^#{1,6}\s+(.+?)\s*$", ln.strip())
-        if m:
-            norm = re.sub(r"^[§\d\s\.、\-（）()]+", "", m.group(1)).strip()
-            if norm in TEMPLATE_HEADINGS:
-                tpl_hits.append(norm)
+        if m and re.sub(r"^[§\d\s\.、\-（）()]+", "", m.group(1)).strip() in TEMPLATE_HEADINGS:
+            tpl_hits.append(re.sub(r"^[§\d\s\.、\-（）()]+", "", m.group(1)).strip())
     if len(tpl_hits) > ALLOWED_TEMPLATES_MAX:
-        errors.append(f"模板化标题命中过多 {tpl_hits}（最多 {ALLOWED_TEMPLATES_MAX} 个）；改用具体机制标题")
+        errors.append(f"模板化标题命中过多 {tpl_hits}（最多 {ALLOWED_TEMPLATES_MAX} 个）")
 
     body_cjk = count_cjk(prose)
     if body_cjk < MIN_BODY_CJK:
-        errors.append(f"body 正文中文字符数不足（当前 {body_cjk}，要求 ≥ {MIN_BODY_CJK}，建议 1800~3200）：请补充机制解释与真实分析，不要凑字废话")
+        errors.append(f"body 正文中文字符数不足（当前 {body_cjk}，要求 ≥ {MIN_BODY_CJK}）")
 
-    # 段落密度（score_article 可读性 10 行门槛）
     for p in re.split(r"\n\s*\n", prose):
-        p_strip = p.strip()
-        if not p_strip:
+        lines = [x for x in p.strip().split("\n") if x.strip()]
+        if not lines:
             continue
-        lines = [x for x in p_strip.split("\n") if x.strip()]
-        is_structured = bool(lines) and all(re.match(r"^\s*([-*+] |\d+[.)] |\||#)", x) for x in lines)
+        is_structured = all(re.match(r"^\s*([-*+] |\d+[.)] |\||#)", x) for x in lines)
         if len(lines) >= 10 and not is_structured:
-            errors.append(f"存在超长段落（{len(lines)} 行，首句：{lines[0][:36]}…），请按语义拆成 3~8 行的段落")
+            errors.append(f"存在超长段落（{len(lines)} 行，首句：{lines[0][:36]}…），请拆成短段落")
             break
 
-    # 非 mermaid 且带语言的代码块 >= 2
     good_code = [b for b in code_blocks if b["lang"] and b["lang"] != "mermaid" and b["content"].strip()]
     if len(good_code) < 2:
-        errors.append(f"需要至少 2 个带语言标签的非 mermaid 代码块（bash/python/yaml 等），当前只有 {len(good_code)} 个")
+        errors.append(f"需要至少 2 个带语言标签的非 mermaid 代码块，当前只有 {len(good_code)} 个")
 
-    # Markdown 表格合法性（表头行 + |---| 分隔行）
-    table_ok = False
-    for p in re.split(r"\n\s*\n", prose):
-        ls = [x.strip() for x in p.strip().splitlines() if x.strip()]
-        if len(ls) >= 2 and ls[0].startswith("|") and re.match(r"^\|[\s:\-|]+\|$", ls[1]) and "-" in ls[1]:
-            table_ok = True
-            break
+    table_ok = any(
+        len(ls) >= 2 and ls[0].startswith("|") and re.match(r"^\|[\s:\-|]+\|$", ls[1]) and "-" in ls[1]
+        for ls in ([x.strip() for x in p.strip().splitlines() if x.strip()] for p in re.split(r"\n\s*\n", prose))
+    )
     if not table_ok:
         errors.append("body 缺少合法 Markdown 表格（需表头行紧跟 |---| 分隔行，前后留空行）")
 
-    # 教学/实用核心概念自然覆盖（同时也是 score_article 满分条件）
-    missing_concepts = []
-    for label, kws in BODY_REQUIRED_IDEA_KEYWORDS.items():
-        if not any(k in prose for k in kws):
-            missing_concepts.append(f"{label}（{' 或 '.join(kws)}）")
+    missing_concepts = [f"{label}（{' 或 '.join(kws)}）" for label, kws in BODY_REQUIRED_IDEA_KEYWORDS.items() if not any(k in prose for k in kws)]
     if missing_concepts:
-        errors.append("正文未自然覆盖以下主题词：" + "、".join(missing_concepts) + " —— 请通过具体章节或段落补充实质内容（禁止生硬堆砌关键词）")
-
+        errors.append("正文未自然覆盖以下主题词：" + "、".join(missing_concepts))
     if not re.search(r"^##\s+.*参考.*$", prose, re.M):
-        errors.append("正文末尾需要 `## 参考资料` 小节，列出 2~5 个来自证据包的真实来源链接")
+        errors.append("正文末尾需要 `## 参考资料` 小节")
 
-    # AI 套话硬禁（扫 prose_no_inline 防误伤行内代码示例）
     slop_hits = [w for w in AI_SLOP_HARD_BAN if w in prose_no_inline]
     if slop_hits:
-        errors.append(f"正文含禁用 AI 套话：{slop_hits} —— 请删掉或改写成直接陈述句")
-
-    # 内部流程/本机信息泄漏
-    leak_hits = [w for w in INTERNAL_PROCESS_BAN if w in body_clean]
-    lead_leak = [w for w in INTERNAL_PROCESS_BAN if w in lead_clean]
-    if slop_hits or leak_hits or lead_leak:
-        if leak_hits or lead_leak:
-            errors.append(f"正文/导语混入内部流程词：{sorted(set(leak_hits + lead_leak))} —— 面向读者只保留技术内容")
+        errors.append(f"正文含禁用 AI 套话：{slop_hits}")
+    leak_hits = sorted(set([w for w in INTERNAL_PROCESS_BAN if w in body_clean] + [w for w in INTERNAL_PROCESS_BAN if w in lead_clean]))
+    if leak_hits:
+        errors.append(f"正文/导语混入内部流程词：{leak_hits}")
 
     all_text_full = body_clean + "\n" + lead_clean
     local_hits = [p for p in LOCAL_PATH_FORBIDDEN if p in all_text_full]
     if local_hits:
-        errors.append(f"含本机绝对路径泄漏（仓库部署门禁 fatal）：{local_hits}")
-    if "/Users/" in all_text_full:
-        users_hits = [m.group(0) for m in re.finditer(r"/Users/[A-Za-z0-9_.-]+", all_text_full) if not m.group(0).startswith(("/Users/username", "/Users/demo", "/Users/alice"))]
-        if users_hits:
-            errors.append(f"正文中出现真实风格 `/Users/<用户名>` 路径 {sorted(set(users_hits))[:4]}，请改用 `~` 或 `<工作目录>` 占位（README 原样引用也请泛化）")
+        errors.append(f"含本机绝对路径泄漏：{local_hits}")
+    users_hits = [
+        m.group(0) for m in re.finditer(r"/Users/[A-Za-z0-9_.-]+", all_text_full)
+        if not m.group(0).startswith(("/Users/username", "/Users/demo", "/Users/alice"))
+    ]
+    if users_hits:
+        errors.append(f"正文含真实风格 `/Users/<用户名>` 路径 {sorted(set(users_hits))[:4]}，请改用 `~` 或 `<工作目录>`")
 
-    # 链接白名单（防脑补文档 URL）
-    allowed_urls, corpus_text = load_evidence_corpus(evidence_dir)
-    link_urls: list[str] = []
-    for m in re.finditer(r"\[[^\]]*\]\(\s*(https?://[^\s)]+)\s*\)", body_clean + "\n" + lead_clean):
-        link_urls.append(m.group(1))
-    bad_links = sorted({u for u in link_urls if not _url_allowed(u, allowed_urls, repo)})
+    allowed_urls, corpus_text, repo_files = load_evidence_corpus(evidence_dir)
+    branch = str(candidate.get("branch") or "main")
+    link_urls = [m.group(1) for m in re.finditer(r"\[[^\]]*\]\(\s*(https?://[^\s)]+)\s*\)", body_clean + "\n" + lead_clean)]
+    bad_links = sorted({u for u in link_urls if not _url_allowed(u, allowed_urls, repo, repo_files, branch)})
     if bad_links:
-        errors.append("以下链接不在本仓库证据包内（严禁脑补或凭记忆写文档 URL）：" + "、".join(bad_links[:6]) + " —— 请换成 README/Release 中出现过的真实链接")
+        errors.append("以下链接不在证据白名单内（禁止脑补文档 URL 或不存在的仓库文件路径）：" + "、".join(bad_links[:6]))
     if not link_urls and f"https://github.com/{repo}" not in body_clean:
-        errors.append(f"正文至少需要给出官方仓库链接（如在参考资料里写 [仓库主页]({candidate.get('url') or ('https://github.com/' + repo)})）")
+        errors.append(f"正文至少需要给出官方仓库链接（如 [仓库主页]({candidate.get('url') or ('https://github.com/' + repo)})）")
 
-    # git clone 校验
     for code_b in code_blocks:
         for m in re.finditer(r"\bgit\s+clone\s+([^\s'\"`]+)", code_b["content"]):
             target_url = m.group(1)
-            from common import normalize_repo
             nr = normalize_repo(target_url)
-            if nr and nr != repo.lower():
-                if target_url.rstrip("/") not in {u.rstrip("/") for u in allowed_urls}:
-                    errors.append(f"`git clone` 目标地址 `{target_url}` 与本仓库 `{repo}` 不一致且不在 README 证据中")
+            if nr and nr != repo.lower() and target_url.rstrip("/") not in {u.rstrip("/") for u in allowed_urls}:
+                errors.append(f"`git clone` 目标地址 `{target_url}` 与本仓库 `{repo}` 不一致且不在证据中")
 
-    # 语义化版本 tag 反幻觉（v1.2.3 必须在证据里出现）
     version_tokens = set(re.findall(r"\bv\d+\.\d+\.\d+\b", body_clean))
-    halluc_versions = []
-    for vt in sorted(version_tokens):
-        if vt not in corpus_text and vt[1:] not in corpus_text:
-            halluc_versions.append(vt)
+    halluc_versions = [vt for vt in sorted(version_tokens) if vt not in corpus_text and vt[1:] not in corpus_text]
     if halluc_versions:
-        errors.append(f"文中出现证据里不存在的具体版本号 {halluc_versions[:6]} —— 只允许使用 Release/README 中出现的版本 tag（最新正式版为 {candidate.get('latest_release') or '无 Release'}）")
+        errors.append(f"文中出现证据里不存在的具体版本号 {halluc_versions[:6]}（最新正式版 {candidate.get('latest_release') or '无'}）")
 
     clean["body"] = body_clean
     return clean, errors
@@ -593,13 +524,6 @@ def validate_payload(
 # ---------------------------------------------------------------------------
 # 组装与目录
 # ---------------------------------------------------------------------------
-
-def allowed_topics_from_repo(root: Path) -> set[str]:
-    tf = root / "data" / "topics.yaml"
-    if not tf.is_file():
-        return set(ALLOWED_TOPICS)
-    return set(re.findall(r"^([a-z0-9][a-z0-9-]*):\s*$", tf.read_text(encoding="utf-8"), re.M))
-
 
 def render_frontmatter(
     *, title: str, slug: str, github_repo: str, node_id: str, description: str,
@@ -631,12 +555,7 @@ def verified_overview_table(candidate: dict[str, Any]) -> str:
     check_date = now_cn().strftime("%Y-%m-%d")
     repo_url = candidate.get("url") or f"https://github.com/{candidate['repo']}"
     dims = candidate.get("dims") or {}
-    if dims:
-        trend_str = "、".join(
-            f"{k} 第 {v['rank']} 名" for k, v in dims.items()
-        )
-    else:
-        trend_str = "GitHub 高关注开源项目（指定分析）"
+    trend_str = "、".join(f"{k} 第 {v['rank']} 名" for k, v in dims.items()) if dims else "GitHub 高关注开源项目（指定分析）"
     lic = candidate.get("license_name") or candidate.get("license") or "未在仓库中明确标注"
     rows = [
         ("仓库", f"[{candidate['repo']}]({repo_url})"),
@@ -678,32 +597,27 @@ def assemble_markdown(candidate: dict[str, Any], clean: dict[str, Any], slug: st
         date_str=date_str, draft=draft,
     )
     body_h2s = re.findall(r"^##\s+(.+?)\s*$", prose_only(clean["body"]), re.M)
-    toc_md = build_toc_section(body_h2s)
     parts = [
-        fm,
-        "",
-        clean["lead"].strip(),
-        "",
-        toc_md,
-        "",
-        verified_overview_table(candidate),
-        "",
-        clean["body"].strip(),
-        "",
+        fm, "",
+        clean["lead"].strip(), "",
+        build_toc_section(body_h2s), "",
+        verified_overview_table(candidate), "",
+        clean["body"].strip(), "",
     ]
-    full = "\n".join(parts)
-    full = re.sub(r"\n{3,}", "\n\n", full)
-    return full
+    return re.sub(r"\n{3,}", "\n\n", "\n".join(parts))
 
 
 # ---------------------------------------------------------------------------
-# 仓库门禁、AI 味与 100 分评分器
+# 仓库门禁、AI 味与评分器
 # ---------------------------------------------------------------------------
 
 def load_repo_module(root: Path, module_name: str):
-    spec = importlib.util.spec_from_file_location(module_name, str(root / "scripts" / f"{module_name}.py"))
+    key = f"ghw_{module_name}_{abs(hash(str(root.resolve())))}"
+    if key in sys.modules:
+        return sys.modules[key]
+    spec = importlib.util.spec_from_file_location(key, str(root / "scripts" / f"{module_name}.py"))
     mod = importlib.util.module_from_spec(spec)
-    sys.modules[module_name] = mod
+    sys.modules[key] = mod
     assert spec and spec.loader
     spec.loader.exec_module(mod)
     return mod
@@ -713,33 +627,24 @@ def check_ai_tone_gate(root: Path, md_path: Path) -> tuple[bool, list[str]]:
     script = root / "skills" / "cn-doc-writer" / "scripts" / "check_ai_tone.py"
     if not script.is_file():
         return True, []
-    p = run([sys.executable, str(script), str(md_path), "--json"], cwd=root, timeout=40)
+    p = run([sys.executable, str(script), str(md_path), "--json"], cwd=root, timeout=60)
     try:
         data = json.loads(p.stdout)
     except json.JSONDecodeError:
-        return False, [f"check_ai_tone 输出无法解析 JSON: {p.stdout[-300:]} {p.stderr[-200:]}"]
-    ok = bool(data.get("gate_passed"))
-    issues = list(data.get("issues") or [])
-    return ok, issues
+        return False, [f"check_ai_tone 输出无法解析 JSON: {p.stdout[-300:]}"]
+    return bool(data.get("gate_passed")), list(data.get("issues") or [])
 
 
 def score_article_full(root: Path, content: str) -> tuple[dict[str, int], int]:
-    scorer = load_repo_module(root, "optimize-article-to-100")
-    return scorer.score_article(content)
+    return load_repo_module(root, "optimize-article-to-100").score_article(content)
 
 
 def run_static_file_gates(root: Path, rel_files: list[str]) -> list[str]:
-    """只针对本次目标文件跑仓库门禁（与 Cloudflare 的 future-dates / check_no_local_paths 规则等价，
-    但严格限定文件范围，绝不因用户/02:00 任务在无关脏文件上的临时改动而误报或误回滚我们的文章）。"""
     errors: list[str] = []
-    # 1. frontmatter_lint（--target 只查目标文件）
-    cmd = python_with_yaml_cmd([
-        "scripts/frontmatter_lint.py", "--root", "content", "--target", *rel_files,
-    ])
+    cmd = python_with_yaml_cmd(["scripts/frontmatter_lint.py", "--root", "content", "--target", *rel_files])
     p = run(cmd, cwd=root, timeout=120)
     if p.returncode != 0:
         errors.append(f"frontmatter_lint 未通过:\n{(p.stdout + p.stderr)[-1500:]}")
-    # 2. 逐文件核验：draft 非 true 时 date < now（同 validate_site.py future-dates 规则），且无本机路径泄漏（同 check_no_local_paths 前缀集）
     for rel in rel_files:
         txt = (root / rel).read_text(encoding="utf-8")
         sp = split_frontmatter(txt)
@@ -747,15 +652,15 @@ def run_static_file_gates(root: Path, rel_files: list[str]) -> list[str]:
             dm = re.search(r'^date\s*:\s*["\']?([^"\'\n]+)', sp[1], re.M)
             dt = parse_iso_dt(dm.group(1).strip()) if dm else None
             if dt is None or dt >= datetime.now(timezone.utc):
-                errors.append(f"{rel}: date 非法或为未来时间 ({dm.group(1) if dm else None})，会被 Hugo 排除（future-dates 规则）")
+                errors.append(f"{rel}: date 非法或为未来时间 ({dm.group(1) if dm else None})")
         for bad_prefix in ("/Volumes/mini_matrix", "/Volumes/damon", "/Users/damon", "/Users/matrix"):
             if bad_prefix in txt:
-                errors.append(f"{rel}: 含本机路径前缀 {bad_prefix}（check_no_local_paths 规则）")
+                errors.append(f"{rel}: 含本机路径前缀 {bad_prefix}")
     return errors
 
 
 # ---------------------------------------------------------------------------
-# Hugo 构建与 HTML 级核验（目录锚点、文末门禁、内部链接）
+# Hugo 构建与 HTML 核验（在隔离 worktree 中执行）
 # ---------------------------------------------------------------------------
 
 def _extract_html_ids(html: str) -> set[str]:
@@ -767,22 +672,17 @@ def _extract_html_ids(html: str) -> set[str]:
 
 
 def repair_toc_against_html(md_text: str, html_text: str) -> tuple[str, bool]:
-    """把 `## 目录` 里的 `- [title](#frag)` 按构建后真实 <h2 id=...> 校准。返回 (新 md, 是否修改)。"""
     ids = _extract_html_ids(html_text)
-    # 解析 <h2 ... id=...>inner</h2>
     h2_map: dict[str, str] = {}
-    h2_order: list[tuple[str, str]] = []
     for m in re.finditer(r'<h2\b([^>]*)>(.*?)</h2>', html_text, re.S | re.I):
         attrs = m.group(1)
         im = re.search(r'\bid=(?:"([^"]+)"|\'([^\']+)\'|([^\s>]+))', attrs)
         hid = next((g for g in im.groups() if g is not None), "") if im else ""
         title_text = re.sub(r"<[^>]+>", "", m.group(2)).strip()
         h2_map.setdefault(title_text, hid)
-        h2_order.append((title_text, hid))
 
-    changed = False
+    changed, in_toc = False, False
     out_lines = []
-    in_toc = False
     for ln in md_text.split("\n"):
         if ln.strip() == "## 目录":
             in_toc = True
@@ -794,10 +694,9 @@ def repair_toc_against_html(md_text: str, html_text: str) -> tuple[str, bool]:
             m = re.match(r"^-\s+\[(.+)\]\(#([^)]+)\)\s*$", ln)
             if m:
                 title, frag = m.group(1), m.group(2)
-                ufrag = urllib.parse.unquote(frag)
-                if ufrag not in ids:
+                if urllib.parse.unquote(frag) not in ids:
                     new_frag = h2_map.get(title) or h2_map.get(title.strip())
-                    if new_frag and new_frag != ufrag:
+                    if new_frag and new_frag != urllib.parse.unquote(frag):
                         ln = f"- [{title}](#{new_frag})"
                         changed = True
         out_lines.append(ln)
@@ -805,80 +704,64 @@ def repair_toc_against_html(md_text: str, html_text: str) -> tuple[str, bool]:
 
 
 def build_hugo(root: Path) -> None:
-    hugo = find_hugo_bin()
-    import os
-    env = dict(os.environ, HUGO_BIN=hugo)
+    env = dict(os.environ, HUGO_BIN=find_hugo_bin())
     p = run(["sh", "scripts/build_hugo.sh", "--gc", "--minify", "--environment", "production"], cwd=root, timeout=300, env=env)
     if p.returncode != 0:
         raise PipelineError(f"Hugo production 构建失败:\n{p.stdout[-1500:]}\n{p.stderr[-1500:]}", "hugo_build")
 
 
 def verify_built_pages(root: Path, items: list[dict[str, Any]]) -> tuple[dict[str, list[str]], int]:
-    """对当前已写入 content 的 items 做产物核验，返回 {slug: [errors]} 与耗时秒数。"""
     pub = (root / "public").resolve()
     vae = load_repo_module(root, "validate_article_end")
     cil = load_repo_module(root, "check_internal_links")
     lc = cil.LinkChecker(pub, BASE_URL)
 
     errs_map: dict[str, list[str]] = {}
+    pages_to_check: list[Path] = []
     for item in items:
         slug = item["slug"]
         e: list[str] = []
         hp = pub / "posts" / "tech" / slug / "index.html"
         if not hp.is_file():
-            # 兜底搜索其它 section 路径（如历史 bundle 结构）
             matches = list(pub.glob(f"posts/**/{slug}/index.html"))
-            if matches:
-                hp = matches[0]
+            hp = matches[0] if matches else hp
         if not hp.is_file():
-            e.append(f"构建产物缺页 public/.../{slug}/index.html（可能被 draft 或 future date 排除）")
-            errs_map[slug] = e
+            errs_map[slug] = [f"构建产物缺页 public/.../{slug}/index.html"]
             continue
+        pages_to_check.append(hp.resolve())
         html = hp.read_text(encoding="utf-8", errors="replace")
-        h1_n = len(re.findall(r"<h1[\s>]", html))
-        if h1_n != 1:
-            e.append(f"页面 `<h1>` 数量应为 1，实际 {h1_n}")
+        if len(re.findall(r"<h1[\s>]", html)) != 1:
+            e.append("页面 `<h1>` 数量不是 1")
         if "data-article-end" not in html:
             e.append("页面缺少文末结构（data-article-end）")
-        table_n = len(re.findall(r"<table[\s>]", html))
-        if table_n < 2:
-            e.append(f"页面渲染出的 `<table>` 数量应 ≥ 2（速览表+对比表），实际 {table_n} —— 检查表格格式是否被 Goldmark 识别")
-        pre_n = len(re.findall(r"<pre[\s>]", html))
-        if pre_n < 2:
-            e.append(f"页面渲染出的代码块 `<pre>` 数量应 ≥ 2，实际 {pre_n}")
+        if len(re.findall(r"<table[\s>]", html)) < 2:
+            e.append("页面 `<table>` 数量 < 2")
+        if len(re.findall(r"<pre[\s>]", html)) < 2:
+            e.append("页面 `<pre>` 代码块数量 < 2")
 
-        # 全部 # 锚点链接核验（含目录、正文内链、页面内按钮跳转）
         ids = _extract_html_ids(html)
         bad_frags: list[str] = []
-        for m in re.finditer(r'href=(?:"(#[^"]+)"|([^\s>]+))', html):
-            href = m.group(1) if m.group(1) is not None else m.group(2)
-            if href and href.startswith("#"):
+        for m in re.finditer(r'href=(?:"([^"]*)"|\'([^\']*)\'|([^\s>]+))', html):
+            href = next((g for g in m.groups() if g is not None), "")
+            # 裸 `href="#"` 是回到页面顶部的合法链接，不是标题锚点目标；仅校验带具体 fragment 的链接
+            if href.startswith("#") and len(href) > 1:
                 frag = urllib.parse.unquote(href[1:])
                 if frag and frag not in ids:
                     bad_frags.append(frag)
         if bad_frags:
-            e.append(f"页面存在断锚点链接 {sorted(set(bad_frags))[:8]}（Hugo 标题 id 集合中找不到目标）")
+            e.append(f"页面存在断锚点链接 {sorted(set(bad_frags))[:8]}")
 
         v_errs, v_checked = vae.validate_html(hp.resolve(), pub, "", graph={})
-        if not v_checked:
-            e.append("validate_article_end 未识别为文章页（无 data-article-end）")
-        elif v_errs:
-            e.extend([f"文末结构门禁: {x}" for x in v_errs[:5]])
+        if not v_checked or v_errs:
+            e.extend([f"文末结构门禁: {x}" for x in (v_errs or ["未识别为文章页"])[:5]])
         errs_map[slug] = e
 
-    # 内部链接检查（覆盖本次所有文章页 + 技术笔记分类页）
-    pages_to_check = []
-    for item in items:
-        hp = pub / "posts" / "tech" / item["slug"] / "index.html"
-        if hp.is_file():
-            pages_to_check.append(hp.resolve())
     cat_html = pub / "categories" / "tech" / "index.html"
     if cat_html.is_file():
         cat_txt = cat_html.read_text(encoding="utf-8", errors="replace")
         for item in items:
-            slug = item["slug"]
-            if f"/posts/tech/{slug}/" not in cat_txt:
-                errs_map.setdefault(slug, []).append("技术笔记分类页（/categories/tech/）时间线未收录该文章链接")
+            if f"/posts/tech/{item['slug']}/" not in cat_txt:
+                errs_map.setdefault(item["slug"], []).append("分类页 /categories/tech/ 时间线未收录该文章链接")
         pages_to_check.append(cat_html.resolve())
     else:
         for item in items:
@@ -889,300 +772,125 @@ def verify_built_pages(root: Path, items: list[dict[str, Any]]) -> tuple[dict[st
     if lc.broken:
         sample = {k: sorted(v)[:3] for k, v in list(lc.broken.items())[:6]}
         for item in items:
-            # 把断链详情附到所有本次页面所在检查项（保守起见不放过任何断链）
-            errs_map.setdefault(item["slug"], []).append(f"内部链接检查存在断链（示例）: {sample}")
+            errs_map.setdefault(item["slug"], []).append(f"内部链接检查存在断链: {sample}")
     return errs_map, lc.checked
 
 
+@contextlib.contextmanager
+def temporary_worktree(root: Path, base_ref: str = "HEAD") -> Iterator[Path]:
+    wt_base = state_dir() / "tmp" / "worktrees"
+    wt_base.mkdir(parents=True, exist_ok=True)
+    git(root, "worktree", "prune", timeout=60)
+    wt_dir = wt_base / f"wt-{uuid.uuid4().hex[:12]}"
+    try:
+        cp = run(["git", "worktree", "add", "--detach", str(wt_dir), base_ref], cwd=root, timeout=180)
+        if cp.returncode != 0:
+            raise PipelineError(f"创建临时构建 worktree 失败: {cp.stderr[-600:]}", "git_worktree")
+        yield wt_dir
+    finally:
+        rm = run(["git", "worktree", "remove", "--force", str(wt_dir)], cwd=root, timeout=120)
+        if rm.returncode != 0 and wt_dir.exists():
+            shutil.rmtree(wt_dir, ignore_errors=True)
+        git(root, "worktree", "prune", timeout=60)
+
+
 # ---------------------------------------------------------------------------
-# 主流程：写入 → 静态门禁 → 构建隔离 → 提交推送 → 线上轮询
+# Git 安全原语（重叠预检、安全同步、精确回滚、远端祖先确认）
 # ---------------------------------------------------------------------------
 
+def _porcelain_unmerged(root: Path) -> list[str]:
+    out = git(root, "status", "--porcelain").stdout.splitlines()
+    bad_prefixes = ("UU", "AA", "DD", "AU", "UA", "DU", "UD")
+    return [ln[3:] for ln in out if ln[:2] in bad_prefixes]
+
+
+def _git_dir_path(root: Path) -> Path:
+    out = git(root, "rev-parse", "--git-dir", check=True).stdout.strip()
+    gd = Path(out)
+    return gd if gd.is_absolute() else (root / gd).resolve()
+
+
+def is_rebase_in_progress(root: Path) -> bool:
+    gd = _git_dir_path(root)
+    return (gd / "rebase-merge").exists() or (gd / "rebase-apply").exists()
+
+
+def safe_abort_rebase_if_active(root: Path) -> None:
+    if is_rebase_in_progress(root):
+        git(root, "rebase", "--abort", timeout=60)
+
+
+def local_dirty_tracked_paths(root: Path) -> set[str]:
+    """返回所有工作区/暂存区脏路径（已跟踪修改 + 已暂存 + 未跟踪非忽略文件）。
+
+    未跟踪文件也必须纳入重叠预检：若远端恰好新增了同路径文件，rebase/checkout 会因覆盖未跟踪文件而失败或弄脏现场。
+    """
+    unstaged = git(root, "diff", "--name-only", "-z").stdout.split("\0")
+    staged = git(root, "diff", "--cached", "--name-only", "-z").stdout.split("\0")
+    untracked = git(root, "ls-files", "--others", "--exclude-standard", "-z").stdout.split("\0")
+    return {p for p in (unstaged + staged + untracked) if p and p.strip()}
+
+
+def sync_remote_and_rebase_if_needed(root: Path) -> dict[str, Any]:
+    """安全 fetch + rebase：带脏文件重叠预检与 post-rebase 冲突/autostash 残留复核。"""
+    pre_unmerged = _porcelain_unmerged(root)
+    if pre_unmerged:
+        raise PipelineError(f"工作区已存在未解决冲突文件 {pre_unmerged[:6]}，拒绝执行 git 同步/提交。", "git_preexisting_unmerged")
+    fetch = git(root, "fetch", "origin", "main", timeout=90)
+    if fetch.returncode != 0:
+        raise PipelineError(f"git fetch origin main 失败: {fetch.stderr[-400:]}", "git_fetch")
+
+    behind = int(git(root, "rev-list", "--count", "HEAD..origin/main", check=True).stdout.strip() or "0")
+    info: dict[str, Any] = {"fetched": True, "behind_before": behind, "rebased": False}
+    if behind == 0:
+        return info
+
+    dirty = local_dirty_tracked_paths(root)
+    incoming = set(git(root, "diff", "--name-only", "HEAD..origin/main", check=True).stdout.splitlines())
+    dirty_l = {p.lower() for p in dirty}
+    overlap = sorted(p for p in incoming if p.lower() in dirty_l)
+    if overlap:
+        raise PipelineError(
+            f"远端 main 有 {behind} 个新提交，且改动了本地未提交脏文件 {overlap[:8]}（共 {len(overlap)} 个）。"
+            "已拒绝执行 rebase/autoStash，你的未提交文件 100% 保持原样未被触碰；请先人工合并这些文件。",
+            "git_dirty_overlap",
+        )
+
+    stash_before = git(root, "stash", "list", "--format=%H %gs").stdout.splitlines()
+    rb = git(root, "-c", "rebase.autoStash=true", "rebase", "origin/main", timeout=180)
+    unmerged_after = _porcelain_unmerged(root)
+    stash_after = git(root, "stash", "list", "--format=%H %gs").stdout.splitlines()
+    new_stashes = [s for s in stash_after if s not in stash_before]
+    auto_stash_left = [s for s in new_stashes if "autostash" in s.lower()]
+
+    if rb.returncode != 0 or unmerged_after or auto_stash_left:
+        safe_abort_rebase_if_active(root)
+        raise PipelineError(
+            f"同步远端 rebase/autostash 出现异常（rc={rb.returncode}, 未合并文件={unmerged_after[:5]}, "
+            f"残留 autostash={auto_stash_left[:2]}）。已保留 stash 内容绝不删除，请人工查看 `git status` 与 `git stash list`。",
+            "git_rebase_conflict",
+        )
+    info["rebased"] = True
+    return info
+
+
 def rollback_files(root: Path, snapshot: dict[str, str | None]) -> None:
-    """按写前快照精确回滚文件（None 表示原本不存在 → 删除我们新建的文件）。"""
     for rel, orig in snapshot.items():
         p = root / rel
         if orig is None:
             if p.is_file():
                 p.unlink()
         else:
-            # 只有当前内容确实是我们写过的不匹配快照时才恢复（避免覆盖他人并发修改）
             write_text_atomic(p, orig)
 
 
-def prepare_and_publish(
-    candidates_payloads: list[tuple],
-    *,
-    root: Path | None = None,
-    commit: bool = True,
-    push: bool = True,
-    verify_online_flag: bool = True,
-    build_check: bool = True,
-    online_timeout: int = 900,
-    strict_dedup: bool = True,
-    day_key_override: str | None = None,
-) -> dict[str, Any]:
-    """核心发布入口（幂等、逐篇隔离回滚、单次原子提交）。
-
-    candidates_payloads: [(candidate, draft_payload, evidence_dir, slug[, rel_override]), ...]（按优先级排列）
-    传入多少个条目就会尝试发布多少（外层按目标篇数切片后再传入）。
-    slug 由外层固定传入，保证重试/修订时文件名与 URL 不漂移。
-    """
-    root = (root or repo_root()).resolve()
-    ledger = load_ledger()
-    report: dict[str, Any] = {
-        "started_at": iso_cn(), "committed": False, "pushed": False, "skipped": False,
-        "rejected": [], "online": {},
-    }
-
-    # ---- 第 1 轮：草稿 JSON 静态质量门禁（不碰 content/）----
-    validated: list[dict[str, Any]] = []
-    idx_for_slugs = WrittenIndex(root, ledger=ledger)
-
-    for item_tuple in candidates_payloads:
-        if len(item_tuple) == 5:
-            cand, payload, ev_dir, slug, rel_override = item_tuple
-        else:
-            cand, payload, ev_dir, slug = item_tuple
-            rel_override = None
-        clean, errs = validate_payload(payload, cand, Path(ev_dir))
-
-        rel = rel_override or f"content/posts/tech/{slug}.md"
-        if rel_override is None:
-            # 计算除目标文件自身以外被其它文件占用的 slug 集合（保证重试时 slug 恒定）
-            other_used = set(idx_for_slugs.used_slugs)
-            own_slug: str | None = None
-            if (root / rel).is_file():
-                old_t = (root / rel).read_text(encoding="utf-8", errors="ignore")
-                m_own = re.search(r'^slug\s*:\s*["\']?([^"\'\n]+)', old_t, re.M)
-                if m_own:
-                    own_slug = m_own.group(1).strip().lower()
-            if own_slug:
-                other_used.discard(own_slug)
-            other_md_same_slug = [
-                p for p in (root / "content").glob(f"**/{slug}.md")
-                if p.relative_to(root).as_posix() != rel
-            ]
-            if other_md_same_slug or (slug in other_used and own_slug != slug):
-                slug = make_slug(slug, other_used, cand["repo"].split("/")[0])
-                rel = f"content/posts/tech/{slug}.md"
-
-        # 严格防重：与全库其它文件（path != rel）及 node_id、ledger 比对
-        if strict_dedup:
-            idx = WrittenIndex(root, ledger=ledger)
-            canon_l = cand["repo"].lower()
-            existing_hits = [h for h in idx.by_repo_lower.get(canon_l, []) if h.get("path") != rel]
-            nid = str(cand.get("node_id") or "")
-            node_hit = idx.by_node_id.get(nid) if nid else None
-            if node_hit and node_hit.get("path") and node_hit.get("path") != rel:
-                existing_hits.append(node_hit)
-            l_rec = ledger.get("by_repo_lower", {}).get(canon_l)
-            if l_rec and l_rec.get("path") != rel and not any(h.get("from_ledger") for h in existing_hits):
-                existing_hits.append(l_rec)
-            if existing_hits:
-                paths_shown = sorted({str(h.get("path", "")) for h in existing_hits if h.get("path")})[:4]
-                errs.append(f"去重拦截：仓库 {cand['repo']} 已有其它文章文件 {paths_shown}，拒绝创建第二篇")
-
-        # AI 味与五维评分预检（写到 state 临时文件检查，不进 content/）
-        if not errs:
-            h2s = re.findall(r"^##\s+(.+?)\s*$", prose_only(clean["body"]), re.M)
-            tmp_md = "\n\n".join([
-                render_frontmatter(
-                    title=clean["title"], slug=slug, github_repo=cand["repo"],
-                    node_id=str(cand.get("node_id") or ""), description=clean["description"],
-                    categories=[CATEGORY], topics=clean.get("topics") or [], tags=clean["tags"],
-                    date_str=publish_date_str(), draft=False,
-                ),
-                clean["lead"].strip(), "## 目录", build_toc_section(h2s),
-                verified_overview_table(cand), clean["body"].strip(),
-            ]) + "\n"
-            tmp_path = state_dir() / "tmp" / f"check-{slug}.md"
-            write_text_atomic(tmp_path, tmp_md)
-            ok_ai, ai_issues = check_ai_tone_gate(root, tmp_path)
-            dims, score = score_article_full(root, tmp_md)
-            if not ok_ai:
-                errs.append(f"AI 味门槛未通过：{'；'.join(ai_issues)}")
-            if score < MIN_TOTAL_SCORE:
-                errs.append(f"仓库五维评分器总分 {score} < {MIN_TOTAL_SCORE}（分项 {dims}），请针对低分维度补强")
-            clean["_score"] = score
-            clean["_score_dims"] = dims
-
-        if errs:
-            report["rejected"].append({
-                "repo": cand["repo"], "slug": slug, "stage": "static_quality", "errors": errs,
-                "draft_path": str(Path(ev_dir) / "draft.json"),
-            })
-            continue
-
-        existing_rel_date = None
-        existing_file = root / rel
-        if existing_file.is_file():
-            old_txt = existing_file.read_text(encoding="utf-8", errors="ignore")
-            m = re.search(r'^date\s*:\s*"([^"]+)"', old_txt, re.M)
-            if m:
-                existing_rel_date = m.group(1)
-
-        full_md = assemble_markdown(cand, clean, slug, existing_date=existing_rel_date, draft=False)
-        validated.append({
-            "candidate": cand, "slug": slug, "rel": rel, "text": full_md,
-            "title": clean["title"], "score": clean["_score"], "dims": clean["_score_dims"],
-            "repo": cand["repo"], "node_id": cand.get("node_id", ""),
-        })
-
-    if not validated:
-        report["status"] = "rejected_all_static"
-        report["finished_at"] = iso_cn()
-        return report
-
-    # ---- 第 2 轮：写入目标文件（带完整快照）并做仓库门禁与逐篇隔离构建验证 ----
-    snapshot: dict[str, str | None] = {}
-    for v in validated:
-        fp = root / v["rel"]
-        snapshot[v["rel"]] = fp.read_text(encoding="utf-8") if fp.is_file() else None
-
-    for v in validated:
-        write_text_atomic(root / v["rel"], v["text"])
-
-    static_gate_errs = run_static_file_gates(root, [v["rel"] for v in validated])
-    if static_gate_errs and len(validated) == 1:
-        rollback_files(root, snapshot)
-        report["rejected"].append({"repo": validated[0]["repo"], "slug": validated[0]["slug"], "stage": "static_repo_gates", "errors": static_gate_errs})
-        report["status"] = "rejected_repo_gates"
-        report["finished_at"] = iso_cn()
-        return report
-    elif static_gate_errs:
-        # 定位具体哪个文件被门禁点名；定位不到则保守全部回滚
-        culprits = [v for v in validated if any(v["rel"] in e or Path(v["rel"]).name in e for e in static_gate_errs)]
-        drop = culprits or validated
-        for v in drop:
-            rollback_files(root, {v["rel"]: snapshot[v["rel"]]})
-            report["rejected"].append({"repo": v["repo"], "slug": v["slug"], "stage": "static_repo_gates", "errors": static_gate_errs[:6]})
-        validated = [v for v in validated if v not in drop]
-        if not validated:
-            report["status"] = "rejected_repo_gates"
-            report["finished_at"] = iso_cn()
-            return report
-
-    build_err_summary: dict[str, list[str]] = {}
-    build_secs = 0.0
-    if build_check:
-        # 逐个隔离构建验证：有任何失败篇目，精准回滚并重跑构建直到剩余全绿
-        while validated:
-            try:
-                t0 = time.time()
-                build_hugo(root)
-                build_secs = time.time() - t0
-                # 用真实构建 HTML 的 <h2 id=...> 校准一次目录锚点（若有偏差，重写并重建一次）
-                repaired_any = False
-                for v in validated:
-                    hp = root / "public" / "posts" / "tech" / v["slug"] / "index.html"
-                    if hp.is_file():
-                        fixed_md, did = repair_toc_against_html(v["text"], hp.read_text(encoding="utf-8", errors="replace"))
-                        if did:
-                            v["text"] = fixed_md
-                            write_text_atomic(root / v["rel"], fixed_md)
-                            repaired_any = True
-                if repaired_any:
-                    t1 = time.time()
-                    build_hugo(root)
-                    build_secs += time.time() - t1
-            except PipelineError as e:
-                rollback_files(root, snapshot)
-                for v in validated:
-                    report["rejected"].append({"repo": v["repo"], "slug": v["slug"], "stage": "hugo_build", "errors": [str(e)]})
-                report["status"] = "rejected_hugo_build"
-                report["finished_at"] = iso_cn()
-                return report
-
-            errs_map, link_cnt = verify_built_pages(root, validated)
-            bad = [v for v in validated if errs_map.get(v["slug"])]
-            if not bad:
-                report["checked_internal_links"] = link_cnt
-                report["hugo_build_seconds"] = round(build_secs, 2)
-                break
-            for v in bad:
-                errs = errs_map[v["slug"]]
-                report["rejected"].append({"repo": v["repo"], "slug": v["slug"], "stage": "html_gate", "errors": errs})
-                rollback_files(root, {v["rel"]: snapshot[v["rel"]]})
-            validated = [v for v in validated if not errs_map.get(v["slug"])]
-
-        if not validated:
-            report["status"] = "rejected_html_gates"
-            report["finished_at"] = iso_cn()
-            return report
-
-    report["validated"] = [
-        {"slug": v["slug"], "title": v["title"], "repo": v["repo"], "score": v["score"], "rel": v["rel"]}
-        for v in validated
-    ]
-
-    # ---- 第 3 步：Git 幂等提交与安全推送 ----
-    if not commit:
-        report["status"] = "validated_no_commit"
-        report["finished_at"] = iso_cn()
-        return report
-
-    rel_files = [v["rel"] for v in validated]
-    # 预先核对已有未推送提交是否只涉及本次目标文件（保护用户/其它会话的未推半成品不被误推）
-    unpushed_before = int(git(root, "rev-list", "--count", "origin/main..HEAD", check=True).stdout.strip() or "0")
-    if unpushed_before > 0:
-        unpushed_files = set(git(root, "diff", "--name-only", "origin/main..HEAD", check=True).stdout.splitlines())
-        extra_unpushed = sorted(unpushed_files - set(rel_files))
-        if extra_unpushed:
-            rollback_files(root, snapshot)
-            raise PipelineError(
-                f"本地存在运行前未推送提交，且改动了本次目标以外的文件 {extra_unpushed[:8]}（共 {len(extra_unpushed)} 个）。"
-                "默认拒绝代推，请先人工处理这些提交。本次写入的目标文件已回滚。",
-                "git_unpushed_guard",
-            )
-
-    res_git = commit_and_push_if_changed(
-        root, rel_files, validated, push=push, verify_online_flag=verify_online_flag,
-        online_timeout=online_timeout,
-    )
-    report.update(res_git)
-    kept_validated = res_git.get("kept_items") or validated
-    report["validated"] = [
-        {"slug": v["slug"], "title": v["title"], "repo": v["repo"], "score": v["score"], "rel": v["rel"]}
-        for v in kept_validated
-    ]
-    report["published"] = [
-        {
-            "repo": v["repo"], "slug": v["slug"], "title": v["title"], "score": v["score"],
-            "url": f"{BASE_URL}/posts/tech/{v['slug']}/", "rel": v["rel"],
-        }
-        for v in kept_validated
-    ]
-    report["status"] = _derive_status(report, push, verify_online_flag)
-    report["finished_at"] = iso_cn()
-
-    if push and (report.get("pushed") or report.get("skipped")) and report["status"] in ("published", "published_pending_deploy"):
-        _record_published_to_ledger(ledger, kept_validated, report, day_key_override=day_key_override)
-    return report
-
-
-def _derive_status(report: dict[str, Any], push: bool, verify_online_flag: bool) -> str:
-    if report.get("remote_dedup_skipped") and not report.get("committed_files"):
-        return "skipped_remote_dedup"
-    if not push:
-        return "committed_not_pushed" if report.get("committed") or not report.get("skipped") else "skipped_local_unchanged"
-    if report.get("online_confirmed"):
-        return "published"
-    if not verify_online_flag and report.get("pushed"):
-        return "pushed_no_online_check"
-    if report.get("pushed") or report.get("head_sha"):
-        return "published_pending_deploy"
-    return "skipped_unchanged"
-
-
-def sync_remote_and_rebase_if_needed(root: Path) -> None:
-    git(root, "fetch", "origin", "main", check=True, timeout=90)
-    behind = int(git(root, "rev-list", "--count", "HEAD..origin/main", check=True).stdout.strip() or "0")
-    if behind > 0:
-        rb = git(root, "-c", "rebase.autoStash=true", "rebase", "origin/main", timeout=180)
-        if rb.returncode != 0:
-            git(root, "rebase", "--abort")
-            raise PipelineError(f"同步远端 main 时 rebase 冲突，已 abort 保护现场:\n{rb.stderr}", "git_rebase")
+def restore_index_for_files(root: Path, rel_files: list[str]) -> None:
+    if not rel_files:
+        return
+    if git(root, "rev-parse", "--verify", "HEAD").returncode == 0:
+        git(root, "restore", "--staged", "--source=HEAD", "--", *rel_files, check=False)
+    else:
+        git(root, "rm", "--cached", "-r", "--ignore-unmatch", "-q", "--", *rel_files, check=False)
 
 
 def _head_text(root: Path, rel: str) -> str | None:
@@ -1190,21 +898,38 @@ def _head_text(root: Path, rel: str) -> str | None:
     return p.stdout if p.returncode == 0 else None
 
 
-def _assert_remote_no_repo_duplicate(root: Path, validated: list[dict[str, Any]], rel_files: list[str]) -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
-    """rebase 对齐 origin/main 后，检查 origin/main 上是否已被其它机器写入同一 github_repo/node_id。
+def is_ancestor_of_origin_main(root: Path, sha: str) -> bool:
+    git(root, "fetch", "origin", "main", check=False, timeout=60)
+    return git(root, "merge-base", "--is-ancestor", sha, "origin/main").returncode == 0
 
-    返回 (剩余可发布列表, 被远端去重拦截并回滚的列表)。
-    """
-    still_valid: list[dict[str, Any]] = []
-    skipped: list[dict[str, Any]] = []
+
+def _unpushed_files(root: Path) -> set[str]:
+    return set(git(root, "diff", "--name-only", "origin/main..HEAD").stdout.splitlines())
+
+
+def _push_once_with_safe_retry(root: Path, head_sha: str) -> tuple[bool, str]:
+    last_err = ""
+    for attempt in range(2):
+        pp = git(root, "push", "origin", "HEAD:main", timeout=180)
+        if is_ancestor_of_origin_main(root, head_sha):
+            return True, ""
+        last_err = (pp.stderr or pp.stdout)[-600:]
+        if attempt == 0 and ("non-fast-forward" in last_err or "fetch first" in last_err or "rejected" in last_err):
+            sync_remote_and_rebase_if_needed(root)
+            continue
+    return False, last_err
+
+
+def _find_remote_repo_duplicates(root: Path, validated: list[dict[str, Any]], rel_files: list[str]) -> dict[str, list[str]]:
+    dup: dict[str, list[str]] = {}
     for v in validated:
         gp = git(root, "grep", "-i", "-l", "-E", f'^github_repo:[[:space:]]*["\']?{re.escape(v["repo"])}["\']?[[:space:]]*$', "origin/main", "--", "content")
-        hits = []
+        hits: list[str] = []
         for ln in gp.stdout.splitlines():
             if not ln.strip():
                 continue
             path_part = ln[len("origin/main:"):] if ln.startswith("origin/main:") else (ln.split(":", 1)[1] if ":" in ln else ln)
-            if path_part not in rel_files:
+            if path_part not in rel_files and path_part not in hits:
                 hits.append(path_part)
         nid = v.get("node_id") or ""
         if not hits and nid:
@@ -1213,112 +938,111 @@ def _assert_remote_no_repo_duplicate(root: Path, validated: list[dict[str, Any]]
                 if not ln.strip():
                     continue
                 path_part = ln[len("origin/main:"):] if ln.startswith("origin/main:") else (ln.split(":", 1)[1] if ":" in ln else ln)
-                if path_part not in rel_files:
+                if path_part not in rel_files and path_part not in hits:
                     hits.append(path_part)
-
         if hits:
-            rel = v["rel"]
-            head_v = _head_text(root, rel)
-            if head_v is None:
-                fp = root / rel
-                if fp.is_file():
-                    fp.unlink()
-            else:
-                write_text_atomic(root / rel, head_v)
-            skipped.append({"repo": v["repo"], "slug": v["slug"], "remote_existing_files": sorted(set(hits))[:3]})
-            continue
-        still_valid.append(v)
-    return still_valid, skipped
+            dup[v["slug"]] = sorted(hits)[:3]
+    return dup
 
 
 def commit_and_push_if_changed(
     root: Path, rel_files: list[str], validated: list[dict[str, Any]], *,
     push: bool = True, verify_online_flag: bool = True, online_timeout: int = 900,
+    pre_snapshot: dict[str, str | None] | None = None,
 ) -> dict[str, Any]:
-    out: dict[str, Any] = {"committed": False, "pushed": False, "skipped": False}
+    out: dict[str, Any] = {"committed": False, "pushed": False, "skipped": False, "kept_items": list(validated)}
+    # 关键不变量：回滚快照必须是「写盘之前」的磁盘状态（调用方写入后调用本函数时必须显式传 pre_snapshot）
+    snapshot: dict[str, str | None] = dict(pre_snapshot) if pre_snapshot is not None else {
+        rel: ((root / rel).read_text(encoding="utf-8") if (root / rel).is_file() else None)
+        for rel in rel_files
+    }
 
-    # 运行前已有未推送提交保护（避免替用户/别的会话乱推半成品）
-    unpushed_before = int(git(root, "rev-list", "--count", "origin/main..HEAD", check=True).stdout.strip() or "0")
+    # 本地未推送提交保护：只允许与本次目标完全重合的未推文件（无 origin/main ref 的纯本地仓库自动跳过该检查）
+    has_origin_main = git(root, "rev-parse", "--verify", "--quiet", "refs/remotes/origin/main").returncode == 0
+    if has_origin_main:
+        git(root, "fetch", "origin", "main", check=False, timeout=60)
+        has_origin_main = git(root, "rev-parse", "--verify", "--quiet", "refs/remotes/origin/main").returncode == 0
+    unpushed_before = int(git(root, "rev-list", "--count", "origin/main..HEAD", check=True).stdout.strip() or "0") if has_origin_main else 0
+    if unpushed_before > 0:
+        extra = sorted(_unpushed_files(root) - set(rel_files))
+        if extra:
+            rollback_files(root, snapshot)
+            return {
+                **out, "skipped": True, "status": "blocked_unpushed_foreign", "online_confirmed": False,
+                "error": f"本地存在与本次目标无关的未推送提交改动 {extra[:8]}，已回滚本次目标文件并拒绝代推。",
+            }
 
     if push:
-        sync_remote_and_rebase_if_needed(root)
+        out["sync"] = sync_remote_and_rebase_if_needed(root)
+        dup_map = _find_remote_repo_duplicates(root, validated, rel_files)
+        if dup_map:
+            keep = [v for v in validated if v["slug"] not in dup_map]
+            # 被远端去重拦截的冗余文件回滚到 HEAD 状态（HEAD 没有则删除，绝不把刚写的新草稿留在 content/）
+            drop_map = {v["rel"]: _head_text(root, v["rel"]) for v in validated if v["slug"] in dup_map}
+            rollback_files(root, drop_map)
+            out["remote_dedup_skipped"] = [
+                {"repo": v["repo"], "slug": v["slug"], "remote_existing_files": dup_map[v["slug"]]}
+                for v in validated if v["slug"] in dup_map
+            ]
+            out["kept_items"] = keep
+            validated = keep
+            rel_files = [v["rel"] for v in validated]
+            snapshot = {k: snapshot[k] for k in rel_files}
+            if not validated:
+                out.update({"skipped": True, "skipped_reason": "远端已存在同仓库文章（跨机并发去重拦截）", "online_confirmed": False})
+                return out
 
-    # 对齐远端后再做一次幂等去重 & 跨机 repo 去重（只针对真正未提交的变更）
-    validated, remote_skipped = _assert_remote_no_repo_duplicate(root, validated, rel_files)
-    out["kept_items"] = validated
-    if remote_skipped:
-        out["remote_dedup_skipped"] = remote_skipped
-    if not validated:
-        out["skipped"] = True
-        out["skipped_reason"] = "远端已存在同仓库文章（跨机并发去重拦截，已回滚本地冗余文件）"
-        out["online_confirmed"] = False
-        return out
-
-    rel_files = [v["rel"] for v in validated]
-    changed = []
-    for rel in rel_files:
-        disk = (root / rel).read_text(encoding="utf-8")
-        head_txt = _head_text(root, rel)
-        if head_txt is None or head_txt != disk:
-            changed.append(rel)
-
-    message_lines = []
-    if len(validated) == 1:
-        v = validated[0]
-        message_lines.append(f"feat(tech): {v['title']}")
-    else:
-        message_lines.append(f"feat(tech): GitHub 趋势榜技术笔记 {len(validated)} 篇（{now_cn().strftime('%Y-%m-%d')}）")
+    changed = [rel for rel in rel_files if _head_text(root, rel) != (root / rel).read_text(encoding="utf-8")]
+    message_lines = [f"feat(tech): {validated[0]['title']}"] if len(validated) == 1 else [
+        f"feat(tech): GitHub 趋势榜技术笔记 {len(validated)} 篇（{now_cn().strftime('%Y-%m-%d')}）",
+    ]
     message_lines.append("")
     for v in validated:
         message_lines.append(f"- {v['repo']} | slug={v['slug']} | source_key=gh:{v['repo']} | 本地质量分={v['score']}/100")
 
     if not changed:
         out["skipped"] = True
+        out["skipped_reason"] = "目标文件与 HEAD 内容一致（幂等跳过 commit）"
         out["head_sha"] = git(root, "rev-parse", "HEAD", check=True).stdout.strip()
-        out["skipped_reason"] = "目标文件与 HEAD 内容一致，幂等跳过 commit（只核验推送与线上状态）"
-        if push and unpushed_before > 0:
-            unpushed_files = set(git(root, "diff", "--name-only", "origin/main..HEAD", check=True).stdout.splitlines())
-            if not (unpushed_files - set(rel_files)):
-                git(root, "push", "origin", "HEAD:main", check=True, timeout=180)
-                out["pushed"] = True
-                out["resumed_push_of_existing_local_commit"] = True
     else:
-        if unpushed_before > 0 and push:
-            # 允许推送已存在的未推送提交，但必须在结果里显式披露数量
-            out["preexisting_unpushed_commits"] = unpushed_before
+        prev_head = git(root, "rev-parse", "HEAD", check=True).stdout.strip()
         git(root, "add", "--", *changed, check=True)
-        msg_path = state_dir() / "tmp" / f"commit-msg-{int(time.time())}.txt"
+        msg_path = state_dir() / "tmp" / f"commit-msg-{uuid.uuid4().hex[:8]}.txt"
         write_text_atomic(msg_path, "\n".join(message_lines) + "\n")
         cp = git(root, "commit", "-F", str(msg_path), "--", *changed, timeout=180)
         if cp.returncode != 0:
-            raise PipelineError(f"git commit 被 pre-commit 门禁拒绝:\n{cp.stdout[-1500:]}\n{cp.stderr[-1500:]}", "git_commit")
+            restore_index_for_files(root, changed)
+            rollback_files(root, {r: snapshot[r] for r in changed})
+            return {
+                **out, "committed": False, "pushed": False, "commit_failed": True,
+                "status": "rejected_git_commit", "rolled_back": True, "online_confirmed": False,
+                "commit_error": f"git commit / pre-commit 拒绝:\n{(cp.stdout + cp.stderr)[-2000:]}",
+            }
         committed_names = git(root, "diff-tree", "--no-commit-id", "--name-only", "-r", "HEAD", check=True).stdout.splitlines()
         unexpected = [n for n in committed_names if n not in changed]
         if unexpected:
-            # 不 push 有污染嫌疑的 commit，立即报错让人工介入（保留现场不 reset --hard）
+            git(root, "reset", "--soft", prev_head, timeout=60)
+            restore_index_for_files(root, changed)
+            rollback_files(root, snapshot)
             raise PipelineError(
-                f"安全闸触发：commit 混入了非本次文件 {unexpected}（本次仅允许 {changed}），已中止 push 以保护远端。",
+                f"安全闸触发：commit 混入非预期文件 {unexpected}，已 soft 撤回本次提交并回滚目标文件，未 push。",
                 "git_commit_scope_guard",
             )
         out["committed"] = True
         out["committed_files"] = committed_names
         out["head_sha"] = git(root, "rev-parse", "HEAD", check=True).stdout.strip()
 
-        if push:
-            for attempt in range(2):
-                pp = git(root, "push", "origin", "HEAD:main", timeout=180)
-                if pp.returncode == 0:
-                    out["pushed"] = True
-                    break
-                if attempt == 0:
-                    sync_remote_and_rebase_if_needed(root)
-                    continue
-                raise PipelineError(f"git push 失败:\n{pp.stdout}\n{pp.stderr}", "git_push")
-            # 确认远端 main 已包含我们的提交（不强制相等，因为后续并发提交也合法）
-            git(root, "fetch", "origin", "main", check=True, timeout=60)
-            anc = git(root, "merge-base", "--is-ancestor", out["head_sha"], "origin/main")
-            if anc.returncode != 0:
-                raise PipelineError(f"push 后未在 origin/main 祖先链找到提交 {out['head_sha'][:10]}", "git_push_verify")
+    if push:
+        # 若本次未新建 commit 且 HEAD 已在 origin/main 祖先链上（纯幂等重跑），直接跳过 git push 网络调用
+        if not changed and is_ancestor_of_origin_main(root, out["head_sha"]):
+            out["pushed"] = False
+            out["already_on_remote"] = True
+        else:
+            pushed, push_err = _push_once_with_safe_retry(root, out["head_sha"])
+            out["pushed"] = pushed
+            if not pushed:
+                out.update({"push_failed": True, "push_error": push_err, "status": "committed_not_pushed", "online_confirmed": False})
+                return out
 
     if push and verify_online_flag:
         slugs = [v["slug"] for v in validated]
@@ -1329,8 +1053,45 @@ def commit_and_push_if_changed(
         out["online_confirmed"] = online["all_ok"]
     else:
         out["online_confirmed"] = False
-
     return out
+
+
+def ensure_pushed_and_verify(
+    root: Path, slugs: list[str], rel_files: list[str], repos_map: dict[str, str], *,
+    online_timeout: int = 900,
+) -> dict[str, Any]:
+    """恢复助手：确保已提交的本批 slug 已推上 origin/main 并核验线上 200（绝不新写任何文章）。"""
+    fetch = git(root, "fetch", "origin", "main", check=False, timeout=90)
+    if fetch.returncode != 0:
+        raise PipelineError(f"恢复推送时 git fetch 失败: {fetch.stderr[-400:]}", "git_fetch")
+
+    unpushed_n = int(git(root, "rev-list", "--count", "origin/main..HEAD", check=True).stdout.strip() or "0")
+    cur_head = git(root, "rev-parse", "HEAD", check=True).stdout.strip()
+    if unpushed_n > 0:
+        extra = sorted(_unpushed_files(root) - set(rel_files))
+        if extra:
+            return {
+                "pushed": False, "online_confirmed": False, "status": "committed_not_pushed",
+                "commit_sha": cur_head, "error": f"本地存在超出本批文件范围的未推提交改动 {extra[:8]}，需人工确认后推送。",
+            }
+        sync_remote_and_rebase_if_needed(root)
+        cur_head = git(root, "rev-parse", "HEAD", check=True).stdout.strip()
+        pushed, push_err = _push_once_with_safe_retry(root, cur_head)
+    else:
+        pushed, push_err = True, ""
+
+    if not pushed:
+        return {
+            "pushed": False, "online_confirmed": False, "status": "committed_not_pushed",
+            "commit_sha": cur_head, "push_error": push_err,
+        }
+
+    online = verify_online(slugs, repos_map, timeout_s=online_timeout)
+    return {
+        "pushed": True, "online_confirmed": online["all_ok"],
+        "status": "published" if online["all_ok"] else "deployment_pending",
+        "commit_sha": cur_head, "online": online,
+    }
 
 
 def _http_get_text(url: str, timeout: int = 20) -> tuple[int, str]:
@@ -1342,7 +1103,6 @@ def _http_get_text(url: str, timeout: int = 20) -> tuple[int, str]:
 
 
 def verify_online(slugs: list[str], repos: dict[str, str], timeout_s: int = 900, poll_interval: int = 20) -> dict[str, Any]:
-    """轮询线上文章页与两个分类页 URL（新 canonical /categories/tech/ 与用户给的旧中文 URL 跟随跳转）。"""
     t0 = time.time()
     pending = set(slugs)
     articles: dict[str, dict[str, Any]] = {}
@@ -1357,104 +1117,384 @@ def verify_online(slugs: list[str], repos: dict[str, str], timeout_s: int = 900,
                 tm = re.search(r"<title>(.*?)</title>", html)
                 title = tm.group(1) if tm else ""
                 repo_name = repos.get(slug, "").split("/", 1)[-1].lower()
-                if title and "未找到页面" not in title and (slug in html) and (repo_name in html.lower()):
+                if title and "未找到页面" not in title and (slug in html) and (not repo_name or repo_name in html.lower()):
                     ok = True
-            articles[slug] = {
-                "url": url, "http_code": code, "ok": ok,
-                "elapsed_s": int(time.time() - t0),
-            }
+            articles[slug] = {"url": url, "http_code": code, "ok": ok, "elapsed_s": int(time.time() - t0)}
             if ok:
                 pending.discard(slug)
-
         if not pending:
             break
         time.sleep(min(poll_interval, max(1, timeout_s - int(time.time() - t0))))
 
-    # 文章页上线后，继续核验分类页收录（分类页也受 Pages 传播影响，最多再等 180s）
     cat_deadline = min(240, max(60, int(timeout_s * 0.4)))
     cat_t0 = time.time()
-    tech_url = CATEGORY_CANONICAL_URL
-    legacy_url = CATEGORY_LEGACY_URL
-
+    tech_url, legacy_url = CATEGORY_CANONICAL_URL, CATEGORY_LEGACY_URL
     while time.time() - cat_t0 < cat_deadline:
         c1, h1 = _http_get_text(tech_url, timeout=20)
-        cat_state_ascii = {
-            "url": tech_url, "http_code": c1, "ok": c1 == 200 and "技术笔记" in h1,
+        ascii_ok = (c1 == 200 and "技术笔记" in h1 and all(f"/posts/tech/{s}/" in h1 for s in slugs))
+        category_state["tech_ascii"] = {
+            "url": tech_url, "http_code": c1, "ok": ascii_ok,
             "listed": [s for s in slugs if f"/posts/tech/{s}/" in h1],
+            "missing": [s for s in slugs if f"/posts/tech/{s}/" not in h1],
         }
-        cat_state_ascii["ok"] = cat_state_ascii["ok"] and all(f"/posts/tech/{s}/" in h1 for s in slugs)
-        cat_state_ascii["missing"] = [s for s in slugs if f"/posts/tech/{s}/" not in h1]
-
         c2, h2 = _http_get_text(legacy_url, timeout=20)
-        cat_state_legacy = {
+        category_state["legacy_cn"] = {
             "url": legacy_url, "http_code": c2,
             "ok": c2 == 200 and all(f"/posts/tech/{s}/" in h2 for s in slugs),
         }
-        category_state["tech_ascii"] = cat_state_ascii
-        category_state["legacy_cn"] = cat_state_legacy
-        if cat_state_ascii["ok"] and cat_state_legacy["ok"]:
+        if category_state["tech_ascii"]["ok"] and category_state["legacy_cn"]["ok"]:
             break
         time.sleep(15)
 
+    category_state["legacy_cn"]["note"] = "辅助观测项：Cloudflare 非 ASCII 路径边缘负缓存/部署清单过渡期内可能局部 404，不影响 tech_ascii 判定"
     all_ok = (not pending) and all(a.get("ok") for a in articles.values()) and category_state["tech_ascii"]["ok"]
-    # legacy URL 通过 301/alias 跳转也应最终 200 且收录；若未收录单独标注，不覆盖 ascii 事实
-    category_state["legacy_cn"]["note"] = "旧中文地址经 301 跳转到 /categories/tech/（ Cloudflare Pages 对非 ASCII 编码 URL 偶发 404 的修复验证）"
     return {"articles": articles, "category": category_state, "all_ok": all_ok}
 
 
-def _record_published_to_ledger(ledger: dict[str, Any], validated: list[dict[str, Any]],
-                               report: dict[str, Any], day_key_override: str | None = None) -> None:
-    day_key = day_key_override or now_cn().strftime("%Y-%m-%d")
+# ---------------------------------------------------------------------------
+# 台账写入
+# ---------------------------------------------------------------------------
+
+def record_committed_batch(
+    ledger: dict[str, Any], kept_validated: list[dict[str, Any]], *, status: str,
+    commit_sha: str | None, online_ok: bool, day_key: str,
+) -> None:
     now_iso = iso_cn()
-    commit_sha = report.get("head_sha") or report.get("commit_sha")
-    for v in validated:
-        rec = {
-            "repo": v["repo"], "repo_lower": v["repo"].lower(),
-            "node_id": v.get("node_id") or "", "slug": v["slug"],
-            "path": v["rel"], "title": v["title"],
-            "score": v["score"], "url": f"{BASE_URL}/posts/tech/{v['slug']}/",
-            "date": now_iso, "commit_sha": commit_sha,
-            "online_confirmed": bool(report.get("online_confirmed")),
-        }
-        ledger.setdefault("by_repo_lower", {})[v["repo"].lower()] = rec
-        if v.get("node_id"):
-            ledger.setdefault("by_node_id", {})[v["node_id"]] = rec
-    prev_day = (ledger.setdefault("days", {}).get(day_key) or {})
-    prev_slugs = prev_day.get("slugs") or []
-    all_day_slugs = list(prev_slugs) + [v["slug"] for v in validated if v["slug"] not in prev_slugs]
-    ledger["days"][day_key] = {
-        "status": "published" if report.get("online_confirmed") else "deployment_pending",
-        "slugs": all_day_slugs,
-        "last_commit_sha": commit_sha,
-        "updated_at": now_iso,
-        "online_confirmed_at": now_iso if report.get("online_confirmed") else None,
+    if status in ("published", "deployment_pending"):
+        for v in kept_validated:
+            rec = {
+                "repo": v["repo"], "repo_lower": v["repo"].lower(), "node_id": v.get("node_id") or "",
+                "slug": v["slug"], "path": v["rel"], "title": v["title"], "score": v.get("score"),
+                "url": f"{BASE_URL}/posts/tech/{v['slug']}/", "date": now_iso,
+                "commit_sha": commit_sha, "online_confirmed": status == "published",
+            }
+            ledger.setdefault("by_repo_lower", {})[v["repo"].lower()] = rec
+            if v.get("node_id"):
+                ledger.setdefault("by_node_id", {})[v["node_id"]] = rec
+    days = ledger.setdefault("days", {})
+    prev = days.get(day_key) or {}
+    prev_slugs = prev.get("slugs") or []
+    merged = list(prev_slugs) + [v["slug"] for v in kept_validated if v["slug"] not in prev_slugs]
+    days[day_key] = {
+        **prev, "status": status, "slugs": merged,
+        "last_commit_sha": commit_sha or prev.get("last_commit_sha"), "updated_at": now_iso,
+        "online_confirmed_at": (now_iso if (online_ok and status == "published") else prev.get("online_confirmed_at")),
     }
-    # 追加审计历史（最多保留 200 条）
     hist = ledger.setdefault("history", [])
     hist.append({
-        "ts": now_iso, "day": day_key, "status": report.get("status"),
-        "slugs": [v["slug"] for v in validated], "commit_sha": commit_sha,
-        "rejected": report.get("rejected", []),
+        "ts": now_iso, "day": day_key, "status": status,
+        "slugs": [v["slug"] for v in kept_validated], "commit_sha": commit_sha,
     })
     ledger["history"] = hist[-200:]
     save_ledger(ledger)
 
 
+# ---------------------------------------------------------------------------
+# 主流程：同步+内存校验 → worktree 隔离构建 → 拷回真实工作区 → 提交推送
+# ---------------------------------------------------------------------------
+
+def prepare_and_publish(
+    candidates_payloads: list[tuple],
+    *,
+    root: Path | None = None,
+    commit: bool = True,
+    push: bool = True,
+    verify_online_flag: bool = True,
+    build_check: bool = True,
+    online_timeout: int = 900,
+    strict_dedup: bool = True,
+    day_key_override: str | None = None,
+) -> dict[str, Any]:
+    root = (root or repo_root()).resolve()
+    report: dict[str, Any] = {
+        "started_at": iso_cn(), "committed": False, "pushed": False, "skipped": False,
+        "rejected": [], "online": {},
+    }
+    day_key = day_key_override or now_cn().strftime("%Y-%m-%d")
+
+    # ---- 第 0 步：在写任何文件前安全对齐远端（脏文件重叠预检保护用户工作区）----
+    if commit and push:
+        try:
+            report["pre_sync"] = sync_remote_and_rebase_if_needed(root)
+        except PipelineError as e:
+            report.update({"status": "error_git_sync", "stage": e.stage, "error": str(e), "finished_at": iso_cn()})
+            return report
+
+    ledger = load_ledger()
+    idx_base = WrittenIndex(root, ledger=ledger)
+    other_used_base = set(idx_base.used_slugs)
+
+    # ---- 第 1 步：纯内存/临时 state 目录静态校验（绝不写真实 content/）----
+    validated: list[dict[str, Any]] = []
+    for item_tuple in candidates_payloads:
+        if len(item_tuple) == 5:
+            cand, payload, ev_dir, slug, rel_override = item_tuple
+        else:
+            cand, payload, ev_dir, slug = item_tuple
+            rel_override = None
+        clean, errs = validate_payload(payload, cand, Path(ev_dir))
+        rel = rel_override or f"content/posts/tech/{slug}.md"
+
+        if rel_override is None:
+            own_slug: str | None = None
+            if (root / rel).is_file():
+                m_own = re.search(r'^slug\s*:\s*["\']?([^"\'\n]+)', (root / rel).read_text(encoding="utf-8", errors="ignore"), re.M)
+                if m_own:
+                    own_slug = m_own.group(1).strip().lower()
+            used_except_self = set(other_used_base)
+            if own_slug:
+                used_except_self.discard(own_slug)
+            other_same_name = [p for p in (root / "content").glob(f"**/{slug}.md") if p.relative_to(root).as_posix() != rel]
+            batch_slugs_used = {v["slug"] for v in validated}
+            if own_slug:
+                batch_slugs_used.discard(own_slug)
+            if other_same_name or slug in batch_slugs_used or (slug in used_except_self and own_slug != slug):
+                slug = make_slug(slug, used_except_self | batch_slugs_used, cand["repo"].split("/")[0])
+                rel = f"content/posts/tech/{slug}.md"
+
+        if strict_dedup:
+            existing_hits = [h for h in idx_base.by_repo_lower.get(cand["repo"].lower(), []) if h.get("path") != rel]
+            nid = str(cand.get("node_id") or "")
+            node_hit = idx_base.by_node_id.get(nid) if nid else None
+            if node_hit and node_hit.get("path") and node_hit.get("path") != rel:
+                existing_hits.append(node_hit)
+            if existing_hits:
+                paths_shown = sorted({str(h.get("path", "")) for h in existing_hits if h.get("path")})[:4]
+                errs.append(f"去重拦截：仓库 {cand['repo']} 已有其它已提交文章 {paths_shown}，拒绝创建第二篇")
+
+        if not errs:
+            tmp_md = "\n\n".join([
+                render_frontmatter(
+                    title=clean["title"], slug=slug, github_repo=cand["repo"],
+                    node_id=str(cand.get("node_id") or ""), description=clean["description"],
+                    categories=[CATEGORY], topics=clean.get("topics") or [], tags=clean["tags"],
+                    date_str=publish_date_str(), draft=False,
+                ),
+                clean["lead"].strip(), "## 目录", build_toc_section(
+                    re.findall(r"^##\s+(.+?)\s*$", prose_only(clean["body"]), re.M),
+                ),
+                verified_overview_table(cand), clean["body"].strip(),
+            ]) + "\n"
+            tmp_path = state_dir() / "tmp" / f"check-{slug}-{uuid.uuid4().hex[:6]}.md"
+            write_text_atomic(tmp_path, tmp_md)
+            try:
+                ok_ai, ai_issues = check_ai_tone_gate(root, tmp_path)
+            finally:
+                try:
+                    tmp_path.unlink()
+                except OSError:
+                    pass
+            dims, score = score_article_full(root, tmp_md)
+            if not ok_ai:
+                errs.append(f"AI 味门槛未通过：{'；'.join(ai_issues)}")
+            if score < MIN_TOTAL_SCORE:
+                errs.append(f"仓库五维评分器总分 {score} < {MIN_TOTAL_SCORE}（分项 {dims}）")
+            clean["_score"] = score
+            clean["_score_dims"] = dims
+
+        if errs:
+            report["rejected"].append({
+                "repo": cand["repo"], "slug": slug, "stage": "static_quality", "errors": errs,
+                "draft_path": str(Path(ev_dir) / "draft.json"),
+            })
+            continue
+
+        existing_rel_date = None
+        if (root / rel).is_file():
+            m = re.search(r'^date\s*:\s*"([^"]+)"', (root / rel).read_text(encoding="utf-8", errors="ignore"), re.M)
+            if m:
+                existing_rel_date = m.group(1)
+        full_md = assemble_markdown(cand, clean, slug, existing_date=existing_rel_date, draft=False)
+        validated.append({
+            "candidate": cand, "slug": slug, "rel": rel, "text": full_md,
+            "title": clean["title"], "score": clean["_score"], "dims": clean["_score_dims"],
+            "repo": cand["repo"], "node_id": cand.get("node_id", ""),
+        })
+        other_used_base.add(slug)
+
+    if not validated:
+        report["status"] = "rejected_all_static"
+        report["finished_at"] = iso_cn()
+        return report
+
+    # ---- 第 2 步：在临时隔离 worktree 中做仓库门禁 + Hugo 构建 + HTML 门禁（零污染真实工作区）----
+    build_secs = 0.0
+    if build_check:
+        try:
+            with temporary_worktree(root, base_ref="HEAD") as wt_root:
+                snap_wt: dict[str, str | None] = {}
+                for v in validated:
+                    fp = wt_root / v["rel"]
+                    fp.parent.mkdir(parents=True, exist_ok=True)
+                    snap_wt[v["rel"]] = fp.read_text(encoding="utf-8") if fp.is_file() else None
+                    write_text_atomic(fp, v["text"])
+
+                if run_static_file_gates(wt_root, [v["rel"] for v in validated]):
+                    still_ok: list[dict[str, Any]] = []
+                    for v in validated:
+                        one_errs = run_static_file_gates(wt_root, [v["rel"]])
+                        if one_errs:
+                            report["rejected"].append({"repo": v["repo"], "slug": v["slug"], "stage": "static_repo_gates", "errors": one_errs})
+                            rollback_files(wt_root, {v["rel"]: snap_wt[v["rel"]]})
+                        else:
+                            still_ok.append(v)
+                    validated = still_ok
+                    if not validated:
+                        report["status"] = "rejected_repo_gates"
+                        report["finished_at"] = iso_cn()
+                        return report
+
+                while validated:
+                    t0 = time.time()
+                    try:
+                        build_hugo(wt_root)
+                    except PipelineError as e:
+                        for v in validated:
+                            report["rejected"].append({"repo": v["repo"], "slug": v["slug"], "stage": "hugo_build", "errors": [str(e)]})
+                        report["status"] = "rejected_hugo_build"
+                        report["finished_at"] = iso_cn()
+                        return report
+
+                    repaired_any = False
+                    for v in validated:
+                        hp = wt_root / "public" / "posts" / "tech" / v["slug"] / "index.html"
+                        if hp.is_file():
+                            fixed_md, did = repair_toc_against_html(v["text"], hp.read_text(encoding="utf-8", errors="replace"))
+                            if did:
+                                v["text"] = fixed_md
+                                write_text_atomic(wt_root / v["rel"], fixed_md)
+                                repaired_any = True
+                    if repaired_any:
+                        try:
+                            build_hugo(wt_root)
+                        except PipelineError as e:
+                            for v in validated:
+                                report["rejected"].append({"repo": v["repo"], "slug": v["slug"], "stage": "hugo_build", "errors": [str(e)]})
+                            report["status"] = "rejected_hugo_build"
+                            report["finished_at"] = iso_cn()
+                            return report
+                    build_secs += time.time() - t0
+
+                    errs_map, link_cnt = verify_built_pages(wt_root, validated)
+                    bad = [v for v in validated if errs_map.get(v["slug"])]
+                    if not bad:
+                        report["checked_internal_links"] = link_cnt
+                        report["hugo_build_seconds"] = round(build_secs, 2)
+                        break
+                    for v in bad:
+                        report["rejected"].append({"repo": v["repo"], "slug": v["slug"], "stage": "html_gate", "errors": errs_map[v["slug"]]})
+                        rollback_files(wt_root, {v["rel"]: snap_wt[v["rel"]]})
+                    validated = [v for v in validated if not errs_map.get(v["slug"])]
+
+                if not validated:
+                    report["status"] = "rejected_html_gates"
+                    report["finished_at"] = iso_cn()
+                    return report
+        except PipelineError as e:
+            report["status"] = "rejected_build_infra"
+            report["rejected"].append({"repo": "infrastructure", "slug": "", "stage": e.stage, "errors": [str(e)]})
+            report["finished_at"] = iso_cn()
+            return report
+
+    report["validated"] = [{"slug": v["slug"], "title": v["title"], "repo": v["repo"], "score": v["score"], "rel": v["rel"]} for v in validated]
+
+    # ---- 第 3 步：通过全部隔离验证后，才写入真实工作区并做 git 提交 ----
+    snapshot: dict[str, str | None] = {}
+    for v in validated:
+        fp = root / v["rel"]
+        snapshot[v["rel"]] = fp.read_text(encoding="utf-8") if fp.is_file() else None
+    for v in validated:
+        write_text_atomic(root / v["rel"], v["text"])
+
+    if not commit:
+        report["status"] = "validated_no_commit"
+        report["finished_at"] = iso_cn()
+        return report
+
+    try:
+        res_git = commit_and_push_if_changed(
+            root, [v["rel"] for v in validated], validated,
+            push=push, verify_online_flag=verify_online_flag, online_timeout=online_timeout,
+            pre_snapshot=snapshot,
+        )
+    except Exception as e:
+        # 任何未提交成功的异常都必须把真实工作区精确还原到写前快照（已提交到 HEAD 的文件保留以便断点续推）
+        not_committed_rels = [v["rel"] for v in validated if _head_text(root, v["rel"]) != v["text"]]
+        if not_committed_rels:
+            restore_index_for_files(root, not_committed_rels)
+            rollback_files(root, {r: snapshot.get(r) for r in not_committed_rels})
+        report["status"] = "error_git_exception"
+        report["stage"] = getattr(e, "stage", "unexpected")
+        report["error"] = str(e)
+        report["rolled_back"] = True
+        report["finished_at"] = iso_cn()
+        return report
+    report.update(res_git)
+    kept = res_git["kept_items"] if "kept_items" in res_git else validated
+    report["validated"] = [{"slug": v["slug"], "title": v["title"], "repo": v["repo"], "score": v["score"], "rel": v["rel"]} for v in kept]
+    report["published"] = [
+        {"repo": v["repo"], "slug": v["slug"], "title": v["title"], "score": v["score"], "url": f"{BASE_URL}/posts/tech/{v['slug']}/", "rel": v["rel"]}
+        for v in kept
+    ]
+
+    if res_git.get("status") == "blocked_unpushed_foreign":
+        report["status"] = "blocked_unpushed_foreign"
+        report["rolled_back"] = True
+        report["finished_at"] = iso_cn()
+        return report
+
+    if res_git.get("commit_failed") or res_git.get("status") == "rejected_git_commit":
+        err_txt = res_git.get("commit_error") or "git commit 失败"
+        dp_map = {t[3]: str(Path(t[2]) / "draft.json") for t in candidates_payloads}
+        for v in validated:
+            report["rejected"].append({"repo": v["repo"], "slug": v["slug"], "stage": "git_commit", "draft_path": dp_map.get(v["slug"], ""), "errors": [err_txt]})
+        report["status"] = "rejected_git_commit"
+        report["rolled_back"] = True
+        report["finished_at"] = iso_cn()
+        return report
+
+    if not push:
+        if report.get("remote_dedup_skipped") and not kept:
+            report["status"] = "skipped_remote_dedup"
+        else:
+            report["status"] = "committed_not_pushed" if res_git.get("committed") else "skipped_local_unchanged"
+        report["finished_at"] = iso_cn()
+        return report
+
+    if res_git.get("push_failed") or res_git.get("status") == "committed_not_pushed":
+        report["status"] = "committed_not_pushed"
+        record_committed_batch(ledger, kept, status="committed_not_pushed", commit_sha=res_git.get("head_sha"), online_ok=False, day_key=day_key)
+        report["finished_at"] = iso_cn()
+        return report
+
+    report["status"] = (
+        "published" if report.get("online_confirmed")
+        else ("pushed_no_online_check" if not verify_online_flag else "published_pending_deploy")
+    )
+    if kept:
+        ledger_status = "published" if report["status"] == "published" else "deployment_pending"
+        record_committed_batch(ledger, kept, status=ledger_status, commit_sha=res_git.get("head_sha"), online_ok=(report["status"] == "published"), day_key=day_key)
+    else:
+        report["status"] = "skipped_remote_dedup"
+    report["finished_at"] = iso_cn()
+    return report
+
+
 def main() -> int:
-    ap = argparse.ArgumentParser(description="草稿质量门禁、Hugo 构建验证与幂等发布（支持 plan 批量或 --repo 单仓库）")
-    ap.add_argument("--plan-json", default="", help="按 plan.json 中的候选条目批量发布（draft_json 已写好）")
+    ap = argparse.ArgumentParser(description="草稿质量门禁、隔离 worktree 构建与幂等安全发布")
+    ap.add_argument("--plan-json", default="", help="按 plan.json 中的候选条目批量发布")
     ap.add_argument("--repo", default="", help="单仓库模式：owner/repo（配合 --draft-json 与 --evidence-dir）")
     ap.add_argument("--draft-json", default="", help="单个草稿 JSON 路径（单仓库模式使用）")
     ap.add_argument("--evidence-dir", default="", help="单个 draft 对应的证据目录（缺省取 draft 同目录）")
-    ap.add_argument("--slug", default="", help="固定 slug（单仓库新建时可选；留空自动唯一生成）")
-    ap.add_argument("--allow-update", action="store_true", help="单仓库已有文章时原地更新原文件（保留原 URL 与 date），不另建第二篇")
-    ap.add_argument("--no-commit", action="store_true", help="只写文件并跑本地门禁与构建验证，不 git commit/push（文件保留在 content 供预览）")
+    ap.add_argument("--slug", default="", help="固定 slug（单仓库新建时可选）")
+    ap.add_argument("--allow-update", action="store_true", help="单仓库已有文章时原地更新原文件（保留原 URL 与 date）")
+    ap.add_argument("--no-commit", action="store_true", help="只写文件并验证，不 git commit/push")
     ap.add_argument("--no-push", action="store_true", help="本地 commit 但不 push")
-    ap.add_argument("--no-online-check", action="store_true", help="push 后跳过线上 HTTP 200 轮询")
-    ap.add_argument("--no-build-check", action="store_true", help="跳过本地 Hugo 构建与 HTML 门禁（不推荐）")
-    ap.add_argument("--online-timeout", type=int, default=900, help="线上轮询超时秒数（默认 900）")
-    ap.add_argument("--target-count", type=int, default=0, help="plan 模式下最多发布几篇（0 表示不额外截断，按 plan 已写入 draft 的顺序）")
-    ap.add_argument("--day-key", default="", help="台账日期分组键覆盖 YYYY-MM-DD（测试隔离用，不改文章 date）")
+    ap.add_argument("--no-online-check", action="store_true", help="push 后跳过线上轮询")
+    ap.add_argument("--no-build-check", action="store_true", help="跳过本地 Hugo 构建与 HTML 门禁")
+    ap.add_argument("--online-timeout", type=int, default=900, help="线上轮询超时秒数")
+    ap.add_argument("--target-count", type=int, default=0, help="plan 模式下最多发布几篇")
+    ap.add_argument("--day-key", default="", help="台账日期分组键覆盖（测试隔离用）")
     args = ap.parse_args()
 
     root = repo_root()
@@ -1471,12 +1511,9 @@ def main() -> int:
             if not isinstance(payload, dict):
                 print(json.dumps({"status": "error", "error": f"draft JSON 解析失败: {dp}"}, ensure_ascii=False))
                 return 2
-            ev_dir = Path(item["context_md"]).parent
-            slug = item["slug"]
-            triples.append((item["candidate"], payload, ev_dir, slug, None))
+            triples.append((item["candidate"], payload, Path(item["evidence_dir"]) if item.get("evidence_dir") else Path(item["context_md"]).parent, item["slug"], item.get("rel_override")))
         if args.target_count and args.target_count > 0:
             triples = triples[:args.target_count]
-        # plan 模式：若某候选此前已由本 plan 发布过（slugs 已在 plan["published_slugs"] 里），交由幂等跳过逻辑处理
     else:
         if not args.draft_json or not args.repo:
             print("请提供 --plan-json，或同时提供 --repo 与 --draft-json", file=sys.stderr)
@@ -1487,36 +1524,28 @@ def main() -> int:
             print(json.dumps({"status": "error", "error": f"无法读取 draft JSON: {dp}"}, ensure_ascii=False))
             return 2
         ev_dir = Path(args.evidence_dir) if args.evidence_dir else dp.parent
-        meta = read_json(ev_dir / "meta.json", {})
-        if meta and meta.get("repo"):
-            cand = meta
-        else:
+        cand = read_json(ev_dir / "meta.json", {}) or {}
+        if not cand.get("repo"):
             from evidence import fetch_candidate_meta_for_single
             cand = fetch_candidate_meta_for_single(args.repo)
-
         idx = WrittenIndex(root)
-        existing_entries = idx.by_repo_lower.get(cand["repo"].lower(), [])
-        existing = next((e for e in existing_entries if e.get("path")), None)
+        existing = next((e for e in idx.by_repo_lower.get(cand["repo"].lower(), []) if e.get("path")), None)
         if existing and args.allow_update:
-            slug = args.slug or existing["slug"]
-            rel_override = existing["path"]
-            strict_dedup = True  # rel 与原文件相同，不会触发跨文件判重
+            slug, rel_override = (args.slug or existing["slug"]), existing["path"]
         else:
-            slug = args.slug or make_slug(cand["repo"].split("/", 1)[1], idx.used_slugs, cand["repo"].split("/", 1)[0])
-            rel_override = None
+            slug, rel_override = (args.slug or make_slug(cand["repo"].split("/", 1)[1], idx.used_slugs, cand["repo"].split("/", 1)[0])), None
         triples.append((cand, payload, ev_dir, slug, rel_override))
 
     res = prepare_and_publish(
         triples, root=root, commit=not args.no_commit, push=not (args.no_commit or args.no_push),
         verify_online_flag=not args.no_online_check, build_check=not args.no_build_check,
-        online_timeout=args.online_timeout, strict_dedup=strict_dedup,
-        day_key_override=args.day_key or None,
+        online_timeout=args.online_timeout, strict_dedup=strict_dedup, day_key_override=args.day_key or None,
     )
     print(json.dumps(res, ensure_ascii=False, indent=2))
     ok_statuses = {
         "published", "validated_no_commit", "committed_not_pushed",
         "published_pending_deploy", "pushed_no_online_check",
-        "skipped_unchanged", "skipped_remote_dedup",
+        "skipped_local_unchanged", "skipped_remote_dedup", "committed_not_pushed",
     }
     return 0 if res.get("status") in ok_statuses else (3 if res.get("rejected") else 1)
 
@@ -1532,7 +1561,7 @@ def _entry() -> int:
         tb = traceback.format_exc()
         try:
             write_text_atomic(state_dir() / "logs" / f"publish-crash-{int(time.time())}.log", tb)
-        except Exception:
+        except OSError:
             pass
         print(json.dumps({"status": "error", "stage": "unexpected", "error": str(e), "traceback_tail": tb[-1200:]}, ensure_ascii=False, indent=2))
         return 1

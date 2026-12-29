@@ -1,13 +1,15 @@
 ---
 name: github-article-writer
 description: "面向 GitHub 开源仓库与 GitHub Trending 趋势榜的中文技术文章工作流。两大场景：① 每日从 GitHub 趋势榜筛选排名靠前、受广泛关注的项目，去重取证后写高质量中文技术文章并自动发布到 txtmix.com「技术笔记」专栏；② 用户给出任意 GitHub 仓库链接、仓库内页面链接或 owner/repo 要求写技术笔记/架构分析/源码解读/Hugo 文章。内置多锚点去重（含改名 node_id）、证据反幻觉、100 分质量门禁、Hugo 隔离构建、保护脏文件的显式提交与线上 200 及分类页收录核验。"
-version: 2.0.0
+version: 2.1.0
 tags: ["github", "github-trending", "article", "hugo", "technical-writing", "automation", "text-matrix"]
 ---
 
 # GitHub 技术文章工作流（v2.0）
 
 把 GitHub 仓库写成**准确、专业、优雅、有品味**的中文技术笔记，发布到 text-matrix「技术笔记」专栏。
+
+v2.1 起在隔离 `git worktree` 中预跑 Hugo 构建（免疫工作区 02:00 脏改稿与其它未提交文件影响、失败零残留）；rebase 前做脏文件与未跟踪文件重叠预检；commit 失败精确回滚文件与 index、push 失败保留本地提交供下次自动补推。
 
 v2.0 起本 skill **自带全部可执行脚本**（`skills/github-article-writer/scripts/`，纯 Python 标准库 + 系统 `curl` / 已认证的 `gh` CLI + 仓库 `hugo`），不再依赖任何 OpenClaw 路径、飞书投递、`mcp__zread` 或 agent 手工 git 拼命令。
 
@@ -81,7 +83,8 @@ python3 skills/github-article-writer/scripts/run_daily.py finish --online-timeou
 | `fix_and_rerun` | 草稿有未通过门禁项（`fix_targets` 给出具体 `draft_json` 与 `errors`） | 只修改对应 `draft_json` 修正列出的问题后**重跑同一条 `finish` 命令**；最多修订 **2 轮**。改不动可改做 `unwritten_backup_candidates` 里尚未写稿的候补 |
 | `write_more_drafts_or_fix` | 当日已部分上线，还差篇数才到目标 | 为 `unwritten_backup_candidates` 里的候补写 `draft.json`（或修 `fix_targets`）后重跑 `finish` |
 | `write_drafts_first` | `finish` 时磁盘上还没有任何 draft JSON | 回到 Step 2 按列出的候选写稿后再跑 `finish` |
-| `wait_and_rerun_verify` | 已 push 但 Cloudflare Pages 还在构建/传播（`deployment_pending`） | 等待约 60~90 秒后重跑同一条 `finish`（此时脚本**只续验原 slug**，绝不生成新文章） |
+| `wait_and_rerun_verify` | 本地已提交但尚未推送成功（`committed_not_pushed`），或已 push 未确认线上（`deployment_pending`） | 等约 30~90 秒后重跑同一条 `finish`（脚本先补推同一本地提交、或只续验原 slug，绝不新写文章或另造 commit） |
+| `run_prepare_first` / `report_error_stop` | 找不到 plan 或发生 git 重叠保护/基础设施异常（`error` 里有 stage） | 前者先跑 `prepare`；后者如实汇报错误并停止，绝不手工绕过门禁或强推 |
 
 ### 退出码速查（`run_daily.py`）
 
@@ -154,4 +157,4 @@ python3 skills/github-article-writer/scripts/run_daily.py prepare --repo owner/r
 | 状态、台账 `ledger.json`、日志与排障命令 | [references/state-and-reporting.md](references/state-and-reporting.md) |
 | 中文写作与 AI 味检查器 | `../cn-doc-writer/SKILL.md`、`../cn-doc-writer/scripts/check_ai_tone.py` |
 | Hugo 站点元数据规范 | `../hugo-writer/SKILL.md` |
-| 全部离线单元测试（22 个用例） | `python3 skills/github-article-writer/scripts/test_github_writer.py` |
+| 全部离线单元测试（35 个用例） | `python3 skills/github-article-writer/scripts/test_github_writer.py` |

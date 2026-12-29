@@ -9,7 +9,7 @@ state/github-article-writer/
 ├── ledger.json                         # 全局权威台账（防重复核心）
 ├── locks/
 │   ├── run.lock                        # 跨阶段租约锁（O_EXCL 创建，expires_epoch 租约到期时间保护写稿窗口，到期自动可接管）
-│   └── finish.flock                    # finish 临界区 flock 内核互斥锁（保护写 content、Hugo public/ 与 git 不并发；进程退出自动释放）
+│   └── finish.flock                    # finish 临界区 flock 内核互斥锁（串行化 finish 流程；Hugo 构建与预检在临时 `git worktree` 中进行，不碰真实 `content/` 与 `public/`；进程退出自动释放）
 ├── runs/
 │   └── YYYY-MM-DD/
 │       ├── plan.json                   # 当日候选计划（固定 slug / draft_json 路径 / 已发布列表）
@@ -36,7 +36,9 @@ state/github-article-writer/
 
 - `by_repo_lower`: `{ "<owner>/<repo 小写>": { repo, node_id, slug, path, title, score, url, commit_sha, date, online_confirmed } }`
 - `by_node_id`: `{ "<node_id>": 同上 }`（跨改名快速命中）
-- `days`: `{ "YYYY-MM-DD": { status: "published" | "deployment_pending", slugs: [...], last_commit_sha, updated_at, online_confirmed_at } }`
+- `days`: `{ "YYYY-MM-DD": { status: "published" | "deployment_pending" | "committed_not_pushed", slugs: [...], last_commit_sha, updated_at, online_confirmed_at } }`
+  - `committed_not_pushed`：本地 commit 已生成但未推上远端，此时**不会**写入 `by_repo_lower` 已发布去重集合；下次 `prepare`/`finish` 会自动调用 `ensure_pushed_and_verify` 补推同一提交（绝不新造 commit），推上后再写身份集合。
+  - `plan.json` 的 `pending_push`：显式 `--no-push` 留下的本地提交列表，后续正常 `finish`/`prepare` 自动补推。
 - `history`: 最近 200 次发布记录（含 `rejected` 摘要，便于复盘选题与质量趋势）。
 
 ## 3. 日常查询与排障命令

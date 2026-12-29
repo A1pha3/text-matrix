@@ -1,6 +1,6 @@
 # github-article-writer
 
-> 面向 GitHub 趋势榜与单个开源仓库的中文技术文章工作流 — **v2.0.0**
+> 面向 GitHub 趋势榜与单个开源仓库的中文技术文章工作流 — **v2.1.0**
 
 ## 一句话介绍
 
@@ -67,7 +67,7 @@ github-article-writer/
 │   ├── evidence.py                    # 深度取证包与 context.md 生成、单仓库元数据获取
 │   ├── publish.py                     # 质量门禁、组装、Hugo 隔离验证、安全 git 与线上核验
 │   ├── run_daily.py                   # 统一调度器（prepare / finish / status + 锁与幂等）
-│   └── test_github_writer.py          # 22 个离线单元测试
+│   └── test_github_writer.py          # 35 个离线单元测试
 └── references/
     ├── article-shapes.md              # 文章主形态路由规则
     ├── frontmatter-template.md        # v2.0 Frontmatter 契约（脚本生成）

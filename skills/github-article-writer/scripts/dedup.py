@@ -52,6 +52,20 @@ def save_ledger(ledger: dict[str, Any]) -> None:
     write_json(state_dir() / LEDGER_FILENAME, ledger)
 
 
+def _subject_matches_repo(repo_lower: str, title: str, body_text: str) -> bool:
+    """确认文章主叙事确实是该仓库，而非顺带提了一句链接。"""
+    name = repo_lower.split("/", 1)[1].lower()
+    key = re.sub(r"[^a-z0-9一-鿿]", "", name)
+    tkey = re.sub(r"[^a-z0-9一-鿿]", "", (title or "").lower())
+    if len(key) >= 3 and key in tkey:
+        return True
+    if len(key) < 3:
+        return False
+    first = (body_text or "")[:800].lower()
+    pat = r"(?<![a-z0-9_-])" + re.escape(name) + r"(?![a-z0-9_-])"
+    return bool(re.search(pat, first))
+
+
 class WrittenIndex:
     """一次构建、多次查询的内存去重索引。"""
 
@@ -66,6 +80,8 @@ class WrittenIndex:
         self.used_slugs: set[str] = set()
         self.scanned_files = 0
         self.missing_repo_field_files = 0
+        self.uncommitted_skipped: list[str] = []
+        self.committed_paths = self._committed_head_paths()
         self._scan_content()
         self._scan_redirect_slugs()
         self._merge_ledger()
@@ -93,11 +109,28 @@ class WrittenIndex:
         if node_id:
             self.by_node_id.setdefault(node_id, info)
 
+    def _committed_head_paths(self) -> set[str] | None:
+        """返回 git HEAD 中已提交的路径集合（排除未提交孤儿文件对去重的污染）。非独立 git 仓库根/无 HEAD 返回 None。"""
+        try:
+            from common import git
+            top = git(self.root, "rev-parse", "--show-toplevel", timeout=15)
+            if top.returncode != 0 or Path(top.stdout.strip()).resolve() != self.root.resolve():
+                # 非 git 根（如嵌在外层仓库里的测试目录）时不能误用外层仓库 HEAD
+                return None
+            r = git(self.root, "ls-tree", "-r", "--name-only", "HEAD", "--", "content", timeout=30)
+            if r.returncode != 0:
+                return None
+            return {ln.strip() for ln in r.stdout.splitlines() if ln.strip()}
+        except Exception:  # noqa: BLE001
+            return None
+
     def _scan_content(self) -> None:
         content_dir = self.root / "content"
         for p in sorted(content_dir.rglob("*.md")):
             if p.name == "_index.md":
                 continue
+            rel_early = p.relative_to(self.root).as_posix()
+            is_committed = True if self.committed_paths is None else (rel_early in self.committed_paths)
             try:
                 with open(p, encoding="utf-8", errors="ignore") as f:
                     head = f.read(16384)
@@ -132,12 +165,35 @@ class WrittenIndex:
                 "date": str(fm.get("date") or ""), "draft": draft_val,
                 "raw_github_repo": str(raw_repo or "").strip(),
             }
+            # 未提交进 HEAD 的新增/孤儿文件绝不把仓库标记为「已发布」锁死（但上面已占住其 slug 防文件名覆盖）
+            if not is_committed:
+                self.uncommitted_skipped.append(rel)
+                continue
+
             if repo_l:
                 self._record(repo_l, info, node_id)
                 continue
 
-            # 兜底：frontmatter 没有 github_repo / source_key —— 读全文提取唯一仓库链接
+            # 兜底：frontmatter 没有 github_repo / source_key —— 必须是非常严格的单主题技术文章才推断身份
             self.missing_repo_field_files += 1
+            raw_cats = fm.get("categories")
+            if isinstance(raw_cats, str):
+                cats = [c.strip() for c in raw_cats.strip("[]").split(",") if c.strip()] if raw_cats.strip().startswith("[") else [raw_cats.strip()]
+            elif isinstance(raw_cats, (list, tuple)):
+                cats = [str(c) for c in raw_cats]
+            else:
+                cats = []
+            path_parts = p.parts
+            # 早报/快讯/视频/羊毛等非单项目专栏一律不做正文链接身份推断（实证 40+ 个仓库仅被早报提及一次就被误杀）
+            if any(c in ("行业快讯", "羊毛战记", "视频精读") for c in cats):
+                continue
+            if any(seg in ("news", "wool", "video") for seg in path_parts):
+                continue
+            if re.search(r"早报|午报|晚报", title):
+                continue
+            is_tech_item = ("技术笔记" in cats) or ("posts" in path_parts and "tech" in path_parts)
+            if not is_tech_item:
+                continue
             try:
                 full_text = p.read_text(encoding="utf-8", errors="ignore")
             except OSError:
@@ -148,9 +204,10 @@ class WrittenIndex:
             candidates = body_repo_links(body_text)
             if len(candidates) == 1:
                 only = next(iter(candidates))
-                info2 = dict(info)
-                info2["inferred_from_body"] = True
-                self._record(only, info2, node_id)
+                if _subject_matches_repo(only, title, body_text):
+                    info2 = dict(info)
+                    info2["inferred_from_body"] = True
+                    self._record(only, info2, node_id)
 
     def _scan_redirect_slugs(self) -> None:
         redir = self.root / "static" / "_redirects"

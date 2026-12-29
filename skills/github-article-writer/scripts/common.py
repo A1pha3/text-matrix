@@ -173,19 +173,25 @@ def run(
     cmd: list[str], cwd: Path | None = None, timeout: int = 120,
     check: bool = False, env: dict[str, str] | None = None,
 ) -> subprocess.CompletedProcess:
-    p = subprocess.run(
-        cmd,
-        cwd=str(cwd or repo_root()),
-        stdout=subprocess.PIPE,
-        stderr=subprocess.PIPE,
-        timeout=timeout,
-        check=False,
-        env=env,
-    )
-    # 统一按 utf-8 容错解码（避免子进程输出非 UTF-8 字节触发 UnicodeDecodeError）
-    out = p.stdout.decode("utf-8", "replace") if isinstance(p.stdout, bytes) else str(p.stdout)
-    err = p.stderr.decode("utf-8", "replace") if isinstance(p.stderr, bytes) else str(p.stderr)
-    cp = subprocess.CompletedProcess(p.args, p.returncode, out, err)
+    try:
+        p = subprocess.run(
+            cmd,
+            cwd=str(cwd or repo_root()),
+            stdout=subprocess.PIPE,
+            stderr=subprocess.PIPE,
+            timeout=timeout,
+            check=False,
+            env=env,
+        )
+        out_b, err_b, rc = p.stdout, p.stderr, p.returncode
+    except subprocess.TimeoutExpired as e:
+        # 关键安全约束：超时必须收敛为普通非零退出码（124），绝不抛裸 TimeoutExpired 绕过调用方的 except PipelineError 回滚逻辑
+        out_b = e.output or b""
+        err_b = (e.stderr or b"") + f"\n[run] 命令超时（>{timeout}s），已终止: {' '.join(cmd[:4])}".encode("utf-8")
+        rc = 124
+    out = out_b.decode("utf-8", "replace") if isinstance(out_b, bytes) else str(out_b or "")
+    err = err_b.decode("utf-8", "replace") if isinstance(err_b, bytes) else str(err_b or "")
+    cp = subprocess.CompletedProcess(cmd, rc, out, err)
     if check and cp.returncode != 0:
         raise PipelineError(
             f"命令失败 (exit={cp.returncode}): {' '.join(cmd[:6])}\n"

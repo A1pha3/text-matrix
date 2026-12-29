@@ -1,7 +1,7 @@
 {
   "name": "github-article-writer",
   "description": "面向 GitHub Trending 趋势榜与单个开源仓库的中文技术文章工作流（v2.0 自包含脚本版）。支持每日自动选题、多锚点去重（含改名 node_id）、一手取证、100 分质量与反幻觉门禁、Hugo 隔离构建与幂等发布到 txtmix.com 技术笔记专栏；也支持用户给定仓库链接写作或原地更新。",
-  "version": "2.0.0",
+  "version": "2.1.0",
   "author": "text-matrix",
   "tags": [
     "github",

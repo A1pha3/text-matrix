@@ -133,7 +133,7 @@ class TestDedupIndex(unittest.TestCase):
             '---\ntitle: "Second"\ngithub_repo: "OtherOrg/second-tool"\ncategories: ["技术笔记"]\nslug: "second-tool"\n---\n'
         )
         self.root.joinpath("content", "posts", "tech", "empty-fm-single-body.md").write_text(
-            '---\ntitle: "Single Repo Body"\ngithub_repo: ""\nslug: "body-only"\n---\n来看看 https://github.com/SoloOrg/only-repo 和代码片段。\n'
+            '---\ntitle: "Only-Repo：单仓库机制解析"\ngithub_repo: ""\nslug: "body-only"\n---\n来看看 https://github.com/SoloOrg/only-repo 和代码片段。\n'
         )
         self.root.joinpath("content", "posts", "tech", "draft-reserve.md").write_text(
             '---\ntitle: "Draft"\ngithub_repo: "Reserve/draft-repo"\nslug: "draft-reserve"\ndraft: true\n---\n'
@@ -366,7 +366,7 @@ class TestQualityGate(unittest.TestCase):
             ("AI 套话", lambda p: p.update(body=p["body"] + "\n值得注意的是，这一点很重要。\n"), "AI 套话"),
             ("内部流程泄漏", lambda p: p.update(lead=p["lead"] + " 本稿经 github-article-writer 处理。"), "内部流程词"),
             ("本机路径", lambda p: p.update(body=p["body"] + "\n```bash\ncd /Users/matrix/project\n```\n"), "路径"),
-            ("幻觉链接", lambda p: p.update(body=p["body"].replace("https://docs.example.com/quickstart", "https://docs.example.com/never-exist")) , "不在本仓库证据包内"),
+            ("幻觉链接", lambda p: p.update(body=p["body"].replace("https://docs.example.com/quickstart", "https://docs.example.com/never-exist")) , "不在证据白名单内"),
             ("幻觉版本", lambda p: p.update(body=p["body"] + "\n版本 `v99.88.77` 引入了特性。\n"), "版本号"),
             ("错误 clone", lambda p: p.update(body=p["body"] + "\n```bash\ngit clone https://github.com/stranger/other-repo\n```\n"), "git clone"),
             ("短 description", lambda p: p.update(description="太短了。"), "50~100"),
@@ -556,6 +556,345 @@ class TestGitSafety(unittest.TestCase):
         self.assertFalse((self.repo / rel).exists(), "本地被拦下的冗余文件应已回滚删除")
         # 用户脏文件没受影响
         self.assertIn("USER DIRTY EDIT", (self.repo / "content/posts/tech/existing.md").read_text())
+
+
+# ---------------------------------------------------------------------------
+# 7. 对抗性回归测试（复现 PoC 与边界攻击场景）
+# ---------------------------------------------------------------------------
+
+def make_valid_payload_for(repo: str, docs_url: str = "https://docs.example.com/quickstart") -> dict:
+    rn = repo.split("/", 1)[1]
+    body = (
+        "## 设计目标与为什么这样分层\n\n"
+        f"{rn} 的设计目标是把复杂的本地操作收敛为可预期的状态机，下面解释为什么这样取舍。\n\n"
+        "## 模块边界与数据流\n\n| 模块 | 职责 |\n| --- | --- |\n| 入口 | 解析参数 |\n| 执行 | 运行任务 |\n\n"
+        "## 最小上手示例\n\n```bash\ngit clone https://github.com/" + repo + "\ncd " + rn + "\n```\n\n"
+        "```python\nprint('hello world')\n```\n\n"
+        "## 常见坑与错误排查\n\n常见问题集中在路径与权限，遇到报错先看退出码与错误输出定位原因。\n\n"
+        "## 适用边界\n\n适合本地任务编排，不适合替代分布式集群调度。\n\n"
+        "## 自测与动手练习\n\n自测：检查退出码。练习：修改配置观察差异。\n\n"
+        "## 深入源码的下一步\n\n下一步可以进阶阅读执行器的核心实现文件。\n\n"
+        "## 参考资料\n\n- [仓库](https://github.com/" + repo + ")\n- [文档](" + docs_url + ")\n"
+    )
+    extra_chunk = (
+        "\n\n补充机制说明：缓存失效策略按 key 的命名空间做隔离，避免不同租户之间互相污染本地状态与磁盘文件。"
+        "解析器先校验 schema 再进入执行阶段，任何字段类型错误或缺失字段都在提交事务之前提前返回明确提示。"
+        "日志按级别写入标准错误流，便于外部 CI 系统直接采集、过滤与归档，同时不会污染标准输出的结构化结果。"
+        "默认超时为三十秒，调用方可以在配置文件中覆盖该数值而不需要修改任何源代码文件，这也是可维护性的关键。"
+        "另外在异常恢复路径上，执行器会把已经写入临时目录的中间产物登记在清理列表里，无论哪一步抛出异常都会逆序回收。"
+    )
+    body += extra_chunk * 6
+    return {
+        "title": f"{rn}：把本地命令执行收敛为可验证状态机的设计",
+        "description": f"{rn} 将本地命令执行拆分为参数解析与受控执行两层，明确错误退出码与超时语义。本文拆解其模块边界、最小用法与常见问题排查路径，适合需要稳定编排本地脚本的开发者参考。",
+        "tags": ["Python", "任务编排", "可靠性"],
+        "topics": [],
+        "shape": "快速上手",
+        "lead": (
+            "写一个本地自动化脚本不难，难的是出错时留下清晰的现场而不是半改状态。这个项目把参数校验与真实执行分开，"
+            "让每一步失败都能对应到明确的退出码和错误上下文。"
+            "\n\n下面从模块划分、最小示例和常见报错三个角度把它拆开看。"
+        ),
+        "body": body,
+    }
+
+
+class TestAdversarialRegressions(unittest.TestCase):
+    def setUp(self):
+        self.tmp = make_tmp_dir("adv")
+        self.addCleanup(shutil.rmtree, self.tmp, True)
+        self.state = self.tmp / "state"
+
+    def _mk_git_repo(self, name: str, with_remote: bool = False):
+        r = self.tmp / name
+        (r / "content" / "posts" / "tech").mkdir(parents=True)
+        (r / "scripts").mkdir(parents=True)
+        shutil.copy(REAL_ROOT / "scripts" / "optimize-article-to-100.py", r / "scripts" / "optimize-article-to-100.py")
+        (r / "hugo.toml").write_text("baseURL='https://txtmix.com/'\n")
+        (r / "content" / "posts" / "tech" / "base.md").write_text('---\ntitle: "Base"\ndraft: false\n---\nbase\n')
+        (r / "shared.txt").write_text("shared base\n")
+        common.git(r, "init", "-b", "main", check=True)
+        common.git(r, "config", "user.name", "T")
+        common.git(r, "config", "user.email", "t@t")
+        common.git(r, "add", ".")
+        common.git(r, "commit", "-m", "init")
+        bare = None
+        if with_remote:
+            bare = self.tmp / f"{name}-origin.git"
+            common.run(["git", "init", "--bare", "-b", "main", str(bare)], cwd=self.tmp, check=True)
+            common.git(r, "remote", "add", "origin", str(bare))
+            common.git(r, "push", "-u", "origin", "main", check=True)
+        return r, bare
+
+    def _ev_dir(self, root: Path, cand: dict, extra_urls: str = "") -> Path:
+        d = self.tmp / f"ev-{cand['repo'].replace('/', '_')}"
+        d.mkdir(parents=True, exist_ok=True)
+        common.write_json(d / "meta.json", cand)
+        common.write_json(d / "paths.json", ["src/real.py", "src/core/engine.py", "docs/guide.md"])
+        (d / "readme.md").write_text(
+            f"# {cand['repo']}\nInstall `pip install demo` and see https://docs.example.com/quickstart {extra_urls}\n```bash\ngit clone https://github.com/{cand['repo']}\n```\n"
+        )
+        return d
+
+    def test_timeout_run_returns_124_not_exception(self):
+        import time as _t
+        t0 = _t.time()
+        p = common.run(["python3", "-c", "import time; time.sleep(5)"], timeout=1)
+        self.assertEqual(p.returncode, 124)
+        self.assertLess(_t.time() - t0, 3.0)
+
+    def test_mixed_fences_and_eof_closing_fence(self):
+        text = "外层\n\n````markdown\n```bash\n中文English不加空格\n```\n末尾仍在外层代码块\n````"
+        blocks, closed = publish.extract_code_blocks(text)
+        self.assertTrue(closed, "以闭合围栏结尾（无尾换行）不能误判为未闭合")
+        self.assertEqual(len(blocks), 1)
+        self.assertIn("```bash", blocks[0]["content"])
+        p = publish.prose_only(text)
+        self.assertNotIn("不加空格", p)
+        self.assertIn("外层", p)
+        sp = publish.cjk_spacing_on_prose("中文English\n~~~\n中文English\n```\n~~~\n后段中文abc")
+        self.assertIn("中文English\n```", sp, "~~~ 块内的 ``` 不能提前关闭围栏导致代码被改空格")
+
+    def test_link_whitelist_repo_subpath_strict(self):
+        repo = "acme/toolkit"
+        urls = {"https://github.com/acme/toolkit", "https://docs.example.com/quickstart"}
+        files = {"src/real.py", "src/core/engine.py", "docs/guide.md"}
+        self.assertTrue(publish._url_allowed("https://github.com/acme/toolkit/blob/main/src/real.py", urls, repo, files))
+        self.assertTrue(publish._url_allowed("https://github.com/acme/toolkit/tree/main/src/core", urls, repo, files))
+        self.assertFalse(publish._url_allowed("https://github.com/acme/toolkit/blob/main/docs/nonexistent.md", urls, repo, files), "仓库内不存在的文件路径必须拦截")
+
+    def test_lead_inline_pipe_not_rejected(self):
+        cand = {"repo": "acme/toolkit", "url": "https://github.com/acme/toolkit"}
+        ev = self._ev_dir(self.tmp, cand)
+        p = make_valid_payload_for("acme/toolkit")
+        p["lead"] = p["lead"] + " 日常查看进程可用 `ps aux | grep python` 过滤。"
+        with EnvGuard(self.state, REAL_ROOT):
+            _, errs = publish.validate_payload(p, cand, ev)
+        self.assertFalse(any("lead 导语保持纯段落" in e for e in errs), f"误伤行内管道符: {errs}")
+
+    def test_news_bulletin_single_link_does_not_mark_repo_written(self):
+        root = self.tmp / "news-repo"
+        (root / "content" / "posts" / "news").mkdir(parents=True)
+        (root / "content" / "posts" / "news" / "morning.md").write_text(
+            '---\ntitle: "AI新闻早报 2026-12-29"\ncategories: ["行业快讯"]\ndraft: false\n---\n今天只有一条开源动态提到 https://github.com/anthropics/some-tool 值得关注。\n'
+        )
+        (root / "hugo.toml").write_text("x=1")
+        with EnvGuard(self.state, root):
+            idx = dedup.WrittenIndex(root, ledger={})
+        self.assertNotIn("anthropics/some-tool", idx.by_repo_lower)
+
+    def test_uncommitted_orphan_file_does_not_block_repo_but_reserves_slug(self):
+        root, _ = self._mk_git_repo("uncommitted")
+        # 放一个未 git add 的孤儿草稿文件（模拟历史遗留）
+        (root / "content" / "posts" / "tech" / "orphan-slug.md").write_text(
+            '---\ntitle: "Ghost Tool"\ngithub_repo: "GhostOrg/ghost-tool"\nslug: "orphan-slug"\n---\n未提交孤儿\n'
+        )
+        with EnvGuard(self.state, root):
+            idx = dedup.WrittenIndex(root, ledger={})
+        self.assertNotIn("ghostorg/ghost-tool", idx.by_repo_lower, "未提交孤儿文件不得把仓库永久锁死")
+        self.assertIn("orphan-slug", idx.used_slugs, "孤儿文件占用的 slug 仍需避让防覆盖")
+
+    def test_commit_rejected_rolls_back_real_files_and_index(self):
+        root, _ = self._mk_git_repo("commitfail")
+        hooks = root / "hooks"
+        hooks.mkdir()
+        hk = hooks / "pre-commit"
+        hk.write_text("#!/bin/sh\necho 'hook reject reason' >&2\nexit 1\n")
+        hk.chmod(0o755)
+        common.git(root, "config", "core.hooksPath", "hooks")
+
+        cand = {"repo": "acme/newpkg", "node_id": "R_new1", "url": "https://github.com/acme/newpkg", "latest_release": "v1.0.0", "stars": 500, "forks": 50, "branch": "main"}
+        ev = self._ev_dir(self.tmp, cand)
+        payload = make_valid_payload_for("acme/newpkg")
+        before_head = common.git(root, "rev-parse", "HEAD").stdout.strip()
+        with EnvGuard(self.state, root):
+            res = publish.prepare_and_publish(
+                [(cand, payload, ev, "newpkg-state-machine", None)],
+                root=root, commit=True, push=False, build_check=False, strict_dedup=False,
+            )
+        self.assertEqual(res.get("status"), "rejected_git_commit", res)
+        self.assertFalse((root / "content" / "posts" / "tech" / "newpkg-state-machine.md").exists(), "commit 失败绝不能留孤儿文件在 content/")
+        self.assertEqual(common.git(root, "diff", "--cached", "--name-only").stdout.strip(), "", "index 不得残留暂存")
+        self.assertEqual(common.git(root, "rev-parse", "HEAD").stdout.strip(), before_head)
+
+    def test_push_failure_keeps_local_commit_and_resume_pushes_same_commit(self):
+        root, bare = self._mk_git_repo("pushfail", with_remote=True)
+        cand = {"repo": "acme/pushpkg", "node_id": "R_push1", "url": "https://github.com/acme/pushpkg", "latest_release": "v1.0.0", "stars": 500, "forks": 50, "branch": "main"}
+        ev = self._ev_dir(self.tmp, cand)
+        payload = make_valid_payload_for("acme/pushpkg")
+
+        # 用远端 bare 仓库的 pre-receive 钩子拒绝 push（fetch 仍可用，精确模拟「本地 commit 成功、远端拒收 push」）
+        good_url = str(bare)
+        pr = bare / "hooks" / "pre-receive"
+        pr.write_text("#!/bin/sh\necho 'remote pre-receive reject' >&2\nexit 1\n")
+        pr.chmod(0o755)
+        with EnvGuard(self.state, root):
+            # monkeypatch verify_online 避免任何外网请求
+            orig_v = publish.verify_online
+            publish.verify_online = lambda *a, **k: {"articles": {}, "category": {"tech_ascii": {"ok": True}}, "all_ok": True}
+            try:
+                res1 = publish.prepare_and_publish(
+                    [(cand, payload, ev, "pushpkg-recovery", None)],
+                    root=root, commit=True, push=True, verify_online_flag=True, build_check=False, strict_dedup=False,
+                    day_key_override="2026-12-29",
+                )
+            finally:
+                publish.verify_online = orig_v
+            self.assertEqual(res1.get("status"), "committed_not_pushed", res1)
+            self.assertTrue(res1.get("committed"))
+            local_head = common.git(root, "rev-parse", "HEAD").stdout.strip()
+            ledger = dedup.load_ledger()
+            self.assertEqual(ledger["days"]["2026-12-29"]["status"], "committed_not_pushed")
+            self.assertNotIn("acme/pushpkg", ledger.get("by_repo_lower", {}), "未推成功时不得写入已发布身份集合导致下次跳过补推")
+
+            # 移除远端拒绝钩子，执行续推恢复（不重造新提交！）
+            pr.unlink()
+            publish.verify_online = lambda *a, **k: {"articles": {"pushpkg-recovery": {"ok": True, "http_code": 200}}, "category": {"tech_ascii": {"ok": True}}, "all_ok": True}
+            try:
+                rel = "content/posts/tech/pushpkg-recovery.md"
+                r2 = publish.ensure_pushed_and_verify(root, ["pushpkg-recovery"], [rel], {"pushpkg-recovery": "acme/pushpkg"}, online_timeout=10)
+            finally:
+                publish.verify_online = orig_v
+            self.assertTrue(r2["pushed"], r2)
+            self.assertTrue(r2["online_confirmed"])
+            self.assertEqual(common.git(root, "rev-parse", "HEAD").stdout.strip(), local_head, "续推绝不能产生第二个新 commit")
+            remote_head = common.git(root, "ls-remote", "origin", "refs/heads/main").stdout.split()[0]
+            self.assertEqual(remote_head, local_head, "远端 main 必须包含同一提交")
+
+    def test_dirty_overlap_guard_blocks_rebase_and_preserves_user_file(self):
+        work, bare = self._mk_git_repo("overlap", with_remote=True)
+        w2 = self.tmp / "overlap-w2"
+        common.run(["git", "clone", str(bare), str(w2)], cwd=self.tmp, check=True)
+        common.git(w2, "config", "user.name", "R")
+        common.git(w2, "config", "user.email", "r@r")
+        (w2 / "shared.txt").write_text("remote edit\n")
+        common.git(w2, "add", "shared.txt")
+        common.git(w2, "commit", "-m", "remote touch shared")
+        common.git(w2, "push", "origin", "main", check=True)
+
+        # 本地未提交脏文件正是 shared.txt（外加另一个不冲突的 local.txt）
+        (work / "shared.txt").write_text("LOCAL USER UNCOMMITTED EDIT\n")
+        (work / "local.txt").write_text("keep me\n")
+        with self.assertRaises(common.PipelineError) as ctx:
+            publish.sync_remote_and_rebase_if_needed(work)
+        self.assertEqual(ctx.exception.stage, "git_dirty_overlap")
+        self.assertEqual((work / "shared.txt").read_text(), "LOCAL USER UNCOMMITTED EDIT\n", "用户未提交文件不得出现冲突标记或被改写")
+        self.assertEqual(common.git(work, "status", "--porcelain").stdout.count("UU"), 0)
+        self.assertEqual(common.git(work, "stash", "list").stdout.strip(), "", "不得产生 autostash 残留")
+
+    def test_non_overlapping_dirty_file_survives_safe_rebase(self):
+        work, bare = self._mk_git_repo("nonoverlap", with_remote=True)
+        (work / "local-only.md").write_text("base local\n")
+        common.git(work, "add", "local-only.md")
+        common.git(work, "commit", "-m", "add local-only")
+        common.git(work, "push", "origin", "main", check=True)
+
+        w2 = self.tmp / "nonoverlap-w2"
+        common.run(["git", "clone", str(bare), str(w2)], cwd=self.tmp, check=True)
+        common.git(w2, "config", "user.name", "R")
+        common.git(w2, "config", "user.email", "r@r")
+        (w2 / "remote-only.md").write_text("remote file\n")
+        common.git(w2, "add", "remote-only.md")
+        common.git(w2, "commit", "-m", "remote add")
+        common.git(w2, "push", "origin", "main", check=True)
+
+        (work / "local-only.md").write_text("USER UNCOMMITTED CHANGE ON LOCAL FILE\n")
+        info = publish.sync_remote_and_rebase_if_needed(work)
+        self.assertTrue(info["rebased"])
+        self.assertEqual((work / "local-only.md").read_text(), "USER UNCOMMITTED CHANGE ON LOCAL FILE\n")
+        self.assertTrue((work / "remote-only.md").is_file())
+        self.assertEqual(common.git(work, "stash", "list").stdout.strip(), "")
+
+    def test_temporary_worktree_isolates_dirty_main_worktree_and_cleans_up(self):
+        root, _ = self._mk_git_repo("worktree")
+        (root / "content" / "posts" / "tech" / "base.md").write_text("DIRTY WORKING TREE CONTENT\n")
+        st = self.state
+        with EnvGuard(st, root):
+            wt_path = None
+            with publish.temporary_worktree(root, base_ref="HEAD") as wt:
+                wt_path = wt
+                self.assertEqual((wt / "content" / "posts" / "tech" / "base.md").read_text(), '---\ntitle: "Base"\ndraft: false\n---\nbase\n')
+                (wt / "content" / "posts" / "tech" / "in-wt.md").write_text("only in worktree\n")
+                # 主工作区完全看不到 worktree 内的实验文件
+                self.assertFalse((root / "content" / "posts" / "tech" / "in-wt.md").exists())
+            self.assertFalse(wt_path.exists(), "退出上下文后临时 worktree 必须删除")
+        self.assertIn("DIRTY WORKING TREE CONTENT", (root / "content" / "posts" / "tech" / "base.md").read_text())
+
+
+
+
+class TestOrchestratorResumeStateMachine(unittest.TestCase):
+    def setUp(self):
+        self.tmp = make_tmp_dir("orch")
+        self.addCleanup(shutil.rmtree, self.tmp, True)
+        self.state = self.tmp / "state"
+
+    def test_prepare_on_committed_not_pushed_resumes_push_without_discovery(self):
+        with EnvGuard(self.state, REAL_ROOT):
+            today = common.now_cn().strftime("%Y-%m-%d")
+            ledger = dedup.load_ledger()
+            ledger["days"][today] = {"status": "committed_not_pushed", "slugs": ["s1", "s2"], "last_commit_sha": "abc123"}
+            dedup.save_ledger(ledger)
+            run_dir = run_daily._run_dir(today)
+            cand_item = lambda slug, repo: {
+                "repo": repo, "slug": slug, "draft_json": str(run_dir / f"{slug}.json"),
+                "context_md": str(run_dir / f"{slug}.md"), "evidence_dir": str(run_dir),
+                "shape_hint": "项目导读", "rel_override": None, "evidence_usable": True,
+                "candidate": {"repo": repo, "node_id": f"N_{slug}"},
+            }
+            common.write_json(run_dir / "plan.json", {
+                "run_date": today, "mode": "daily", "target_count": 2,
+                "candidates": [cand_item("s1", "a/s1"), cand_item("s2", "b/s2")], "published": [], "pending_push": [],
+            })
+
+            orig_ens, orig_disc = run_daily.ensure_pushed_and_verify, run_daily.discover_candidates
+            run_daily.ensure_pushed_and_verify = lambda root, slugs, rels, repos_map, online_timeout=10: {
+                "pushed": True, "status": "published", "online_confirmed": True, "commit_sha": "abc123",
+                "online": {"all_ok": True, "articles": {}, "category": {"tech_ascii": {"ok": True}}},
+            }
+            def _boom(*a, **k):
+                raise AssertionError("断点恢复阶段绝不能重新跑选题 discovery")
+            run_daily.discover_candidates = _boom
+            try:
+                ns = __import__("argparse").Namespace(
+                    count=2, date=today, force=False, repo="", allow_update=False,
+                    min_stars=1000, active_days=60, offline_html="", no_git_sync=False, online_timeout=10,
+                )
+                res = run_daily.cmd_prepare(ns)
+            finally:
+                run_daily.ensure_pushed_and_verify, run_daily.discover_candidates = orig_ens, orig_disc
+            self.assertEqual(res["next_action"], "done")
+            self.assertEqual(res["status"], "resumed_published")
+            new_ledger = dedup.load_ledger()
+            self.assertIn("a/s1", new_ledger["by_repo_lower"], "补推成功后必须把身份写入去重库")
+            self.assertIn("b/s2", new_ledger["by_repo_lower"])
+
+    def test_finish_on_deployment_pending_never_calls_publish_until_confirmed(self):
+        with EnvGuard(self.state, REAL_ROOT):
+            today = common.now_cn().strftime("%Y-%m-%d")
+            ledger = dedup.load_ledger()
+            ledger["days"][today] = {"status": "deployment_pending", "slugs": ["s1"], "last_commit_sha": "abc123"}
+            dedup.save_ledger(ledger)
+            orig_ens, orig_pp = run_daily.ensure_pushed_and_verify, run_daily.prepare_and_publish
+            run_daily.ensure_pushed_and_verify = lambda root, slugs, rels, repos_map, online_timeout=10: {
+                "pushed": True, "status": "deployment_pending", "online_confirmed": False, "commit_sha": "abc123",
+                "online": {"all_ok": False, "articles": {"s1": {"http_code": 404, "ok": False}}, "category": {"tech_ascii": {"ok": False}}},
+            }
+            def _boom(*a, **k):
+                raise AssertionError("deployment_pending 未确认前绝不能调用 prepare_and_publish 写新文章")
+            run_daily.prepare_and_publish = _boom
+            try:
+                ns = __import__("argparse").Namespace(
+                    date=today, force=False, no_commit=False, no_push=False,
+                    no_online_check=False, online_timeout=10,
+                )
+                res = run_daily.cmd_finish(ns)
+            finally:
+                run_daily.ensure_pushed_and_verify, run_daily.prepare_and_publish = orig_ens, orig_pp
+            self.assertEqual(res["next_action"], "wait_and_rerun_verify")
+            self.assertEqual(res["status"], "published_pending_deploy")
+            # 且报告已落盘
+            self.assertTrue((run_daily._run_dir(today) / "report.md").is_file())
 
 
 if __name__ == "__main__":
