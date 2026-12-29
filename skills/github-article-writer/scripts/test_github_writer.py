@@ -1,0 +1,531 @@
+#!/usr/bin/env python3
+"""github-article-writer 离线单元测试（纯 stdlib unittest，不访问外网、不碰真实 git 提交）。
+
+运行：
+  python3 skills/github-article-writer/scripts/test_github_writer.py
+或：
+  python3 -m unittest discover -s skills/github-article-writer/scripts -p "test_*.py"
+"""
+from __future__ import annotations
+
+import json
+import os
+import shutil
+import sys
+import tempfile
+import time
+import unittest
+from pathlib import Path
+
+SCRIPTS_DIR = Path(__file__).resolve().parent
+sys.path.insert(0, str(SCRIPTS_DIR))
+REAL_ROOT = SCRIPTS_DIR.parent.parent.parent
+
+import common  # noqa: E402
+import contract  # noqa: E402
+import dedup  # noqa: E402
+import discover  # noqa: E402
+import publish  # noqa: E402
+import run_daily  # noqa: E402
+
+
+def make_tmp_dir(prefix: str) -> Path:
+    base = REAL_ROOT / ".workbuddy" / "tmp" / "ghw-tests"
+    base.mkdir(parents=True, exist_ok=True)
+    return Path(tempfile.mkdtemp(prefix=f"{prefix}-", dir=str(base)))
+
+
+class EnvGuard:
+    """测试环境变量隔离守卫（把 state 目录指向临时目录，退出后恢复）。"""
+
+    def __init__(self, state_dir: Path, root: Path | None = None):
+        self.state_dir = state_dir
+        self.root = root
+        self.old_state = os.environ.get("GH_WRITER_STATE_DIR")
+        self.old_root = os.environ.get("TEXT_MATRIX_ROOT")
+
+    def __enter__(self):
+        os.environ["GH_WRITER_STATE_DIR"] = str(self.state_dir)
+        if self.root is not None:
+            os.environ["TEXT_MATRIX_ROOT"] = str(self.root)
+        common.state_dir()  # 预建子目录
+
+    def __exit__(self, *exc):
+        if self.old_state is None:
+            os.environ.pop("GH_WRITER_STATE_DIR", None)
+        else:
+            os.environ["GH_WRITER_STATE_DIR"] = self.old_state
+        if self.old_root is None:
+            os.environ.pop("TEXT_MATRIX_ROOT", None)
+        else:
+            os.environ["TEXT_MATRIX_ROOT"] = self.old_root
+
+
+# ---------------------------------------------------------------------------
+# 1. Trending HTML 解析器
+# ---------------------------------------------------------------------------
+
+class TestTrendingParser(unittest.TestCase):
+    def test_dom_parse_without_box_row_class(self):
+        # 外层 class 故意不叫 Box-row，验证解析不依赖易变样式类名
+        html = """
+        <html><body>
+        <article class="new-2026-card redesigned">
+          <div><a href="/login?return_to=x">Star</a></div>
+          <h2 class="h3"><a href="/Acme-Corp/Deep-Kit"><svg></svg> Acme-Corp / Deep-Kit </a></h2>
+          <p>GPU 加速的分布式仿真框架</p>
+          <span itemprop="programmingLanguage">Rust</span>
+          <a href="/Acme-Corp/Deep-Kit/stargazers">12,345</a>
+          <a href="/Acme-Corp/Deep-Kit/forks">1,234</a>
+          <span>1,234 stars today</span>
+        </article>
+        <article class="promo-banner"><h3>Ad banner</h3><p>Sponsored</p></article>
+        </body></html>
+        """
+        cards = discover.parse_trending_html(html, "daily")
+        self.assertEqual(len(cards), 1)
+        c = cards[0]
+        self.assertEqual(c["full"], "acme-corp/deep-kit")
+        self.assertEqual(c["rank"], 1)
+        self.assertEqual(c["stars"], 12345)
+        self.assertEqual(c["forks"], 1234)
+        self.assertEqual(c["language"], "Rust")
+        self.assertEqual(c["period_stars"], 1234)
+        self.assertEqual(c["period_label"], "today")
+        self.assertEqual(c["description"], "GPU 加速的分布式仿真框架")
+
+    def test_fallback_when_article_tag_absent(self):
+        html = '<div><h2><a href="/fooorg/barrepo">fooorg/barrepo</a></h2></div><div><h2><a href="/bazorg/quxrepo">bazorg/quxrepo</a></h2></div>'
+        cards = discover.parse_trending_html(html, "weekly")
+        self.assertEqual([c["full"] for c in cards], ["fooorg/barrepo", "bazorg/quxrepo"])
+
+    def test_h2_text_fallback_when_href_unusual(self):
+        html = '<article><h2><a href="/redirect?u=abc">org-name / repo_name</a></h2><p>desc of project here</p></article>'
+        cards = discover.parse_trending_html(html, "daily")
+        self.assertEqual(len(cards), 1)
+        self.assertEqual(cards[0]["full"], "org-name/repo_name")
+
+    def test_score_candidate_handles_empty_dims(self):
+        cand = {"repo": "a/b", "dims": {}, "stars": 5000, "forks": 500, "pushed_at": common.iso_cn(), "topics": [], "description": "tool"}
+        sc, br = discover.score_candidate(cand)
+        self.assertGreater(sc, 0)
+        self.assertEqual(br["最佳名次"], "0")
+
+
+# ---------------------------------------------------------------------------
+# 2. 多锚点去重索引
+# ---------------------------------------------------------------------------
+
+class TestDedupIndex(unittest.TestCase):
+    def setUp(self):
+        self.tmp = make_tmp_dir("dedup")
+        self.addCleanup(shutil.rmtree, self.tmp, True)
+        self.state = self.tmp / "state"
+        self.root = self.tmp / "repo"
+        (self.root / "content" / "posts" / "tech").mkdir(parents=True)
+        (self.root / "content" / "posts" / "ai-coding").mkdir(parents=True)
+        (self.root / "static").mkdir(parents=True)
+        self.root.joinpath("hugo.toml").write_text("baseURL='https://txtmix.com/'\n")
+        self.root.joinpath("content", "posts", "tech", "first.md").write_text(
+            '---\ntitle: "First Tool"\ngithub_repo: "Acme/First"\nsource_key: "gh:Acme/First"\nslug: "first-tool"\ndraft: false\n---\n正文\n'
+        )
+        self.root.joinpath("content", "posts", "ai-coding", "second.md").write_text(
+            '---\ntitle: "Second"\ngithub_repo: "OtherOrg/second-tool"\ncategories: ["技术笔记"]\nslug: "second-tool"\n---\n'
+        )
+        self.root.joinpath("content", "posts", "tech", "empty-fm-single-body.md").write_text(
+            '---\ntitle: "Single Repo Body"\ngithub_repo: ""\nslug: "body-only"\n---\n来看看 https://github.com/SoloOrg/only-repo 和代码片段。\n'
+        )
+        self.root.joinpath("content", "posts", "tech", "draft-reserve.md").write_text(
+            '---\ntitle: "Draft"\ngithub_repo: "Reserve/draft-repo"\nslug: "draft-reserve"\ndraft: true\n---\n'
+        )
+        self.root.joinpath("static", "_redirects").write_text(
+            "/posts/tech/old-redirect-slug/  /posts/tech/first-tool/  301\n"
+        )
+
+    def _index(self, ledger=None):
+        with EnvGuard(self.state, self.root):
+            return dedup.WrittenIndex(self.root, ledger=ledger or {})
+
+    def test_scans_beyond_tech_dir_and_body_fallback_and_draft(self):
+        idx = self._index()
+        self.assertIn("acme/first", idx.by_repo_lower)
+        self.assertIn("otherorg/second-tool", idx.by_repo_lower)  # 目录外文章
+        self.assertIn("soloorg/only-repo", idx.by_repo_lower)     # github_repo 空但正文唯一链接兜底
+        self.assertIn("reserve/draft-repo", idx.by_repo_lower)    # draft:true 也占用
+        self.assertIn("first-tool", idx.used_slugs)
+        self.assertIn("old-redirect-slug", idx.used_slugs)         # 301 源 slug 不复用
+
+    def test_exact_case_and_owner_matching(self):
+        idx = self._index()
+        r = idx.lookup("Acme/First", "acme/first", "")
+        self.assertTrue(r["written"])
+        # bitchat 与 bitchat-android 精确区分
+        r2 = idx.lookup("Acme/First-Android", "acme/first-android", "")
+        self.assertFalse(r2["written"])
+
+    def test_node_id_match_wins_over_rename(self):
+        self.root.joinpath("content", "posts", "tech", "withnid.md").write_text(
+            '---\ngithub_repo: "oldowner/proj-x"\ngithub_repo_id: "R_kgDONODE1"\nslug: "proj-x-old"\n---\n'
+        )
+        idx = self._index()
+        # 候选是改名后 newowner/proj-x，字符串完全不同，但 node_id 相同
+        r = idx.lookup("newowner/proj-x", "newowner/proj-x", "R_kgDONODE1")
+        self.assertTrue(r["written"])
+        self.assertEqual(r["reason"], "node_id")
+
+    def test_rename_via_resolved_existing_names(self):
+        # 存量旧名字段无 node_id：旧 facebook/astryx 与新 meta/astryx 同 repo 名段
+        self.root.joinpath("content", "posts", "tech", "astryx.md").write_text(
+            '---\ngithub_repo: "facebook/astryx"\nslug: "astryx-guide"\n---\n'
+        )
+        idx = self._index()
+        resolved = {"facebook/astryx": {"nameWithOwner": "meta/astryx", "id": "R_kgDOQ2zHeg"}}
+        r = idx.lookup("meta/astryx", "meta/astryx", "R_kgDOQ2zHeg", resolved)
+        self.assertTrue(r["written"])
+        self.assertEqual(r["reason"], "renamed_or_transferred")
+
+    def test_make_slug_avoids_index_and_collision(self):
+        used = {"index", "foo-bar", "foo-bar-owner"}
+        self.assertNotEqual(dedup.make_slug("index", used), "index")
+        s1 = dedup.make_slug("foo-bar", used, "owner")
+        self.assertNotIn(s1, used)
+        self.assertEqual(dedup.make_slug("Hello World!!", set()), "hello-world")
+
+
+# ---------------------------------------------------------------------------
+# 3. Markdown 清洗、TOC、空格与 HTML 锚点修复
+# ---------------------------------------------------------------------------
+
+class TestMarkdownHelpers(unittest.TestCase):
+    def test_clean_body_strips_frontmatter_h1_and_handwritten_toc(self):
+        raw = (
+            "---\ntitle: bad\ndraft: false\n---\n\n# 超大标题\n\n"
+            "## 📋 目录\n\n- [a](#a)\n\n## 真正的第一节\n\n正文内容。\n\n"
+            "| A | B |\n|---|---|\n| 1 | 2 |\n\n```\npip install foo\n```\n\n"
+            "```\nplain text sample output line one\nplain line two\n```\n"
+        )
+        out = publish.clean_body_markdown(raw)
+        self.assertNotIn("title: bad", out)
+        self.assertNotIn("# 超大标题", out)
+        self.assertNotIn("[a](#a)", out)
+        self.assertIn("## 真正的第一节", out)
+        self.assertIn("```bash\npip install foo", out)
+        self.assertIn("```text\nplain text sample", out)
+
+    def test_spacing_does_not_corrupt_urls_or_inline_code(self):
+        s = "使用Python调用`pip install requests`安装后访问[文档](https://docs.example.com/aB)即可。"
+        out = publish.cjk_spacing_on_prose(s)
+        self.assertIn("`pip install requests`", out)
+        self.assertIn("(https://docs.example.com/aB)", out)
+        self.assertIn("使用 Python 调用", out)
+
+    def test_prose_only_respects_tilde_and_mixed_fences(self):
+        s = "段落前\n\n~~~python\n值得注意的是 # 不应被误判\n~~~\n\n段落后"
+        p = publish.prose_only(s)
+        self.assertNotIn("不应被误判", p)
+        self.assertIn("段落后", p)
+
+    def test_hugo_slug_verified_algorithm(self):
+        self.assertEqual(publish.hugo_slug("12-Factor Agents：把 LLM 应用从 Demo 拉进生产线的工程原则"),
+                         "12-factor-agents把-llm-应用从-demo-拉进生产线的工程原则")
+        self.assertEqual(publish.hugo_slug("Factor 1：自然语言 → 工具调用"), "factor-1自然语言--工具调用")
+
+    def test_repair_toc_against_minified_html(self):
+        md = "## 目录\n\n- [记忆衰减为什么按类型分 λ](#错误的锚点)\n\n## 记忆衰减为什么按类型分 λ\n正文\n"
+        html = '<div><h2 id=目录>目录</h2><h2 id=记忆衰减为什么按类型分-λ>记忆衰减为什么按类型分 λ</h2></div>'
+        # 构造 ids 集合里包含真实 id
+        html += '<h2 id=记忆衰减为什么按类型分-λ>记忆衰减为什么按类型分 λ</h2>'
+        # 真实标题 id 与计算 slug 不同（例如标点差异）
+        html2 = '<h2 id="真实-id-abc">记忆衰减为什么按类型分 λ</h2>'
+        fixed, did = publish.repair_toc_against_html(md, html2)
+        # title 文本提取为「记忆衰减为什么按类型分 λ」，h2_map 能找到
+        self.assertTrue(did)
+        self.assertIn("(#真实-id-abc)", fixed)
+
+
+# ---------------------------------------------------------------------------
+# 4. Draft 质量门禁（正反例 + 100 分评分器 + AI 味门禁）
+# ---------------------------------------------------------------------------
+
+class TestQualityGate(unittest.TestCase):
+    def setUp(self):
+        self.tmp = make_tmp_dir("gate")
+        self.addCleanup(shutil.rmtree, self.tmp, True)
+        self.state = self.tmp / "state"
+        self.ev_dir = self.tmp / "ev"
+        self.ev_dir.mkdir(parents=True)
+        self.cand = {
+            "repo": "acme/toolkit", "url": "https://github.com/acme/toolkit", "stars": 12800, "forks": 1600,
+            "language": "Python", "license": "MIT", "license_name": "MIT License",
+            "latest_release": "v1.2.3", "latest_release_date": "2026-12-01T00:00:00Z",
+            "commit_date": "2026-12-28T12:00:00Z", "pushed_at": "2026-12-28T12:00:00Z",
+            "branch": "main", "description": "A deterministic task runner with local sandboxing.",
+            "dims": {"daily": {"rank": 2, "period_stars": 500, "period_label": "today"}}, "topics_auto": [],
+        }
+        common.write_json(self.ev_dir / "meta.json", self.cand)
+        (self.ev_dir / "readme.md").write_text(
+            "# toolkit\n\nInstall with `pip install toolkit-cli` or clone:\n"
+            "```bash\ngit clone https://github.com/acme/toolkit\ncd toolkit\npip install -e .\n```\n"
+            "Latest stable release v1.2.3.\nOfficial docs: https://docs.example.com/quickstart\n"
+            "See https://github.com/acme/toolkit/releases/tag/v1.2.3 for notes.\n"
+        )
+
+    def _good_payload(self):
+        # 构造满足全部契约且非 AI 套话的优质样例正文
+        body_sections = [
+            ("核心设计目标与为什么需要本地沙箱", [
+                "很多自动化脚本在开发机上直接执行命令，最大的风险不是跑不起来，而是把环境改坏。`toolkit` 的设计目标是让每一步任务都在可预期的边界里运行，下面看看它为什么这样设计。",
+                "它把执行环境分成三层：声明层负责描述依赖，隔离层负责限制文件与网络访问，结果层负责收集退出码和产物。这样分层的好处是排错时能一眼判断问题出在哪一层。",
+            ]),
+            ("架构分层与模块边界", [
+                "从目录结构看，核心逻辑集中在 `src/toolkit` 下，入口与策略解析分开存放，避免把 CLI 参数解析混进执行器。",
+                "| 层级 | 职责 | 关键边界 |\n| --- | --- | --- |\n| 声明层 | 读取任务清单 | 只做静态校验，不执行命令 |\n| 隔离层 | 启动沙箱子进程 | 限制工作目录与权限 |\n| 结果层 | 汇总产物与日志 | 统一结构化输出 |",
+            ]),
+            ("安装与最小上手示例", [
+                "官方 README 给出了标准的可编辑安装方式，建议在虚拟环境中操作：",
+                "```bash\npython -m venv .venv\nsource .venv/bin/activate\ngit clone https://github.com/acme/toolkit\ncd toolkit\npip install -e .\n```\n",
+                "下面是一个最小配置示例，声明一个只跑测试的任务：",
+                "```yaml\nname: unit-check\ncommand: python -m pytest tests/\nworkdir: ./workspace\n```\n",
+            ]),
+            ("一条任务的完整执行流程", [
+                "当你运行 `toolkit run unit-check` 时，执行器先读取配置并检查 `workdir` 是否存在。如果目录不存在，它在创建目录前会先确认路径没有指向系统敏感位置。",
+                "接着隔离层 fork 出子进程并切换当前目录，父进程只保留日志句柄。子进程退出后，结果层把退出码与耗时写进汇总对象，主流程据此决定返回码。",
+            ]),
+            ("常见坑与错误排查", [
+                "常见问题是把相对路径写成了宿主机绝对路径，导致沙箱内找不到工作目录。遇到路径错误时，先用 `toolkit doctor` 检查解析后的配置路径，再确认虚拟环境已激活。",
+                "另一个容易忽视的细节是环境变量透传：默认情况下沙箱只透传白名单变量，因此脚本里依赖的自定义变量需要在配置中显式声明。",
+            ]),
+            ("适用边界与不推荐的使用场景", [
+                "它适合本地开发和 CI 中的中小规模任务编排，但不适合替代完整的分布式调度系统。若你需要跨上百台机器的排队与资源配额，应该考虑专门的集群调度器。",
+            ]),
+            ("自测与动手练习", [
+                "自测 1：如果把 `workdir` 改成不存在的嵌套目录，观察报错信息属于哪一层。练习：写一个包含两个依赖步骤的清单，并验证第二步只在第一步退出码为 0 时启动。",
+            ]),
+            ("深入源码的下一步", [
+                "想继续进阶的读者，下一步可以先读执行器的入口函数，对照上面的三层模型追踪一次配置解析到子进程回收的完整调用链。",
+            ]),
+            ("参考资料", [
+                f"- [项目仓库]({self.cand['url']})\n- [官方快速上手文档](https://docs.example.com/quickstart)",
+            ]),
+        ]
+        body = ""
+        for h, paras in body_sections:
+            body += f"\n## {h}\n\n" + "\n\n".join(paras) + "\n"
+        # 多补两段真实机制说明，确保正文中文字符数远超 1200
+        extra_h2 = [
+            ("配置解析顺序与显式声明原则", [
+                "配置加载分三步：先读项目根目录的默认清单，再叠加用户传入的文件路径，最后用命令行参数覆盖少量开关。覆盖顺序明确之后，团队协作时就不容易因为本地配置差异产生争议。",
+                "默认值只在用户没有显式给出对应键时才生效。比如超时时间未填写时使用内置默认秒数，但一旦用户写了 0，脚本尊重用户的显式设置而不是悄悄改回默认值。这种区分「未设置」与「设置为零」的做法很值得借鉴。",
+                "很多脚本工具出问题都源于隐式行为：在当前目录找到了配置文件就直接用，在父进程读到了环境变量就直接继承给子进程。这个工具把隐式依赖显式化：清单里没写的变量不透传，工作目录必须落在声明的根目录之下。",
+            ]),
+            ("日志与退出码如何设计", [
+                "执行器把标准输出和标准错误分开收集，但对人类读者展示时合并成带时间顺序的事件流。这样做既方便机器解析，也不会丢失错误发生的先后顺序。",
+                "退出码约定也很朴素：0 表示全部成功，非零表示具体失败类别。脚本作者可以据此写后续分支，而不必用正则去匹配日志文本里的英文短语。",
+                "对于需要长时间运行的任务，主进程会定期刷新状态文件。即使外部监控每隔几秒读一次，也不会阻塞正在执行的子进程。",
+            ]),
+        ]
+        for h, paras in extra_h2:
+            body += f"\n## {h}\n\n" + "\n\n".join(paras) + "\n"
+        body += "\n## 参考资料\n\n" + "\n".join(body_sections[-1][1]) + "\n"
+        return {
+            "title": "toolkit：把本地命令执行变成有边界的三层任务管线",
+            "description": "toolkit 把本地命令执行拆成声明、隔离与结果收集三层，明确定义配置覆盖顺序与沙箱目录边界。本文拆解它的执行链路、最小用法与常见路径错误排查，适合需要在开发机或 CI 里安全编排脚本的工程师。",
+            "tags": ["Python", "任务编排", "沙箱"],
+            "topics": [],
+            "shape": "原理拆解",
+            "lead": (
+                "让脚本跑起来很容易，难的是让它在半年后的另一台机器上依然按同样方式跑，并且出错时不把环境搞乱。`toolkit` 走的是一条朴素但实用的路：不追求大而全的调度平台，而是把本地任务执行的边界、覆盖顺序和退出语义先定义清楚。\n\n"
+                "读完下面的拆解，你会理解它为什么要把声明、隔离和结果收集拆开，以及它的最小用法、常见路径坑和适用边界。"
+            ),
+            "body": body,
+        }
+
+    def test_good_payload_passes_static_and_assembles_to_100(self):
+        payload = self._good_payload()
+        with EnvGuard(self.state, REAL_ROOT):
+            clean, errs = publish.validate_payload(payload, self.cand, self.ev_dir)
+            self.assertEqual(errs, [], f"good payload should pass, got: {errs}")
+            full = publish.assemble_markdown(self.cand, clean, "toolkit-sandbox-runner")
+            dims, score = publish.score_article_full(REAL_ROOT, full)
+            self.assertEqual(score, 100, f"expected 100 score, got {score} {dims}")
+            # 检查 frontmatter 字段顺序与 lint 关键约束
+            sp = common.split_frontmatter(full)
+            self.assertIsNotNone(sp)
+            self.assertIn('categories: ["技术笔记"]', sp[1])
+            self.assertIn('github_repo: "acme/toolkit"', sp[1])
+            self.assertIn('source_key: "gh:acme/toolkit"', sp[1])
+            self.assertNotIn("weight:", sp[1])
+            self.assertNotIn("hiddenFromHomePage", sp[1])
+            tmp_md = self.tmp / "check-full.md"
+            tmp_md.write_text(full, encoding="utf-8")
+            ok_ai, ai_errs = publish.check_ai_tone_gate(REAL_ROOT, tmp_md)
+            self.assertTrue(ok_ai, f"ai tone gate failed: {ai_errs}")
+
+    def test_negative_cases_caught(self):
+        cases = [
+            ("AI 套话", lambda p: p.update(body=p["body"] + "\n值得注意的是，这一点很重要。\n"), "AI 套话"),
+            ("内部流程泄漏", lambda p: p.update(lead=p["lead"] + " 本稿经 github-article-writer 处理。"), "内部流程词"),
+            ("本机路径", lambda p: p.update(body=p["body"] + "\n```bash\ncd /Users/matrix/project\n```\n"), "路径"),
+            ("幻觉链接", lambda p: p.update(body=p["body"].replace("https://docs.example.com/quickstart", "https://docs.example.com/never-exist")) , "不在本仓库证据包内"),
+            ("幻觉版本", lambda p: p.update(body=p["body"] + "\n版本 `v99.88.77` 引入了特性。\n"), "版本号"),
+            ("错误 clone", lambda p: p.update(body=p["body"] + "\n```bash\ngit clone https://github.com/stranger/other-repo\n```\n"), "git clone"),
+            ("短 description", lambda p: p.update(description="太短了。"), "50~100"),
+            ("空泛标签", lambda p: p.update(tags=["开源", "Python"]), "空泛"),
+            ("非法 topic", lambda p: p.update(topics=["not-a-topic"]), "未登记"),
+            ("缺排查词", lambda p: p.update(body=p["body"].replace("排查", "处理").replace("错误", "状况")), "主题词"),
+            ("两个模板标题", lambda p: p.update(body=p["body"] + "\n## 学习目标\n\n甲。\n\n## 自测问题\n\n乙。\n"), "模板化标题"),
+            ("超短正文", lambda p: p.update(body="## 一\n\n短。\n\n## 二\n\n短。\n\n## 三\n\n短。\n\n## 四\n\n短。\n\n## 五\n\n短。\n"), "中文字符数不足"),
+        ]
+        for name, mut, expect_kw in cases:
+            p = self._good_payload()
+            mut(p)
+            with EnvGuard(self.state, REAL_ROOT):
+                _, errs = publish.validate_payload(p, self.cand, self.ev_dir)
+            joined = "\n".join(errs)
+            self.assertTrue(any(expect_kw in e for e in errs), f"[{name}] expected '{expect_kw}' in {joined}")
+
+
+# ---------------------------------------------------------------------------
+# 5. 锁与幂等状态机（隔离 state 目录）
+# ---------------------------------------------------------------------------
+
+class TestLockAndStateMachine(unittest.TestCase):
+    def setUp(self):
+        self.tmp = make_tmp_dir("state")
+        self.addCleanup(shutil.rmtree, self.tmp, True)
+        self.state = self.tmp / "state"
+
+    def test_atomic_lock_and_stale_reclaim(self):
+        with EnvGuard(self.state, REAL_ROOT):
+            ok1, _ = run_daily.acquire_lock("2026-12-29", "daily")
+            self.assertTrue(ok1)
+            ok2, info2 = run_daily.acquire_lock("2026-12-29", "daily")
+            self.assertFalse(ok2)
+            # 伪造已死 PID 的陈旧锁
+            lock_p = run_daily._lock_path()
+            common.write_json(lock_p, {"pid": 99999999, "host": __import__("socket").gethostname(), "heartbeat_epoch": time.time() - 100000})
+            ok3, _ = run_daily.acquire_lock("2026-12-29", "daily")
+            self.assertTrue(ok3)
+            run_daily.release_lock()
+            self.assertFalse(run_daily._lock_path().exists())
+
+    def test_prepare_skips_already_published_day_without_network(self):
+        with EnvGuard(self.state, REAL_ROOT):
+            ledger = dedup.load_ledger()
+            today = common.now_cn().strftime("%Y-%m-%d")
+            ledger["days"][today] = {"status": "published", "slugs": ["already-live-slug"]}
+            dedup.save_ledger(ledger)
+            # monkeypatch verify_online 不访问外网
+            orig = run_daily.verify_online
+            run_daily.verify_online = lambda slugs, repos, timeout_s=60, poll_interval=15: {
+                "articles": {s: {"ok": True, "http_code": 200} for s in slugs},
+                "category": {"tech_ascii": {"ok": True}}, "all_ok": True,
+            }
+            try:
+                args = run_daily.main  # 直接构造 Namespace
+                ns = __import__("argparse").Namespace(
+                    count=2, date=today, force=False, repo="", allow_update=False,
+                    min_stars=1000, active_days=60, offline_html="", no_git_sync=True, online_timeout=5,
+                )
+                res = run_daily.cmd_prepare(ns)
+            finally:
+                run_daily.verify_online = orig
+            self.assertEqual(res["status"], "skipped_already_published")
+            self.assertEqual(res["next_action"], "done")
+            self.assertFalse(run_daily._lock_path().exists())
+
+
+# ---------------------------------------------------------------------------
+# 6. 临时 Git 仓库上的安全提交（脏文件保护 / 幂等 / 跨机去重 / 范围闸）
+# ---------------------------------------------------------------------------
+
+class TestGitSafety(unittest.TestCase):
+    def setUp(self):
+        self.tmp = make_tmp_dir("git")
+        self.addCleanup(shutil.rmtree, self.tmp, True)
+        self.bare = self.tmp / "origin.git"
+        self.repo = self.tmp / "work"
+        self.repo2 = self.tmp / "other-clone"
+
+        common.run(["git", "init", "--bare", "-b", "main", str(self.bare)], cwd=self.tmp, check=True)
+        common.run(["git", "init", "-b", "main", str(self.repo)], cwd=self.tmp, check=True)
+        common.run(["git", "config", "user.name", "Test User"], cwd=self.repo, check=True)
+        common.run(["git", "config", "user.email", "test@example.com"], cwd=self.repo, check=True)
+        (self.repo / "content" / "posts" / "tech").mkdir(parents=True)
+        (self.repo / "content" / "posts" / "tech" / "existing.md").write_text(
+            '---\ntitle: "Existing"\ngithub_repo: "acme/existing"\nslug: "existing"\n---\nold body\n'
+        )
+        (self.repo / "prompts").mkdir(parents=True)
+        (self.repo / "prompts" / "01-cover.md").write_text("original cover prompt\n")
+        common.run(["git", "add", "--", "content/posts/tech/existing.md", "prompts/01-cover.md"], cwd=self.repo, check=True)
+        common.run(["git", "commit", "-m", "init"], cwd=self.repo, check=True)
+        common.run(["git", "remote", "add", "origin", str(self.bare)], cwd=self.repo, check=True)
+        common.run(["git", "push", "-u", "origin", "main"], cwd=self.repo, check=True)
+        # 第二个克隆模拟另一台机器并发推送
+        common.run(["git", "clone", str(self.bare), str(self.repo2)], cwd=self.tmp, check=True)
+        common.run(["git", "config", "user.name", "Other Bot"], cwd=self.repo2, check=True)
+        common.run(["git", "config", "user.email", "other@example.com"], cwd=self.repo2, check=True)
+
+        # 模拟 02:00 公众号自动化留下的未提交脏文件
+        (self.repo / "content" / "posts" / "tech" / "existing.md").write_text(
+            '---\ntitle: "Existing"\ngithub_repo: "acme/existing"\nslug: "existing"\n---\nUSER DIRTY EDIT\n'
+        )
+        (self.repo / "prompts" / "01-cover.md").write_text("USER DIRTY COVER\n")
+
+    def _validated_item(self, slug: str, repo: str, nid: str = "R_test1"):
+        return {
+            "slug": slug, "rel": f"content/posts/tech/{slug}.md", "title": f"{repo} 测试标题",
+            "repo": repo, "node_id": nid, "score": 100, "dims": {},
+        }
+
+    def test_explicit_commit_preserves_dirty_and_is_idempotent(self):
+        item = self._validated_item("brand-new-slug", "acme/newtool")
+        rel = item["rel"]
+        (self.repo / rel).write_text(
+            f'---\ntitle: "New"\ngithub_repo: "{item["repo"]}"\nslug: "{rel.split("/")[-1][:-3]}"\n---\nhello new\n'
+        )
+        with EnvGuard(self.repo / "state-test", self.repo):
+            r1 = publish.commit_and_push_if_changed(self.repo, [rel], [item], push=True, verify_online_flag=False)
+            self.assertTrue(r1["committed"], r1)
+            self.assertTrue(r1["pushed"], r1)
+            names = common.git(self.repo, "show", "--name-only", "--format=", "HEAD", check=True).stdout.split()
+            self.assertEqual(names, [rel], f"commit must only include target file, got {names}")
+            # 用户脏文件仍未提交且内容原样保留
+            status = common.git(self.repo, "status", "--porcelain").stdout
+            self.assertIn("content/posts/tech/existing.md", status)
+            self.assertIn("prompts/01-cover.md", status)
+            self.assertIn("USER DIRTY EDIT", (self.repo / "content/posts/tech/existing.md").read_text())
+            head_after_1 = common.git(self.repo, "rev-parse", "HEAD", check=True).stdout.strip()
+
+            # 第二次完全幂等：不 commit 不 push，HEAD 不变
+            r2 = publish.commit_and_push_if_changed(self.repo, [rel], [item], push=True, verify_online_flag=False)
+            self.assertFalse(r2["committed"])
+            self.assertFalse(r2["pushed"])
+            self.assertTrue(r2["skipped"])
+            head_after_2 = common.git(self.repo, "rev-parse", "HEAD", check=True).stdout.strip()
+            self.assertEqual(head_after_1, head_after_2)
+
+    def test_remote_cross_machine_duplicate_is_blocked_and_local_file_rolled_back(self):
+        # 另一台机器先在 origin/main 上提交了同仓库的另一文件名文章
+        other_md = self.repo2 / "content" / "posts" / "tech" / "other-name-for-same-repo.md"
+        other_md.write_text('---\ntitle: "Remote"\ngithub_repo: "acme/duprepo"\nslug: "other-name-for-same-repo"\n---\nremote\n')
+        common.run(["git", "add", "--", "content/posts/tech/other-name-for-same-repo.md"], cwd=self.repo2, check=True)
+        common.run(["git", "commit", "-m", "other machine writes repo"], cwd=self.repo2, check=True)
+        common.run(["git", "push", "origin", "main"], cwd=self.repo2, check=True)
+
+        item = self._validated_item("local-slug-for-same", "acme/duprepo", nid="R_other_nid")
+        rel = item["rel"]
+        (self.repo / rel).write_text(
+            f'---\ntitle: "Local"\ngithub_repo: "{item["repo"]}"\nslug: "local-slug-for-same"\n---\nlocal\n'
+        )
+        with EnvGuard(self.repo / "state-test", self.repo):
+            r = publish.commit_and_push_if_changed(self.repo, [rel], [item], push=True, verify_online_flag=False)
+        self.assertTrue(r.get("remote_dedup_skipped"), r)
+        self.assertFalse(r["committed"])
+        self.assertFalse((self.repo / rel).exists(), "本地被拦下的冗余文件应已回滚删除")
+        # 用户脏文件没受影响
+        self.assertIn("USER DIRTY EDIT", (self.repo / "content/posts/tech/existing.md").read_text())
+
+
+if __name__ == "__main__":
+    unittest.main(verbosity=2)

@@ -1,176 +1,55 @@
-# Trending 铁律铁门（github-article-writer）
+# Trending 与防重复铁律（v2.0 现行标准 · 替代 OpenClaw 旧铁律）
 
-**最后更新**：2026-07-09 17:35 GMT+8（铁律外移）
-**适用范围**：cron 4a4f8bc3 GitHub 趋势榜-凌晨3点
-**目的**：从 cron payload 中外移 trending 4 段铁律 + 7-06 改造背景，节约 ~46% input token
-
----
-
-## 🚨 4 段精简铁律（永久）
-
-> **GitHub 趋势榜文章必须遵守的 4 段铁律。**
-
-### ❌ 禁止 1：禁止生成榜单文档
-- ❌ `github-trending-daily-*.md`
-- ❌ `github-trending-weekly-*.md`
-- ❌ `github-trending-monthly-*.md`
-- ❌ 任何形式的榜单汇总文档
-
-**原因**：榜单会快速过时，技术文章才有持久价值
-
-### ❌ 禁止 2：禁止 commit 非内容文件
-- ❌ 任何非 `content/posts/tech/*.md` 的文件
-- ❌ 任务报告（写到 `.cache/` 目录，不在 text-matrix 仓库内）
-- ❌ 临时诊断脚本（写到本地 `state/` 或 `memory/`）
-
-**原因**：保持 text-matrix 仓库纯净（6-12 20:47 师父裁决）
-
-### ❌ 禁止 3：禁止 commit morning-report 脚本
-- ❌ `skills/morning-report/collect-*.mjs`
-- ❌ `skills/morning-report/verify-*.mjs`
-- ❌ `skills/morning-report/candidates-*.json`
-- ❌ `skills/morning-report/cdp-helper*.mjs`
-- ❌ `skills/morning-report/clean_*.py`
-- ❌ `skills/morning-report/diag-*.mjs`
-
-**原因**：这些是工作文件，不应入仓（6-12 20:47 师父裁决）
-
-### ✅ 必须 1：只 commit 内容文件 + 任务报告写 .cache
-- ✅ `content/posts/tech/*.md`（技术文章）
-- ✅ 任务报告写到 `~/.openclaw/workspace/.cache/github-trending/2026-MM-DD-0300.json`
-
-**原因**：技术文章才有价值，任务报告不入仓
-
-### ❌ 禁止 4：去重只认脚本，禁止自行 grep 复核（2026-08-08）
-
-去重唯一依据 = `scripts/trending-dedup-check.sh` 输出（脚本末尾 🔒 已给最终结论 + 同 owner 预警）。**禁止**再自行 `grep github_repo` 复核。原因：新 repo 无匹配 → `grep` 返回 **exit 1**（`2>/dev/null` 不影响退出码）→ exec 标 isError → 弱模型据此 **abort 整轮任务**（8-06/8-07 真实事故，零产出）。**铁律：exec 返回 exit 1 ≠ 失败——grep/测试类命令的 exit 1 是"无匹配"的正常信号，据此继续，勿 abort。**
-
-### ❌ 禁止 5：改名仓库会绕过精确字段去重（2026-11-20 实证）
-
-精确字段去重（`github_repo` 字符串相等）**识别不了仓库改名**。GitHub 改名后：
-- 旧路径 `/旧owner/同名repo` 会 301 重定向到新路径，`gh api repos/旧路径 --jq .full_name` 直接返回新名；
-- **但 frontmatter 里的 `github_repo` 还是旧字符串** → 精确匹配判为「未写」→ **重复写同一项目**。
-
-**实证**：2026-11-20 轮次，`meta/astryx` 出现在未写列表，但它是已发布的 `facebook/astryx` 的改名（**node_id 完全相同**：`R_kgDOQ2zHeg`）→ 人工拦截跳过。
-
-**判据（必须用 node_id，不能用 full_name）**：
-```bash
-gh api "repos/$R" --jq '.node_id'   # 改名不改 node_id → 相同即同一仓库
-```
-- `full_name` 不一致 ≠ 不同仓库（**可能就是改名**）
-- `node_id` 一致 = **一定是同一个仓库**
-
-**低成本触发规则**：只在本轮 repo 的 **repo 名部分**（斜杠后）与某个已写条目的 repo 名部分**完全相同**时，才去查 node_id（owner 换了但 repo 名没变 = 改名的典型特征）。本轮 11 个候选里只有 `meta/astryx` 命中（repo 名 `astryx` 与已写的 `facebook/astryx` 相同）。
-> 记忆来源：2026-11-20 02:05 GitHub 趋势榜 cron 实测
+**最后更新**：2026-12-29（v2.0.0 全量重构）
+**适用范围**：text-matrix 仓库 `skills/github-article-writer` 的所有每日趋势榜与单仓库任务
+**运行载体**：WorkBuddy 原生自动化（每天 03:00）+ 本 skill 自带 Python 脚本（不再依赖 OpenClaw cron）
 
 ---
 
-## 📅 daily 榜筛选规则（2026-11-26 恢复 daily 榜）
+## 0. 已正式废止的旧铁律（历史教训，别再照旧文档执行）
 
-**背景**：6-25 裁决「只抓 weekly + monthly，跳过 daily」（理由：波动大、昀花多）。但 weekly/monthly 更新慢，**候选池枯竭**——11-25 实测两榜合并去重后 29 个候选里 **28 个早已写过**（已写库 970 repo），每天增量仅 0-1 篇。daily 提供「当天新冒出来」的时效性增量，故恢复。
+以下规则全部来自已废弃的 OpenClaw cron 时代，v2.0 已用代码机制替代或证伪：
 
-**daily 的价值是「新」不是「多」**：天天霸榜的老面孔（nginx / firecrawl 常年霸位）写过一次就没必要再写，它们的机会在 weekly/monthly 渠道，挤占 daily 名额没有价值。
-
-**筛选由脚本执行，agent 不要自己判断**（`scripts/trending-daily-filter.py`）：
-```bash
-CACHE=~/.openclaw/workspace/.cache/github-trending
-python3 scripts/parse-trending.py --cache=$CACHE daily weekly monthly > $CACHE/parsed-all.json
-python3 scripts/trending-daily-filter.py --cache=$CACHE $CACHE/parsed-all.json > $CACHE/filtered-all.json
-```
-- **筛选只作用于 daily**，weekly/monthly 原样透传（去重仍由 `trending-dedup-check.sh` 统一负责）
-- **硬门槛（兜底昀花）**：stars≥1000 + forks≥50 + 90 天内有提交 + 非归档 + 有 description
-- **老面孔抑制**：连续 3 天在 daily 榜 → 移出 daily 候选
-- 状态文件 `$CACHE/daily-seen.json` 记录每日上榜历史（**本地状态，严禁进仓库**）
-
-> ⚠️ `--cache=` 必须用等号形式（`--cache=<dir>`）。写成空格分隔会被 argparse 当成位置参数落到 `dims` 上，
-> 导致 cache 仍走默认值、dims 里多出一个无效维度。`parse-trending.py` 输出到 **stdout**（不写文件），必须重定向。
+1. ❌ **固定路径 `/Users/damon/.openclaw/workspace/github/text-matrix` / `~/.openclaw/workspace/.cache/...`** → 本机 OpenClaw 早已不存在。现统一通过 `common.repo_root()` 自动定位当前仓库，运行态写 `<repo>/state/github-article-writer/`（`.gitignore` 已忽略）。
+2. ❌ **飞书推送报告 / 飞书文档索引 `docs/memory/publish-index.md`** → 本环境无飞书投递通道，失败重试反而拖垮写作。现统一写本地 `state/.../ledger.json`、`runs/<date>/report.md`、`logs/runs.jsonl`，并在任务最终回复里输出简洁中文报告。
+3. ❌ **`trending-dedup-check.sh` 返回 exit 1 不代表失败、不要 abort** → 退出码语义反直觉是反复出事故的源头。新脚本 `dedup.py` 默认查询正常恒 `exit 0`，去重结果看 JSON 的 `written` 字段。
+4. ❌ **「`--cache` 必须写 `--cache=` 等号形式」迷信** → `argparse` 标准 `--opt value` 与 `--opt=value` 本就等价，那是旧 wrapper 的转义假象。新工具链不要求模型手拼缓存参数。
+5. ❌ **「禁止自己 grep 复核去重，只能信脚本末尾 🔒」** → 旧脚本漏扫目录外文章（`ai-tech/`、`ai-coding/`、`video-reading/` 共 8 篇）与空 `github_repo` 字段文件，导致同一仓库最多被写了 3 次（存量实测 152 个仓库有 >1 篇文章）。现在由统一 `WrittenIndex` 在脚本内部做多锚点比对，模型既不手工 grep 也不手工覆盖脚本结论。
+6. ❌ **三档 cron 合并、Token 预算、openclaw heartbeat 1535 等历史背景** → 与现行调度无关，已移除。
 
 ---
 
-## 🌐 唯一正确路径 + 域名铁律（永久）
+## 1. 现行硬铁律（脚本强制为主，模型遵守为辅）
 
-> **pwd 必须显示 `~/.openclaw/workspace/github/text-matrix`，baseURL 必须 `txtmix.com`。**
+### 铁律 1：模型绝不直接写 `content/posts/tech/*.md`（自动模式）
+- 模型唯一写权限是给每个候选写它的 `draft.json`（路径由 `plan.json` 指定）。
+- 组装、落盘、Hugo 构建、回滚、git 操作全部由 `run_daily.py finish` 完成。
+- 手工单仓库写作模式同样先写 `draft.json` 再调 `run_daily.py finish`（本地预览不发布可加 `--no-commit`）。
 
-**验证三步**：
-1. `pwd` → 必须 `/Users/damon/.openclaw/workspace/github/text-matrix`
-2. `git status` → 必须干净或仅含本次预期改动
-3. `grep '^baseURL' hugo.toml` → 必须返回 `baseURL = 'https://txtmix.com/'`
+### 铁律 2：一日计划只补未完成额度，已发布篇绝不重写
+- `ledger.json` 中 `days[date].status == "published"` 且未加 `--force` → 直接返回 `skipped_already_published`，只复核线上 URL。
+- `status == "deployment_pending"`（上次已 push、线上轮询超时）→ **只对原批次 slug 继续轮询**，绝不另选新仓库写第二批文章。Cloudflare Pages 全球传播可能超过 10 分钟（2026-12-29 实测非 ASCII 页面在传播窗口出现间歇 404，传播完成后恢复 200），慢构建绝不能变成重复发文。
+- 当日部分成功后补剩余额度：`plan.json` 记录 `published` 列表，`finish` 只从尚未发布的候选中挑稿补足到 `target_count`。
 
-**域名铁律**（2026-06-22 13:59 师父裁决）：
-- ✅ 唯一正确：`txtmix.com`
-- ❌ 绝对禁止：`textatrix.com` / `txtmatrix.com` / `textmatrix.com` / `text-mix.com` 任何变体
+### 铁律 3：一个 GitHub 仓库（node_id）在公开站点至多一篇主文章
+- 去重锚点优先级：`github_repo_id`（GraphQL `node_id`）> 规范后 `github_repo`（GraphQL 返回的最新 `nameWithOwner`）> `source_key` > ledger > `draft: true` 草稿占用。
+- **改名/迁移识别**：只在本轮候选 `repo 名段` 与某个已写 `repo 名段` 相同时，批量用 GraphQL 解析存量 `github_repo` 的当前 `nameWithOwner` 与 `node_id` 再比对（GitHub 改名如 `facebook/astryx` → `meta/astryx` 后 `node_id` 不变）。新写的文章都把 `github_repo_id` 写进 frontmatter，未来零网络即可命中。
+- **fork 与分叉延续降权/过滤**：`isFork == true` 硬过滤（不解读 fork 副本）；描述含 `continuation of` / `community fork` 扣分 20 分；`repo 名段` 与已写不同 owner 仓库撞名扣分 18 分。
+- 用户指定链接写某仓库但该仓库已有文章：默认 `prepare` 返回 `blocked_already_written` 提示已有路径；只有显式 `--allow-update` 才**原地改写原文件**（保持原 `slug`、`date`、路径和 URL 不变，写前留内存快照，构建失败原样恢复）。
 
-**date 字段 = 实际写入时刻 -10 分钟**（不写未来时间）：
-```bash
-DATE=$(date -v-10M '+%Y-%m-%dT%H:%M:%S+08:00')  # macOS
-# 验证 date < now
-[ "$(date -j -f '%Y-%m-%dT%H:%M:%S+08:00' "$DATE" '+%s')" -lt "$(date '+%s')" ]
-```
+### 铁律 4：只提交本次目标内容文件，绝不动工作区其它改动
+- 工作区常年有 02:00「技术笔记每日发公众号草稿」自动化留下的未提交改稿（`content/posts/tech/*.md`、`prompts/01-cover.md` 等）。这是**正常预期现象**，绝不能 `git checkout` 丢弃、`git reset --hard` 清空或顺手一起 commit。
+- 发布脚本只用 `git add -- <显式文件>` 与 `git commit -F <消息文件> -- <显式文件>`，正常走 `.githooks/pre-commit`（绝不 `--no-verify`）。
+- commit 后立即 `git diff-tree` 校验 commit 文件集合 ⊆ 目标集合，发现多余文件立刻中止 push。
+- 若本地存在运行前未推送提交且涉及目标以外文件 → 写文件前就拒绝并报告，绝不代推别人的半成品。
+- rebase 带 `-c rebase.autoStash=true`，冲突立即 `git rebase --abort` 保护现场，永不 `push --force`。
 
-**记忆来源**：
-- 6-05 唯一正确路径铁律（USER.md + TOOLS.md + HEARTBEAT.md 三备份）
-- 6-22 域名裁决飞书 `om_x100b6cb8bb5bd0a8b348d31d28994d7`
-- 6-23 date 未来时间踩坑飞书 `om_x100b6ca263807ca0b1c9bb7bc2bd899`
+### 铁律 5：选题质量与候选池防枯竭
+- **主三榜** `daily` / `weekly` / `monthly` 合并去重；若新鲜候选不足自动补 `python / typescript / go / rust / java` 语言周榜和 GitHub Search API（近 45 天新创高星、近 14 天活跃高星）。
+- **硬过滤**：`archived`（实测今日榜 `p-e-w/heretic` 已归档，旧流程会入选！）、`is_fork`、无有效 description、`stars < 1000`、超过 60 天无代码提交、`stars>=20000` 且 `fork/star < 0.8%`（疑似刷量收藏号）、证据文档过少（README <500 字且补充证据 <2600 字）。
+- **评分权重公开透明**（`score_breakdown` 全部落盘）：跨榜在榜广度（三榜同在 +26）、榜内名次、期间 star 增长动能（日均折算对数）、社区规模、fork/star 真实使用比、open issue/PR 活跃度、维护新鲜度、Release 节奏、许可证清晰度；扣分项为 awesome 清单类、同名撞车、接续 fork。同批次同一 owner 分散降权（-25 有效分），避免一天两篇同一组织产品。
 
----
-
-## 🔄 7-06 改造背景（已落地，无需重复）
-
-**7-06 10:35 师父飞书裁决**：15:00 / 18:00 / 21:00 三档合并为单一凌晨 3:00 cron
-
-### 改造前 vs 改造后
-
-| 维度 | 改造前（3 档） | 改造后（1 档） | 节约 |
-|------|---------------|---------------|------|
-| Cron 数 | 3（15:00 / 18:00 / 21:00） | 1（03:00） | -67% |
-| 周均 tokens | 38.21M | ~5M | -87% |
-| 失败 run 浪费 | ~30% | <10% | -67% |
-
-### 14 天采样（旧 3 档总消耗）
-- 15:00: 21.05M（dedup 命中低，47 个未写要逐个 grep+读 README+写完整文章）
-- 21:00: 16.94M（dedup 命中高，几 grep 就退出）
-- 18:00: 0.22M（已 7 连败，反而"省了"）
-- 3 档总: 38.21M tokens
-
-### 备份
-- `state/cron-backups/trending-3to1-20260706.json`
-- 异常决策文档：`docs/anomaly-decisions/124-trending-3to1-2026-07-06.md`
-
-**记忆来源**：2026-07-06 10:35 师父飞书裁决
-
----
-
-## 🛠️ cron payload 精简模板（外移后标准格式）
-
-```bash
-# Step 1: 任务执行指令
-使用 github-article-writer skill 写 GitHub 趋势榜项目技术文章（凌晨3:00 唯一窗口）。
-
-# Step 2: 9 步任务清单
-1. 抓取 GitHub 趋势榜 3 个维度（daily / weekly / monthly，curl UA 直连 https://github.com/trending）
-2. 解析 + daily 筛选（scripts/trending-daily-filter.py，只筛 daily）→ 合并 3 榜项目（去重），进入唯一正确路径
-3. 逐个检查项目是否已写过技术文章
-4. 对【未写过】的项目：写一篇高质量中文技术文章
-5. git config core.hooksPath .githooks（仓库级已激活，cron payload 可省）
-6. git add ONLY content/posts/tech/*.md
-7. git commit + git push
-8. 任务报告保存到本地：~/.openclaw/workspace/.cache/github-trending/
-9. 推送飞书 channel 汇报
-
-# Step 3: 铁律检查（外部引用）
-⚠️ 铁律铁门：详见 skills/github-article-writer/references/trending-iron-laws.md
-   - 4 段精简铁律 + 唯一正确路径 + 域名铁律 + 7-06 改造背景
-
-# Step 4: 推送飞书汇报
-```
-
----
-
-## 📊 外移效果
-
-| 维度 | 外移前 | 外移后 | 节约 |
-|------|-------|-------|------|
-| trending cron payload 总字符 | 1662 | ~900 | **-762 chars (-46%)** |
-| 周均 input token 节约 | — | — | ~50-100K tokens |
-
-**记忆来源**：2026-07-09 16:35-17:35 师父飞书批准铁律外移 `om_x100b6bc2e9c568a0b4cd454ede2c417`
+### 铁律 6：线上确认必须「文章页 + 分类页收录」双达成
+- 文章页：`https://txtmix.com/posts/tech/<slug>/` 返回 HTTP 200，含 `data-article-end`、`<title>` 非 404、正文含 slug 与项目名。
+- 分类页：canonical ASCII 地址 `https://txtmix.com/categories/tech/` HTTP 200 且时间线包含新文章链接；同时记录用户常用的旧中文地址 `https://txtmix.com/categories/%E6%8A%80%E6%9C%AC%E7%AC%94%E8%AE%B0/`（301 跳转后）状态供参考。
+- 只有 git push 成功而轮询超时：如实报 `published_pending_deploy` 并写明 commit SHA，绝不说成「已上线」。

@@ -31,6 +31,7 @@ open-source-ai-tools/index.html
 
 # Discovery surfaces
 categories/index.html
+categories/tech/index.html
 categories/技术笔记/index.html
 categories/视频精读/index.html
 categories/财富自由/index.html

@@ -1,64 +1,49 @@
-# GitHub 文章 Frontmatter 模板
+# Hugo Frontmatter 契约（v2.0：全部由脚本生成，禁止模型手写 YAML）
+
+> **v2.0 核心变化**：模型只输出 `draft.json`（`title` / `description` / `tags` / `topics` / `shape` / `lead` / `body`）。
+> Frontmatter 由 `scripts/publish.py` 的 `render_frontmatter()` 统一拼装并用 JSON 规则转义双引号字符串。
+> 这样彻底消灭了手写 YAML 的内嵌裸引号（`yaml: did not find expected key`）、冒号解析漂移、漏填 `source_key` 等问题。
+
+## 1. 最终落盘样例（通过全部门禁后）
 
 ```yaml
 ---
-title: "{项目名}：{一句话描述}"
-date: YYYY-MM-DDTHH:MM:SS+08:00
-slug: "{小写英文连字符}"
-github_repo: "{owner/repo}"
-source_key: "gh:{owner/repo}"
-description: "{50-100字的摘要，纯文本}"
-draft: true
+title: "示例项目：把配置覆盖顺序写进类型系统的运行时"
+date: "2026-12-30T02:55:00+08:00"
+slug: "example-runtime-config-precedence"
+github_repo: "Acme/example-runtime"
+github_repo_id: "R_kgDOExampleId"
+source_key: "gh:Acme/example-runtime"
+description: "这是一段 50 到 100 字之间的纯文本摘要，说明项目定位、核心机制与适合人群，不含任何 Markdown 格式符号。"
+draft: false
 categories: ["技术笔记"]
-tags: ["标签1", "标签2", "标签3"]
+tags: ["Python", "配置管理", "运行时"]
 ---
 ```
 
-> **`draft` 与 `source_key` 是免审批自动发布管线的两个开关**（2026-08-06 师父拍板）：
-> - 写完落盘一律 `draft: true`（暂存，Hugo 构建排除、不上线）。
-> - 经 cn-doc-writer 三维评分达 **B 级（≥70）** 才翻 `draft: false` 并 commit+push 上线；<70 留 draft 转人工。
-> - 写完**直接落 `content/posts/tech/` 下**，**严禁落 `state/` 中间态**（旧两段式接力是重复发布与误报的病根，已废弃）。
+若 `topics` 非空（只能是 `ai-agent` / `coding-agent` / `open-source-ai-tools` 之一，最多 1 个），脚本在 `categories` 后追加一行：
+`topics: ["ai-agent"]`；若为空则**完全不输出 `topics` 键**（`footer.html` 会自动回退到分类入口，满足 `context_link_count == 1`）。
 
-## 字段说明
+## 2. 字段契约对照表
 
-| 字段 | 要求 |
-|------|------|
-| title | 中文标题，包含项目名和一句话描述 |
-| date | **必须**是当前系统时间，格式 `YYYY-MM-DDTHH:MM:SS+08:00` |
-| slug | 小写英文+连字符，如 `hyperagents-guide` |
-| github_repo | **必须**：`owner/repo`，取自 `gh repo view` 的 nameWithOwner，大小写原样保留（如 `0xNyk/council`）— trending 去重的结构化身份字段 |
-| source_key | **必须**：`gh:{owner/repo}`，与 `github_repo` 同源、一键生成（前缀 `gh:`）。发布去重/防漏判定的唯一稳定身份锚点，frontmatter_lint 强制校验 |
-| description | 50-100字，纯文本摘要，无 Markdown 格式 |
-| draft | **必须 `true`**：写完默认暂存不上线；评分达标（≥B 级）后才翻 `false` |
-| categories | 必须且仅一个：`["技术笔记"]` |
-| tags | 2-5个精准名词，如 `["AI", "机器学习", "开源"]` |
+| 字段 | 生成方 | 硬约束与原因 |
+| --- | --- | --- |
+| `title` | 模型给内容、脚本加引号 | 10~60 字符，含官方项目名（大小写一致），`<项目名>：<具体机制/命题>`，禁标题党词 |
+| `date` | 脚本 | 首次写入时 = 当前北京时间 **-5 分钟**，格式 `"YYYY-MM-DDTHH:MM:SS+08:00"` 且**带双引号**；重试修订时保留首次 date；绝不为未来时间（否则 Hugo 不构建、`future-dates` 门禁失败） |
+| `slug` | 脚本 | 小写英文连字符，全库唯一（含其他目录 slug、文件名、`static/_redirects` 历史 301 源），绝不等于 `index`；`plan.json` 固定后重试不改，保证文件名与 URL 恒定 |
+| `github_repo` | 脚本（GraphQL `nameWithOwner`） | 大小写与 GitHub 当前规范名完全一致（自动跟随改名/迁移后的规范名）；`frontmatter_lint.py` 强制校验 |
+| `github_repo_id` | 脚本（GraphQL `id` / node_id） | 形如 `R_kgDO...`，跨改名/跨 owner 迁移永久不变，去重的终极身份锚点 |
+| `source_key` | 脚本 | 固定 `"gh:" + github_repo`；`frontmatter_lint.py` 校验与 `github_repo` 完全一致，不一致报 fatal |
+| `description` | 模型给内容、脚本校验长度 | 50~100 字符，纯文本（无链接/加粗/反引号/换行），不以 `，` `、` `：` 等半句标点结尾 |
+| `draft` | 脚本 | 正式发布一律 `false`（脚本在写盘前已完成静态质量门禁、AI 味门禁与五维评分 ≥95 预检，写盘后再过 Hugo 构建与 HTML 门禁；不合格直接回滚，不让半成品留在 `content/`） |
+| `categories` | 脚本 | 恒为单行 `["技术笔记"]`，不多不少 |
+| `tags` | 模型给候选、脚本过滤校验 | 2~5 个具体名词，单行内联数组；禁空泛词（技术、开源、工具、教程、指南、笔记、软件、开发 等） |
+| `topics` | 模型可选 + 脚本关键词兜底 | 只从 `data/topics.yaml` 已登记的 `ai-agent` / `coding-agent` / `open-source-ai-tools` 取 0~1 个；填未登记值会让 `footer.html` `errorf` **卡死全站 Hugo 构建**，所以脚本强校验 |
+| `weight` / `hiddenFromHomePage` | 不输出 | `weight` 会导致旧文霸榜（Hugo 排序 `weight > date > linktitle`）；`hiddenFromHomePage` 会挡住首页「最新技术笔记」策展 |
 
-## 示例
+## 3. 模型最容易犯的、已被脚本根除的错误
 
-```yaml
----
-title: "Hyperagents：自指性自我改进智能体完全指南"
-date: 2026-04-02T18:00:00+08:00
-slug: "hyperagents-self-referential-ai-agents-guide"
-github_repo: "facebookresearch/HyperAgents"
-source_key: "gh:facebookresearch/HyperAgents"
-description: "Hyperagents是Meta FAIR提出的自指性自我改进智能体框架，通过任务智能体和元智能体的双层架构实现开放式自我改进。本文详细解析了其核心原理、算法流程、代码架构及在各领域的应用。"
-draft: true
-categories: ["技术笔记"]
-tags: ["AI Agent", "Hyperagents", "元学习", "自我改进", "Meta FAIR"]
----
-```
-
-## 常见错误
-
-❌ `date: 2026-04-02` —— 缺少时间
-❌ `date: 2026-04-02T18:00` —— 缺少时区
-❌ `categories: ["技术笔记", "其他"]` —— 多个分类
-❌ `tags: ["技术"]` —— 标签过少（需2-5个）
-❌ `hiddenFromHomePage: true` —— 技术笔记不应有此字段
-❌ 漏写 `github_repo` —— trending 去重依赖此字段，漏写会导致未来该 repo 被重复写
-❌ 漏写 `source_key` 或写成非 `gh:owner/repo` 格式 —— 发布去重/防漏判定失灵，frontmatter_lint 会 fatal 拦截
-❌ `draft: false` 直接落盘 —— 写完必须 `draft: true` 暂存，评分达标才翻 `false`
-❌ 落盘到 `state/` 而非 `content/posts/tech/` —— state 中间态已废弃，是重复发布病根
-❌ `slug: index` —— 全站构建冲突毒药（Duplicate target paths），会把文章卡在构建外不上线；slug 必须是语义化小写连字符
-❌ `github_repo: "0xnyk/council"` —— 大小写错（应为 `0xNyk`，与 GitHub 实际一致）
+- ❌ 自己写 `date: 2026-12-29T03:00:00+08:00`（未加引号，或手算成了未来时间）→ 脚本统一生成且带引号，写盘前二次校验 `< now`。
+- ❌ `source_key: "gh:owner/lower-repo"` 与 `github_repo: "Owner/Repo"` 大小写不一致 → 脚本同源拼出。
+- ❌ `body` 里又包一层 `---` frontmatter 或 `# H1` → `clean_body_markdown` 自动剥掉首层 frontmatter 与首行 H1，后续再出现 H1 直接打回。
+- ❌ 手写 `[标题](#锚点)` 目录、锚点与 Hugo slug 算法对不上 → 目录由脚本生成，并在 Hugo 构建后用真实 `<h2 id=...>` 校准，同时 `LinkChecker` 检查全页 `#` 锚点零断链。

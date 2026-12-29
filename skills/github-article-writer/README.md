@@ -1,89 +1,79 @@
 # github-article-writer
 
-> 面向 GitHub 开源仓库的中文技术文章 Skill — v1.2.0
+> 面向 GitHub 趋势榜与单个开源仓库的中文技术文章工作流 — **v2.0.0**
 
-## 功能概述
+## 一句话介绍
 
-将 GitHub 仓库、仓库内页面链接或 owner/repo 转化为可发布的中文技术文章。核心原则是先取证，再判断文章形态，再进入写作。
+每天自动从 GitHub Trending（daily / weekly / monthly，候选不足时补语言榜与 Search API）筛选排名靠前、社区热度真实、未写过的开源项目，基于仓库一手证据写成高质量中文技术文章，经严格门禁与 Hugo 隔离构建后幂等发布到 **txtmix.com「技术笔记」** 专栏。
 
-这个 skill 不把所有仓库都写成同一种“项目介绍 + 安装 + 总结”模板，而是先根据仓库证据判断更适合写成项目导读、快速上手、原理拆解、源码分析还是实验性评估。
+同时支持用户丢来一个 GitHub 链接（或 `owner/repo`）随时写一篇技术笔记；该仓库已有文章时绝不另建重复页，可显式选择原地更新原文。
 
-## 新增能力：文章形态路由
+## v2.0 的核心变化（相对 v1.2 的大幅升级）
 
-- 在选题阶段强制判断文章主形态，避免一个仓库同时被写成教程、架构分析和源码分析的混合体。
-- 当仓库呈现多子系统、并行机制、benchmark、trade-off 等结构性信号时，优先进入“原理拆解 / 架构分析”。
-- 将“核心判断、目标读者、证据集合、不覆盖什么”作为正文前的最小决策骨架。
+v1.2 时代 skill 只有 Markdown 文档，执行完全绑定在已废弃的 OpenClaw cron（`/Users/damon/...`）、飞书投递与手工脚本拼接上，造成 12 月长期停更、152 个仓库重复发文（最多一仓 3 篇）等问题。
 
-## 新增能力：分析型文章增强
+v2.0 把**所有机械步骤收归脚本**，模型只负责读证据写文章、按 `next_action` 闭环：
 
-- 当文章落到架构分析、benchmark 解读或系统评测时，自动转调 cn-doc-writer 的 deep-dive 规则。
-- 强制要求开头先给判断，前 20% 给系统地图，并至少补一个任务流案例。
-- benchmark 段必须解释“测什么、反映哪部分系统、不能推出什么”。
-- 结尾要求给采用顺序、适用边界或决策建议，而不是停在泛化总结。
+| 维度 | v2.0 实现 |
+| --- | --- |
+| 运行载体 | WorkBuddy 原生定时任务（每天 03:00）+ `scripts/run_daily.py` 自包含管线 |
+| 选题筛选 | 三榜 DOM 解析（HTMLParser，不依赖 `Box-row` class）+ 防枯竭补充源 + GraphQL 批量实时元数据；硬过滤归档/fork/低星/不活跃/疑似刷量；跨榜广度 + 增长动能 + fork 真实使用比 + 维护新鲜度评分，同批次 owner 分散 |
+| 防重复 | 五层锚点：`node_id`（跨改名/迁移永久不变）+ 规范后 `github_repo` + `source_key` + `ledger.json` + 全库多目录扫描与空字段正文兜底 + 草稿/活跃 plan 预留；`push` 前对齐 `origin/main` 再查一次远端去重 |
+| 幂等与并发 | 当日台账已发布直接跳过；`deployment_pending`（已 push 线上未确认）只续验原 slug 绝不重发；原子锁（`O_EXCL` + PID 存活 + 心跳过期）；slug 与文件名在 `plan.json` 固定，重试不漂移；与 `HEAD` 字节一致跳过 commit |
+| 文章质量 | 5 种文章主形态路由；`context.md` 自包含证据包（元数据 + README + 目录树 + 包清单 + Release + 提交 + 文档 + 写作契约）；反幻觉门禁（外链必须在证据 URL 内、版本 tag 必须在证据中、`git clone` 必须匹配）；AI 味门禁 + 五维评分 ≥95（构造目标 100） |
+| 发布安全 | frontmatter 全由脚本生成；目录自动生成并用构建后 HTML `id` 校准；只回滚失败单篇；`git commit` 严格限定显式文件 + `diff-tree` 范围复核 + pre-commit 正常执行（保护 02:00 公众号自动化的脏改稿）；线上轮询「文章页 HTTP 200 + 分类页收录」双确认 |
+| 可观测性 | 全程 JSON 输出与明确 `next_action`；`status` 子命令随时查看；`state/github-article-writer/` 下记录 `ledger.json`、`discovery.json`（含每个得分拆解和丢弃原因）、`report.md`、`events.jsonl`、`runs.jsonl` |
 
-## 三种模式
+## 快速上手
 
-| 模式 | 用途 |
-| ------ | ------ |
-| `分析` | 输出仓库信息卡、选题方向和证据不足项 |
-| `写作` | 产出完整中文技术文章与 Hugo Frontmatter |
-| `发布` | 在明确要求时落库到目标仓库并汇报发布结果 |
+### 每日 Trending（定时任务与手动补跑同一条命令）
+
+```bash
+python3 skills/github-article-writer/scripts/run_daily.py prepare --count 2
+# 按返回的 candidates 依次读 context_md，把草稿 JSON 写到各自 draft_json
+python3 skills/github-article-writer/scripts/run_daily.py finish
+```
+
+### 单仓库
+
+```bash
+python3 skills/github-article-writer/scripts/run_daily.py prepare --repo owner/repo
+# 读生成的 context_md，写 draft.json
+python3 skills/github-article-writer/scripts/run_daily.py finish --date <run_date>
+```
+
+### 状态查询与测试
+
+```bash
+python3 skills/github-article-writer/scripts/run_daily.py status
+python3 skills/github-article-writer/scripts/test_github_writer.py
+```
+
+完整工作流、`next_action` 状态机与排障表见 [SKILL.md](SKILL.md)。
 
 ## 文件结构
 
 ```text
 github-article-writer/
-├── SKILL.md                           # 核心工作流
+├── SKILL.md                           # 主工作流（v2.0）
+├── README.md                          # 本说明
+├── CHANGELOG.md                       # 变更记录
 ├── skill.json                         # Skill 元数据
-├── README.md                          # 本文件
-├── CHANGELOG.md                       # 版本变更记录
+├── scripts/                           # 自包含执行脚本（纯 stdlib 运行时 + gh/curl/hugo）
+│   ├── common.py                      # 路径/时间/curl/gh GraphQL/JSON 原子写/轻量 FM 解析
+│   ├── contract.py                    # 写作契约单一事实源（门禁与 context.md 共用）
+│   ├── dedup.py                       # 多锚点去重索引（全库 + ledger + node_id + slug）
+│   ├── discover.py                    # 多源 Trending 发现、硬过滤、评分、多样性选择
+│   ├── evidence.py                    # 深度取证包与 context.md 生成、单仓库元数据获取
+│   ├── publish.py                     # 质量门禁、组装、Hugo 隔离验证、安全 git 与线上核验
+│   ├── run_daily.py                   # 统一调度器（prepare / finish / status + 锁与幂等）
+│   └── test_github_writer.py          # 20 个离线单元测试
 └── references/
-    ├── article-shapes.md              # 仓库证据到文章形态的路由规则
-    ├── frontmatter-template.md        # Hugo Frontmatter 提醒
-    └── publish-index-template.md      # 发布索引模板
+    ├── article-shapes.md              # 文章主形态路由规则
+    ├── frontmatter-template.md        # v2.0 Frontmatter 契约（脚本生成）
+    ├── trending-iron-laws.md          # v2.0 选题/去重/防重复铁律（含旧规则废止说明）
+    └── state-and-reporting.md         # 状态、台账与日志说明
 ```
-
-## 工作流概览
-
-```text
-1. 识别 GitHub 链接 / owner-repo
-2. 仓库取证：README、docs、示例、目录、维护迹象
-3. 判断文章形态：导读 / 上手 / 架构 / 源码 / 实验评估
-4. 调用 cn-doc-writer 生成正文
-5. 调用 hugo-writer 生成 Frontmatter
-6. 用户明确要求时再执行发布
-```
-
-## 与其他 Skill 的关系
-
-| 能力 | 依赖 |
-| ------ | ------ |
-| 中文技术写作 | `../cn-doc-writer/SKILL.md` |
-| 架构分析增强 | `../cn-doc-writer/references/blog-deep-dive.md` |
-| Hugo Frontmatter | `../hugo-writer/SKILL.md` |
-
-github-article-writer 负责“仓库取证 + 文章形态路由 + 写作任务编排”，不重复维护 cn-doc-writer 已经沉淀好的中文技术写作规则。
-
-## 适用场景
-
-- 根据 GitHub 仓库写技术文章、项目解读、Hugo 博文。
-- 分析开源项目的架构、源码、benchmark 或工程边界。
-- 把仓库资料整理成可发布的中文技术笔记。
-
-## 不适用场景
-
-- 纯新闻快讯、融资资讯、行情速报。
-- 没有仓库证据、只有营销诉求的文案。
-- 需要伪造未公开路线图、性能结论或维护状态的场景。
-
-## 更新日志
-
-完整历史见 [CHANGELOG.md](CHANGELOG.md)。
-
-| 版本 | 变更 |
-| ------ | ------ |
-| v1.2.0 | 新增文章形态路由 `references/article-shapes.md`；主 SKILL 接入架构分析 / benchmark 解读的 deep-dive 分支；补齐 README、skill.json、CHANGELOG 元数据，统一仓库版与安装版结构。 |
-| v1.1.0 | 建立 GitHub 仓库取证、中文技术写作、Hugo Frontmatter 与发布模式的基础工作流。 |
 
 ## 许可证
 

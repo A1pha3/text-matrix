@@ -1,6 +1,7 @@
 # 仓库证据到文章形态的路由规则
 
-> 适用于 github-article-writer 在选题定位阶段判断文章形态。先定形态，再定结构，再写正文。
+> 适用于 github-article-writer 在选题定位与正文写作阶段判断文章主形态。先定形态，再定结构，再写正文。
+> v2.0 起每日自动模式由 `scripts/evidence.py` 的 `suggest_shape` 根据证据信号预判 shape_hint，模型仍可在证据支持时微调，但一篇只能有一个主形态。
 
 ---
 
@@ -56,7 +57,7 @@
 
 当主形态是“原理拆解 / 架构分析”，或文章高度依赖 benchmark 与系统分层时，必须额外加载：
 
-- `../cn-doc-writer/references/blog-deep-dive.md`
+- `../../cn-doc-writer/references/blog-deep-dive.md`
 
 并执行下面 5 条强制动作：
 
