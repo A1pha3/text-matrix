@@ -151,4 +151,4 @@ python3 skills/github-article-writer/scripts/run_daily.py prepare --repo owner/r
 | 状态、台账 `ledger.json`、日志与排障命令 | [references/state-and-reporting.md](references/state-and-reporting.md) |
 | 中文写作与 AI 味检查器 | `../cn-doc-writer/SKILL.md`、`../cn-doc-writer/scripts/check_ai_tone.py` |
 | Hugo 站点元数据规范 | `../hugo-writer/SKILL.md` |
-| 全部离线单元测试（20 个用例） | `python3 skills/github-article-writer/scripts/test_github_writer.py` |
+| 全部离线单元测试（22 个用例） | `python3 skills/github-article-writer/scripts/test_github_writer.py` |

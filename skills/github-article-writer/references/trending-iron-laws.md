@@ -28,6 +28,7 @@
 
 ### 铁律 2：一日计划只补未完成额度，已发布篇绝不重写
 - `ledger.json` 中 `days[date].status == "published"` 且未加 `--force` → 直接返回 `skipped_already_published`，只复核线上 URL。
+- 并发互斥分两层：`run.lock` 用显式租约到期时间（lease TTL）保护 `prepare` 结束到 `finish` 之间的模型写稿窗口（不靠已退出的 `prepare` PID 判活）；`finish` 全程在 `fcntl.flock`（`finish.flock`）内核互斥下执行，重叠的 `finish` 自动排队，进入临界区后因文件与 `HEAD` 一致而幂等跳过，杜绝两个进程同时写 `public/` 或并发 git。
 - `status == "deployment_pending"`（上次已 push、线上轮询超时）→ **只对原批次 slug 继续轮询**，绝不另选新仓库写第二批文章。Cloudflare Pages 全球传播可能超过 10 分钟（2026-12-29 实测非 ASCII 页面在传播窗口出现间歇 404，传播完成后恢复 200），慢构建绝不能变成重复发文。
 - 当日部分成功后补剩余额度：`plan.json` 记录 `published` 列表，`finish` 只从尚未发布的候选中挑稿补足到 `target_count`。
 

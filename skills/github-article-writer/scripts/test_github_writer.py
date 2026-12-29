@@ -409,6 +409,37 @@ class TestLockAndStateMachine(unittest.TestCase):
             run_daily.release_lock()
             self.assertFalse(run_daily._lock_path().exists())
 
+    def test_lease_survives_dead_creator_pid_and_expires_cleanly(self):
+        with EnvGuard(self.state, REAL_ROOT):
+            ok1, payload = run_daily.acquire_lock("2026-12-29", "daily")
+            self.assertTrue(ok1)
+            # prepare 退出后 pid 变成死 pid，但只要租约未到期锁仍有效
+            lock_p = run_daily._lock_path()
+            data = common.read_json(lock_p)
+            data["pid"] = 99999999
+            common.write_json(lock_p, data)
+            self.assertTrue(run_daily.lock_is_live(run_daily.read_lock()))
+            ok2, _ = run_daily.acquire_lock("2026-12-29", "daily")
+            self.assertFalse(ok2, "租约未过期时不允许其它 prepare 抢占覆盖 plan")
+            # 过期租约可被接管
+            data["expires_epoch"] = time.time() - 1
+            common.write_json(lock_p, data)
+            self.assertFalse(run_daily.lock_is_live(run_daily.read_lock()))
+            ok3, _ = run_daily.acquire_lock("2026-12-29", "daily")
+            self.assertTrue(ok3)
+            run_daily.release_lock()
+
+    def test_finish_mutex_blocks_second_caller_and_recovers_after_release(self):
+        with EnvGuard(self.state, REAL_ROOT):
+            with run_daily.finish_mutex(timeout_s=2):
+                with self.assertRaises(common.PipelineError) as ctx:
+                    with run_daily.finish_mutex(timeout_s=1.5):
+                        pass
+                self.assertEqual(ctx.exception.stage, "finish_mutex")
+            # 释放后可立即重新获取（进程/上下文退出不残留死锁）
+            with run_daily.finish_mutex(timeout_s=2):
+                pass
+
     def test_prepare_skips_already_published_day_without_network(self):
         with EnvGuard(self.state, REAL_ROOT):
             ledger = dedup.load_ledger()

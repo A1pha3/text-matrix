@@ -8,7 +8,8 @@
 state/github-article-writer/
 ├── ledger.json                         # 全局权威台账（防重复核心）
 ├── locks/
-│   └── run.lock                        # 原子锁（O_EXCL 创建，记 PID / host / 心跳，2 小时无心跳自动接管）
+│   ├── run.lock                        # 跨阶段租约锁（O_EXCL 创建，expires_epoch 租约到期时间保护写稿窗口，到期自动可接管）
+│   └── finish.flock                    # finish 临界区 flock 内核互斥锁（保护写 content、Hugo public/ 与 git 不并发；进程退出自动释放）
 ├── runs/
 │   └── YYYY-MM-DD/
 │       ├── plan.json                   # 当日候选计划（固定 slug / draft_json 路径 / 已发布列表）

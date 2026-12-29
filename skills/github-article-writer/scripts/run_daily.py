@@ -46,7 +46,8 @@ from discover import discover_candidates  # noqa: E402
 from evidence import fetch_candidate_meta_for_single, prepare_for_candidate  # noqa: E402
 from publish import prepare_and_publish, verify_online  # noqa: E402
 
-STALE_LOCK_SECONDS = 2 * 3600  # 2 小时无心跳视为死锁可接管
+STALE_LOCK_SECONDS = 2 * 3600  # 兼容旧格式锁的心跳超时兜底
+LEASE_SECONDS = 3600           # 跨阶段租约：prepare 进程退出后仍保护模型写草稿窗口
 
 
 def _pid_alive(pid: int) -> bool:
@@ -72,25 +73,30 @@ def read_lock() -> dict[str, Any] | None:
 
 
 def lock_is_live(lock: dict[str, Any] | None) -> bool:
+    """租约是否仍在有效期内。
+
+    为什么不能只看 creator PID：prepare 跑完就退出，而草稿由随后的 agent 写好再调 finish，
+    中间相隔几分钟到十几分钟。若按 prepare 的 PID 判活，prepare 一退出锁就「假死」，并发 prepare 会覆盖 plan。
+    改用显式到期时间 expires_epoch（租约 TTL）；finish 在 flock 保护下刷新租约，结束时主动释放。
+    """
     if not lock:
         return False
-    if lock.get("host") != socket.gethostname():
-        # 跨机器文件系统共享场景罕见：退化为只看心跳时间
-        hb = lock.get("heartbeat_epoch") or lock.get("created_epoch") or 0
-        return (time.time() - float(hb)) < STALE_LOCK_SECONDS
-    pid = int(lock.get("pid") or 0)
+    if lock.get("expires_epoch") is not None:
+        try:
+            return time.time() < float(lock["expires_epoch"])
+        except (TypeError, ValueError):
+            return False
     hb = float(lock.get("heartbeat_epoch") or lock.get("created_epoch") or 0)
-    # 同机：进程存活即有效；若进程已死但心跳非常新（极端情况），按时间兜底
-    if _pid_alive(pid) and (time.time() - hb) < STALE_LOCK_SECONDS * 2:
-        return True
-    return False
+    return (time.time() - hb) < STALE_LOCK_SECONDS
 
 
-def acquire_lock(run_date: str, mode: str) -> tuple[bool, dict[str, Any] | None]:
+def acquire_lock(run_date: str, mode: str, lease_s: int = LEASE_SECONDS) -> tuple[bool, dict[str, Any] | None]:
     lp = _lock_path()
+    now_ts = time.time()
     payload = {
         "pid": os.getpid(), "host": socket.gethostname(), "run_date": run_date, "mode": mode,
-        "created_at": iso_cn(), "heartbeat_at": iso_cn(), "created_epoch": time.time(), "heartbeat_epoch": time.time(),
+        "created_at": iso_cn(), "heartbeat_at": iso_cn(),
+        "created_epoch": now_ts, "heartbeat_epoch": now_ts, "expires_epoch": now_ts + lease_s,
     }
     for _ in range(2):
         try:
@@ -110,6 +116,23 @@ def acquire_lock(run_date: str, mode: str) -> tuple[bool, dict[str, Any] | None]
     return False, read_lock()
 
 
+def refresh_lock_lease(run_date: str, lease_s: int = LEASE_SECONDS) -> None:
+    """在写稿/构建窗口延长本计划租约；不抢占其它日期的活租约。"""
+    cur = read_lock()
+    if cur and lock_is_live(cur) and cur.get("run_date") != run_date:
+        return
+    now_ts = time.time()
+    payload = dict(cur or {})
+    payload.update({
+        "run_date": run_date, "heartbeat_at": iso_cn(), "heartbeat_epoch": now_ts,
+        "expires_epoch": now_ts + lease_s, "pid": os.getpid(),
+    })
+    try:
+        write_json(_lock_path(), payload)
+    except OSError:
+        pass
+
+
 def release_lock() -> None:
     lp = _lock_path()
     try:
@@ -117,6 +140,44 @@ def release_lock() -> None:
             lp.unlink()
     except OSError:
         pass
+
+
+import contextlib  # noqa: E402
+import fcntl  # noqa: E402
+
+
+@contextlib.contextmanager
+def finish_mutex(timeout_s: float = 900):
+    """finish 临界区（写 content、Hugo 构建到 public/、git add/commit/push）的内核级互斥。
+
+    用 fcntl.flock 加在独立 open 的文件描述符上：进程退出/崩溃时内核自动释放，绝不会留下死锁文件。
+    重复或重叠的 finish 会在此排队，前一批结束后下一批再进临界区（届时目标文件已与 HEAD 一致，幂等跳过）。
+    """
+    lock_file = state_dir() / "locks" / "finish.flock"
+    fh = open(lock_file, "a+")
+    t0 = time.time()
+    got = False
+    try:
+        while time.time() - t0 < timeout_s:
+            try:
+                fcntl.flock(fh.fileno(), fcntl.LOCK_EX | fcntl.LOCK_NB)
+                got = True
+                break
+            except BlockingIOError:
+                time.sleep(1.0)
+        if not got:
+            raise PipelineError(
+                f"另一个 finish 正在持有临界区锁（等待 {int(timeout_s)}s 超时），为避免并发写 public/ 与 git 主动退出，可稍后重跑 finish 续验。",
+                "finish_mutex",
+            )
+        yield fh
+    finally:
+        if got:
+            try:
+                fcntl.flock(fh.fileno(), fcntl.LOCK_UN)
+            except OSError:
+                pass
+        fh.close()
 
 
 def _sync_git_remote(root: Path, offline: bool = False) -> dict[str, Any]:
@@ -220,6 +281,7 @@ def cmd_prepare(args: argparse.Namespace) -> dict[str, Any]:
         # 同一 run_date 的重复 prepare：若已有 plan.json 直接复用（幂等续跑），否则返回 locked 跳过
         existing_plan = read_json(_run_dir(run_date) / "plan.json", None)
         if existing_plan and existing_plan.get("mode") == mode and not args.repo:
+            refresh_lock_lease(run_date)
             res = {
                 "cmd": "prepare", "run_date": run_date, "status": "resumed_existing_plan",
                 "already_published": False, "plan_json": str(_run_dir(run_date) / "plan.json"),
@@ -481,12 +543,19 @@ def _agent_step_instruction(run_date: str, plan: dict[str, Any]) -> str:
 # ---------------------------------------------------------------------------
 
 def cmd_finish(args: argparse.Namespace) -> dict[str, Any]:
+    timeout_s = float(max(180, min(int(getattr(args, "online_timeout", 900)) + 300, 1500)))
+    with finish_mutex(timeout_s=timeout_s):
+        return _cmd_finish_impl(args)
+
+
+def _cmd_finish_impl(args: argparse.Namespace) -> dict[str, Any]:
     root = repo_root()
     today_str = now_cn().strftime("%Y-%m-%d")
     run_date = args.date or today_str
     plan_path = _run_dir(run_date) / "plan.json"
     plan = read_json(plan_path, None)
     ledger = load_ledger()
+    refresh_lock_lease(run_date, lease_s=max(3600, int(getattr(args, "online_timeout", 900)) + 900))
 
     # 若锁已被其它活跃进程持有且不是本计划，不强行竞争
     cur_lock = read_lock()
@@ -557,6 +626,34 @@ def cmd_finish(args: argparse.Namespace) -> dict[str, Any]:
         for s in day_slugs:
             if not any(p["slug"] == s for p in already_pub):
                 already_pub.append({"slug": s, "title": s, "score": None, "rel": f"content/posts/tech/{s}.md"})
+
+    # 当日目标额度已满足（无论来自 plan["published"] 还是台账 day_slugs）：只做线上复核，绝不写文件或造 commit
+    all_done_slugs = list(dict.fromkeys([p["slug"] for p in already_pub] + day_slugs))
+    if not args.force and len(all_done_slugs) >= target_count and not (args.no_commit or args.no_push):
+        repos_map = {}
+        for s in all_done_slugs:
+            rec = next((v for v in (ledger.get("by_repo_lower") or {}).values() if v.get("slug") == s), {})
+            repos_map[s] = rec.get("repo", "")
+        online = verify_online(all_done_slugs, repos_map, timeout_s=min(int(args.online_timeout), 120), poll_interval=15)
+        if online["all_ok"]:
+            ledger["days"][run_date] = {
+                **(ledger.get("days", {}).get(run_date) or {}),
+                "status": "published", "slugs": all_done_slugs,
+            }
+            save_ledger(ledger)
+        release_lock()
+        res = {
+            "cmd": "finish", "run_date": run_date,
+            "status": "skipped_already_published" if online["all_ok"] else "published_pending_deploy",
+            "already_published": True, "target_count": target_count,
+            "published_count_for_day": len(all_done_slugs), "published_slugs": all_done_slugs,
+            "committed": False, "pushed": False, "skipped_commit": True,
+            "online": online, "category_online": online.get("category"),
+            "next_action": "done" if online["all_ok"] else "wait_and_rerun_verify",
+            "skipped_reason": f"当日目标 {target_count} 篇已全部在库（{all_done_slugs}），重复运行仅复核线上状态，未写文件、未产生新 commit。",
+        }
+        _write_run_report(run_date, res)
+        return res
 
     # 只选「尚未发布」的候选，优先级按 plan.candidates 原顺序
     already_slugs_set = {p["slug"] for p in already_pub}
