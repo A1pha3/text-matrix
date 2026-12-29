@@ -56,6 +56,8 @@ def check_articles(page, base):
             svg = page.locator('.diagram-viewer[open] svg')
             expect(svg).to_be_visible()
             assert svg.evaluate('e => e.getScreenCTM().a') >= 0.99
+            page.keyboard.press('/')
+            expect(svg).to_be_visible()
             page.keyboard.press('Escape')
             expect(expand).to_be_focused()
             expect(diagram.locator('svg')).to_be_visible()
@@ -96,6 +98,9 @@ def check_search(page, base):
     assert links.nth(1).evaluate('a => a.getBoundingClientRect().bottom <= innerHeight')
     page.locator('.pagefind-ui__button').click()
     expect(links).to_have_count(16)
+    chapters = page.locator('.pagefind-ui__result details').first
+    chapters.locator('summary').click()
+    expect(chapters).to_have_attribute('open', '')
     item = links.nth(14)
     before = item.get_attribute('href')
     item.click()
@@ -104,7 +109,33 @@ def check_search(page, base):
     expect(links).to_have_count(16)
     expect(item).to_have_attribute('href', before)
     expect(item).to_be_in_viewport()
+    expect(chapters).to_have_attribute('open', '')
     print('符号检索、首屏密度和第 15 条返回位置正常')
+
+
+def check_preferences(page, base):
+    page.add_init_script("""
+        Object.defineProperty(window, 'localStorage', {
+            get() { throw new DOMException('storage disabled', 'SecurityError'); }
+        });
+    """)
+    page.emulate_media(color_scheme='dark')
+    page.goto(base + 'categories/' + quote('技术笔记') + '/page/2/')
+    expect(page.locator('.timeline-position')).to_contain_text('第 2 /')
+    canonical = page.locator('link[rel=canonical]').get_attribute('href')
+    assert canonical.endswith('/page/2/')
+    assert page.locator('meta[property="og:url"]').get_attribute('content') == canonical
+    expect(page.locator('body')).to_have_attribute('theme', 'dark')
+    page.locator('#menu-toggle-mobile').click()
+    picker = page.locator('#header-mobile select[aria-label="显示主题"]')
+    picker.select_option('light')
+    expect(page.locator('body')).to_have_attribute('theme', 'light')
+    page.emulate_media(color_scheme='light')
+    page.emulate_media(color_scheme='dark')
+    expect(page.locator('body')).to_have_attribute('theme', 'light')
+    picker.select_option('auto')
+    expect(page.locator('body')).to_have_attribute('theme', 'dark')
+    print('分页身份、禁用存储后的主题切换正常')
 
 
 if __name__ == '__main__':
@@ -121,5 +152,6 @@ if __name__ == '__main__':
         check_articles(page, base)
         check_recommendations(page, base)
         check_search(page, base)
+        check_preferences(page, base)
         assert not errors, errors
         browser.close()

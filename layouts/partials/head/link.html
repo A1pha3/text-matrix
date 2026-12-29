@@ -27,14 +27,7 @@
     {{- end -}}
 {{- end -}}
 
-{{- $url := .RelPermalink -}}
-{{- with .Scratch.Get "directory" -}}
-    {{- with .pager -}}{{- if gt .PageNumber 1 -}}{{- $url = .URL -}}{{- end -}}{{- end -}}
-{{- end -}}
-{{- $path := strings.TrimPrefix .Site.Home.RelPermalink $url -}}
-{{- $origin := .Site.Home.Permalink -}}
-{{- if eq hugo.Environment "github-pages" -}}{{- $origin = "https://txtmix.com/" -}}{{- end -}}
-<link rel="canonical" href="{{ printf "%s%s" $origin $path }}" />
+<link rel="canonical" href="{{ .Scratch.Get "canonical" }}" />
 {{- if .PrevInSection -}}
     <link rel="prev" href="{{ .PrevInSection.Permalink }}" />
 {{- end -}}

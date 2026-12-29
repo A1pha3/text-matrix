@@ -1,8 +1,13 @@
 {{- $page := . -}}
 <div class="timeline">
     {{- with (.Scratch.Get "directory").pager -}}
-        {{- range .PageGroups -}}
-            <h2 class="portal-heading year">{{ .Key }}</h2>
+        {{- $pager := . -}}
+        {{- range $i, $group := .PageGroups -}}
+            <h2 class="portal-heading year">{{ .Key }}
+                {{- if and (eq $i 0) (gt $pager.PageNumber 1) -}}
+                    <span class="timeline-position">第 {{ $pager.PageNumber }} / {{ $pager.TotalPages }} 页</span>
+                {{- end -}}
+            </h2>
             {{- range .Pages -}}
                 {{- $title := .Title -}}
                 {{- if in (.Params.categories | default slice) "行业快讯" -}}

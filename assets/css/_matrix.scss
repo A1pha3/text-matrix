@@ -48,6 +48,18 @@ body.matrix-site {
     svg { flex: none; }
   }
   .menu .theme-switch {
+    position: relative;
+    &[hidden] { display: none !important; }
+    select {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      opacity: 0;
+      cursor: pointer;
+    }
+    &:focus-within { outline: 2px solid var(--teal); outline-offset: -2px; }
+
     background: none;
     border: 0;
     cursor: pointer;
@@ -78,7 +90,13 @@ body.matrix-site {
     .header-wrapper .menu a.menu-item.active { color: var(--cyan); }
     .menu-inner { display: flex; align-items: center; gap: .4rem; float: none; }
     .menu .menu-item.delimiter { min-height: 1rem; height: 1rem; padding: 0; margin-inline: .4rem; border-left: 1px solid #34474f; }
-    .menu .theme-switch { width: auto; }
+    .menu .theme-switch {
+      width: auto;
+      min-width: 2.5rem;
+      box-sizing: border-box;
+      span { display: none; }
+      &:focus-within { outline-color: var(--cyan); }
+    }
     .menu-item.active::after {
       content: '';
       position: absolute;
@@ -218,6 +236,7 @@ body.matrix-site {
     opacity: .4;
   }
   &::after { z-index: 2; }
+  &:not(:has(img))::before { display: none; }
 }
 
 .harbor {

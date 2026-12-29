@@ -50,7 +50,7 @@
   };
 
   document.addEventListener("keydown", (e) => {
-    if (e.defaultPrevented || e.altKey || e.isComposing) return;
+    if (e.defaultPrevented || e.altKey || e.isComposing || e.target.closest?.("dialog[open]")) return;
     const withCmd = (e.metaKey || e.ctrlKey) && (e.key === "k" || e.key === "K");
     const slash = e.key === "/" && !e.metaKey && !e.ctrlKey;
     if (!withCmd && !slash) return;

@@ -126,30 +126,68 @@ var Theme = /*#__PURE__*/function () {
     key: "initSwitchTheme",
     value: function initSwitchTheme() {
       var _this2 = this;
-      Util.forEach(document.getElementsByClassName('theme-switch'), function ($themeSwitch) {
-        $themeSwitch.addEventListener('click', function () {
-          var _window$localStorage;
-          var cfgTheme = document.body.getAttribute('cfg-theme');
-          var theme = document.body.getAttribute('theme');
-          var themes = ['auto', 'light', 'dark'];
-          var newTheme = themes[(themes.indexOf(cfgTheme) + 1) % themes.length];
-          _this2.isDark = newTheme === 'dark' || newTheme === 'auto' && window.matchMedia('(prefers-color-scheme: dark)').matches;
-          document.body.setAttribute('theme', _this2.isDark ? 'dark' : 'light');
-          document.body.setAttribute('cfg-theme', newTheme);
-          (_window$localStorage = window.localStorage) === null || _window$localStorage === void 0 || _window$localStorage.setItem('theme', newTheme);
-          var _iterator = _createForOfIteratorHelper(_this2.switchThemeEventSet),
-            _step;
-          try {
-            for (_iterator.s(); !(_step = _iterator.n()).done;) {
-              var event = _step.value;
-              event();
-            }
-          } catch (err) {
-            _iterator.e(err);
-          } finally {
-            _iterator.f();
+      var pickers = document.querySelectorAll('.theme-switch select');
+      var sync = function sync() {
+        var mode = document.body.getAttribute('cfg-theme');
+        var _iterator = _createForOfIteratorHelper(pickers),
+          _step;
+        try {
+          for (_iterator.s(); !(_step = _iterator.n()).done;) {
+            var picker = _step.value;
+            picker.value = mode;
+            picker.parentElement.hidden = false;
+            picker.parentElement.title = '显示主题 · ' + picker.selectedOptions[0].text;
+            picker.previousElementSibling.textContent = picker.parentElement.title;
           }
-        }, false);
+        } catch (err) {
+          _iterator.e(err);
+        } finally {
+          _iterator.f();
+        }
+      };
+      var _iterator2 = _createForOfIteratorHelper(pickers),
+        _step2;
+      try {
+        var _loop = function _loop() {
+          var picker = _step2.value;
+          picker.addEventListener('change', function () {
+            var mode = picker.value;
+            document.body.setAttribute('cfg-theme', mode);
+            try {
+              localStorage.setItem('theme', mode);
+            } catch (_unused) {/* Session-only theme. */}
+            document.dispatchEvent(new Event('themechange'));
+            sync();
+          });
+        };
+        for (_iterator2.s(); !(_step2 = _iterator2.n()).done;) {
+          _loop();
+        }
+      } catch (err) {
+        _iterator2.e(err);
+      } finally {
+        _iterator2.f();
+      }
+      sync();
+      new MutationObserver(function () {
+        var dark = document.body.getAttribute('theme') === 'dark';
+        if (dark === _this2.isDark) return;
+        _this2.isDark = dark;
+        var _iterator3 = _createForOfIteratorHelper(_this2.switchThemeEventSet),
+          _step3;
+        try {
+          for (_iterator3.s(); !(_step3 = _iterator3.n()).done;) {
+            var event = _step3.value;
+            event();
+          }
+        } catch (err) {
+          _iterator3.e(err);
+        } finally {
+          _iterator3.f();
+        }
+      }).observe(document.body, {
+        attributes: true,
+        attributeFilter: ['theme']
       });
     }
   }, {
@@ -926,17 +964,17 @@ var Theme = /*#__PURE__*/function () {
           }
           $fixedButtons.style.display = 'none';
         }
-        var _iterator2 = _createForOfIteratorHelper(_this11.scrollEventSet),
-          _step2;
+        var _iterator4 = _createForOfIteratorHelper(_this11.scrollEventSet),
+          _step4;
         try {
-          for (_iterator2.s(); !(_step2 = _iterator2.n()).done;) {
-            var event = _step2.value;
+          for (_iterator4.s(); !(_step4 = _iterator4.n()).done;) {
+            var event = _step4.value;
             event();
           }
         } catch (err) {
-          _iterator2.e(err);
+          _iterator4.e(err);
         } finally {
-          _iterator2.f();
+          _iterator4.f();
         }
         _this11.oldScrollTop = _this11.newScrollTop;
       }, false);
@@ -949,17 +987,17 @@ var Theme = /*#__PURE__*/function () {
         if (!_this12._resizeTimeout) {
           _this12._resizeTimeout = window.setTimeout(function () {
             _this12._resizeTimeout = null;
-            var _iterator3 = _createForOfIteratorHelper(_this12.resizeEventSet),
-              _step3;
+            var _iterator5 = _createForOfIteratorHelper(_this12.resizeEventSet),
+              _step5;
             try {
-              for (_iterator3.s(); !(_step3 = _iterator3.n()).done;) {
-                var event = _step3.value;
+              for (_iterator5.s(); !(_step5 = _iterator5.n()).done;) {
+                var event = _step5.value;
                 event();
               }
             } catch (err) {
-              _iterator3.e(err);
+              _iterator5.e(err);
             } finally {
-              _iterator3.f();
+              _iterator5.f();
             }
             _this12.initToc();
             _this12.initMermaid();
@@ -973,17 +1011,17 @@ var Theme = /*#__PURE__*/function () {
     value: function onClickMask() {
       var _this13 = this;
       document.getElementById('mask').addEventListener('click', function () {
-        var _iterator4 = _createForOfIteratorHelper(_this13.clickMaskEventSet),
-          _step4;
+        var _iterator6 = _createForOfIteratorHelper(_this13.clickMaskEventSet),
+          _step6;
         try {
-          for (_iterator4.s(); !(_step4 = _iterator4.n()).done;) {
-            var event = _step4.value;
+          for (_iterator6.s(); !(_step6 = _iterator6.n()).done;) {
+            var event = _step6.value;
             event();
           }
         } catch (err) {
-          _iterator4.e(err);
+          _iterator6.e(err);
         } finally {
-          _iterator4.f();
+          _iterator6.f();
         }
         document.body.classList.remove('blur');
       }, false);

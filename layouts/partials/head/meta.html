@@ -8,8 +8,28 @@
 
 <meta name="Description" content="{{ $params.description | default .Site.Params.description }}">
 
-{{- template "_internal/opengraph.html" . -}}
-{{- template "_internal/twitter_cards.html" . -}}
+{{- $directory := .Scratch.Get "directory" -}}
+{{- if and $directory $directory.pager (gt $directory.pager.PageNumber 1) -}}
+    {{- /* Hugo 的默认分享模板读取父页。分页与规范链接共享同一个地址。 */ -}}
+    {{- $title := printf "%s · 第 %d 页" (.Title | default site.Title) $directory.pager.PageNumber -}}
+    {{- $description := $params.description | default site.Params.description -}}
+    <meta property="og:url" content="{{ .Scratch.Get "canonical" }}">
+    <meta property="og:title" content="{{ $title }}">
+    <meta property="og:site_name" content="{{ site.Title }}">
+    <meta property="og:description" content="{{ $description }}">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="zh_CN">
+    <meta name="twitter:title" content="{{ $title }}">
+    <meta name="twitter:description" content="{{ $description }}">
+    {{- with site.Params.images -}}
+        <meta property="og:image" content="{{ index . 0 | absURL }}">
+        <meta name="twitter:card" content="summary_large_image">
+        <meta name="twitter:image" content="{{ index . 0 | absURL }}">
+    {{- end -}}
+{{- else -}}
+    {{- template "_internal/opengraph.html" . -}}
+    {{- template "_internal/twitter_cards.html" . -}}
+{{- end -}}
 
 <meta name="application-name" content="{{ .Site.Params.app.title | default .Site.Title }}">
 <meta name="apple-mobile-web-app-title" content="{{ .Site.Params.app.title | default .Site.Title }}">

@@ -26,9 +26,7 @@
                             <span class="search-entry-label">搜索</span>
                         </a>
                     {{- end -}}
-                    <button type="button" class="menu-item theme-switch" title="{{ T "switchTheme" }}" aria-label="{{ T "switchTheme" }}">
-                        <i class="fas fa-adjust" aria-hidden="true"></i>
-                    </button>
+                    {{ partial "theme-picker.html" . }}
                     {{- if hugo.IsMultilingual -}}
                         <a href="javascript:void(0);" class="menu-item language" title="{{ T "selectLanguage" }}">
                             <i class="fa fa-globe" aria-hidden="true"></i>
@@ -85,9 +83,7 @@
                     {{- .Pre | safeHTML }}{{ .Name }}{{ .Post | safeHTML -}}
                 </a>
             {{- end -}}
-            <button type="button" class="menu-item theme-switch" title="{{ T "switchTheme" }}" aria-label="{{ T "switchTheme" }}">
-                <i class="fas fa-adjust" aria-hidden="true"></i>
-            </button>
+            {{ partial "theme-picker.html" . }}
             {{- if hugo.IsMultilingual -}}
                 <a href="javascript:void(0);" class="menu-item" title="{{ T "selectLanguage" }}">
                     <i class="fa fa-globe" aria-hidden="true"></i>

@@ -86,21 +86,32 @@ class Theme {
     }
 
     initSwitchTheme() {
-        Util.forEach(document.getElementsByClassName('theme-switch'), $themeSwitch => {
-            $themeSwitch.addEventListener('click', () => {
-                const cfgTheme = document.body.getAttribute('cfg-theme');
-                const theme = document.body.getAttribute('theme');
-
-                const themes = ['auto', 'light' ,'dark'];
-                const newTheme = themes[(themes.indexOf(cfgTheme) + 1) % themes.length];
-
-                this.isDark = newTheme === 'dark' || (newTheme === 'auto' && window.matchMedia('(prefers-color-scheme: dark)').matches);
-                document.body.setAttribute('theme', this.isDark ? 'dark' : 'light');
-                document.body.setAttribute('cfg-theme', newTheme);
-                window.localStorage?.setItem('theme', newTheme);
-                for (let event of this.switchThemeEventSet) event();
-            }, false);
-        });
+        const pickers = document.querySelectorAll('.theme-switch select');
+        const sync = () => {
+            const mode = document.body.getAttribute('cfg-theme');
+            for (const picker of pickers) {
+                picker.value = mode;
+                picker.parentElement.hidden = false;
+                picker.parentElement.title = '显示主题 · ' + picker.selectedOptions[0].text;
+                picker.previousElementSibling.textContent = picker.parentElement.title;
+            }
+        };
+        for (const picker of pickers) {
+            picker.addEventListener('change', () => {
+                const mode = picker.value;
+                document.body.setAttribute('cfg-theme', mode);
+                try { localStorage.setItem('theme', mode); } catch { /* Session-only theme. */ }
+                document.dispatchEvent(new Event('themechange'));
+                sync();
+            });
+        }
+        sync();
+        new MutationObserver(() => {
+            const dark = document.body.getAttribute('theme') === 'dark';
+            if (dark === this.isDark) return;
+            this.isDark = dark;
+            for (const event of this.switchThemeEventSet) event();
+        }).observe(document.body, {attributes: true, attributeFilter: ['theme']});
     }
 
     initSearch() {

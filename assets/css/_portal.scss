@@ -193,6 +193,7 @@ body.matrix-site .portal-search input:focus-visible { outline: none; }
   gap: 1.5rem;
   overflow-wrap: anywhere;
 }
+.timeline-position { margin-left: auto; font: 500 .82rem/1.5 var(--mono); color: var(--muted); }
 .timeline .timeline-row + .portal-heading { margin-top: 2rem; }
 .topic-scenes {
   display: grid;

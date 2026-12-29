@@ -1,11 +1,18 @@
 {{- partial "init.html" . -}}
 
 {{- $pageNumber := 1 -}}
+{{- $url := .RelPermalink -}}
 {{- if in (slice "section" "term") .Kind -}}
     {{- $directory := partial "directory/pager.html" . -}}
     {{- .Scratch.Set "directory" $directory -}}
-    {{- with $directory.pager -}}{{- $pageNumber = .PageNumber -}}{{- end -}}
+    {{- with $directory.pager -}}
+        {{- $pageNumber = .PageNumber -}}
+        {{- if gt .PageNumber 1 -}}{{- $url = .URL -}}{{- end -}}
+    {{- end -}}
 {{- end -}}
+{{- $origin := .Site.Home.Permalink -}}
+{{- if eq hugo.Environment "github-pages" -}}{{- $origin = "https://txtmix.com/" -}}{{- end -}}
+{{- .Scratch.Set "canonical" (printf "%s%s" $origin (strings.TrimPrefix .Site.Home.RelPermalink $url)) -}}
 <!DOCTYPE html>
 <html lang="{{ .Site.Language.Lang }}">
     <head>
@@ -24,25 +31,22 @@
         {{- /* Check theme isDark before body rendering */ -}}
         {{- $theme := .Site.Params.defaulttheme -}}
         <script>
-          const query = window.matchMedia('(prefers-color-scheme: dark)');
-          function applyTheme() {
-            let theme = window.localStorage?.getItem('theme') || '{{ $theme }}';
-            let isDark = theme === 'dark' || (theme === 'auto' && query.matches);
-            document.body.setAttribute('theme', isDark? 'dark' : 'light');
-            document.body.setAttribute('cfg-theme', theme);
-            document.documentElement.style.colorScheme = isDark ? 'dark' : 'light';
-          }
-
-          applyTheme();
-          query.addEventListener('change', applyTheme);
-
-          const syncThemeChrome = () => {
-            const isDark = document.body.getAttribute('theme') === 'dark';
-            document.documentElement.style.colorScheme = isDark ? 'dark' : 'light';
-          };
-          syncThemeChrome();
-          new MutationObserver(syncThemeChrome)
-            .observe(document.body, { attributes: true, attributeFilter: ['theme'] });
+          (() => {
+            const query = window.matchMedia('(prefers-color-scheme: dark)');
+            let mode = '{{ $theme }}';
+            try { mode = localStorage.getItem('theme') || mode; } catch {}
+            if (!['auto', 'dark', 'light'].includes(mode)) mode = 'auto';
+            document.body.setAttribute('cfg-theme', mode);
+            const applyTheme = () => {
+              const current = document.body.getAttribute('cfg-theme');
+              const theme = current === 'auto' ? (query.matches ? 'dark' : 'light') : current;
+              document.body.setAttribute('theme', theme);
+              document.documentElement.style.colorScheme = theme;
+            };
+            applyTheme();
+            query.addEventListener('change', applyTheme);
+            document.addEventListener('themechange', applyTheme);
+          })();
         </script>
 
         <div id="mask" data-pagefind-ignore="all"></div>

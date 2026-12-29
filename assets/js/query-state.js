@@ -107,6 +107,16 @@
       article.append(meta);
       if (rest.length) {
         const details = element('details');
+        // Store article URLs, not result positions. Rankings can change on a new index.
+        details.open = state().chapters?.includes(item.url) || false;
+        details.addEventListener('toggle', () => {
+          if (!details.isConnected) return;
+          const chapters = new Set(state().chapters);
+          if (details.open === chapters.has(item.url)) return;
+          if (details.open) chapters.add(item.url);
+          else chapters.delete(item.url);
+          save({ ...state(), chapters: [...chapters] });
+        });
         details.append(element('summary', '另有 ' + rest.length + ' 处章节匹配'));
         for (const chapter of rest) details.append(link(chapter.title, chapter.url));
         article.append(details);
@@ -191,7 +201,10 @@
     const url = new URL(location.href);
     if (input.value.trim()) url.searchParams.set('q', input.value);
     else url.searchParams.delete('q');
-    if (url.href !== location.href) save({}, url);
+    if (url.href !== location.href) {
+      const old = new URL(location.href).searchParams.get('q') || '';
+      save(old.trim() === input.value.trim() ? state() : {}, url);
+    }
     render(false);
   };
   const restore = () => {

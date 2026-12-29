@@ -8,8 +8,12 @@ title = 'Text Matrix'
 theme = "LoveIt"
 
 
-enableGitInfo = true
+enableGitInfo = false
 enableRobotsTXT = true
+
+# 部署检出可能缺少历史。只有明确的内容日期才能代表文章更新。
+[frontmatter]
+  lastmod = ["lastmod", "date", "publishDate"]
 
 [markup]
   [markup.goldmark]
