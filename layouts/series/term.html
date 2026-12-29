@@ -3,7 +3,7 @@
     <div class="page archive series-page" data-pagefind-ignore="all">
         <div class="discovery-hero">
             <h1 class="single-title">{{ .Title }}</h1>
-            <p class="discovery-intro">共 {{ len .Pages }} 期 <a href="{{ "series/" | relURL }}">全部系列 →</a></p>
+            <p class="discovery-intro">{{ .Description | default "按日期倒序。" }} 共 {{ len .Pages }} 期 · <a href="{{ "series/" | relURL }}">全部系列 →</a></p>
         </div>
         {{ partial "directory/timeline.html" . }}
     </div>

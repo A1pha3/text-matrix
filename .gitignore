@@ -129,6 +129,7 @@ skills/morning-report/*.sh
 skills/morning-report/*.bak
 # 白名单：skill 正式依赖（新增正式脚本必须在此显式登记，否则会被上面的规则排除）
 !skills/morning-report/SKILL.md
-!skills/morning-report/tab-guard.mjs
+!skills/morning-report/scripts/
+!skills/morning-report/scripts/**
 !skills/morning-report/references/
 

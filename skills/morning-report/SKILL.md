@@ -1,259 +1,173 @@
 ---
 name: morning-report
-description: 为 text-matrix 生成四类中文早报:AI 新闻早报、经济财经早报、AI 副业早报、Web3 早报。触发词:"做早报""写早报""morning report""AI 新闻早报""财经早报""副业午报""副业早报""Web3 早报""加密货币早报"。强制 24h 时间窗、Browser 逐条核链、V2EX 验真、Web3 事件级去重、Hugo 快讯 frontmatter 输出。
+description: 为 text-matrix（txtmix.com）生成两大类每日整合早报：AI 新闻早报（内分「AI 产业与技术要闻」+「AI 副业与独立开发」两部分）、财经新闻早报（内分「全球宏观与财经要闻」+「Web3 与加密货币」两部分）。触发词："做早报""写早报""生成早报""AI 早报""AI 新闻早报""AI 副业早报""副业早报""财经早报""经济财经早报""Web3 早报""加密货币早报""morning report"。强制 24h 时间窗、真实原文页核验、跨天 URL 与事件级去重、无头 Chrome/WebFetch 协同验证、确定性发布与线上 HTTP 200 确认。
 metadata:
-   version: 2.4.0
-   tags: ["morning-report", "news", "hugo", "verification", "workflow", "web3-dedup", "tab-guard"]
+   version: 3.0.0
+   tags: ["morning-report", "news", "hugo", "verification", "workflow", "workbuddy"]
 ---
 
-# Morning Report Skill
+# Morning Report Skill（v3.0 · 两大类整合早报）
 
-## ⚠️ 2026-11-20 重要变更:浏览器 tab 守卫(内存耗尽故障后新增,强制)
+## 产品定义（2026-12-29 起生效）
 
-**背景**:采集/核验脚本逐条 `PUT /json/new` 开 tab,脚本中途失败/超时直接 `process.exit`,tab 泄漏;2026-11-20 跑早报时 Chrome tab 大量积压导致系统内存耗尽。
+每日行业快讯从旧 4 篇整合为 **2 篇**，每篇内部严格分 **两个部分**：
 
-**修复**:新增 `skills/morning-report/tab-guard.mjs` 兜底巡检 —— tab 超 20 自动清空、累计 3 次自动重启浏览器。详见下方「浏览器 tab 守卫」一节;核验(Step 3)与链接最终核验(Step 7)已加入强制巡检时机。
+| 早报 | slug / 文件名 | title | series | 内部两部分 |
+| --- | --- | --- | --- | --- |
+| AI 新闻早报 | `ai-morning-news-YYYY-MM-DD` | `AI 新闻早报 YYYY-MM-DD` | `ai-morning-news` | ① AI 产业与技术要闻（原 AI 早报）<br>② AI 副业与独立开发（原 AI 副业早报） |
+| 财经新闻早报 | `financial-morning-news-YYYY-MM-DD` | `财经新闻早报 YYYY-MM-DD` | `financial-morning-news` | ① 全球宏观与财经要闻（原经济财经早报）<br>② Web3 与加密货币（原 Web3 早报） |
 
-## ⚠️ 2026-06-19 重要变更：Web3 早报事件级去重（师父拍板 C 方案）
+- 文件路径：`content/posts/news/<slug>.md`（文件名 = slug）。
+- 线上 URL：`https://txtmix.com/posts/news/<slug>/`（**注意带 `/posts/news/` 前缀**，不要再猜成 `/posts/<slug>/`）。
+- 历史旧系列（`ai-side-hustle`、`web3-morning-news` 等）保留归档，**禁止再新建 `ai-side-hustle-morning-news-*` 或 `web3-morning-news-*` 等旧拆分文件**。
 
-**新增 Step 2.5 - 事件级去重（仅 Web3 早报任务触发）**：
-- Web3 早报历史曾发生 3 条"持续更新型"URL 跨 3-14 天复用问题（2026-06-19 早报 6-05 fg-nexus、6-14 bitmine、6-16 strategy 三条 URL 被 cron 反复抓取）
-- 根因：CoinTelegraph 大量"持续更新"型文章（同一 URL 内容持续被作者更新）+ cron prompt 缺"已用 URL 黑名单"约束
-- **修复**：所有 web3 早报任务在动笔前**必须**先跑 `scripts/morning-news-web3-dedup.sh` 去重，命中严重复用（跨 ≥ 3 天）的 URL 直接丢弃
-- 详见 `references/web3-event-dedup.md` + 下方 Step 2.5 强制流程
+### 任务路由（兼容旧叫法）
 
-# Morning Report Skill
+| 用户输入信号 | 执行目标 |
+| --- | --- |
+| 「做早报」「写早报」「全部早报」「生成今天的早报」（未指定单一类） | 依次生成 **2 份完整早报**（AI 新闻早报 + 财经新闻早报） |
+| 「AI 早报」「AI 新闻早报」「AI 早报和副业」（定时任务 `ai` 目标） | 只生成 **AI 新闻早报**（含两部分；第一部分、第二部分都照常做，不可只写产业部分） |
+| 「副业早报」「AI 副业」「副业午报」（单独提到副业） | 仍生成 **AI 新闻早报**（保证两部分完整，额外为第二部分补充检索高质量副业/独立开发候选） |
+| 「财经早报」「经济早报」「财经新闻」 | 只生成 **财经新闻早报**（含宏观与 Web3 两部分） |
+| 「Web3 早报」「加密货币早报」「币圈早报」（单独提到 Web3） | 仍生成 **财经新闻早报**（保证两部分完整，额外为第二部分 Web3 补充候选与行情核验） |
+| 指定日期（如「补做 12 月 28 日的早报」） | 生成对应日期早报，`date` 落在该日期（非未来时间），其余校验与去重规则不变 |
+| 用户给了已有早报文件要修稿 | 把现稿当候选清单而非事实来源，逐条重新 `check-urls` 核验；不合格条目删除或替换，重写为两部分结构 |
 
-## 核心原则
+## 风格铁律：准确、专业、优雅、有品味
 
-与通用聚合器的区别:**每条新闻必须通过 Browser 逐条打开原文页核验**,禁止直接使用列表页、摘要页或猜测 URL。
+1. **准确**：数字、价格、时间、公司名、链接全部可追溯到**本次实际打开过的原文页正文**；禁止模型记忆填价、禁止标题脑补因果。
+2. **专业**：财经与工程语言，术语首次出现可括注英文（如「首次代币发行（ICO）」）；不堆砌感叹号与口号。
+3. **优雅**：每部分内部按重要性降序，像主编编排版面而不是流水线堆料；排版干净，无 emoji 刷屏、无重复 slogan、无加粗轰炸。
+4. **有品味**：宁可少写一条空话，也不写「重大利好」「未来可期」「或将引领」「这句话的分量」等空泛或评论腔套话；摘要负责给事实与关键数字，判断点到为止。
 
-**风格铁律：准确、专业、优雅、有品味（2026-07-20 师父拍板，本 skill 全局生效）**
+## 自包含工具链（scripts/ 下正式脚本，全部随 git 追踪）
 
-所有早报产物（AI 新闻 / 经济财经 / AI 副业早报 / Web3 早报）必须同时满足以下四维，缺一不可：
+所有路径均相对**当前仓库根目录**执行，脚本内部自动定位仓库与运行目录（`.workbuddy/tmp/morning-report/`，已被 `.gitignore` 忽略）。**不存在也不需要任何 `~/.openclaw/...` 路径。**
 
-1. **准确** — 数字、价格、时间、发布者、链接必须从原文页可追溯；禁止模型幻觉数据（参见下方 Web3 行情"禁止"项）；每条新闻标题、正文、发布时间必须以打开过的原文页为准。
-2. **专业** — 用财经/科技/工程语言描述新闻事件，不堆砌情绪词、不夸张、不网络化；术语首次出现用中文（English）括注（如"首次代币分发（ICO）"）。
-3. **优雅** — 摘要 2-3 句实质性提炼，不堆砌模板腔、机械转场、二元口号句；分组建站、表格服务于阅读。
-4. **有品味** — 选词有取舍，宁可少说也不要空话；避免"重大利好""未来可期""或将引领"等泛化抽象词；摘要承载判断而非套话。
+| 脚本 / 子命令 | 作用 |
+| --- | --- |
+| `discover.py` | 4 部分多源候选发现（实测可用 RSS/Atom/sitemap/官方 API，自动跳过已死源），预筛 24h、跨天 URL 去重、事件簇 `cluster_id` 预分组、单源候选上限 |
+| `quotes.py` | 真实行情表生成：加密 24h+7d（CoinGecko）、美股三大指数+费半+亚太+黄金+原油+人民币汇率（新浪/腾讯，涨跌幅自校验），直接产出可粘贴 Markdown 表 |
+| `verify_pages.py check-urls` | 用**隔离的无头 Chrome**（Playwright `channel=chrome`，独立 context，`finally` 关闭）并发打开原文页，提取精确发布时间（换算北京时间）、作者、正文摘录（≤2200 字/条）与跨天去重，写入证据包 JSON 与 6h 验证缓存 |
+| `verify_pages.py record-manual` | 浏览器遇 Cloudflare 拦截时（如 V2EX），先由 Agent 用 WorkBuddy `WebFetch` 核真，再录入真实标题/作者/发布时间/正文；脚本强制复核 24h 窗口+余量、作者、正文长度与跨天去重，防作弊 |
+| `verify_pages.py verify-md` | 终稿确定性 QA：frontmatter、两部分结构、隐私禁词、裸 URL、加粗、套话、来源多样性、主体集中度、事件近似去重、跨早报 URL/事件查重，加 `--check-links` 复核全部原文链接（命中缓存秒过，按时间戳实时重算 age） |
+| `publish.py` | 安全发布收口：自动刷新 `date`（今天文章设为当前北京时间 -5min）→ 终稿自检 → `frontmatter_lint` → 只提交显式文件（正常走 pre-commit）→ `fetch` + `rebase --autostash` + `push`（永不 force、不碰工作区其他脏文件）→ 轮询线上 URL 直到 HTTP 200 |
 
-本铁律与"24h 时间窗"、"Browser 逐条核链"、"V2EX 验真"、"Web3 事件级去重"、"Hugo 快讯 frontmatter"、"链接最终核验"是**叠加约束**，不是替代关系 —— 早报必须在事实可追溯的同时具备这四种品质。
+**关于浏览器安全**：v3.0 已**彻底删除 `tab-guard.mjs`**。核验脚本每次启动独立的 headless Chrome 实例，绝不连接用户的浏览器 CDP 端口、绝不关闭任何外部 tab、退出自动关闭进程，不存在 tab 泄漏内存耗尽问题，严禁再手工运行任何清 tab 或重启浏览器脚本。
 
-## ⚠️ frontmatter `date` 硬性规则（2026-06-03 故障后新增）
+## 标准执行流程
 
-**绝对禁止**：把「计划发布时刻」（如 08:00 / 08:30 / 09:00）作为 `date` 填入 frontmatter。
-
-**原因**：Hugo 生产构建按 `date` 过滤页面，**`date` 晚于构建时间**的页面会被判为「未来页面」并整篇排除，不会出现在 public/ 输出中。如果实际写入磁盘是 08:27、但 date 填 08:30，Hugo 提前构建会在 08:27 扫到该文件并排除。
-
-**正确做法**：
-
-- `date` = **「实际写入磁盘时刻」 - 5 分钟**（如实际生成 10:00 → date 填 09:55）
-- 公式：`TZ=Asia/Shanghai date -v-5M "+%Y-%m-%dT%H:%M:%S+08:00"`
-- 验证：生成后用 `git log -1 --format=%cd` 确认 commit 实际时间，`frontmatter date < commit 时间` 才算合规
-
-**故障示例（2026-06-03 08:27:53 UTC+8）**：`content/posts/news/financial-morning-news-2026-06-03.md` 的 `date: 2026-06-03T08:30:00+08:00`（计划时刻）晚于 Hugo 构建时间 08:27:53，整篇被排除；该问题已由主 AI 介入补做，date 改为 09:50 修复。
-
-## 任务路由
-
-收到请求后先确认范围,再按需加载对应文件:
-
-| 输入信号 | 任务 | 必须加载 | 禁止加载 |
-| ------ | ------ | ------ | ------ |
-| "检查早报""修复早报""纠正早报" | 审核并修复已有早报 | template.md;逐份加载对应来源文件 | 不要把已有正文当作事实来源 |
-| "AI 新闻""AI 早报""模型新闻" | 仅 AI 新闻早报 | template.md + ai-news-sources.md | 其余来源文件 |
-| "财经早报""经济早报""市场早报" | 仅经济财经早报 | template.md + finance-sources.md | 其余来源文件 |
-| "副业午报""副业早报""招聘早报""赚钱机会" | 仅 AI 副业早报 | template.md + side-hustle-sources.md | 其余来源文件 |
-| "Web3""加密货币""币圈""BTC""ETH" | 仅 Web3 早报 | template.md + web3-sources.md + web3-event-dedup.md | 其余来源文件 |
-| "做早报""写早报""morning report" | 全部 4 份 | template.md;逐份加载对应来源文件 | 不要一次全量预加载 |
-
-未指定日期 → 使用今天;指定日期 → 仍只采集该日期回溯 24h 内容。
-
-如果用户提供的是**已有早报文件**,执行逻辑改为:先把现稿当作候选清单而不是事实来源,逐条反查原文;无法核验的条目必须删除或替换,不能只在原稿上润色。
-
-## 执行流程
-
-每份早报独立执行以下步骤：
-
-1. **识别**（输入：用户请求 → 输出：早报类型 + 目标日期）
-   确认早报类型；加载相应 references 文件。
-2. **采集**（输入：来源站点 → 输出：候选 URL + 发布时间列表）
-   逐条记录文章 URL；禁止用栏目页更新时间替代文章发布时间。
-2.5. **🆕 Web3 事件级去重（仅 Web3 任务触发，强约束）**
-   - **触发条件**：早报类型 = Web3
-   - **强制流程**：
-     1. 采集到候选 URL 列表后、动笔前，**必须**先跑仓库根目录下的 `scripts/morning-news-web3-dedup.sh`：
-        ```bash
-        cd ~/.openclaw/workspace/github/text-matrix
-        bash scripts/morning-news-web3-dedup.sh --threshold 3 --window 14 <url1> <url2> ...
-        # 或从候选文件读：
-        cat /tmp/web3-candidates.txt | bash scripts/morning-news-web3-dedup.sh
-        ```
-     2. 脚本返回 `exit 0`（无严重复用）→ 正常进入 Step 3。
-     3. 脚本返回 `exit 1`（有严重复用）→ stdout 会列出"严重复用"的 URL + 命中历史，**必须**把这些 URL 从本轮写文章清单中**剔除**，只对脚本标记的"✅ 新事件"列表动笔。
-     4. 严重复用 URL（跨 ≥ 3 天）一律丢弃，不允许"复用 + 改写时间副词"。
-   - **3 重判定**（任一命中即视为"已用"）：
-     - **A 重 - state file**：`~/.openclaw/workspace/state/web3-event-fingerprint.json`（本地，不入 GitHub）
-     - **B 重 - 文件系统**：扫 `content/posts/news/web3-morning-news-*.md` 全部历史早报（自动排除"今天"避免自我命中）
-     - **C 重 - 持续更新型标记**：state 中 `is_continuously_updated=true` 的 URL + 跨 ≥ 3 天 → 🔴 强制丢弃
-   - **历史教训**（2026-06-19 复盘）：6-19 web3 早报 11 条 URL 中 3 条严重复用（fg-nexus 14 天、bitmine 5 天、strategy 3 天），均为 CoinTelegraph "持续更新"型文章，AI 用新时间副词包装旧事件制造"新事件"假象。根因：cron prompt 只有"24h 时间窗口"无"已用 URL 黑名单"。本 Step + 脚本彻底封死此类问题。
-3. **核验**（输入：候选列表 → 输出：通过验证的条目）
-   逐条打开原文页，确认发布时间在 24h 内、正文主题与标题吻合；**V2EX 条目必须打开帖子页验证标题、正文和发布者**。
-   **tab 守卫（2026-11-20 强制）**：每跑完一个采集/核验脚本、或每核验约 10 条候选后，运行一次 `node skills/morning-report/tab-guard.mjs`（详见下方「浏览器 tab 守卫」一节）；**严禁在核验脚本运行中途运行**，会误杀正在使用的 tab。
-4. **筛选**（输入：核验结果 → 输出：精简条目列表）
-   删除超时、无稳定原文页、标题-正文不符、信息密度不足的条目；同主题重复稿保留最完整的一条。
-5. **撰写**（输入：精简条目 → 输出：结构化草稿）
-   按 template.md 骨架分组；每条写 2-3 句实质性摘要，只能来自实际浏览到的信息。
-6. **自检**（输入：草稿 → 输出：通过/回滚决定）
-   执行下方自检清单；任一失败返回步骤 3。
-7. **链接最终核验**（输入：草稿 → **强制步骤，不能跳过**）
-   生成 Markdown 文件后、git push 前，使用 Playwright 逐个打开正文中的 `[原文](url)` 链接，验证：页面能正常访问、页面标题与摘要描述匹配；发现无效链接立即修复或删除该条新闻；禁止凭记忆/猜测写链接。
-   核验结束后再跑一次 `node skills/morning-report/tab-guard.mjs --port 9224` 收尾，防止本轮泄漏 tab 带入下一份早报。
-8. **输出**（输入：通过自检的草稿 → 输出：content/posts/news/ 下的 Markdown 文件）
-   执行 git push 后立即验证远程仓库是否更新成功；若 push 失败（rejected/fetch first），必须 `git pull --rebase` 后再 push。
-
-## 输出要求
-
-- 输出目录固定为 `content/posts/news/`。
-- 输出文件名固定为 `slug.md`,不要自定义其他命名。
-- 文末"数据来源"只列正文实际引用过的来源,且应与正文出现顺序尽量一致。
-- 若正文含价格表、链接核查清单或原文链接汇总,均只保留真实采集结果,不能保留模板占位值。
-
-## 完成汇报格式
-
-完成生成后,向用户汇报时至少包含以下信息:
-
-- 已生成的早报类型与对应文件名。
-- 每份早报的实际来源数量;若低于理想覆盖,明确说明原因。
-- 是否存在被丢弃的候选条目,以及丢弃原因(如超出 24h、无稳定原文页、正文不匹配)。
-- 若用户要求草稿,明确说明未执行发布动作。
-
-## 链接验真示例
-
-**✅ 正确**:打开 `https://techcrunch.com/2026/04/07/openai-raises/` 后,确认标题、正文与发布时间均匹配,原文字段写 `[原文](https://techcrunch.com/2026/04/07/openai-raises/)`。
-
-**❌ 错误**:直接使用 `https://techcrunch.com/ai/`(列表页),或未打开原文就根据标题猜测摘要内容。
-
-## 摘要校准示例
-
-**✅ 正确**:摘要写"公司发布新模型,并同步公布 API 定价和企业接入计划;正文还提到该模型已在客服场景上线",信息来自正文已见内容。
-
-**❌ 错误**:摘要写"这标志着 AI 行业进入新纪元,未来市场空间巨大",只有空泛判断,没有正文可验证信息。
-
-## 🆕 浏览器 tab 守卫(2026-11-20 新增,强制)
-
-**背景**:采集/核验脚本逐条 `PUT /json/new` 开 tab,脚本中途失败/超时直接 `process.exit`,tab 泄漏;2026-11-20 跑早报时 Chrome tab 大量积压导致内存耗尽。`tab-guard.mjs` 是统一兜底,不改各采集脚本。
-
-**巡检时机**(严格遵守):
-
-- 每跑完一个采集/核验脚本后、每核验约 10 条候选后、每份早报收尾时,各运行一次 tab-guard
-- **严禁在核验脚本运行中途运行**——9224 是共享浏览器,会把正在使用的 tab 一起关掉
+### Step 0 — 确认日期与目标
 
 ```bash
-node skills/morning-report/tab-guard.mjs              # 默认端口 9224
-node skills/morning-report/tab-guard.mjs --port 9222  # 用老 cdp-helper 端口时
-node skills/morning-report/tab-guard.mjs --check      # 只查看 tab 数,不动作
-node skills/morning-report/tab-guard.mjs --reset      # 清零累计计数
+TZ=Asia/Shanghai date "+%Y-%m-%d %H:%M:%S %Z"
 ```
 
-**行为**:
+确认目标日期 `YYYY-MM-DD` 和本次要出哪一份（`ai` / `finance` / 两份）。加载 `references/templates.md`；如需扩充来源或排查特殊站点，再按需加载 `references/sources.md`、`references/verification-and-pitfalls.md`（**不要一次性把所有参考文件全读进来**）。
 
-| 场景 | 动作 |
-| ------ | ------ |
-| tab ≤ 20(默认 `--max 20`) | 不动作,stdout 输出一行 JSON 状态 |
-| tab > 20 | 关闭全部 page tab(保留 1 个 about:blank 保活),累计计数 +1,状态落盘 `~/.openclaw/workspace/state/tab-guard-state.json` |
-| 累计清空 ≥ 3 次(默认 `--restart-after 3`) | 复用 `ps` 抓到的原启动命令行(含 `--remote-debugging-port`)优雅重启浏览器,CDP 恢复后计数清零 |
-| CDP 端口不通 | 退出码 3,视为"浏览器未开"非故障;先把带调试口的 Chrome 拉起再继续 |
-| 重启失败 | 退出码 4,计数保留;**必须停下向用户汇报**,不得继续跑早报 |
+### Step 1 — 候选发现与行情采集
 
-**汇报要求**:本轮早报若触发过 tab 清空或浏览器重启,完成汇报中必须写明次数与触发时的 tab 数。
-
-## 硬约束
-
-### 时间窗口
-
-- 只保留过去 24h 内发布的内容;无法确认发布时间的条目直接丢弃。
-
-### 内容质量
-
-- 摘要必须是信息提炼,不是改写标题,也不是泛泛而谈。
-- 优先保留高信息密度条目:融资、财报、产品发布、模型更新、监管政策、市场数据、招聘需求、真实变现案例。
-
-### 来源覆盖
-
-| 早报类型 | 最低要求 |
-| ------ | ------ |
-| AI 新闻早报 | ≥ 3 个来源,含 ≥ 2 中文 + ≥ 1 海外 |
-| 经济财经早报 | ≥ 2 核心财经来源;行情必须写出关键数字 |
-| AI 副业早报 | ≥ 3 个来源,含 ≥ 1 社区 + ≥ 1 内容来源 |
-| Web3 早报 | CoinMarketCap + CoinDesk;Browser 采集真实价格,禁止模型幻觉数据 |
-
-### Hugo frontmatter
-
-```yaml
-title: "中文标题(含日期)"
-date: YYYY-MM-DDTHH:MM:SS+08:00
-slug: <固定规则,见下表>
-description: "50-100 字纯文本摘要"
-draft: false
-categories: ["行业快讯"]
-tags: ["名词1", "名词2"]   # 2-5 个精准名词
-hiddenFromHomePage: true
+单出 AI 新闻早报：
+```bash
+python3 skills/morning-report/scripts/discover.py --report ai --pool 40
 ```
 
-固定 slug(禁止修改命名模式):
+单出财经新闻早报（含两部分候选 + 两套真实行情表）：
+```bash
+python3 skills/morning-report/scripts/discover.py --report finance --pool 40
+python3 skills/morning-report/scripts/quotes.py --mode all --json-out .workbuddy/tmp/morning-report/quotes-$(TZ=Asia/Shanghai date +%F).json
+```
 
-| 早报 | slug 格式 |
-| ------ | ------ |
-| AI 新闻早报 | ai-morning-news-YYYY-MM-DD |
-| 经济财经早报 | financial-morning-news-YYYY-MM-DD |
-| AI 副业早报 | ai-side-hustle-morning-news-YYYY-MM-DD |
-| Web3 早报 | web3-morning-news-YYYY-MM-DD |
+两份一起出时，两个 `--report` 分开跑或用 `--part` 传全部 4 个部分（候选池按部分独立分桶）。读取终端摘要和 JSON 里的候选列表。
 
-## 禁止项
+### Step 2 — 按需 WebSearch 补候选（保证信息广度，不做单源复读机）
 
-- **编造新闻、摘要、发布者、链接、发布时间**。
-- **把栏目页、聚合页、快讯流入口当作原文链接**。
-- **禁止凭记忆/猜测写链接**,必须实际访问验证后才能写入正文。
-- 因来源不足硬凑低质量内容。
-- 输出裸 URL 或"见原文"等无链接文本。
-- 修改 slug 命名规则。
-- 跳过 V2EX 帖子验真。
-- **未逐个验证链接有效性就 push 到 GitHub**。
+发现以下情况时，调用 WorkBuddy **`WebSearch`（`freshness: "d1"`）** 补充当日新鲜候选：
+- AI 主线只有评论/八卦或单一口碑话题，缺模型发布、芯片、融资、监管等硬新闻；
+- 副业部分 V2EX 候选纯闲聊多、真实项目/招聘不足 → 补充搜索 `site:v2ex.com/t AI 做了` / `site:reddit.com/r/SideProject AI` / `site:reddit.com/r/Entrepreneur AI`（Reddit 直连 RSS 常 429，用 WebSearch 找帖再核）；
+- 财经宏观或 Web3 缺重大政策、央行、地缘、ETF/机构事件 → 用关键词 + `allowed_domains`（如 `wallstreetcn.com`、`reuters.com`、`bloomberg.com`、`coindesk.com`）找具体文章页。
 
-## 输出前自检
+把搜到的具体文章 URL 写入 `.workbuddy/tmp/morning-report/extra-<part>.txt`（一行一个），合并进候选发现：
+```bash
+python3 skills/morning-report/scripts/discover.py --part ai_main --extra-urls-file .workbuddy/tmp/morning-report/extra-ai_main.txt --pool 40
+```
+（合并模式会重新输出 JSON；也可直接把 URL 清单传给 Step 3 的 `check-urls`。）
 
-| 检查项 | 要求 |
-| ------ | ------ |
-| 时间窗口 | 所有条目发布时间在过去 24h 内 |
-| 链接验真 | 每条都打开过原文页,标题与正文匹配 |
-| 原文字段格式 | 全部使用 `[原文](url)` |
-| frontmatter 完整性 | 含 `draft: false` 和 `hiddenFromHomePage: true` |
-| slug 格式 | 符合固定命名模式 |
-| 标签质量 | 2-5 个具体名词,非空泛词 |
-| 来源汇总一致性 | 文末汇总与正文实际引用一致 |
-| 占位文本清除 | 所有示例 URL、用户名已替换为真实值 |
+### Step 3 — 原文核验（硬约束：未通过核验的证据不进稿）
 
-## 生成后自检回执
+1. **选候选送核**：根据候选列表（标题、评分、`cluster_id` 簇标记）挑选 URL：
+   - 同一 `cluster_id`（`cluster_size > 1` 的事件簇）**最多挑 1–2 个不同域名的链接送核**（多源交叉选最好的一条，别把同事件 4 篇报道全送核后全写进正文）；
+   - 同一公司/主体同一事件的不同角度报道，只挑信息最全的 1 条送核；
+   - 每部分挑 **12–20 条** 候选送核（预留超窗、付费墙、反爬淘汰的余量），保证核验后每部分仍有充足合格条目可选。
+2. 把挑好的 URL 写入 JSON 数组文件（如 `.workbuddy/tmp/morning-report/to-verify-ai.json`），运行：
+   ```bash
+   python3 skills/morning-report/scripts/verify_pages.py check-urls \
+     --input .workbuddy/tmp/morning-report/to-verify-ai.json \
+     --concurrency 5 \
+     --out .workbuddy/tmp/morning-report/evidence-ai.json
+   ```
+3. **处理 Cloudflare `blocked` 拦截**（典型 V2EX 帖子页、部分 MarketWatch）：
+   - 先只挑确实值得收录的 `blocked` URL（例如副业部分的高价值 V2EX 帖），用 **WorkBuddy `WebFetch` 工具**（可一次并行多个 URL）提取：真实标题、发布者、发布时间（或「X 小时 X 分钟前」相对时间）、正文核心内容（含薪资/数字/条件）。
+   - 然后调用 `record-manual` 录入证据：
+     ```bash
+     # 有精确时间（注意 V2EX 页脚服务器时间 ≠ 发帖时间，优先用相对时间或推算发帖时刻）：
+     python3 skills/morning-report/scripts/verify_pages.py record-manual \
+       --url "https://www.v2ex.com/t/xxxxxxx" --title "真实标题" --author "真实用户名" \
+       --published-at "2026-12-29 14:20" --body "正文关键内容与数据（>=60字）"
+     # 只有「23 小时 20 分钟前」这类相对时间时，用 --age-hours（脚本自动要求余量）：
+     python3 skills/morning-report/scripts/verify_pages.py record-manual \
+       --url "https://www.v2ex.com/t/xxxxxxx" --title "真实标题" --author "真实用户名" \
+       --age-hours 23.33 --body "正文关键内容与数据（>=60字）"
+     ```
+   - **`record-manual` 返回 exit 1（超窗 / 缺作者 / 正文过短 / 历史重发）→ 该条一律不得写入早报**，换其他合格候选。
+   - WebFetch 也打不开或拿不到明确发布时间的条目 → 直接丢弃（铁律：无法确认 24h 内发布时间的一律不发）。
+4. **写摘要前 Read 证据包 JSON**（`evidence-*.json` 与 `webfetch-evidence-YYYY-MM-DD.json`）：每条摘要只能使用 `body_text`、`published_at`、`author` 里已经出现的事实与数字。
 
-完成单份早报后,必须在内部形成一份简短回执;若是回复用户,可按需显式汇报:
+### Step 4 — 撰写与确定性自检
 
-| 字段 | 要求 |
-| ------ | ------ |
-| 文件名 | 必须等于 `slug.md` |
-| 时间窗结果 | 写明 `通过` / `失败` |
-| 已保留条目数 | 统计正文实际保留条目 |
-| 已丢弃条目数 | 统计被移除候选数 |
-| 丢弃原因 | 只能写:超出 24h / 无稳定原文页 / 标题正文不符 / 信息密度不足 / 链接失效 |
-| 来源数 | 统计正文实际引用来源数量 |
-| 结构检查 | frontmatter、`[原文](url)`、标签数、文末来源汇总是否全部通过 |
+按 `references/templates.md` 写入 `content/posts/news/<slug>.md`。要点：
+- frontmatter 的 `date` 先填当前北京时间 -5 分钟（双引号包裹 `"+08:00"`），`publish.py` 发布前还会自动精确重算一次。
+- 全文**恰好两个 `##` 标题**（`## 第一部分：...` 和 `## 第二部分：...`），**不要写其它 `##`**，不要写 H1。
+- 财经早报的行情表放在对应部分开头第一条 `###` 之前，上方用粗体行 `**市场行情速览**` / `**加密货币行情速览**`（不要用 `###`），表下保留 `quotes.py` 的 `*行情（...报价，HH:MM）*` 脚注。
+- 写完立即自检（两份一起出时把两个文件一起传给 `--files`，会额外查跨早报 URL/事件重复）：
+  ```bash
+  python3 skills/morning-report/scripts/verify_pages.py verify-md \
+    --files content/posts/news/ai-morning-news-YYYY-MM-DD.md content/posts/news/financial-morning-news-YYYY-MM-DD.md \
+    --target-date YYYY-MM-DD --check-links
+  ```
+- 出现 `❌ [FATAL]` 必须修掉重跑，直到 `✅ 全部通过`。警告（WARN）逐条审阅，合理才保留（例如刻意聚焦的小主题，但单站占比与条数等硬 FATAL 不可绕过）。
 
-若任一项失败,回到"核验"或"筛选"步骤重做,禁止带着失败项输出成品。
+### Step 5 — 发布与线上确认
 
-## 异常处理
+| 场景 | 执行方式 |
+| --- | --- |
+| **定时自动化任务（automation）无人值守运行** | 默认直接发布上线：`python3 skills/morning-report/scripts/publish.py --files <本次目标文件> --build-check` |
+| **交互对话用户说「做早报 / 写早报」** | 默认发布上线：同上命令（`--build-check` 跑本地 Hugo production 构建确认产物页存在后再 push，并轮询线上 HTTP 200） |
+| 用户明确说「先别发 / 只要草稿 / 本地看看」 | 加 `--no-commit`（如需本地构建验证再加 `--build-check`），**绝不执行 git 写操作** |
+| 用户明确说「先本地 commit 不 push」 | 加 `--no-push` |
 
-| 情况 | 处理 |
-| ------ | ------ |
-| 当天高质量条目不足 | 保持少而准;汇报时说明来源不足 |
-| 原站无稳定文章页 | 丢弃,换来源 |
-| 列表页与正文冲突 | 以正文页为准;无法消解则丢弃 |
-| 用户只要草稿 | 同样校验标准生成 Markdown,不执行发布 |
+`publish.py` 的安全边界：
+- 只提交显式传入的早报文件，绝不 `git add -A`、绝不 `git commit -a`；提交后校验 commit 文件集合与传入集合完全一致。
+- 不绕过 `.githooks/pre-commit`（绝不加 `--no-verify`）；push 前 `fetch` + `rebase`（带 `autoStash`，保护用户工作区未提交的其它修改），永不 `--force`。
+- push 后轮询 `https://txtmix.com/posts/news/<slug>/`（默认最多 8 分钟，Cloudflare Pages 构建通常需 2–6 分钟）。只有返回 HTTP 200 且 HTML 含本 slug 与日期时才宣布「已上线」。若等待超时，如实汇报「已 push（commit `<hash>`），Cloudflare Pages 仍在构建/部署确认中」。
+
+## 十条不可协商的硬铁律
+
+1. **逐条原文核真**：每条都必须经过 Playwright `ok` 或 WebFetch + `record-manual` 通过；摘要只写原文里有的数字、事实与时间。禁止凭模型记忆写新闻、编链接、编发布时间。
+2. **24h 时间窗（按发布上线时刻计）**：只收过去 24h 内发布的内容；无法确认发布时间的条目一律丢弃。终验按时间戳实时重算 age，杜绝「写稿时 23.9h、发出去变 24.2h」。
+3. **跨天 URL 不重发 + 当日两份不撞车**：与所有非今日历史早报已用 `[原文]` 链接零重复；当日 AI 早报与财经早报之间也不共用 URL、不写同一事件（`verify-md` 强检）。
+4. **事件级去重**：同一事件（同一财报/同一公告/同一次发布）即使不同媒体、不同 URL、不同角度，全篇只收 1 条（选一手来源或最完整的一条）。严禁把同一份财报拆成 5 条充数。同一英文主体在单部分标题中出现占比 >40% 会被脚本告警，须人工收敛。
+5. **来源多样性**：每部分至少覆盖 3 个不同网站域名，单一域名占比 ≤50%（≥4 条时 `verify-md` 强检）；AI 产业部分中英文来源都要有，Web3 部分必须 ≥3 个新闻域名（不得退回 CoinTelegraph 单源）。
+6. **V2EX 验真身**：V2EX 条目必须核实真实帖子页标题、正文与**真实用户名**，写 `发布者: <真实用户名>`；严禁编造 `t/xxxx` 链接与发帖人。
+7. **原文页而非入口页**：原文链接只能是具体文章页、帖子详情页（V2EX `/t/<id>`、HN `/item?id=`、官方公告详情页），禁止栏目页、标签页、快讯流首页、GitHub 仓库主页（仓库主页的 commit 时间不代表发布时间，Show HN 项目改用 HN 讨论帖页 URL 作原文）。
+8. **隐私与成稿美学（对齐 `hugo-writer` §7）**：正文只呈现新闻本身，严禁出现 CDP/9222/9224/Playwright/Chrome/API URL/`coingecko.com`/`抓取`/`备用数据`/`限流`/`重试`/`核验清单`/`已逐条验证`/`数据来源` 汇总段/`原文链接（` 汇总/本地绝对路径/`.workbuddy`/`.openclaw`/`cron`/`飞书`/`git push` 等内部痕迹。行情脚注仅写来源站点名+报价时间。
+9. **frontmatter 与 date 铁律**：`categories: ["行业快讯"]`、`draft: false`、`hiddenFromHomePage: true`、`series` 与 slug 前缀一致、`tags` 2–5 个具体名词（禁「新闻/早报/财经/市场」空泛词）、`description` 50–100 字纯文本、`date` 双引号包裹完整 `+08:00` 时间戳且早于构建时间（禁写计划发布时刻，防 Hugo future-dates 整篇排除）。
+10. **诚实汇报与上线确认**：不拿「文件已写」冒充「已上线」，不拿「已 push」冒充「线上 HTTP 200」。来源不足就精简并加面向读者的一行说明，绝不凑数。
+
+## 完成汇报模板（向用户汇报时）
+
+- **产物与链接**：早报标题、文件名、线上 URL（及 HTTP 200 状态 / commit 短哈希 / 或「未发布（用户要求草稿）」说明）。
+- **结构与来源**：第一部分 N 条（M 个来源）、第二部分 N 条（M 个来源）；整体覆盖多少网站域名。
+- **筛选透明度**：候选核验总数、保留数、主要淘汰原因计数（超 24h 窗口 / 历史 URL 重发 / 同一事件合并 / 反爬或付费墙无法核真）。
+- **特殊说明**：是否有部分条数偏少走了「精简说明」；是否触发过线上构建确认超时（若超时给出已确认 push 的 commit 哈希）。
+- 定时自动化运行时，最终回复保持紧凑（10–20 行内），不要粘贴整篇正文或内部调试日志。

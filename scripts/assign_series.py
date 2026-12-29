@@ -18,6 +18,9 @@ from pathlib import Path
 NEWS_DIR = Path("content/posts/news")
 
 # 顺序有意义：更长的前缀先匹配。
+# 现役每日更新系列：ai-morning-news（含 AI 产业 + AI 副业两部分）、
+# financial-morning-news（含全球宏观财经 + Web3/加密货币两部分）。
+# 其余前缀为 2026-12-29 之前的旧专栏归档，保留映射以保证历史文章 series 字段不变。
 SERIES_PREFIXES: tuple[tuple[str, str], ...] = (
     ("ai-side-hustle-", "ai-side-hustle"),
     ("ai-morning-news-", "ai-morning-news"),

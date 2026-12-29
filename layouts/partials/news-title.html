@@ -11,7 +11,7 @@
     {{- range $headings | append $bold -}}
         {{- $line := replaceRE "^\\*\\*([0-9]+[.、] *)?(.+)\\*\\*$" "$2" . -}}
         {{- $headline := replaceRE "^#{2,3} +(?:[^[:alnum:]\\p{Han}「《【（]+ +|[0-9]+[.、] +|① +)?" "" $line | plainify | strings.TrimSpace -}}
-        {{- if and (ge (strings.RuneCount $headline) 14) (not (in $headline $zh)) (not (in $headline $iso)) (not (findRE "https?:|[*#]|\\[.+\\]\\(|^市场速览|^全球市场|^行情总览" $headline)) -}}
+        {{- if and (ge (strings.RuneCount $headline) 14) (not (in $headline $zh)) (not (in $headline $iso)) (not (findRE "https?:|[*#]|\\[.+\\]\\(|^市场速览|^全球市场|^行情总览|^第[一二三四五六]部分" $headline)) -}}
             {{- $title = printf "%s：%s" $name $headline -}}
             {{- break -}}
         {{- end -}}

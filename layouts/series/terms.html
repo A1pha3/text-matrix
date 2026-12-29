@@ -7,19 +7,38 @@
         <div class="discovery-hero">
             <h1 class="single-title">早报系列</h1>
             <p class="discovery-intro">
-                共 {{ len .Pages }} 个系列
+                每日更新 2 个主系列，历史系列归档保留可查
             </p>
         </div>
 
-        {{- $order := slice "ai-morning-news" "financial-morning-news" "web3-morning-news" "ai-side-hustle" "web3-evening-news" "ai-evening-news" "x-timeline" -}}
+        {{- $active := slice "ai-morning-news" "financial-morning-news" -}}
+        {{- $archive := slice "ai-side-hustle" "web3-morning-news" "web3-evening-news" "ai-evening-news" "x-timeline" -}}
+        {{- $merged := dict "ai-side-hustle" "原 AI 副业早报，2026-12-29 起已并入上方「AI 新闻早报」第二部分。" "web3-morning-news" "原 Web3 早报，2026-12-29 起已并入上方「财经新闻早报」第二部分。" -}}
+
+        <h2 class="portal-heading">每日更新</h2>
         <div class="series-grid">
-            {{- range $order -}}
+            {{- range $active -}}
                 {{- with site.GetPage (printf "/series/%s" .) -}}
                     <a class="series-card" href="{{ .RelPermalink }}">
                         <span class="series-card-title">{{ .Title }}</span>
                         <span class="series-card-desc">{{ .Description | default (.Summary | plainify) | replaceRE "，按日期倒序。$" "。" }}</span>
                         <span class="series-card-meta">共 {{ len .Pages }} 期 →
-                        <span class="series-card-latest">最近更新 {{ with index (.Pages.ByDate.Reverse) 0 }}{{ .Date.Format "2006-01-02" }}{{ end }}</span></span>
+                        <span class="series-card-latest">{{ with .Pages.ByDate.Reverse }}{{ with index . 0 }}最近更新 {{ .Date.Format "2006-01-02" }}{{ end }}{{ end }}</span></span>
+                    </a>
+                {{- end -}}
+            {{- end -}}
+        </div>
+
+        <h2 id="archive" class="portal-heading">历史归档（已并入或停更）</h2>
+        <div class="series-grid">
+            {{- range $archive -}}
+                {{- $slug := . -}}
+                {{- with site.GetPage (printf "/series/%s" $slug) -}}
+                    <a class="series-card" href="{{ .RelPermalink }}">
+                        <span class="series-card-title">{{ .Title }}</span>
+                        <span class="series-card-desc">{{ with index $merged $slug }}{{ . }}{{ else }}{{ .Description | default "历史归档系列，按日期倒序。" }}{{ end }}</span>
+                        <span class="series-card-meta">共 {{ len .Pages }} 期 →
+                        <span class="series-card-latest">{{ with .Pages.ByDate.Reverse }}{{ with index . 0 }}最近一期 {{ .Date.Format "2006-01-02" }}{{ end }}{{ end }}</span></span>
                     </a>
                 {{- end -}}
             {{- end -}}

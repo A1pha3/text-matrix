@@ -23,7 +23,7 @@ enableRobotsTXT = true
 [taxonomies]
   category = "categories"
   tag = "tags"
-  # 早报系列（AI 新闻早报 / 经济财经早报 / Web3 早报 / AI 副业早报…）：
+  # 早报系列（主力每日更新：AI 新闻早报 ai-morning-news / 财经新闻早报 financial-morning-news；其余为历史归档）：
   # 用于系列索引页与文章底部「上一期 / 下一期」导航。由 scripts/assign_series.py 补齐。
   series = "series"
 

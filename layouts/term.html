@@ -18,13 +18,14 @@
             <nav class="bulletins" aria-label="早报系列">
                 <div class="portal-heading">
                     <h2>{{ partialCached "section-icon.html" "行业快讯" "行业快讯" }}早报系列</h2>
-                    <a href="{{ "series/" | relURL }}">全部 →</a>
+                    <a href="{{ "series/" | relURL }}">全部与归档 →</a>
                 </div>
-                {{- with site.GetPage "/series" -}}
-                    {{- range .Pages.ByTitle -}}
+                {{- range slice "ai-morning-news" "financial-morning-news" -}}
+                    {{- with site.GetPage (printf "/series/%s" .) -}}
                         <a class="feed-row" href="{{ .RelPermalink }}">{{ .Title }}<span aria-hidden="true">↗</span></a>
                     {{- end -}}
                 {{- end -}}
+                <a class="feed-row" href="{{ "series/" | relURL }}#archive">历史系列归档（原 AI 副业、Web3 早报等旧专栏）<span aria-hidden="true">↗</span></a>
             </nav>
         {{- end -}}
         <div{{ if $category }} class="portal-grid"{{ end }}>
