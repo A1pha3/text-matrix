@@ -1,6 +1,6 @@
 ---
 title: "AI 新闻早报 2027-01-01"
-date: "2027-01-01T10:32:00+08:00"
+date: "2027-01-01T10:44:00+08:00"
 slug: "ai-morning-news-2027-01-01"
 description: "过去24小时英伟达加码芯片封装基板、谷歌 Gemini 涨价与儿童合规争议、华为昇腾推理提速，以及 X 平台热帖中的 Tibo 额度重置、Optimus Gen 3 与 River-1-Base。"
 draft: false
@@ -10,7 +10,7 @@ tags: ["Tibo", "Optimus", "River-1-Base", "Gemini", "独立开发"]
 hiddenFromHomePage: true
 ---
 
-今日导读：2027 年第一天，产业要闻围绕算力供应链的成本与合规定价展开：英伟达拟加码三星电机先进封装基板产能，谷歌 Gemini Flash 系列今日起恢复标准价，美国联邦贸易委员会投诉则揭开谷歌为追赶 Gemini 在儿童与学校同意权上的取舍。副业与独立开发部分继续聚焦可上手的小产品：离线 PDF 工具箱、零畸变电商出图流程、按秒计费的游戏开服站，以及面向编程智能体的统一客户端与历史档案检索工具。第三部分 20 条 X 热帖置顶赛博义父 Tibo 的额度重置预告，并收录特斯拉 Optimus Gen 3、Grok 5 评测、River-1-Base 开放权重模型与 Claude 隐私风波的最新讨论。
+今日导读：2027 年第一天，产业要闻围绕算力供应链的成本与合规定价展开：英伟达拟加码三星电机先进封装基板产能，谷歌 Gemini Flash 系列今日起恢复标准价，美国联邦贸易委员会投诉则揭开谷歌为追赶 Gemini 在儿童与学校同意权上的取舍。副业与独立开发部分继续聚焦可上手的小产品：离线 PDF 工具箱、零畸变电商出图流程、按秒计费的游戏开服站，以及面向编程智能体的统一客户端与历史档案检索工具。第三部分 20 条 X 热帖置顶赛博义父 Tibo 的额度重置预告，并收录特斯拉 Optimus Gen 3、Grok 5 与 2.9 万智能体重建曼哈顿的演示、River-1-Base 开放权重模型与 Claude 隐私风波的最新讨论。
 
 ---
 
@@ -126,11 +126,23 @@ hiddenFromHomePage: true
 原文: [原文](https://x.com/danintheory/status/2138766014485864878)
 摘要: 账号 Dan Roberts 发帖称「我们对数学仓库做了一次单一更新」，并附上指向 openai/math 仓库历史页面的链接，页面标注日期为 2026 年 12 月 31 日。该帖获约 100.6 万次浏览、4858 次点赞与 544 次转发，是过去 24 小时内浏览最高的 AI 相关帖文之一。
 
+### 马斯克转发「Grok Manhattan Project」：单次会话 2.9 万智能体重建曼哈顿
+来源: X
+发布者: @elonmusk
+原文: [原文](https://x.com/elonmusk/status/2138759186758684739)
+摘要: 马斯克发帖「Check out the Grok Manhattan Project」，引用 @JasonBud 的演示：仅一次 Grok 5 会话就自主启动超过 2.9 万个智能体，完整重建曼哈顿的每栋建筑（内外）、地铁站，甚至依据真实市政许可数据搭建脚手架。@JasonBud 称这款模型能管理整个虚拟工程公司，其能力同样适用于各类编程与专业工作。该帖获约 99.4 万次浏览。
+
 ### Artificial Analysis：Grok 5 智能指数 60 分，Agent 任务登顶
 来源: X
 发布者: @ArtificialAnlys
 原文: [原文](https://x.com/ArtificialAnlys/status/2138740972381184323)
 摘要: 独立评测机构 Artificial Analysis 公布 Grok 5 在其 Intelligence Index 上得分 60，与 Gemini 4 Neon（xhigh）持平，仅落后于 Anthropic 与 OpenAI 的模型，较 Grok 4.7 提升 25 分。Grok 5 在 AA-Briefcase 以 1822 Elo 排名第一；high 档每任务成本 2.98 美元，比 Grok 4.7 的 6.97 美元低 57%。
+
+### SpaceXSI：Grok 5 今日开放 Beta，邀请用户申请加入
+来源: X
+发布者: @SpaceXSI
+原文: [原文](https://x.com/SpaceXSI/status/2138737898082226601)
+摘要: SpaceX Super Intelligence 官方账号宣布 Grok 5 当天开放 Beta，愿意提供反馈、帮助改进模型的用户可申请加入，并附上 spacexsi.com 的 Grok 5 介绍页链接。该帖获约 30.3 万次浏览、3990 次点赞与 269 次转发，是当日 Grok 5 发布中热度最高的官方公告之一。
 
 ### Tibo 回应 Codex 数据上传：误传数据当日删除、不保留副本
 来源: X
@@ -174,6 +186,12 @@ hiddenFromHomePage: true
 原文: [原文](https://x.com/XFreeze/status/2138718822358188120)
 摘要: X Freeze 对比 2022 年与 2026 年的特斯拉 Optimus：如今两台 Optimus 机器人已经能互相踢足球，他认为特斯拉在四年里的进步令人难以置信。该帖获约 3.66 万次浏览与 844 次点赞，当天特斯拉 Optimus Gen 3 相关讨论持续升温。
 
+### Martin Casado：赞同「软件工程并未被智能体解决」的观点
+来源: X
+发布者: @martin_casado
+原文: [原文](https://x.com/martin_casado/status/2138584347192312077)
+摘要: 风险投资人 Martin Casado 转发并赞同 @penberg 关于智能体编程的长帖：后者认为最激进的一派把软件工程当作已解决问题、把读代码视为劣势，但这混淆了「产出软件」与「保证软件正确」两个问题；智能体同样会注入缺陷，代码总量激增未必让缺陷更少，测试只能证明 bug 存在、无法证明其不存在。该帖获约 3.46 万次浏览。
+
 ### YouTuber 用 AI 做 GTA 6 公交线路应用引争议
 来源: X
 发布者: @GTAlphaintel
@@ -197,21 +215,3 @@ hiddenFromHomePage: true
 发布者: @sysxplore
 原文: [原文](https://x.com/sysxplore/status/2138526819100021051)
 摘要: sysxplore 报道，两名付费订阅用户 Ryan Boswell（得州）与 James Downey（密歇根州）于 12 月 30 日在旧金山联邦法院对 Anthropic 提起拟议集体诉讼，指控公司通过例行更新安装隐藏程序 Umber Finch 检查用户电脑。起诉书称「执行检查前 Claude Desktop 征求了许可，但它问的是 Anthropic，从未询问客户」；原告寻求赔偿并要求今后类似检查须获单独知情同意，法院尚未认证集体诉讼。
-
-### Cathryn：汇总 2027 年 24 个 AI 实用工作流
-来源: X
-发布者: @cathrynlavery
-原文: [原文](https://x.com/cathrynlavery/status/2138707267541258278)
-摘要: Cathryn 发文称朋友调侃她是「X 上没人关注的最有趣的人」，并表示为了新年冲刺 2 万关注，把自己实际使用的全部工作流、仓库与可复制提示词整理成一篇长文《24 things to do with AI in 2027（在终端里生活一年之后）》。该帖获约 7360 次浏览与 117 次点赞。
-
-### Downdetector：OpenAI 服务出现用户集中报障
-来源: X
-发布者: @downdetector
-原文: [原文](https://x.com/downdetector/status/2138728111210381717)
-摘要: 故障监测账号 Downdetector 发帖称，自美东时间下午 2:53 起收到关于 OpenAI 服务问题的用户报障，并询问用户受到何种影响。帖文附有 downdetector.com 的 OpenAI 状态页链接。
-
-### 记者 Lukas Ziegler：巴黎为何成为机器人创业热土
-来源: X
-发布者: @lukas_m_ziegler
-原文: [原文](https://x.com/lukas_m_ziegler/status/2138620654735827421)
-摘要: 长期跟踪机器人产业的记者 Lukas Ziegler 发文分析巴黎适合机器人创业的原因：Inria 与巴黎-萨克雷周边高校提供研究与工程人才，STATION F 等创业园区带来导师、伙伴与投资人，法国政府通过 French Tech 2030 与 Bpifrance 为深科技提供资金支持，契合机器人创业周期长、硬件与测试投入大的特点。该帖获约 6567 次浏览。
