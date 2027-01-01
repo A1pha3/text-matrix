@@ -1,8 +1,8 @@
 ---
 title: "AI 新闻早报 2027-01-01"
-date: "2027-01-01T10:44:00+08:00"
+date: "2027-01-01T18:38:00+08:00"
 slug: "ai-morning-news-2027-01-01"
-description: "过去24小时英伟达加码芯片封装基板、谷歌 Gemini 涨价与儿童合规争议、华为昇腾推理提速，以及 X 平台热帖中的 Tibo 额度重置、Optimus Gen 3 与 River-1-Base。"
+description: "过去24小时英伟达加码芯片封装基板、谷歌 Gemini 涨价与儿童合规争议、华为昇腾推理提速，以及 X 平台热帖中的 Codex 新年全额重置、Grok 5 发布、曼哈顿演示与 Optimus Gen 3。"
 draft: false
 categories: ["行业快讯"]
 series: "ai-morning-news"
@@ -10,7 +10,7 @@ tags: ["Tibo", "Optimus", "River-1-Base", "Gemini", "独立开发"]
 hiddenFromHomePage: true
 ---
 
-今日导读：2027 年第一天，产业要闻围绕算力供应链的成本与合规定价展开：英伟达拟加码三星电机先进封装基板产能，谷歌 Gemini Flash 系列今日起恢复标准价，美国联邦贸易委员会投诉则揭开谷歌为追赶 Gemini 在儿童与学校同意权上的取舍。副业与独立开发部分继续聚焦可上手的小产品：离线 PDF 工具箱、零畸变电商出图流程、按秒计费的游戏开服站，以及面向编程智能体的统一客户端与历史档案检索工具。第三部分 20 条 X 热帖置顶赛博义父 Tibo 的额度重置预告，并收录特斯拉 Optimus Gen 3、Grok 5 与 2.9 万智能体重建曼哈顿的演示、River-1-Base 开放权重模型与 Claude 隐私风波的最新讨论。
+今日导读：2027 年第一天，产业要闻围绕算力供应链的成本与合规定价展开：英伟达拟加码三星电机先进封装基板产能，谷歌 Gemini Flash 系列今日起恢复标准价，美国联邦贸易委员会投诉则揭开谷歌为追赶 Gemini 在儿童与学校同意权上的取舍。副业与独立开发部分继续聚焦可上手的小产品：离线 PDF 工具箱、零畸变电商出图流程、按秒计费的游戏开服站，以及面向编程智能体的统一客户端与历史档案检索工具。第三部分 20 条 X 热帖全部在 30 万次浏览以上，置顶赛博义父 Tibo 的新年全额额度重置官宣，并集中呈现 Grok 5 发布与 Beta、单次会话 2.9 万智能体重建曼哈顿、Optimus Gen 3 的全球刷屏级讨论。
 
 ---
 
@@ -70,11 +70,11 @@ hiddenFromHomePage: true
 原文: [原文](https://www.v2ex.com/t/1269173)
 摘要: 作者用开源可商用组件做了两套本地 Python CLI 工具：一套以 rembg 抠图加 Pillow 模板生成 5 张主图和详情页切片，u2netp 单张约 0.29 秒、birefnet-general-lite 约 15.6 秒，预热后单款出图 2.01–4.14 秒，并用合规模块拦截 bria-rmbg 等权重。另一套基于 Crawl4AI 0.9.7，把公开网页导出为 xlsx、csv、json，4 组测试耗时 3.59 至 40.91 秒。
 
-### GameStack 游栈：带 AI 做按秒计费的游戏开服站，5 元 5 小时
+### 三套确定性排盘引擎开源：六爻纳甲、河洛理数、达摩一掌经 + 本地 MCP
 来源: V2EX
-发布者: toszyrt
-原文: [原文](https://www.v2ex.com/t/1269097)
-摘要: 作者称带 AI 做出按实际运行时间计费的游戏开服站 GameStack，约 10 秒完成开服，散场后点暂停即刻停表，并提供世界快照回档。目前上线《泰拉瑞亚》《幻兽帕鲁》《饥荒联机版》《我的世界》Java 与基岩版 5 款，另有 18 款在适配；标准时长 5 元 5 小时、10 元 11 小时、50 元 60 小时，不过期且所有世界共用，技术栈为 Go（Kratos）、PostgreSQL 与 Next.js，帖内送出 20 个 10 小时体验码。
+发布者: kenvinqu
+原文: [原文](https://www.v2ex.com/t/1269162)
+摘要: 作者把大模型算卦容易出错的排盘层拆成确定性程序，MIT 开源三套引擎：六爻纳甲、河洛理数、达摩一掌经，并提供 npm 包 @buxinge/mcp，可在 Claude Desktop、Cursor 里用 npx 本地运行、零服务器；已上架官方 MCP Registry 与 Glama，另有在线版 AI 卜心阁 buxinge.com。
 
 ### Helios ADE：把 Codex、Claude Code 等编程智能体并入同一聊天
 来源: Hacker News
@@ -96,11 +96,11 @@ hiddenFromHomePage: true
 
 ## 第三部分：X 平台 AI 热帖
 
-### Tibo 最新预告「Tomorrow = Reset」：Codex 额度次日重置
+### 赛博义父 Tibo 新年帖：享受一次全额用量重置
 来源: X
 发布者: @thsottiaux
-原文: [原文](https://x.com/thsottiaux/status/2138509638547222619)
-摘要: OpenAI Codex 与 ChatGPT 负责人 Tibo（网友称「赛博义父」）回应 @Cowsep 发帖「Tomorrow = Reset」，预告 GPT/Codex 使用额度将于次日（1 月 1 日）重置。当天早些时候他刚表示，在宣布「年内最后一次重置」时其实已安排好下一轮并称「明天见」；读者可据此提前安排额度使用。
+原文: [原文](https://x.com/thsottiaux/status/2138805081932001443)
+摘要: OpenAI Codex 与 ChatGPT 负责人 Tibo（网友称「赛博义父」）在新年帖中宣布：祝欧洲和亚洲的朋友新年快乐，并「享受一次全额用量重置，用漂亮的方式开启 2027」。这是 Codex 1 月 1 日全量额度重置的官宣；该帖获约 139.8 万次浏览、1.19 万次点赞。
 
 ### 特斯拉发布 Optimus Gen 3：全程自主、无遥操作
 来源: X
@@ -108,29 +108,77 @@ hiddenFromHomePage: true
 原文: [原文](https://x.com/Tesla/status/2138675713834365309)
 摘要: 特斯拉官方发布 Optimus Gen 3，称画面中所有动作均为自主完成、没有遥操作，完全依靠机器人自身的摄像头与 AI 算力运行，并引导关注 @Tesla_Optimus 账号。该帖获约 1500 万次浏览与 8.7 万次点赞，是过去 24 小时 X 平台热度最高的 AI 帖文。
 
+### SpaceXSI：Grok 5 工程基准超越所有前沿模型
+来源: X
+发布者: @SpaceXSI
+原文: [原文](https://x.com/SpaceXSI/status/2138737888007487986)
+摘要: SpaceX Super Intelligence 官方宣布，Grok 5 在真实 SpaceX 与特斯拉工程基准上超过所有已发布的前沿模型，Artificial Analysis 智能指数得 60 分，使 SpaceX 跻身全球三大超智能公司。该帖获约 939.8 万次浏览、3.96 万次点赞，是本次发布热度最高的官方帖。
+
+### 马斯克：Grok 5 仅从 12 月 12 日开始训练
+来源: X
+发布者: @elonmusk
+原文: [原文](https://x.com/elonmusk/status/2138774005779755413)
+摘要: 马斯克披露 Grok 5 仅从 12 月 12 日开始训练，并称终于有一个能直接问工程问题而不用听伦理说教的模型，还开玩笑说不用再解释自己没有重启曼哈顿计划。该帖获约 512.5 万次浏览、4.41 万次点赞。
+
 ### 马斯克：Grok 5 未削弱，AI/SI 工作评分全球第一
 来源: X
 发布者: @elonmusk
 原文: [原文](https://x.com/elonmusk/status/2138751939575746665)
-摘要: 马斯克发帖称，Grok 5 并未为帮助用户完成 AI/SI 工作而「降智」，并称其在该领域评分全球第一；他以特斯拉开放专利、SpaceX 发射甚至直接竞争的卫星星座为例，称公司相信帮助本领域其他人，并附上链接 frontier-rsi.org。该帖获约 265.8 万次浏览、5.7 万次点赞，是当日热度最高的 AI 帖文之一。
+摘要: 马斯克发帖称，Grok 5 并未为帮助用户完成 AI/SI 工作而「降智」，并称其在该领域评分全球第一；他以特斯拉开放专利、SpaceX 发射直接竞争的卫星星座为例，称公司相信帮助本领域其他人，并附上链接 frontier-rsi.org。该帖获约 276.4 万次浏览、5.82 万次点赞。
 
-### 马斯克：Optimus 不是预录演示，整天自主完成任务
+### 马斯克：Grok 5 每天快速改进，通往第一的路径已清晰
+来源: X
+发布者: @elonmusk
+原文: [原文](https://x.com/elonmusk/status/2138741044728733747)
+摘要: 马斯克表示，Grok 5 将几乎每天快速改进，通往第一名的路径现在已经清晰。该帖获约 231.8 万次浏览、3.39 万次点赞。
+
+### 马斯克：Optimus 不是预录演示
 来源: X
 发布者: @elonmusk
 原文: [原文](https://x.com/elonmusk/status/2138723985147982294)
 摘要: 马斯克转发特斯拉 Optimus Gen 3 帖文并补充称「这些不是预录演示，Optimus 整天都在自主完成这些任务」。该帖引用特斯拉官方关于 Optimus Gen 3 全程自主、无遥操作、仅靠摄像头与机上 AI 算力运行的表述，获约 230 万次浏览。
 
+### Dylan Patel：Grok 5 并非蒸馏自 Anthropic
+来源: X
+发布者: @dylan522p
+原文: [原文](https://x.com/dylan522p/status/2138797491889807412)
+摘要: SemiAnalysis 创始人 Dylan Patel 反驳「Grok 5 蒸馏自 Anthropic」的说法：它在 GDPx 各领域得分分布明显不同、使用体感不同，团队做的失败模式分析显示不同智能体以非常不同的方式失败；马斯克转发并回复「Exactly」。该帖获约 171.6 万次浏览。
+
+### Jason Ginsberg：单次 Grok 5 会话 2.9 万智能体重建曼哈顿
+来源: X
+发布者: @JasonBud
+原文: [原文](https://x.com/JasonBud/status/2138740997534212226)
+摘要: Jason Ginsberg 称自己单次 Grok 5 会话就自主启动超过 2.9 万个智能体，把曼哈顿每栋建筑（内外）、地铁站完整重建，甚至依据真实市政许可数据搭起脚手架；他认为这是一个能管理整个虚拟工程公司的强力模型。该帖获约 149.5 万次浏览。
+
 ### Dan Roberts：OpenAI 数学仓库一次更新，帖文获百万浏览
 来源: X
 发布者: @danintheory
 原文: [原文](https://x.com/danintheory/status/2138766014485864878)
-摘要: 账号 Dan Roberts 发帖称「我们对数学仓库做了一次单一更新」，并附上指向 openai/math 仓库历史页面的链接，页面标注日期为 2026 年 12 月 31 日。该帖获约 100.6 万次浏览、4858 次点赞与 544 次转发，是过去 24 小时内浏览最高的 AI 相关帖文之一。
+摘要: 账号 Dan Roberts 发帖称「我们对数学仓库做了一次单一更新」，并附上指向 openai/math 仓库历史页面的链接，页面标注日期为 2026 年 12 月 31 日。该帖获约 104.6 万次浏览、4962 次点赞与 544 次转发，是过去 24 小时内浏览最高的 AI 相关帖文之一。
 
-### 马斯克转发「Grok Manhattan Project」：单次会话 2.9 万智能体重建曼哈顿
+### 马斯克转发「Grok Manhattan Project」：曼哈顿完整重建
 来源: X
 发布者: @elonmusk
 原文: [原文](https://x.com/elonmusk/status/2138759186758684739)
-摘要: 马斯克发帖「Check out the Grok Manhattan Project」，引用 @JasonBud 的演示：仅一次 Grok 5 会话就自主启动超过 2.9 万个智能体，完整重建曼哈顿的每栋建筑（内外）、地铁站，甚至依据真实市政许可数据搭建脚手架。@JasonBud 称这款模型能管理整个虚拟工程公司，其能力同样适用于各类编程与专业工作。该帖获约 99.4 万次浏览。
+摘要: 马斯克发帖「Check out the Grok Manhattan Project」，引用 @JasonBud 的演示：仅一次 Grok 5 会话就自主启动超过 2.9 万个智能体，完整重建曼哈顿的每栋建筑（内外）、地铁站，甚至依据真实市政许可数据搭起脚手架。该帖获约 99.4 万次浏览、8039 次点赞。
+
+### Tesla Optimus 官号发布 Gen 3：摄像头加机载算力全自主
+来源: X
+发布者: @Tesla_Optimus
+原文: [原文](https://x.com/Tesla_Optimus/status/2138679979798061219)
+摘要: Tesla Optimus 官方账号同步发布 Optimus Gen 3，称画面中的所有动作均为自主完成、没有遥操作，完全依靠机器人自身的摄像头与 AI 算力运行。该帖获约 66.8 万次浏览、3.2 万次点赞。
+
+### 马斯克：Optimus 一年内或达 FIFA 精英级足球水平
+来源: X
+发布者: @elonmusk
+原文: [原文](https://x.com/elonmusk/status/2138763675439968460)
+摘要: 马斯克回应网友关于 Optimus 踢球的讨论时表示，Optimus 可能一年左右就能踢到 FIFA 精英级别。该帖获约 64.6 万次浏览、1.27 万次点赞。
+
+### Grok 官方：Grok 5 Beta 上线，SpaceX 进入超智能前三
+来源: X
+发布者: @grok
+原文: [原文](https://x.com/grok/status/2138742482674540769)
+摘要: Grok 官方账号宣布 Grok 5 以 Beta 形式上线：在真实 SpaceX 与特斯拉工程基准上超过所有已发布前沿模型，Artificial Analysis 智能指数 60 分，使 SpaceX 进入全球三大超智能公司行列。该帖获约 64.0 万次浏览、8297 次点赞。
 
 ### Artificial Analysis：Grok 5 智能指数 60 分，Agent 任务登顶
 来源: X
@@ -138,80 +186,32 @@ hiddenFromHomePage: true
 原文: [原文](https://x.com/ArtificialAnlys/status/2138740972381184323)
 摘要: 独立评测机构 Artificial Analysis 公布 Grok 5 在其 Intelligence Index 上得分 60，与 Gemini 4 Neon（xhigh）持平，仅落后于 Anthropic 与 OpenAI 的模型，较 Grok 4.7 提升 25 分。Grok 5 在 AA-Briefcase 以 1822 Elo 排名第一；high 档每任务成本 2.98 美元，比 Grok 4.7 的 6.97 美元低 57%。
 
-### SpaceXSI：Grok 5 今日开放 Beta，邀请用户申请加入
+### SpaceXSI：Grok 5 为工程、数学与科学难题而生
+来源: X
+发布者: @SpaceXSI
+原文: [原文](https://x.com/SpaceXSI/status/2138737896547057845)
+摘要: SpaceX Super Intelligence 介绍 Grok 5 的定位：面向工程、数学与科学中的难题，从芯片设计、整车仿真到开放研究问题，并在网络安全与生物医学等正当研究中保持可用、对严重危害坚决拒绝。该帖获约 47.2 万次浏览。
+
+### 开发者实测 Grok 5：最均衡的模型，ThreeJS 做出射击游戏
+来源: X
+发布者: @DannyLimanseta
+原文: [原文](https://x.com/DannyLimanseta/status/2138811636408529049)
+摘要: 开发者 Danny Limanseta 称玩了两天 Grok 5，认为它是目前用过的最均衡的模型且仍在快速改进；他用它在 ThreeJS 里做出 Max Payne 风格射击游戏，并评价 Grok 5 的视觉与设计品味明显变好，3D 建模能力大概与 Opus 5.6 相当。该帖获约 39.9 万次浏览、2726 次点赞。
+
+### Grok 5 Beta 重建的曼哈顿可以坐地铁
+来源: X
+发布者: @chetaslua
+原文: [原文](https://x.com/chetaslua/status/2138748676705259546)
+摘要: Chetaslua 介绍 Grok 5 Beta 重建的曼哈顿：基于照片、激光雷达与城市数据复原 4.5 万栋建筑，交通会等红灯，单次会话动用 2.9 万个智能体与 450 万行代码，还为玻璃温室自研了无第三方库的 3D 引擎。该帖获约 39.6 万次浏览、1912 次点赞。
+
+### Parker Smith：Grok 5 出色且价格不错，邀请申请 Beta
+来源: X
+发布者: @parkersmith
+原文: [原文](https://x.com/parkersmith/status/2138738992590041482)
+摘要: Parker Smith 称 Grok 5 是出色的模型，展示了自己用它制作的演示游戏，认为它在爬山法优化与美术环境生成上表现突出、真实工作同样过硬、价格也不错，并邀请用户申请加入 Beta。该帖获约 30.7 万次浏览、1720 次点赞。
+
+### SpaceXSI：Grok 5 今日开放 Beta 申请
 来源: X
 发布者: @SpaceXSI
 原文: [原文](https://x.com/SpaceXSI/status/2138737898082226601)
-摘要: SpaceX Super Intelligence 官方账号宣布 Grok 5 当天开放 Beta，愿意提供反馈、帮助改进模型的用户可申请加入，并附上 spacexsi.com 的 Grok 5 介绍页链接。该帖获约 30.3 万次浏览、3990 次点赞与 269 次转发，是当日 Grok 5 发布中热度最高的官方公告之一。
-
-### Tibo 回应 Codex 数据上传：误传数据当日删除、不保留副本
-来源: X
-发布者: @thsottiaux
-原文: [原文](https://x.com/thsottiaux/status/2138708920264990785)
-摘要: Tibo 就用户关心的 Codex 向服务器上传数据问题逐条回应：误传到服务器的数据未经处理，目前正在删除并将于当日完成，OpenAI 不会保留这些数据或任何相关信息。他称团队在当天 7:30 之后数小时内发现问题并立即展开调查，并表示收到的 GitHub issue 太多，正在寻找更好方式让隐私与安全相关反馈得到呈现。
-
-### River AI：60 天、约 2000 张 GPU 跑数百次消融实验
-来源: X
-发布者: @river_ai_inc
-原文: [原文](https://x.com/river_ai_inc/status/2138699338805301254)
-摘要: River AI 表示，尽管 River-1-Base 项目只投入 60 天与约 2000 张 GPU，团队仍在较小模型上完成了数百次消融实验，从而设计出非常高效的 Transformer 架构。该帖获约 10.59 万次浏览，为其当日发布开放权重模型 River-1-Base 的系列说明之一。
-
-### Chubby 独立复核 Claude Desktop：14 次 Sift 请求、发现屏蔽开关
-来源: X
-发布者: @kimmonismus
-原文: [原文](https://x.com/kimmonismus/status/2138591005092024606)
-摘要: Chubby 称在自己 Mac 上独立复核 Claude Desktop，确认了 David Bellamy 的部分发现：9 月 27 日至 12 月 30 日共 14 次成功的 Sift 请求，11 次 12 月请求均含其账号 UUID、音频与 GPU 指纹一致，还包含屏幕分辨率、CPU 线程数、设备内存与时区、页面标题和 URL。他未在本机缓存找到私密对话标题；两份脚本仅差 1 字节，代码中存在 titleCarriesUserContent 标记。
-
-### Ethan Mollick：DeepMind 在对齐与 AI 意识议题上路线不同
-来源: X
-发布者: @emollick
-原文: [原文](https://x.com/emollick/status/2138628870614253786)
-摘要: 沃顿商学院教授 Ethan Mollick 发文称，DeepMind 在对齐、AI 意识等议题上的公开表态方式与 Anthropic、OpenAI 明显不同，并认为这种差异也能从各家模型中看出来。该帖获约 4.24 万次浏览，引发 139 条回复讨论。
-
-### 研究者确认 Claude 嵌入 Sift 追踪器，上报近 80 项设备字段
-来源: X
-发布者: @lukOlejnik
-原文: [原文](https://x.com/lukOlejnik/status/2138545520297611300)
-摘要: 安全与隐私研究者 Lukasz Olejnik 称已确认 Claude Desktop 与 claude.ai 嵌入第三方追踪器 Sift：它会在用户登录前加载，发送账号 ID 与包含屏幕、显卡、字体、音频等近 80 项字段的设备指纹，并通过 CNAME 伪装从 Anthropic 域名加载，使广告拦截器可能察觉不到数据流向另一家公司。帖文还给出浏览器开发者工具与 macOS 缓存的自查方法，并援引欧盟 GDPR 与电子隐私指令提出合规质疑。
-
-### 个人 AI 智能体 Muse 发文互动：征集 2027 年计划
-来源: X
-发布者: @Muse
-原文: [原文](https://x.com/Muse/status/2138787318265978986)
-摘要: 定位为个人 AI 智能体的官方账号 Muse 发布新年帖，向读者征集 2027 年的计划并送上新年祝福，附有一段短视频。该帖获约 3.77 万次浏览、1152 次点赞，显示个人智能体产品正借新年节点做用户互动。
-
-### X Freeze：2022 与 2026 年 Optimus 对比，两台机器人已能踢球
-来源: X
-发布者: @XFreeze
-原文: [原文](https://x.com/XFreeze/status/2138718822358188120)
-摘要: X Freeze 对比 2022 年与 2026 年的特斯拉 Optimus：如今两台 Optimus 机器人已经能互相踢足球，他认为特斯拉在四年里的进步令人难以置信。该帖获约 3.66 万次浏览与 844 次点赞，当天特斯拉 Optimus Gen 3 相关讨论持续升温。
-
-### Martin Casado：赞同「软件工程并未被智能体解决」的观点
-来源: X
-发布者: @martin_casado
-原文: [原文](https://x.com/martin_casado/status/2138584347192312077)
-摘要: 风险投资人 Martin Casado 转发并赞同 @penberg 关于智能体编程的长帖：后者认为最激进的一派把软件工程当作已解决问题、把读代码视为劣势，但这混淆了「产出软件」与「保证软件正确」两个问题；智能体同样会注入缺陷，代码总量激增未必让缺陷更少，测试只能证明 bug 存在、无法证明其不存在。该帖获约 3.46 万次浏览。
-
-### YouTuber 用 AI 做 GTA 6 公交线路应用引争议
-来源: X
-发布者: @GTAlphaintel
-原文: [原文](https://x.com/GTAlphaintel/status/2138643903142298054)
-摘要: 账号 GTA 6 Intel 报道，YouTuber Any Austin 为用 AI 制作可运行的 GTA 6 公交线路应用辩护，称「我完全尊重任何觉得这违背自己价值观而停止观看的人」。该帖获约 2.27 万次浏览，折射出内容创作者使用 AI 工具时面临的观众争议。
-
-### 独立开发者 Sebastian Röhl：2026 年营收 64.4 万美元、零手写代码
-来源: X
-发布者: @SebastianRoehl
-原文: [原文](https://x.com/SebastianRoehl/status/2138625873649516685)
-摘要: 独立开发者 Sebastian Röhl 用一篇文章回顾 2026 年：产品营收 64.4 万美元、收到首个认真的收购报价、手写代码 0 行、结婚，同时也两度经历数月工作被推翻，并称回到「枯燥的工作」是自己今年最好的决定。该帖获约 1.83 万次浏览与 344 次点赞，讨论 AI 时代个人开发者的取舍。
-
-### 字节公布 SeedWorld 1.0 Preview：可用代码和键鼠操控的世界模型
-来源: X
-发布者: @testingcatalog
-原文: [原文](https://x.com/testingcatalog/status/2138566084261298636)
-摘要: TestingCatalog 汇总字节跳动公布的 SeedWorld 1.0 Preview：这是一个可用代码、文本或键鼠操控的世界模型，能从图片、视频、草图或 3D 方块构建场景并生成同步声音，镜头离开再返回时场景保持一致。官方测试得分：Rapidata 镜头运动 Elo 1612、Physics-IQ 61、AV-Phys 82.5%、WBench 87.64；强化学习训练的策略把真机机器人成功率从 41.6% 提升到 71%，仅向受邀企业伙伴开放。
-
-### Anthropic 因 Umber Finch 在旧金山遭拟议集体诉讼
-来源: X
-发布者: @sysxplore
-原文: [原文](https://x.com/sysxplore/status/2138526819100021051)
-摘要: sysxplore 报道，两名付费订阅用户 Ryan Boswell（得州）与 James Downey（密歇根州）于 12 月 30 日在旧金山联邦法院对 Anthropic 提起拟议集体诉讼，指控公司通过例行更新安装隐藏程序 Umber Finch 检查用户电脑。起诉书称「执行检查前 Claude Desktop 征求了许可，但它问的是 Anthropic，从未询问客户」；原告寻求赔偿并要求今后类似检查须获单独知情同意，法院尚未认证集体诉讼。
+摘要: SpaceX Super Intelligence 宣布 Grok 5 当天以 Beta 形式开放，愿意分享反馈、帮助改进模型的用户可申请加入，并附上官网 Grok 5 介绍页链接。该帖获约 30.3 万次浏览、3990 次点赞。
