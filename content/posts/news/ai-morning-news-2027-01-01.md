@@ -1,6 +1,6 @@
 ---
 title: "AI 新闻早报 2027-01-01"
-date: "2027-01-01T10:19:00+08:00"
+date: "2027-01-01T10:32:00+08:00"
 slug: "ai-morning-news-2027-01-01"
 description: "过去24小时英伟达加码芯片封装基板、谷歌 Gemini 涨价与儿童合规争议、华为昇腾推理提速，以及 X 平台热帖中的 Tibo 额度重置、Optimus Gen 3 与 River-1-Base。"
 draft: false
@@ -34,7 +34,7 @@ hiddenFromHomePage: true
 ### 谷歌 Gemini 3.8 Flash、3.6 Flash API 今起涨价 100%
 来源: IT之家
 原文: [原文](https://www.ithome.com/1/050/618.htm)
-摘要: 谷歌 AI Studio 定价页面显示，Gemini 3.8 Flash 与 3.6 Flash 的标准档价格自 2027 年 1 月 1 日起恢复标准价：输入从每百万词元 0.75 美元涨至 1.50 美元，输出含思考从 3.75 美元涨至 7.50 美元，涨幅均为 100%。Flex 与 Priority 档同步翻倍，Flash TTS 文本输入从 0.50 美元涨至 1 美元、音频输出从 9 美元涨至 18 美元；Flash-Lite 系列暂无同步调价。
+摘要: 谷歌 AI Studio 定价页面显示，Gemini 3.8 Flash 与 3.6 Flash 自 2027 年 1 月 1 日起恢复标准价：输入从每百万词元 0.75 美元涨至 1.50 美元，输出含思考从 3.75 美元涨至 7.50 美元，涨幅均为 100%。Flex 与 Priority 档同步翻倍，Flash TTS 文本输入从 0.50 美元涨至 1 美元、音频输出从 9 美元涨至 18 美元；Flash-Lite 系列暂无调价。
 
 ### 高端光模块出口同比增超 100 倍，AI 算力硬件成外贸新动能
 来源: IT之家
@@ -68,7 +68,7 @@ hiddenFromHomePage: true
 来源: V2EX
 发布者: zhangjinghao6666
 原文: [原文](https://www.v2ex.com/t/1269173)
-摘要: 作者用开源可商用组件做了两套本地 Python CLI 工具：一套以 rembg 抠图加 Pillow 模板生成 5 张主图和详情页切片，u2netp 单张约 0.29 秒、birefnet-general-lite 约 15.6 秒，整套出图预热后单款 2.01–4.14 秒，并在合规模块硬编码可商用模型白名单，拦截 bria-rmbg 等权重。另一套基于 Crawl4AI 0.9.7，将公开网页结构化导出为 xlsx、csv、json，4 组测试耗时 3.59 至 40.91 秒。
+摘要: 作者用开源可商用组件做了两套本地 Python CLI 工具：一套以 rembg 抠图加 Pillow 模板生成 5 张主图和详情页切片，u2netp 单张约 0.29 秒、birefnet-general-lite 约 15.6 秒，预热后单款出图 2.01–4.14 秒，并用合规模块拦截 bria-rmbg 等权重。另一套基于 Crawl4AI 0.9.7，把公开网页导出为 xlsx、csv、json，4 组测试耗时 3.59 至 40.91 秒。
 
 ### GameStack 游栈：带 AI 做按秒计费的游戏开服站，5 元 5 小时
 来源: V2EX
@@ -106,7 +106,7 @@ hiddenFromHomePage: true
 来源: X
 发布者: @Tesla
 原文: [原文](https://x.com/Tesla/status/2138675713834365309)
-摘要: 特斯拉官方发布 Optimus Gen 3，称画面中所有动作均为自主完成、没有遥操作，完全依靠机器人自身的摄像头与 AI 算力运行，并引导关注 @Tesla_Optimus 账号。该帖获约 1300 万次浏览与 8.2 万次点赞，是当日 X 平台热度最高的 AI 硬件帖文之一。
+摘要: 特斯拉官方发布 Optimus Gen 3，称画面中所有动作均为自主完成、没有遥操作，完全依靠机器人自身的摄像头与 AI 算力运行，并引导关注 @Tesla_Optimus 账号。该帖获约 1500 万次浏览与 8.7 万次点赞，是过去 24 小时 X 平台热度最高的 AI 帖文。
 
 ### 马斯克：Grok 5 未削弱，AI/SI 工作评分全球第一
 来源: X
@@ -118,7 +118,7 @@ hiddenFromHomePage: true
 来源: X
 发布者: @elonmusk
 原文: [原文](https://x.com/elonmusk/status/2138723985147982294)
-摘要: 马斯克转发特斯拉 Optimus Gen 3 帖文并补充称「这些不是预录演示，Optimus 整天都在自主完成这些任务」。该帖引用特斯拉官方关于 Optimus Gen 3 全程自主、无遥操作、仅靠摄像头与机上 AI 算力运行的表述，获约 38.75 万次浏览。
+摘要: 马斯克转发特斯拉 Optimus Gen 3 帖文并补充称「这些不是预录演示，Optimus 整天都在自主完成这些任务」。该帖引用特斯拉官方关于 Optimus Gen 3 全程自主、无遥操作、仅靠摄像头与机上 AI 算力运行的表述，获约 230 万次浏览。
 
 ### Dan Roberts：OpenAI 数学仓库一次更新，帖文获百万浏览
 来源: X
@@ -130,7 +130,7 @@ hiddenFromHomePage: true
 来源: X
 发布者: @ArtificialAnlys
 原文: [原文](https://x.com/ArtificialAnlys/status/2138740972381184323)
-摘要: 独立评测机构 Artificial Analysis 公布 Grok 5 在其 Intelligence Index 上得分 60，与 Gemini 4 Neon（xhigh）持平，仅落后于 Anthropic 与 OpenAI 的模型；较 Grok 4.7 提升 25 分，在智能体知识工作、编程与科学推理上表现强劲。Grok 5 在 AA-Briefcase 以 1822 Elo 排名第一，略高于 Claude Sonnet 5.5（max）；high 与 max 档均为 60 分，high 档每任务成本 2.98 美元、比 Grok 4.7 的 6.97 美元低 57%。
+摘要: 独立评测机构 Artificial Analysis 公布 Grok 5 在其 Intelligence Index 上得分 60，与 Gemini 4 Neon（xhigh）持平，仅落后于 Anthropic 与 OpenAI 的模型，较 Grok 4.7 提升 25 分。Grok 5 在 AA-Briefcase 以 1822 Elo 排名第一；high 档每任务成本 2.98 美元，比 Grok 4.7 的 6.97 美元低 57%。
 
 ### Tibo 回应 Codex 数据上传：误传数据当日删除、不保留副本
 来源: X
@@ -148,7 +148,7 @@ hiddenFromHomePage: true
 来源: X
 发布者: @kimmonismus
 原文: [原文](https://x.com/kimmonismus/status/2138591005092024606)
-摘要: Chubby 称在自己 Mac 上独立复核 Claude Desktop，确认了 David Bellamy 的部分发现：9 月 27 日至 12 月 30 日共 14 次成功的 Sift 请求，11 次 12 月请求均含其 Claude 账号 UUID，94 天内音频与 GPU 指纹一致，还包含屏幕分辨率、CPU 线程数、设备内存与时区、页面标题和 URL；但他未在本机缓存找到私密对话标题。他发现两人导出的脚本均 58420 字节、仅差 1 字节，代码中存在名为 titleCarriesUserContent 的标记。
+摘要: Chubby 称在自己 Mac 上独立复核 Claude Desktop，确认了 David Bellamy 的部分发现：9 月 27 日至 12 月 30 日共 14 次成功的 Sift 请求，11 次 12 月请求均含其账号 UUID、音频与 GPU 指纹一致，还包含屏幕分辨率、CPU 线程数、设备内存与时区、页面标题和 URL。他未在本机缓存找到私密对话标题；两份脚本仅差 1 字节，代码中存在 titleCarriesUserContent 标记。
 
 ### Ethan Mollick：DeepMind 在对齐与 AI 意识议题上路线不同
 来源: X
@@ -162,35 +162,35 @@ hiddenFromHomePage: true
 原文: [原文](https://x.com/lukOlejnik/status/2138545520297611300)
 摘要: 安全与隐私研究者 Lukasz Olejnik 称已确认 Claude Desktop 与 claude.ai 嵌入第三方追踪器 Sift：它会在用户登录前加载，发送账号 ID 与包含屏幕、显卡、字体、音频等近 80 项字段的设备指纹，并通过 CNAME 伪装从 Anthropic 域名加载，使广告拦截器可能察觉不到数据流向另一家公司。帖文还给出浏览器开发者工具与 macOS 缓存的自查方法，并援引欧盟 GDPR 与电子隐私指令提出合规质疑。
 
-### X Freeze：2022 与 2026 年 Optimus 对比，两台机器人已能踢球
-来源: X
-发布者: @XFreeze
-原文: [原文](https://x.com/XFreeze/status/2138718822358188120)
-摘要: X Freeze 对比 2022 年与 2026 年的特斯拉 Optimus：如今两台 Optimus 机器人已经能互相踢足球，他认为特斯拉在四年里的进步令人难以置信。该帖获约 3.58 万次浏览与 821 次点赞，当天特斯拉 Optimus Gen 3 相关讨论持续升温。
-
 ### 个人 AI 智能体 Muse 发文互动：征集 2027 年计划
 来源: X
 发布者: @Muse
 原文: [原文](https://x.com/Muse/status/2138787318265978986)
-摘要: 定位为个人 AI 智能体的官方账号 Muse 发布新年帖，向读者征集 2027 年的计划并送上新年祝福，附有一段短视频。该帖获约 3.13 万次浏览、1049 次点赞，显示个人智能体产品正借新年节点做用户互动。
+摘要: 定位为个人 AI 智能体的官方账号 Muse 发布新年帖，向读者征集 2027 年的计划并送上新年祝福，附有一段短视频。该帖获约 3.77 万次浏览、1152 次点赞，显示个人智能体产品正借新年节点做用户互动。
+
+### X Freeze：2022 与 2026 年 Optimus 对比，两台机器人已能踢球
+来源: X
+发布者: @XFreeze
+原文: [原文](https://x.com/XFreeze/status/2138718822358188120)
+摘要: X Freeze 对比 2022 年与 2026 年的特斯拉 Optimus：如今两台 Optimus 机器人已经能互相踢足球，他认为特斯拉在四年里的进步令人难以置信。该帖获约 3.66 万次浏览与 844 次点赞，当天特斯拉 Optimus Gen 3 相关讨论持续升温。
 
 ### YouTuber 用 AI 做 GTA 6 公交线路应用引争议
 来源: X
 发布者: @GTAlphaintel
 原文: [原文](https://x.com/GTAlphaintel/status/2138643903142298054)
-摘要: 账号 GTA 6 Intel 报道，YouTuber Any Austin 为用 AI 制作可运行的 GTA 6 公交线路应用辩护，称「我完全尊重任何觉得这违背自己价值观而停止观看的人」。该帖获约 2.25 万次浏览，折射出内容创作者使用 AI 工具时面临的观众争议。
+摘要: 账号 GTA 6 Intel 报道，YouTuber Any Austin 为用 AI 制作可运行的 GTA 6 公交线路应用辩护，称「我完全尊重任何觉得这违背自己价值观而停止观看的人」。该帖获约 2.27 万次浏览，折射出内容创作者使用 AI 工具时面临的观众争议。
 
 ### 独立开发者 Sebastian Röhl：2026 年营收 64.4 万美元、零手写代码
 来源: X
 发布者: @SebastianRoehl
 原文: [原文](https://x.com/SebastianRoehl/status/2138625873649516685)
-摘要: 独立开发者 Sebastian Röhl 用一篇文章回顾 2026 年：产品营收 64.4 万美元、收到首个认真的收购报价、手写代码 0 行、结婚，同时也两度经历数月工作被推翻，并称回到「枯燥的工作」是自己今年最好的决定。该帖获约 1.8 万次浏览与 339 次点赞，讨论 AI 时代个人开发者的取舍。
+摘要: 独立开发者 Sebastian Röhl 用一篇文章回顾 2026 年：产品营收 64.4 万美元、收到首个认真的收购报价、手写代码 0 行、结婚，同时也两度经历数月工作被推翻，并称回到「枯燥的工作」是自己今年最好的决定。该帖获约 1.83 万次浏览与 344 次点赞，讨论 AI 时代个人开发者的取舍。
 
 ### 字节公布 SeedWorld 1.0 Preview：可用代码和键鼠操控的世界模型
 来源: X
 发布者: @testingcatalog
 原文: [原文](https://x.com/testingcatalog/status/2138566084261298636)
-摘要: TestingCatalog 汇总字节跳动公布的 SeedWorld 1.0 Preview：这是一个可通过代码、文本或键盘鼠标操控的世界模型，能从图片、视频、草图或 3D 方块构建场景，生成同步声音，并在镜头离开再返回时保持场景一致。官方测试成绩包括 Rapidata 镜头运动 Elo 1612（Atlas 1434）、Physics-IQ Verified 61（Cosmos3-Super 55.1）、AV-Phys 82.5%（Seedance 2.5 为 63.4%）与 WBench 87.64；用其强化学习训练的策略把真机机器人成功率从 41.6% 提升到 71%。目前仅向受邀企业伙伴开放。
+摘要: TestingCatalog 汇总字节跳动公布的 SeedWorld 1.0 Preview：这是一个可用代码、文本或键鼠操控的世界模型，能从图片、视频、草图或 3D 方块构建场景并生成同步声音，镜头离开再返回时场景保持一致。官方测试得分：Rapidata 镜头运动 Elo 1612、Physics-IQ 61、AV-Phys 82.5%、WBench 87.64；强化学习训练的策略把真机机器人成功率从 41.6% 提升到 71%，仅向受邀企业伙伴开放。
 
 ### Anthropic 因 Umber Finch 在旧金山遭拟议集体诉讼
 来源: X
@@ -198,17 +198,17 @@ hiddenFromHomePage: true
 原文: [原文](https://x.com/sysxplore/status/2138526819100021051)
 摘要: sysxplore 报道，两名付费订阅用户 Ryan Boswell（得州）与 James Downey（密歇根州）于 12 月 30 日在旧金山联邦法院对 Anthropic 提起拟议集体诉讼，指控公司通过例行更新安装隐藏程序 Umber Finch 检查用户电脑。起诉书称「执行检查前 Claude Desktop 征求了许可，但它问的是 Anthropic，从未询问客户」；原告寻求赔偿并要求今后类似检查须获单独知情同意，法院尚未认证集体诉讼。
 
+### Cathryn：汇总 2027 年 24 个 AI 实用工作流
+来源: X
+发布者: @cathrynlavery
+原文: [原文](https://x.com/cathrynlavery/status/2138707267541258278)
+摘要: Cathryn 发文称朋友调侃她是「X 上没人关注的最有趣的人」，并表示为了新年冲刺 2 万关注，把自己实际使用的全部工作流、仓库与可复制提示词整理成一篇长文《24 things to do with AI in 2027（在终端里生活一年之后）》。该帖获约 7360 次浏览与 117 次点赞。
+
 ### Downdetector：OpenAI 服务出现用户集中报障
 来源: X
 发布者: @downdetector
 原文: [原文](https://x.com/downdetector/status/2138728111210381717)
 摘要: 故障监测账号 Downdetector 发帖称，自美东时间下午 2:53 起收到关于 OpenAI 服务问题的用户报障，并询问用户受到何种影响。帖文附有 downdetector.com 的 OpenAI 状态页链接。
-
-### Cathryn：汇总 2027 年 24 个 AI 实用工作流
-来源: X
-发布者: @cathrynlavery
-原文: [原文](https://x.com/cathrynlavery/status/2138707267541258278)
-摘要: Cathryn 发文称朋友调侃她是「X 上没人关注的最有趣的人」，并表示为了新年冲刺 2 万关注，把自己实际使用的全部工作流、仓库与可复制提示词整理成一篇长文《24 things to do with AI in 2027（在终端里生活一年之后）》。该帖获约 7140 次浏览与 115 次点赞。
 
 ### 记者 Lukas Ziegler：巴黎为何成为机器人创业热土
 来源: X
