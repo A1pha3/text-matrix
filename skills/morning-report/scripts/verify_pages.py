@@ -226,8 +226,9 @@ X_STATUS_RE = re.compile(
 X_ALLOWED_PINNED = {"thsottiaux", "codexresets_"}
 X_RESET_KEYWORDS = ("reset", "quota", "limit", "额度", "重置", "配额", "恢复")
 X_TWITTER_EPOCH_MS = 1288834974657
-X_MIN_VIEWS = 1_000_000  # 第三部分（X 平台 AI 热帖）每条浏览量硬下限
-X_MIN_ITEMS_FALLBACK = 8  # 当日 ≥X_MIN_VIEWS 帖不足 20 条时，允许的最少条数（须加精简说明）
+# 第三部分（X 平台 AI 热帖）浏览量自适应阈值：从 100 万起逐档递减，取第一个能凑满 20 条的档位
+X_VIEW_LADDER = [1_000_000, 900_000, 800_000, 700_000, 600_000, 500_000, 400_000, 300_000]
+X_MIN_ITEMS_FALLBACK = 8  # 连 30 万档都凑不满 20 条时的兜底最少条数（须加精简说明）
 
 
 def extract_x_status(url: str) -> tuple[str | None, str | None]:
@@ -283,6 +284,8 @@ def validate_x_part(items: list[dict], evidence_lookup=None) -> tuple[list[str],
     heat_rows: list[dict] = []
     lookup = evidence_lookup or lookup_recorded_evidence
     label = "第三部分"
+    floor = None
+    floor_count = 0
     handles: list[str] = []
     for it in items:
         where = f"{label} 第{it.get('index')}条《{(it.get('title') or '')[:30]}》"
@@ -350,12 +353,22 @@ def validate_x_part(items: list[dict], evidence_lookup=None) -> tuple[list[str],
                 fatal.append(
                     f"{label} 第{a['index']}条@{a['author']}（{a['views']} 浏览）低于第{b['index']}条@{b['author']}（{b['views']} 浏览），未按热度降序排列"
                 )
-        for row in ordered:
-            if row["views"] is not None and row["views"] < X_MIN_VIEWS:
+        # 自适应阈值：从 100 万逐档递减（90/80/70/60/50/40/30 万），取第一个 ≥20 条的档位
+        with_views = [r for r in heat_rows if r["views"] is not None]
+        for rung in X_VIEW_LADDER:
+            cnt = sum(1 for r in with_views if r["views"] >= rung)
+            if cnt >= 20:
+                floor, floor_count = rung, cnt
+                break
+        if floor is None:
+            floor = X_VIEW_LADDER[-1]
+            floor_count = sum(1 for r in with_views if r["views"] >= floor)
+        for row in heat_rows:
+            if row["views"] is not None and row["views"] < floor:
                 fatal.append(
-                    f"{label} 第{row['index']}条@{row['author']} 仅 {row['views']} 次浏览（低于 {X_MIN_VIEWS} 硬下限），必须更换为 ≥{X_MIN_VIEWS} 浏览的热帖"
+                    f"{label} 第{row['index']}条@{row['author']} 仅 {row['views']} 次浏览（低于本档 {floor} 硬下限），必须更换为 ≥{floor} 浏览的热帖"
                 )
-    return fatal, warn, heat_rows
+    return fatal, warn, heat_rows, floor
 
 
 def is_cn_domain(url: str) -> bool:
@@ -898,20 +911,7 @@ def verify_markdown_file(path: Path, target_date: str | None = None, check_diver
     for pidx, items in enumerate(parts_items):
         label = part_names[pidx] if pidx < len(part_names) else f"第{pidx+1}部分"
         is_x_part = (kind == "ai" and pidx == 2)
-        if is_x_part:
-            if len(items) < 20:
-                head_zone = body[:800]
-                if len(items) < X_MIN_ITEMS_FALLBACK:
-                    fatal.append(
-                        f"{label}（X 平台 AI 热帖）≥{X_MIN_VIEWS} 浏览的核验达标帖仅 {len(items)} 条（低于兜底下限 {X_MIN_ITEMS_FALLBACK} 条），本期应暂缓或降级处理"
-                    )
-                elif not re.search(r"(精简说明|百万浏览|高质量候选)", head_zone):
-                    fatal.append(
-                        f"{label} 仅 {len(items)} 条（不足 20 条硬性结构），须在文首加一行「> 精简说明：本期仅收录过去 24 小时内浏览量达 100 万的热帖，共 N 条。」向读者说明"
-                    )
-                else:
-                    warn.append(f"{label} 本期 {len(items)} 条（不足常规 20 条），已在文首加精简说明")
-        elif len(items) < 3:
+        if not is_x_part and len(items) < 3:
             fatal.append(f"{label} 仅 {len(items)} 条新闻，低于最低 3 条底线（禁止硬凑，但源枯竭到 <3 条时应暂缓该期并说明）")
         elif len(items) < 5:
             # 精简版检查：文首需有面向读者的精简说明
@@ -958,10 +958,32 @@ def verify_markdown_file(path: Path, target_date: str | None = None, check_diver
 
     # 第三部分（AI 早报 X 平台 AI 热帖）专项校验：作者/链接一致、热度证据、置顶 Tibo、浏览量降序、账号数
     x_heat: list[dict] = []
+    x_floor = None
     if kind == "ai" and expected_parts == 3 and len(parts_items) >= 3:
-        xf, xw, x_heat = validate_x_part(parts_items[2], evidence_lookup=evidence_lookup)
+        xf, xw, x_heat, x_floor = validate_x_part(parts_items[2], evidence_lookup=evidence_lookup)
         fatal.extend(xf)
         warn.extend(xw)
+        x_items = parts_items[2]
+        head_zone = body[:800]
+        if x_floor is not None:
+            cnt = sum(1 for r in x_heat if r["views"] is not None and r["views"] >= x_floor)
+            if len(x_items) < 20:
+                fatal.append(
+                    f"第三部分按本档 {x_floor} 浏览已核验到 {cnt} 条达标帖，稿内仅 {len(x_items)} 条，须补足至 20 条"
+                )
+        else:
+            cnt30 = sum(1 for r in x_heat if r["views"] is not None and r["views"] >= 300_000)
+            if len(x_items) < X_MIN_ITEMS_FALLBACK:
+                fatal.append(
+                    f"第三部分（X 平台 AI 热帖）≥30 万浏览的核验达标帖仅 {cnt30} 条（低于兜底下限 {X_MIN_ITEMS_FALLBACK} 条），本期应暂缓或降级处理"
+                )
+            elif len(x_items) < 20:
+                if not re.search(r"(精简说明|高质量候选)", head_zone):
+                    fatal.append(
+                        f"第三部分 仅 {len(x_items)} 条（不足 20 条硬性结构），须在文首加一行「> 精简说明：…共 N 条…」向读者说明"
+                    )
+                else:
+                    warn.append(f"第三部分 本期 {len(x_items)} 条（不足常规 20 条），已在文首加精简说明")
 
     # 文内重复 URL
     seen_urls: dict[str, str] = {}
@@ -1038,7 +1060,7 @@ def verify_markdown_file(path: Path, target_date: str | None = None, check_diver
         "item_count": len(all_items), "part_counts": part_counts, "urls": urls_all,
         "items": [{"part": it["part"], "title": it["title"], "url": it["url"], "summary": it["summary"]} for it in all_items],
         "part_sources": part_sources_summary,
-        "x_heat": x_heat,
+        "x_heat": x_heat, "x_floor": x_floor,
     }
 
 
@@ -1333,7 +1355,7 @@ def main() -> int:
                 heat_desc = " → ".join(
                     f"@{h['author']}({h['views'] if h['views'] is not None else '?'})" for h in r["x_heat"]
                 )
-                print(f"  🔥 第三部分热度序（浏览）: {heat_desc}")
+                print(f"  🔥 第三部分热度序（浏览，阈值 {r.get('x_floor')}）: {heat_desc}")
 
         url_owner: dict[str, str] = {}
         for r in reports:

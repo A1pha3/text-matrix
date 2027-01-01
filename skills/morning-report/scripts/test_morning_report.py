@@ -269,13 +269,13 @@ class TestXPartValidation(unittest.TestCase):
 
     def test_valid_x_part_passes_with_descending_views(self):
         items, lookup = self._make()
-        fatal, warn, rows = validate_x_part(items, evidence_lookup=lookup.get)
+        fatal, warn, rows, floor = validate_x_part(items, evidence_lookup=lookup.get)
         self.assertEqual(fatal, [], fatal)
         self.assertEqual(len(rows), 20)
 
     def test_short_x_part_allowed_with_pinnei_shuoming(self):
         items, lookup = self._make(n=11)
-        fatal, warn, rows = validate_x_part(items, evidence_lookup=lookup.get)
+        fatal, warn, rows, floor = validate_x_part(items, evidence_lookup=lookup.get)
         self.assertEqual([f for f in fatal if "低于" in f or "浏览（" in f], [], fatal)
         self.assertEqual(len(rows), 11)
 
@@ -284,13 +284,13 @@ class TestXPartValidation(unittest.TestCase):
         # 让第 4 条（index 3）浏览量高于第 2 条 → 违反降序
         u = items[3]["url"]
         lookup[u]["x_views"] = 1_500_000
-        fatal, _, _ = validate_x_part(items, evidence_lookup=lookup.get)
+        fatal, _, _, _ = validate_x_part(items, evidence_lookup=lookup.get)
         self.assertTrue(any("未按热度降序" in f for f in fatal), fatal)
 
     def test_author_mismatch_caught(self):
         items, lookup = self._make()
         items[2]["author"] = "@someoneelse"
-        fatal, _, _ = validate_x_part(items, evidence_lookup=lookup.get)
+        fatal, _, _, _ = validate_x_part(items, evidence_lookup=lookup.get)
         self.assertTrue(any("不一致" in f for f in fatal), fatal)
 
     def test_missing_views_and_evidence_caught(self):
@@ -298,10 +298,10 @@ class TestXPartValidation(unittest.TestCase):
         bad_url = items[1]["url"]
         lookup2 = dict(lookup)
         lookup2.pop(bad_url)
-        fatal, _, _ = validate_x_part(items, evidence_lookup=lookup2.get)
+        fatal, _, _, _ = validate_x_part(items, evidence_lookup=lookup2.get)
         self.assertTrue(any("未找到该帖的核验证据" in f for f in fatal), fatal)
         lookup3 = {u: {k: v for k, v in d.items() if k != "x_views"} for u, d in lookup.items()}
-        fatal2, _, _ = validate_x_part(items, evidence_lookup=lookup3.get)
+        fatal2, _, _, _ = validate_x_part(items, evidence_lookup=lookup3.get)
         self.assertTrue(any("缺少浏览量" in f for f in fatal2), fatal2)
 
     def test_pinned_first_must_be_tibo_reset(self):
@@ -311,11 +311,11 @@ class TestXPartValidation(unittest.TestCase):
                        "url": f"https://x.com/someone/status/{self.TIBO_ID}"})
         lookup_bad = dict(lookup)
         lookup_bad[bad[0]["url"]] = lookup[items[0]["url"]]
-        fatal, _, _ = validate_x_part(bad, evidence_lookup=lookup_bad.get)
+        fatal, _, _, _ = validate_x_part(bad, evidence_lookup=lookup_bad.get)
         self.assertTrue(any("赛博义父 Tibo" in f for f in fatal), fatal)
         off = [dict(x) for x in items]
         off[0].update({"title": "Tibo 谈某产品", "summary": "这条摘要讨论模型发布与基准测试结果"})
-        fatal2, _, _ = validate_x_part(off, evidence_lookup=lookup.get)
+        fatal2, _, _, _ = validate_x_part(off, evidence_lookup=lookup.get)
         self.assertTrue(any("额度重置" in f for f in fatal2), fatal2)
 
     def test_account_diversity_and_low_views_warn(self):
@@ -329,15 +329,23 @@ class TestXPartValidation(unittest.TestCase):
                           "author": "@thsottiaux", "url": url,
                           "summary": "额度重置与配额恢复安排" if i == 0 else "摘要说明该帖内容与数据"})
             lookup[url] = {"ok": True, "published_at": x_snowflake_cn(tid).strftime("%Y-%m-%d %H:%M"), "x_views": 500_000}
-        fatal, _, _ = validate_x_part(items, evidence_lookup=lookup.get)
+        fatal, _, _, _ = validate_x_part(items, evidence_lookup=lookup.get)
         self.assertTrue(any("5 个不同 X 账号" in f for f in fatal), fatal)
-        # 低浏览量 FATAL（30 万硬下限）
-        normal, look = self._make(views_by_handle={"user19": 999_999})
-        fatal2, warn2, _ = validate_x_part(normal, evidence_lookup=look.get)
-        self.assertTrue(any("1000000 硬下限" in f for f in fatal2), fatal2)
+        # 自适应阈值：1 条 950K → 阈值降到 90 万，20 条全过，无 FATAL
+        normal, look = self._make(views_by_handle={"user19": 950_000})
+        fatal2, warn2, _, floor2 = validate_x_part(normal, evidence_lookup=look.get)
+        self.assertEqual(fatal2, [], fatal2)
+        self.assertEqual(floor2, 900_000, floor2)
+        # 1 条 250K → 阈值降到 30 万（20 条全过 30 万），该条 FATAL
+        low, look3 = self._make(views_by_handle={"user19": 250_000})
+        fatal3, _, _, floor3 = validate_x_part(low, evidence_lookup=look3.get)
+        self.assertEqual(floor3, 300_000, floor3)
+        self.assertTrue(any("低于本档 300000" in f for f in fatal3), fatal3)
+        # 全部 ≥100 万 → 阈值保持 100 万
         ok_items, ok_look = self._make(views_by_handle={"user19": 1_000_000})
-        fatal3, _, _ = validate_x_part(ok_items, evidence_lookup=ok_look.get)
-        self.assertEqual(fatal3, [], fatal3)
+        fatal4, _, _, floor4 = validate_x_part(ok_items, evidence_lookup=ok_look.get)
+        self.assertEqual(fatal4, [], fatal4)
+        self.assertEqual(floor4, 1_000_000, floor4)
 
 
 if __name__ == "__main__":
