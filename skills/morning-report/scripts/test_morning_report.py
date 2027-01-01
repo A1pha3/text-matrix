@@ -325,11 +325,13 @@ class TestXPartValidation(unittest.TestCase):
             lookup[url] = {"ok": True, "published_at": x_snowflake_cn(tid).strftime("%Y-%m-%d %H:%M"), "x_views": 500_000}
         fatal, _, _ = validate_x_part(items, evidence_lookup=lookup.get)
         self.assertTrue(any("5 个不同 X 账号" in f for f in fatal), fatal)
-        # 低浏览量 WARN
-        normal, look = self._make(views_by_handle={"user19": 500})
+        # 低浏览量 FATAL（30 万硬下限）
+        normal, look = self._make(views_by_handle={"user19": 299_999})
         fatal2, warn2, _ = validate_x_part(normal, evidence_lookup=look.get)
-        self.assertEqual(fatal2, [], fatal2)
-        self.assertTrue(any("热度偏低" in w for w in warn2), warn2)
+        self.assertTrue(any("30 万硬下限" in f or "低于 300000" in f for f in fatal2), fatal2)
+        ok_items, ok_look = self._make(views_by_handle={"user19": 300_000})
+        fatal3, _, _ = validate_x_part(ok_items, evidence_lookup=ok_look.get)
+        self.assertEqual(fatal3, [], fatal3)
 
 
 if __name__ == "__main__":

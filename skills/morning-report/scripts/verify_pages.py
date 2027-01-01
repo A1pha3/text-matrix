@@ -226,6 +226,7 @@ X_STATUS_RE = re.compile(
 X_ALLOWED_PINNED = {"thsottiaux", "codexresets_"}
 X_RESET_KEYWORDS = ("reset", "quota", "limit", "额度", "重置", "配额", "恢复")
 X_TWITTER_EPOCH_MS = 1288834974657
+X_MIN_VIEWS = 300_000  # 第三部分（X 平台 AI 热帖）每条浏览量硬下限
 
 
 def extract_x_status(url: str) -> tuple[str | None, str | None]:
@@ -349,8 +350,10 @@ def validate_x_part(items: list[dict], evidence_lookup=None) -> tuple[list[str],
                     f"{label} 第{a['index']}条@{a['author']}（{a['views']} 浏览）低于第{b['index']}条@{b['author']}（{b['views']} 浏览），未按热度降序排列"
                 )
         for row in ordered:
-            if row["views"] is not None and row["views"] < 1000:
-                warn.append(f"{label} 第{row['index']}条@{row['author']} 仅 {row['views']} 次浏览，热度偏低，建议更换更热帖文")
+            if row["views"] is not None and row["views"] < X_MIN_VIEWS:
+                fatal.append(
+                    f"{label} 第{row['index']}条@{row['author']} 仅 {row['views']} 次浏览（低于 {X_MIN_VIEWS} 硬下限），必须更换为 ≥{X_MIN_VIEWS} 浏览的热帖"
+                )
     return fatal, warn, heat_rows
 
 
@@ -1056,8 +1059,10 @@ def record_manual_entry(
         return False, "该 URL 是栏目/列表页，不能作为原文录入"
 
     now = now_cn()
+    margin = 0.0
     x_handle, x_tid = extract_x_status(url)
-    is_x = ("x.com" in domain_of(url) or "twitter.com" in domain_of(url))
+    _dom = domain_of(url)
+    is_x = (_dom == "x.com" or _dom == "twitter.com" or _dom.endswith(".x.com") or _dom.endswith(".twitter.com"))
     a_clean = author.strip()
     x_views = x_likes = x_retweets = x_replies = None
     if is_x:
