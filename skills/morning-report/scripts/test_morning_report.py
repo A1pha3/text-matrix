@@ -16,7 +16,9 @@ from common import (  # noqa: E402
 )
 from discover import cluster_candidates, parse_feed_xml, parse_sitemap, title_tokens  # noqa: E402
 from sources import SOURCES  # noqa: E402
-from verify_pages import verify_markdown_file  # noqa: E402
+from verify_pages import (  # noqa: E402
+    extract_x_status, validate_x_part, verify_markdown_file, x_snowflake_cn,
+)
 
 
 def make_md(slug: str, title: str, desc: str, date_str: str, body: str, tags='["OpenAI", "美联储"]') -> str:
@@ -226,6 +228,108 @@ class TestVerifyMd(unittest.TestCase):
         r = self._run_one(content)
         self.assertFalse(r["ok"])
         self.assertTrue(any("V2EX" in f and "发布者" in f for f in r["fatal"]))
+
+
+class TestXPartValidation(unittest.TestCase):
+    T0 = datetime(2026, 12, 31, 13, 0, 0, tzinfo=TZ_CN)
+    TIBO_ID = "2138509638547222619"
+
+    def _tid(self, minutes_after: int) -> str:
+        dt = self.T0 + timedelta(minutes=minutes_after)
+        return str(((int(dt.timestamp() * 1000) - 1288834974657) << 22))
+
+    def _make(self, views_by_handle=None, n=20, first_handle="thsottiaux"):
+        """构造 n 条合法 x 项：第 1 条 Tibo 额度重置，其余 @user1.. 各自独特 ID 并按 views 递减。"""
+        views_by_handle = views_by_handle or {}
+        items, lookup = [], {}
+        for i in range(n):
+            if i == 0:
+                handle, tid = first_handle, self.TIBO_ID
+                title, summary = "赛博义父 Tibo 预告 Codex 额度重置", "Tibo 预告额度重置与配额恢复安排"
+                published = "2026-12-31 13:36"
+                views = views_by_handle.get(handle, 1_000_000)
+            else:
+                handle, tid = f"user{i}", self._tid(60 + i)
+                title, summary = f"AI 热帖条目 {i} 内容与数据", "摘要说明该帖的具体内容与关键数据"
+                published = x_snowflake_cn(tid).strftime("%Y-%m-%d %H:%M")
+                views = views_by_handle.get(handle, 900_000 - i * 10_000)
+            url = f"https://x.com/{handle}/status/{tid}"
+            items.append({"index": i + 1, "title": title, "author": "@" + handle, "url": url, "summary": summary})
+            lookup[url] = {"ok": True, "published_at": published, "x_views": views}
+        return items, lookup
+
+    def test_extract_x_status_and_snowflake(self):
+        self.assertEqual(extract_x_status("https://x.com/thsottiaux/status/2138509638547222619")[0], "thsottiaux")
+        self.assertEqual(extract_x_status("https://x.com/OpenAI/status/2138509638547222619?s=20")[0], "OpenAI")
+        self.assertEqual(extract_x_status("https://x.com/i/trending/2138509638547222619"), (None, None))
+        self.assertEqual(extract_x_status("https://www.v2ex.com/t/1269186"), (None, None))
+        dt = x_snowflake_cn("2138509638547222619")
+        self.assertEqual(dt.strftime("%Y-%m-%d %H:%M"), "2026-12-31 13:36")
+        self.assertIsNone(x_snowflake_cn("abc"))
+
+    def test_valid_x_part_passes_with_descending_views(self):
+        items, lookup = self._make()
+        fatal, warn, rows = validate_x_part(items, evidence_lookup=lookup.get)
+        self.assertEqual(fatal, [], fatal)
+        self.assertEqual(len(rows), 20)
+
+    def test_order_violation_caught(self):
+        items, lookup = self._make()
+        # 让第 4 条（index 3）浏览量高于第 2 条 → 违反降序
+        u = items[3]["url"]
+        lookup[u]["x_views"] = 1_500_000
+        fatal, _, _ = validate_x_part(items, evidence_lookup=lookup.get)
+        self.assertTrue(any("未按热度降序" in f for f in fatal), fatal)
+
+    def test_author_mismatch_caught(self):
+        items, lookup = self._make()
+        items[2]["author"] = "@someoneelse"
+        fatal, _, _ = validate_x_part(items, evidence_lookup=lookup.get)
+        self.assertTrue(any("不一致" in f for f in fatal), fatal)
+
+    def test_missing_views_and_evidence_caught(self):
+        items, lookup = self._make()
+        bad_url = items[1]["url"]
+        lookup2 = dict(lookup)
+        lookup2.pop(bad_url)
+        fatal, _, _ = validate_x_part(items, evidence_lookup=lookup2.get)
+        self.assertTrue(any("未找到该帖的核验证据" in f for f in fatal), fatal)
+        lookup3 = {u: {k: v for k, v in d.items() if k != "x_views"} for u, d in lookup.items()}
+        fatal2, _, _ = validate_x_part(items, evidence_lookup=lookup3.get)
+        self.assertTrue(any("缺少浏览量" in f for f in fatal2), fatal2)
+
+    def test_pinned_first_must_be_tibo_reset(self):
+        items, lookup = self._make()
+        bad = [dict(x) for x in items]
+        bad[0].update({"title": "普通 AI 热帖", "author": "@someone",
+                       "url": f"https://x.com/someone/status/{self.TIBO_ID}"})
+        lookup_bad = dict(lookup)
+        lookup_bad[bad[0]["url"]] = lookup[items[0]["url"]]
+        fatal, _, _ = validate_x_part(bad, evidence_lookup=lookup_bad.get)
+        self.assertTrue(any("赛博义父 Tibo" in f for f in fatal), fatal)
+        off = [dict(x) for x in items]
+        off[0].update({"title": "Tibo 谈某产品", "summary": "这条摘要讨论模型发布与基准测试结果"})
+        fatal2, _, _ = validate_x_part(off, evidence_lookup=lookup.get)
+        self.assertTrue(any("额度重置" in f for f in fatal2), fatal2)
+
+    def test_account_diversity_and_low_views_warn(self):
+        # 全部指向同一账号（不同 ID），账号数=1
+        items = []
+        lookup = {}
+        for i in range(20):
+            tid = self.TIBO_ID if i == 0 else self._tid(60 + i)
+            url = f"https://x.com/thsottiaux/status/{tid}"
+            items.append({"index": i + 1, "title": "Tibo 额度重置与模型发布讨论" if i == 0 else f"AI 热帖条目 {i}",
+                          "author": "@thsottiaux", "url": url,
+                          "summary": "额度重置与配额恢复安排" if i == 0 else "摘要说明该帖内容与数据"})
+            lookup[url] = {"ok": True, "published_at": x_snowflake_cn(tid).strftime("%Y-%m-%d %H:%M"), "x_views": 500_000}
+        fatal, _, _ = validate_x_part(items, evidence_lookup=lookup.get)
+        self.assertTrue(any("5 个不同 X 账号" in f for f in fatal), fatal)
+        # 低浏览量 WARN
+        normal, look = self._make(views_by_handle={"user19": 500})
+        fatal2, warn2, _ = validate_x_part(normal, evidence_lookup=look.get)
+        self.assertEqual(fatal2, [], fatal2)
+        self.assertTrue(any("热度偏低" in w for w in warn2), warn2)
 
 
 if __name__ == "__main__":

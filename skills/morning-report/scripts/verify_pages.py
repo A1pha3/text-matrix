@@ -219,6 +219,141 @@ def save_cache(cache: dict) -> None:
     _cache_path().write_text(json.dumps(pruned, ensure_ascii=False, indent=1), encoding="utf-8")
 
 
+X_STATUS_RE = re.compile(
+    r"^https?://(?:www\.)?x\.com/(?=[A-Za-z0-9_]{1,15}/status/)([A-Za-z0-9_]{1,15})/status/(\d{15,25})(?:[/?#].*)?$",
+    re.I,
+)
+X_ALLOWED_PINNED = {"thsottiaux", "codexresets_"}
+X_RESET_KEYWORDS = ("reset", "quota", "limit", "额度", "重置", "配额", "恢复")
+X_TWITTER_EPOCH_MS = 1288834974657
+
+
+def extract_x_status(url: str) -> tuple[str | None, str | None]:
+    """解析 x.com/<handle>/status/<id>，返回 (handle, tweet_id)；非 X 原帖返回 (None, None)。"""
+    m = X_STATUS_RE.match((url or "").strip())
+    if not m:
+        return None, None
+    return m.group(1), m.group(2)
+
+
+def x_snowflake_cn(tweet_id: str | int) -> datetime | None:
+    """由 X 帖子 ID（雪花时间戳）换算北京时间；非法 ID 返回 None。"""
+    try:
+        tid = int(tweet_id)
+    except (TypeError, ValueError):
+        return None
+    ms = (tid >> 22) + X_TWITTER_EPOCH_MS
+    try:
+        return datetime.fromtimestamp(ms / 1000.0, TZ_CN)
+    except (OverflowError, OSError, ValueError):
+        return None
+
+
+def lookup_recorded_evidence(url: str) -> dict | None:
+    """按 URL 查找 WebFetch/record-manual 录入的证据（先查 7 天缓存，再查当日证据汇总文件）。"""
+    nu = norm_url(url)
+    ent = load_cache().get(nu)
+    if isinstance(ent, dict) and isinstance(ent.get("result"), dict):
+        return ent["result"]
+    try:
+        files = sorted(runtime_dir().glob("webfetch-evidence-*.json"), key=lambda q: q.stat().st_mtime, reverse=True)
+    except OSError:
+        files = []
+    for f in files[:3]:
+        try:
+            arr = json.loads(f.read_text(encoding="utf-8"))
+        except Exception:
+            continue
+        if isinstance(arr, list):
+            for it in arr:
+                if isinstance(it, dict) and norm_url(it.get("url", "")) == nu:
+                    return it
+    return None
+
+
+def validate_x_part(items: list[dict], evidence_lookup=None) -> tuple[list[str], list[str], list[dict]]:
+    """第三部分（X 平台 AI 热帖）确定性校验：链接形态、作者一致、热度证据、置顶 Tibo、浏览量降序、账号数。
+
+    返回 (fatal, warn, heat_rows)。heat_rows 每项 {index, author, views, url}。
+    """
+    fatal: list[str] = []
+    warn: list[str] = []
+    heat_rows: list[dict] = []
+    lookup = evidence_lookup or lookup_recorded_evidence
+    label = "第三部分"
+    handles: list[str] = []
+    for it in items:
+        where = f"{label} 第{it.get('index')}条《{(it.get('title') or '')[:30]}》"
+        url = it.get("url") or ""
+        handle, tid = extract_x_status(url)
+        if not handle or not tid:
+            if domain_of(url) in ("x.com", "twitter.com"):
+                fatal.append(f"{where}: 链接须为 x.com/<handle>/status/<id> 形态的原帖地址，实际 {url}")
+            continue
+        handles.append(handle.lower())
+        author = (it.get("author") or "").strip()
+        if not author:
+            fatal.append(f"{where}: 缺少 `发布者: @{handle}` 字段")
+        elif author.lstrip("@").lower() != handle.lower():
+            fatal.append(f"{where}: 发布者 {author} 与链接 handle @{handle} 不一致（须以帖子页面实际作者为准）")
+        # 雪花时间与证据发布时间一致性
+        snow_dt = x_snowflake_cn(tid)
+        ev = lookup(url)
+        views = None
+        if not ev or not ev.get("ok"):
+            fatal.append(f"{where}: 未找到该帖的核验证据（须先 WebFetch 核正文并用 record-manual 录入，含 --views）")
+        else:
+            views = ev.get("x_views")
+            if views is None:
+                views = (ev.get("x_metrics") or {}).get("views") if isinstance(ev.get("x_metrics"), dict) else None
+            if views is None:
+                fatal.append(f"{where}: 缺少浏览量热度数据（须用 record-manual --views 录入后重跑）")
+            else:
+                try:
+                    views = int(views)
+                except (TypeError, ValueError):
+                    views = None
+                if views is not None and views <= 0:
+                    fatal.append(f"{where}: 浏览量 {views} 无效（必须为正整数）")
+                    views = None
+            ev_pub, _ = parse_datetime(str(ev.get("published_at") or ""), assume_tz=TZ_CN)
+            if snow_dt and ev_pub and abs((ev_pub - snow_dt).total_seconds()) > 300:
+                fatal.append(
+                    f"{where}: 证据发布时间 {fmt_bj_min(ev_pub)} 与帖子 ID 雪花时间 {fmt_bj_min(snow_dt)} 相差超过 5 分钟，疑似时间/ID 错配"
+                )
+        heat_rows.append({"index": it.get("index"), "author": handle, "views": views, "url": url})
+
+    if len(items) >= 20:
+        uniq = len(set(handles))
+        if uniq < 5:
+            fatal.append(f"{label}（X 平台 AI 热帖）至少需覆盖 5 个不同 X 账号，当前仅 {uniq} 个")
+        # 置顶第一条必须为赛博义父 Tibo 的额度重置/配额动态（24h 内无新帖时允许 @codexresets_ 替代）
+        first = items[0]
+        fhandle, _ = extract_x_status(first.get("url") or "")
+        fh = (fhandle or "").lower()
+        if fh not in X_ALLOWED_PINNED:
+            fatal.append(
+                f"{label} 第1条必须置顶赛博义父 Tibo（@thsottiaux）的 GPT/Codex 额度动态（无新帖时可用 @codexresets_ 替代），实际作者为 @{fhandle or '?'}"
+            )
+        else:
+            probe = " ".join([str(first.get("title") or ""), str(first.get("summary") or "")]).lower()
+            if not any(k in probe for k in X_RESET_KEYWORDS):
+                fatal.append(f"{label} 第1条（置顶）须为额度重置/配额/恢复动态，当前标题与摘要未体现相关关键词")
+        # 第 2 条起须按浏览量非递增排序（热度优先；置顶项不受热度顺序约束）
+        ordered = heat_rows[1:]
+        for a, b in zip(ordered, ordered[1:]):
+            if a["views"] is None or b["views"] is None:
+                continue
+            if a["views"] < b["views"]:
+                fatal.append(
+                    f"{label} 第{a['index']}条@{a['author']}（{a['views']} 浏览）低于第{b['index']}条@{b['author']}（{b['views']} 浏览），未按热度降序排列"
+                )
+        for row in ordered:
+            if row["views"] is not None and row["views"] < 1000:
+                warn.append(f"{label} 第{row['index']}条@{row['author']} 仅 {row['views']} 次浏览，热度偏低，建议更换更热帖文")
+    return fatal, warn, heat_rows
+
+
 def is_cn_domain(url: str) -> bool:
     d = domain_of(url)
     return any(d == cd or d.endswith("." + cd) for cd in CN_DOMAINS)
@@ -581,20 +716,26 @@ def _jaccard_tokens(a: str, b: str) -> float:
     return len(ta & tb) / len(ta | tb)
 
 
-def parse_news_items(body: str) -> tuple[list[dict], list[str]]:
-    """把正文解析为（两个部分列表、全局结构问题列表）。"""
+def parse_news_items(body: str, expected_parts: int = 2) -> tuple[list[dict], list[str]]:
+    """把正文解析为（各部分条目列表、全局结构问题列表）。
+
+    默认 2 个部分（第一部分、第二部分）；AI 新闻早报自 2026-12-31 起为 3 个部分
+    （第三部分为「X 平台 AI 热帖」20 条）。
+    """
     h2_matches = list(re.finditer(r"(?m)^##\s+(.+?)\s*$", body))
     issues: list[str] = []
-    if len(h2_matches) != 2:
-        issues.append(f"正文必须恰好有 2 个二级标题（第一部分、第二部分），实际 {len(h2_matches)} 个: {[m.group(1) for m in h2_matches]}")
+    cn_nums = ["一", "二", "三", "四", "五"]
+    if len(h2_matches) != expected_parts:
+        expect_desc = "、".join(f"第{cn_nums[i]}部分" for i in range(expected_parts))
+        issues.append(f"正文必须恰好有 {expected_parts} 个二级标题（{expect_desc}），实际 {len(h2_matches)} 个: {[m.group(1) for m in h2_matches]}")
 
-    parts: list[list[dict]] = [[], []]
+    parts: list[list[dict]] = [[] for _ in range(expected_parts)]
     part_spans: list[tuple[int, int]] = []
-    for i, m in enumerate(h2_matches[:2]):
+    for i, m in enumerate(h2_matches[:expected_parts]):
         end = h2_matches[i + 1].start() if i + 1 < len(h2_matches) else len(body)
         part_spans.append((m.end(), end))
         head_txt = m.group(1)
-        expected_cn = "一" if i == 0 else "二"
+        expected_cn = cn_nums[i] if i < len(cn_nums) else str(i + 1)
         if f"第{expected_cn}部分" not in head_txt:
             issues.append(f"第 {i+1} 个 H2 应以「第{expected_cn}部分」开头，实际为「{head_txt}」")
 
@@ -642,7 +783,7 @@ def parse_news_items(body: str) -> tuple[list[dict], list[str]]:
     return parts, issues
 
 
-def verify_markdown_file(path: Path, target_date: str | None = None, check_diversity: bool = True) -> dict:
+def verify_markdown_file(path: Path, target_date: str | None = None, check_diversity: bool = True, evidence_lookup=None) -> dict:
     fatal: list[str] = []
     warn: list[str] = []
     text = path.read_text(encoding="utf-8")
@@ -663,12 +804,14 @@ def verify_markdown_file(path: Path, target_date: str | None = None, check_diver
     elif slug.startswith("financial-morning-news-") or fname_stem.startswith("financial-morning-news-"):
         kind = "finance"
 
+    date_m = re.search(r"\d{4}-\d{2}-\d{2}", slug or fname_stem)
+    slug_date = date_m.group(0) if date_m else (target_date or now_cn().strftime("%Y-%m-%d"))
+    # AI 新闻早报自 2026-12-31 起固定为三部分：产业要闻 + 副业独立开发 + X 平台 AI 热帖（20 条）
+    expected_parts = 3 if (kind == "ai" and slug_date >= "2026-12-31") else 2
     if kind is None:
         fatal.append(f"无法识别早报类别（slug={slug!r} 或文件名={fname_stem}），应为 ai-morning-news- 或 financial-morning-news- 前缀")
     else:
         prefix, title_prefix = EXPECTED_SLUGS[kind]
-        date_m = re.search(r"\d{4}-\d{2}-\d{2}", slug)
-        slug_date = date_m.group(0) if date_m else (target_date or now_cn().strftime("%Y-%m-%d"))
         expected_slug = f"{prefix}-{slug_date}"
         if slug != expected_slug:
             fatal.append(f"slug 必须为 {expected_slug}，实际 {slug!r}")
@@ -727,7 +870,7 @@ def verify_markdown_file(path: Path, target_date: str | None = None, check_diver
     if re.search(r"\]\(#", body):
         fatal.append("正文禁止内部锚点链接 [文本](#...)（会产生 data-linktype 链接，导致公众号跨发报 ret=64562；且全文仅两部分无需内链目录）")
 
-    parts_items, struct_issues = parse_news_items(body)
+    parts_items, struct_issues = parse_news_items(body, expected_parts=expected_parts)
     for si in struct_issues:
         fatal.append(si)
 
@@ -745,12 +888,16 @@ def verify_markdown_file(path: Path, target_date: str | None = None, check_diver
     if bare_urls:
         fatal.append(f"正文存在裸 URL（必须用 [原文](url) 格式）: {bare_urls[:3]}")
 
-    part_counts = [len(parts_items[0]), len(parts_items[1])]
-    part_names = ["第一部分", "第二部分"]
+    part_counts = [len(ps) for ps in parts_items]
+    part_names = ["第一部分", "第二部分", "第三部分", "第四部分", "第五部分"]
     all_items = []
     for pidx, items in enumerate(parts_items):
-        label = part_names[pidx] if pidx < 2 else f"第{pidx+1}部分"
-        if len(items) < 3:
+        label = part_names[pidx] if pidx < len(part_names) else f"第{pidx+1}部分"
+        is_x_part = (kind == "ai" and pidx == 2)
+        if is_x_part:
+            if len(items) < 20:
+                fatal.append(f"{label}（X 平台 AI 热帖）至少需要 20 条，当前仅 {len(items)} 条")
+        elif len(items) < 3:
             fatal.append(f"{label} 仅 {len(items)} 条新闻，低于最低 3 条底线（禁止硬凑，但源枯竭到 <3 条时应暂缓该期并说明）")
         elif len(items) < 5:
             # 精简版检查：文首需有面向读者的精简说明
@@ -764,6 +911,13 @@ def verify_markdown_file(path: Path, target_date: str | None = None, check_diver
                 fatal.append(f"{where}: 缺少 `来源: xxx` 字段")
             if len(it["urls"]) != 1 or not it["url"]:
                 fatal.append(f"{where}: 必须有且仅有一个 `原文: [原文](url)` 链接（实际 {len(it['urls'])} 个）")
+            if is_x_part and it["url"]:
+                if domain_of(it["url"]) != "x.com":
+                    fatal.append(f"{where}: 第三部分（X 平台 AI 热帖）仅收录 x.com 帖文链接，实际为 {domain_of(it['url'])}")
+                else:
+                    _xh, _xtid = extract_x_status(it["url"])
+                    if not _xh or not _xtid:
+                        fatal.append(f"{where}: 第三部分链接须为 x.com/<handle>/status/<id> 原帖地址，实际 {it['url']}")
             s = it["summary"]
             slen = len(s)
             if slen < 45 or slen > 320:
@@ -787,6 +941,13 @@ def verify_markdown_file(path: Path, target_date: str | None = None, check_diver
             # 标题长度与格式
             if len(it["title"]) < 8 or len(it["title"]) > 55:
                 warn.append(f"{where}: 条目标题长度 {len(it['title'])} 字（建议 12-40 字，含关键主体与数字）")
+
+    # 第三部分（AI 早报 X 平台 AI 热帖）专项校验：作者/链接一致、热度证据、置顶 Tibo、浏览量降序、账号数
+    x_heat: list[dict] = []
+    if kind == "ai" and expected_parts == 3 and len(parts_items) >= 3:
+        xf, xw, x_heat = validate_x_part(parts_items[2], evidence_lookup=evidence_lookup)
+        fatal.extend(xf)
+        warn.extend(xw)
 
     # 文内重复 URL
     seen_urls: dict[str, str] = {}
@@ -828,8 +989,11 @@ def verify_markdown_file(path: Path, target_date: str | None = None, check_diver
             "part": pidx + 1, "uniq_domains": uniq_domains, "uniq_sources": uniq_sources,
             "top_domain": top_domain, "top_domain_share": round(share, 2),
         })
+        # 第三部分（AI 早报 X 平台 AI 热帖）天然全部来自 x.com：豁免域名数量/单站占比检查；
         # 副业部分（AI 早报第二部分）以社区帖为主：放宽到 ≥2 域名 + 单站 ≤50%（≥3 域名给提醒）；
-        # 其余三个新闻媒体型部分均要求 ≥3 域名 + 单站 ≤50%。
+        # 其余新闻媒体型部分均要求 ≥3 域名 + 单站 ≤50%。
+        if kind == "ai" and pidx == 2:
+            continue
         is_community_part = (pidx == 1 and kind == "ai")
         min_domains = 2 if is_community_part else 3
         if len(items) >= 4 and uniq_domains < min_domains:
@@ -860,6 +1024,7 @@ def verify_markdown_file(path: Path, target_date: str | None = None, check_diver
         "item_count": len(all_items), "part_counts": part_counts, "urls": urls_all,
         "items": [{"part": it["part"], "title": it["title"], "url": it["url"], "summary": it["summary"]} for it in all_items],
         "part_sources": part_sources_summary,
+        "x_heat": x_heat,
     }
 
 
@@ -868,14 +1033,19 @@ def record_manual_entry(
     url: str, title: str, body: str, author: str = "",
     published_at: str = "", age_hours: float | None = None,
     hours: float = 24.0, target_date: str | None = None,
+    views: int | None = None, likes: int | None = None,
+    retweets: int | None = None, replies: int | None = None,
 ) -> tuple[bool, str]:
     """将 Agent 用 WebFetch 核验到的原文事实写入本地验证缓存（带严格防作弊校验）。
 
     防作弊约束：
     1. 必须提供真实标题（>=4 字）与原文正文/要点（>=60 字）——拒绝凭印象只报时间。
-    2. 必须提供 published_at 或 age_hours 之一；计算出的发布时间必须在 24h（或 hours）窗口内，超窗直接拒绝。
+    2. 必须提供 published_at 或 age_hours 之一（x.com 帖子可由雪花 ID 自动换算并强校验）；
+       计算出的发布时间必须在 24h（或 hours）窗口内，超窗直接拒绝。
     3. 跨天 URL 去重照常强制生效：该 URL 若已在非目标日期的历史早报出现，拒绝录入。
     4. V2EX 链接必须给出非占位的真实作者名。
+    5. x.com 帖子：--author 必须等于 URL 中的真实 handle；发布时间以雪花 ID 为准；
+       必须提供 --views 浏览量（第三部分按热度排序的客观依据）。
     """
     from common import parse_datetime as _pdt
     target_date = target_date or now_cn().strftime("%Y-%m-%d")
@@ -886,19 +1056,51 @@ def record_manual_entry(
         return False, "该 URL 是栏目/列表页，不能作为原文录入"
 
     now = now_cn()
-    margin = 0.0
-    if published_at:
-        pub_dt, _ = _pdt(published_at, assume_tz=TZ_CN)
-        if pub_dt is None:
-            return False, f"published_at 无法解析: {published_at!r}（示例 '2026-12-29 14:30'）"
+    x_handle, x_tid = extract_x_status(url)
+    is_x = ("x.com" in domain_of(url) or "twitter.com" in domain_of(url))
+    a_clean = author.strip()
+    x_views = x_likes = x_retweets = x_replies = None
+    if is_x:
+        if not x_handle or not x_tid:
+            return False, "x.com 链接必须为 https://x.com/<handle>/status/<id> 原帖地址（不支持主页/搜索/趋势聚合页）"
+        if not a_clean:
+            return False, f"X 帖子必须提供 --author，且必须等于链接中的真实作者 @{x_handle}"
+        if a_clean.lstrip("@").lower() != x_handle.lower():
+            return False, f"--author {a_clean} 与链接 handle @{x_handle} 不一致，拒绝录入（作者须以帖子页为准）"
+        a_clean = "@" + x_handle
+        snow_dt = x_snowflake_cn(x_tid)
+        if snow_dt is None:
+            return False, f"无法由帖子 ID {x_tid} 换算发布时间"
+        if published_at:
+            given_dt, _ = _pdt(published_at, assume_tz=TZ_CN)
+            if given_dt is None:
+                return False, f"published_at 无法解析: {published_at!r}"
+            if abs((given_dt - snow_dt).total_seconds()) > 300:
+                return False, f"published_at {published_at} 与帖子 ID 雪花时间 {fmt_bj_min(snow_dt)} 相差超过 5 分钟，请改用雪花时间换算的北京时间"
+        pub_dt = snow_dt.replace(microsecond=0)
         age_h = (now - pub_dt).total_seconds() / 3600.0
-    elif age_hours is not None:
-        # 只有相对时间（如「23 小时 53 分钟前」）时，要求至少 12 分钟余量（预留后续写作与构建耗时）
-        pub_dt = now - timedelta(hours=float(age_hours))
-        age_h = (now - pub_dt).total_seconds() / 3600.0
-        margin = 0.2
+        margin = 0.0
+        if views is None:
+            return False, "X 帖子必须提供 --views（浏览量），用于按热度排序与终稿热度校验（可用 fxtwitter/帖子页数据）"
+        for label_, val in (("views", views), ("likes", likes), ("retweets", retweets), ("replies", replies)):
+            if val is not None and (not isinstance(val, int) or val < 0):
+                return False, f"--{label_} 必须为非负整数，实际 {val!r}"
+        if views <= 0:
+            return False, f"--views 必须为正整数，实际 {views}"
+        x_views, x_likes, x_retweets, x_replies = views, likes, retweets, replies
     else:
-        return False, "必须提供 --published-at（精确发布时间）或 --age-hours（如 '23 小时 53 分钟前' 换算为 23.88）"
+        if published_at:
+            pub_dt, _ = _pdt(published_at, assume_tz=TZ_CN)
+            if pub_dt is None:
+                return False, f"published_at 无法解析: {published_at!r}（示例 '2026-12-29 14:30'）"
+            age_h = (now - pub_dt).total_seconds() / 3600.0
+        elif age_hours is not None:
+            # 只有相对时间（如「23 小时 53 分钟前」）时，要求至少 12 分钟余量（预留后续写作与构建耗时）
+            pub_dt = now - timedelta(hours=float(age_hours))
+            age_h = (now - pub_dt).total_seconds() / 3600.0
+            margin = 0.2
+        else:
+            return False, "必须提供 --published-at（精确发布时间）或 --age-hours（如 '23 小时 53 分钟前' 换算为 23.88）"
 
     if age_h + margin >= hours or round(age_h, 2) >= hours:
         reason = f"（含 {int(margin*60)} 分钟后续发布余量要求）" if margin else ""
@@ -913,7 +1115,6 @@ def record_manual_entry(
     if len(b_clean) < 60:
         return False, f"body 正文/要点摘录仅 {len(b_clean)} 字（<60 字），不足以证明已实际阅读页面内容，拒绝录入"
 
-    a_clean = author.strip()
     if "v2ex.com" in url:
         if not a_clean or a_clean.lower() in ("xxx", "未知", "待确认", "username"):
             return False, "V2EX 链接必须提供真实作者名（--author），拒绝占位用户名"
@@ -938,6 +1139,17 @@ def record_manual_entry(
         "pub_epoch": pub_dt.timestamp(),
         "from_cache": False, "verified_via": "webfetch",
     }
+    if is_x:
+        result.update({
+            "x_handle": "@" + x_handle,
+            "x_tweet_id": x_tid,
+            "x_views": x_views,
+            "x_likes": x_likes,
+            "x_retweets": x_retweets,
+            "x_replies": x_replies,
+            "x_metrics_source": "webfetch_x_status_page",
+            "time_source": "x_snowflake_id",
+        })
     cache = load_cache()
     cache[nu] = {"checked_at": time.time(), "result": result}
     save_cache(cache)
@@ -957,6 +1169,7 @@ def record_manual_entry(
     return True, (
         f"已录入 WebFetch 核验证据：发布时间 {result['published_at']}（约 {result['age_hours']}h 前）"
         + (f"，发布者 {a_clean}" if a_clean else "")
+        + (f"，浏览量 {x_views}" if is_x else "")
         + f"。证据汇总文件：{ev_path}"
     )
 
@@ -994,6 +1207,10 @@ def main() -> int:
     p3.add_argument("--body-file", default="", help="存放正文摘录的 UTF-8 文本文件路径")
     p3.add_argument("--hours", type=float, default=24.0)
     p3.add_argument("--target-date", default=None)
+    p3.add_argument("--views", type=int, default=None, help="X 帖子浏览量（x.com 必填，用于热度排序）")
+    p3.add_argument("--likes", type=int, default=None, help="X 帖子点赞数（可选）")
+    p3.add_argument("--retweets", type=int, default=None, help="X 帖子转发数（可选）")
+    p3.add_argument("--replies", type=int, default=None, help="X 帖子回复数（可选）")
 
     args = ap.parse_args()
 
@@ -1005,6 +1222,7 @@ def main() -> int:
             url=args.url, title=args.title, body=body_txt, author=args.author,
             published_at=args.published_at, age_hours=args.age_hours,
             hours=args.hours, target_date=args.target_date,
+            views=args.views, likes=args.likes, retweets=args.retweets, replies=args.replies,
         )
         print(("✅ " if ok else "❌ ") + msg)
         return 0 if ok else 1
@@ -1087,17 +1305,26 @@ def main() -> int:
             reports.append(r)
             fatal_total += len(r["fatal"])
             warn_total += len(r["warn"])
-            print(f"{'✅' if r['ok'] else '❌'} {p.name} | 条目: 第一部分 {r['part_counts'][0]} + 第二部分 {r['part_counts'][1]} = {r['item_count']}")
+            pc_desc = " + ".join(f"第{i+1}部分 {n}" for i, n in enumerate(r['part_counts']))
+            print(f"{'✅' if r['ok'] else '❌'} {p.name} | 条目: {pc_desc} = {r['item_count']}")
             for fi in r["fatal"]:
                 print(f"  ❌ [FATAL] {fi}")
             for wi in r["warn"]:
                 print(f"  ⚠️ [WARN] {wi}")
             for ps in r.get("part_sources", []):
                 print(f"  ℹ️ 第{ps['part']}部分来源: {ps['uniq_domains']} 个域名 / {ps['uniq_sources']} 个来源名，最大单站占比 {ps['top_domain_share']:.0%}（{ps['top_domain']}）")
+            if r.get("x_heat"):
+                heat_desc = " → ".join(
+                    f"@{h['author']}({h['views'] if h['views'] is not None else '?'})" for h in r["x_heat"]
+                )
+                print(f"  🔥 第三部分热度序（浏览）: {heat_desc}")
 
+        url_owner: dict[str, str] = {}
+        for r in reports:
+            for it in r.get("items", []):
+                url_owner.setdefault(norm_url(it["url"]), Path(r["file"]).name)
         # 跨文件（今日两份早报之间）URL 与事件重复检查
         if len(reports) >= 2:
-            url_owner: dict[str, str] = {}
             cross_dups = []
             title_pairs = []
             for r in reports:
