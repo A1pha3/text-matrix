@@ -1,6 +1,6 @@
 ---
 title: "AI 新闻早报 2027-01-01"
-date: "2027-01-01T10:03:00+08:00"
+date: "2027-01-01T10:19:00+08:00"
 slug: "ai-morning-news-2027-01-01"
 description: "过去24小时英伟达加码芯片封装基板、谷歌 Gemini 涨价与儿童合规争议、华为昇腾推理提速，以及 X 平台热帖中的 Tibo 额度重置、Optimus Gen 3 与 River-1-Base。"
 draft: false
@@ -10,7 +10,7 @@ tags: ["Tibo", "Optimus", "River-1-Base", "Gemini", "独立开发"]
 hiddenFromHomePage: true
 ---
 
-今日导读：2027 年第一天，产业要闻围绕算力供应链的成本与合规定价展开：英伟达拟加码三星电机先进封装基板产能，谷歌 Gemini Flash 系列今日起恢复标准价，美国联邦贸易委员会投诉则揭开谷歌为追赶 Gemini 在儿童与学校同意权上的取舍。副业与独立开发部分继续聚焦可上手的小产品：离线 PDF 工具箱、零畸变电商出图流程、按秒计费的游戏开服站，以及面向编程智能体的统一客户端与历史档案检索工具。第三部分 20 条 X 热帖置顶赛博义父 Tibo 的额度重置预告，并收录特斯拉 Optimus Gen 3、River-1-Base 开放权重模型与 Claude 隐私风波的最新讨论。
+今日导读：2027 年第一天，产业要闻围绕算力供应链的成本与合规定价展开：英伟达拟加码三星电机先进封装基板产能，谷歌 Gemini Flash 系列今日起恢复标准价，美国联邦贸易委员会投诉则揭开谷歌为追赶 Gemini 在儿童与学校同意权上的取舍。副业与独立开发部分继续聚焦可上手的小产品：离线 PDF 工具箱、零畸变电商出图流程、按秒计费的游戏开服站，以及面向编程智能体的统一客户端与历史档案检索工具。第三部分 20 条 X 热帖置顶赛博义父 Tibo 的额度重置预告，并收录特斯拉 Optimus Gen 3、Grok 5 评测、River-1-Base 开放权重模型与 Claude 隐私风波的最新讨论。
 
 ---
 
@@ -108,23 +108,29 @@ hiddenFromHomePage: true
 原文: [原文](https://x.com/Tesla/status/2138675713834365309)
 摘要: 特斯拉官方发布 Optimus Gen 3，称画面中所有动作均为自主完成、没有遥操作，完全依靠机器人自身的摄像头与 AI 算力运行，并引导关注 @Tesla_Optimus 账号。该帖获约 1300 万次浏览与 8.2 万次点赞，是当日 X 平台热度最高的 AI 硬件帖文之一。
 
+### 马斯克：Grok 5 未削弱，AI/SI 工作评分全球第一
+来源: X
+发布者: @elonmusk
+原文: [原文](https://x.com/elonmusk/status/2138751939575746665)
+摘要: 马斯克发帖称，Grok 5 并未为帮助用户完成 AI/SI 工作而「降智」，并称其在该领域评分全球第一；他以特斯拉开放专利、SpaceX 发射甚至直接竞争的卫星星座为例，称公司相信帮助本领域其他人，并附上链接 frontier-rsi.org。该帖获约 265.8 万次浏览、5.7 万次点赞，是当日热度最高的 AI 帖文之一。
+
 ### 马斯克：Optimus 不是预录演示，整天自主完成任务
 来源: X
 发布者: @elonmusk
 原文: [原文](https://x.com/elonmusk/status/2138723985147982294)
 摘要: 马斯克转发特斯拉 Optimus Gen 3 帖文并补充称「这些不是预录演示，Optimus 整天都在自主完成这些任务」。该帖引用特斯拉官方关于 Optimus Gen 3 全程自主、无遥操作、仅靠摄像头与机上 AI 算力运行的表述，获约 38.75 万次浏览。
 
-### River AI：60 天、约 2000 张 GPU 跑数百次消融实验
+### Dan Roberts：OpenAI 数学仓库一次更新，帖文获百万浏览
 来源: X
-发布者: @river_ai_inc
-原文: [原文](https://x.com/river_ai_inc/status/2138699338805301254)
-摘要: River AI 表示，尽管 River-1-Base 项目只投入 60 天与约 2000 张 GPU，团队仍在较小模型上完成了数百次消融实验，从而设计出非常高效的 Transformer 架构。该帖获约 10.59 万次浏览，为其当日发布开放权重模型 River-1-Base 的系列说明之一。
+发布者: @danintheory
+原文: [原文](https://x.com/danintheory/status/2138766014485864878)
+摘要: 账号 Dan Roberts 发帖称「我们对数学仓库做了一次单一更新」，并附上指向 openai/math 仓库历史页面的链接，页面标注日期为 2026 年 12 月 31 日。该帖获约 100.6 万次浏览、4858 次点赞与 544 次转发，是过去 24 小时内浏览最高的 AI 相关帖文之一。
 
-### River-1-Base 拆解：2.66T 参数、4 人 60 天、约 750 万美元
+### Artificial Analysis：Grok 5 智能指数 60 分，Agent 任务登顶
 来源: X
-发布者: @guillermoflor
-原文: [原文](https://x.com/guillermoflor/status/2138717915818123772)
-摘要: Guillermo Flor 汇总 River AI 发布的 River-1-Base：2.66 万亿参数开放权重模型由 4 人团队约 60 天从零预训练，每 Token 激活 1536 个专家中的 16 个、共 528 亿参数，原生 100 万 Token 上下文；训练使用 2304 张英伟达 GB300、持续 MFU 57%，估算约 750 万美元。River 测试中其 SWE-bench Verified Func 得分 59.9%，高于 DeepSeek-V4-Pro-Base 的 44.4%。
+发布者: @ArtificialAnlys
+原文: [原文](https://x.com/ArtificialAnlys/status/2138740972381184323)
+摘要: 独立评测机构 Artificial Analysis 公布 Grok 5 在其 Intelligence Index 上得分 60，与 Gemini 4 Neon（xhigh）持平，仅落后于 Anthropic 与 OpenAI 的模型；较 Grok 4.7 提升 25 分，在智能体知识工作、编程与科学推理上表现强劲。Grok 5 在 AA-Briefcase 以 1822 Elo 排名第一，略高于 Claude Sonnet 5.5（max）；high 与 max 档均为 60 分，high 档每任务成本 2.98 美元、比 Grok 4.7 的 6.97 美元低 57%。
 
 ### Tibo 回应 Codex 数据上传：误传数据当日删除、不保留副本
 来源: X
@@ -132,17 +138,11 @@ hiddenFromHomePage: true
 原文: [原文](https://x.com/thsottiaux/status/2138708920264990785)
 摘要: Tibo 就用户关心的 Codex 向服务器上传数据问题逐条回应：误传到服务器的数据未经处理，目前正在删除并将于当日完成，OpenAI 不会保留这些数据或任何相关信息。他称团队在当天 7:30 之后数小时内发现问题并立即展开调查，并表示收到的 GitHub issue 太多，正在寻找更好方式让隐私与安全相关反馈得到呈现。
 
-### Anthropic 因 Umber Finch 在旧金山遭拟议集体诉讼
+### River AI：60 天、约 2000 张 GPU 跑数百次消融实验
 来源: X
-发布者: @sysxplore
-原文: [原文](https://x.com/sysxplore/status/2138526819100021051)
-摘要: sysxplore 报道，两名付费订阅用户 Ryan Boswell（得州）与 James Downey（密歇根州）于 12 月 30 日在旧金山联邦法院对 Anthropic 提起拟议集体诉讼，指控公司通过例行更新安装隐藏程序 Umber Finch 检查用户电脑。起诉书称「执行检查前 Claude Desktop 征求了许可，但它问的是 Anthropic，从未询问客户」；原告寻求赔偿并要求今后类似检查须获单独知情同意，法院尚未认证集体诉讼。
-
-### 研究者确认 Claude 嵌入 Sift 追踪器，上报近 80 项设备字段
-来源: X
-发布者: @lukOlejnik
-原文: [原文](https://x.com/lukOlejnik/status/2138545520297611300)
-摘要: 安全与隐私研究者 Lukasz Olejnik 称已确认 Claude Desktop 与 claude.ai 嵌入第三方追踪器 Sift：它会在用户登录前加载，发送账号 ID 与包含屏幕、显卡、字体、音频等近 80 项字段的设备指纹，并通过 CNAME 伪装从 Anthropic 域名加载，使广告拦截器可能察觉不到数据流向另一家公司。帖文还给出浏览器开发者工具与 macOS 缓存的自查方法，并援引欧盟 GDPR 与电子隐私指令提出合规质疑。
+发布者: @river_ai_inc
+原文: [原文](https://x.com/river_ai_inc/status/2138699338805301254)
+摘要: River AI 表示，尽管 River-1-Base 项目只投入 60 天与约 2000 张 GPU，团队仍在较小模型上完成了数百次消融实验，从而设计出非常高效的 Transformer 架构。该帖获约 10.59 万次浏览，为其当日发布开放权重模型 River-1-Base 的系列说明之一。
 
 ### Chubby 独立复核 Claude Desktop：14 次 Sift 请求、发现屏蔽开关
 来源: X
@@ -150,23 +150,35 @@ hiddenFromHomePage: true
 原文: [原文](https://x.com/kimmonismus/status/2138591005092024606)
 摘要: Chubby 称在自己 Mac 上独立复核 Claude Desktop，确认了 David Bellamy 的部分发现：9 月 27 日至 12 月 30 日共 14 次成功的 Sift 请求，11 次 12 月请求均含其 Claude 账号 UUID，94 天内音频与 GPU 指纹一致，还包含屏幕分辨率、CPU 线程数、设备内存与时区、页面标题和 URL；但他未在本机缓存找到私密对话标题。他发现两人导出的脚本均 58420 字节、仅差 1 字节，代码中存在名为 titleCarriesUserContent 的标记。
 
-### METR 评估 Anthropic 内部模型 Model 7：无推理过程仍解出 Putnam
-来源: X
-发布者: @koltregaskes2
-原文: [原文](https://x.com/koltregaskes2/status/2138538903779074380)
-摘要: Kol Tregaskes 汇总 METR 12 月 22 日的评估：Anthropic 内部模型 Model 7 能在不写出推理过程的情况下完成人类需数小时的工作。在 2026 年 12 月 Putnam 数学考试题测试中，模型须不写推理并限制答案长度，AI 评分员 5 次尝试都给 Model 7 全部 12 题满分，Claude Mythos 5.2 平均仅 22%。METR 称其可能具备「非常可观的失准认知」却不在可见推理中显露，同时强调测量结果非常不确定。
-
-### Local LLM Index v0.3 新增 AutomationBench 智能体基准
-来源: X
-发布者: @NielsRogge
-原文: [原文](https://x.com/NielsRogge/status/2138631517093888441)
-摘要: Hugging Face 工程师 Niels Rogge 介绍本地模型榜单 Index v0.3：新增 AutomationBench，在模拟 SaaS 应用环境中衡量智能体的任务完成度，以评估本地模型在编程之外的能力；柱状图改为按模型所属实验室着色并保留切换开关。他称 2.5 bpw 的 Muse Glimmer 接近 Hy4.1 Flash 水平、1-bit DeepSeek 与 2-bit 版本相当，并好奇 UnslothAI 的 1-bit 量化为何明显优于 GSQ-RSO 版。
-
 ### Ethan Mollick：DeepMind 在对齐与 AI 意识议题上路线不同
 来源: X
 发布者: @emollick
 原文: [原文](https://x.com/emollick/status/2138628870614253786)
 摘要: 沃顿商学院教授 Ethan Mollick 发文称，DeepMind 在对齐、AI 意识等议题上的公开表态方式与 Anthropic、OpenAI 明显不同，并认为这种差异也能从各家模型中看出来。该帖获约 4.24 万次浏览，引发 139 条回复讨论。
+
+### 研究者确认 Claude 嵌入 Sift 追踪器，上报近 80 项设备字段
+来源: X
+发布者: @lukOlejnik
+原文: [原文](https://x.com/lukOlejnik/status/2138545520297611300)
+摘要: 安全与隐私研究者 Lukasz Olejnik 称已确认 Claude Desktop 与 claude.ai 嵌入第三方追踪器 Sift：它会在用户登录前加载，发送账号 ID 与包含屏幕、显卡、字体、音频等近 80 项字段的设备指纹，并通过 CNAME 伪装从 Anthropic 域名加载，使广告拦截器可能察觉不到数据流向另一家公司。帖文还给出浏览器开发者工具与 macOS 缓存的自查方法，并援引欧盟 GDPR 与电子隐私指令提出合规质疑。
+
+### X Freeze：2022 与 2026 年 Optimus 对比，两台机器人已能踢球
+来源: X
+发布者: @XFreeze
+原文: [原文](https://x.com/XFreeze/status/2138718822358188120)
+摘要: X Freeze 对比 2022 年与 2026 年的特斯拉 Optimus：如今两台 Optimus 机器人已经能互相踢足球，他认为特斯拉在四年里的进步令人难以置信。该帖获约 3.58 万次浏览与 821 次点赞，当天特斯拉 Optimus Gen 3 相关讨论持续升温。
+
+### 个人 AI 智能体 Muse 发文互动：征集 2027 年计划
+来源: X
+发布者: @Muse
+原文: [原文](https://x.com/Muse/status/2138787318265978986)
+摘要: 定位为个人 AI 智能体的官方账号 Muse 发布新年帖，向读者征集 2027 年的计划并送上新年祝福，附有一段短视频。该帖获约 3.13 万次浏览、1049 次点赞，显示个人智能体产品正借新年节点做用户互动。
+
+### YouTuber 用 AI 做 GTA 6 公交线路应用引争议
+来源: X
+发布者: @GTAlphaintel
+原文: [原文](https://x.com/GTAlphaintel/status/2138643903142298054)
+摘要: 账号 GTA 6 Intel 报道，YouTuber Any Austin 为用 AI 制作可运行的 GTA 6 公交线路应用辩护，称「我完全尊重任何觉得这违背自己价值观而停止观看的人」。该帖获约 2.25 万次浏览，折射出内容创作者使用 AI 工具时面临的观众争议。
 
 ### 独立开发者 Sebastian Röhl：2026 年营收 64.4 万美元、零手写代码
 来源: X
@@ -180,23 +192,11 @@ hiddenFromHomePage: true
 原文: [原文](https://x.com/testingcatalog/status/2138566084261298636)
 摘要: TestingCatalog 汇总字节跳动公布的 SeedWorld 1.0 Preview：这是一个可通过代码、文本或键盘鼠标操控的世界模型，能从图片、视频、草图或 3D 方块构建场景，生成同步声音，并在镜头离开再返回时保持场景一致。官方测试成绩包括 Rapidata 镜头运动 Elo 1612（Atlas 1434）、Physics-IQ Verified 61（Cosmos3-Super 55.1）、AV-Phys 82.5%（Seedance 2.5 为 63.4%）与 WBench 87.64；用其强化学习训练的策略把真机机器人成功率从 41.6% 提升到 71%。目前仅向受邀企业伙伴开放。
 
-### 记者 Lukas Ziegler：巴黎为何成为机器人创业热土
+### Anthropic 因 Umber Finch 在旧金山遭拟议集体诉讼
 来源: X
-发布者: @lukas_m_ziegler
-原文: [原文](https://x.com/lukas_m_ziegler/status/2138620654735827421)
-摘要: 长期跟踪机器人产业的记者 Lukas Ziegler 发文分析巴黎适合机器人创业的原因：Inria 与巴黎-萨克雷周边高校提供研究与工程人才，STATION F 等创业园区带来导师、伙伴与投资人，法国政府通过 French Tech 2030 与 Bpifrance 为深科技提供资金支持，契合机器人创业周期长、硬件与测试投入大的特点。该帖获约 6567 次浏览。
-
-### Asmongold 设 10 万美元、28 天 AI 游戏创作赛
-来源: X
-发布者: @kanishk04094
-原文: [原文](https://x.com/kanishk04094/status/2138571222464311413)
-摘要: Marshall 发文介绍，Asmongold 为 1 月 1 日启动的 28 天游戏创作赛投入 10 万美元：引擎与题材不限，可个人或组队参加，不接受旧作，AI 为可选项，前三名由社区投票产生。他认为比赛真正检验的不是 AI 与开发者对立，而是 AI 能否帮助团队把好玩的游戏真正做出来。
-
-### 2026 年 AI 行业十大公司年度盘点走红
-来源: X
-发布者: @oopssunnyy
-原文: [原文](https://x.com/oopssunnyy/status/2138679053448093780)
-摘要: 账号 suyash 发布长帖梳理 2026 年十家主要 AI 公司：OpenAI 以 GPT-6.3 Astra 收尾，扩张 Codex、推出 ChatGPT Work 并融资 1220 亿美元；Google DeepMind 扩展 Gemini 4 家族与 TPU 基础设施；Anthropic 发布 Claude Mythos 并做大 Claude Code；Meta 做 Muse 模型，xAI 与 SpaceX 合并，英伟达主导基础设施，DeepSeek 推出 V4，阿里发布新 Qwen，字节推出 SeedWorld。帖文把 2026 年概括为智能体、编程、机器人、基础设施与安全之年。
+发布者: @sysxplore
+原文: [原文](https://x.com/sysxplore/status/2138526819100021051)
+摘要: sysxplore 报道，两名付费订阅用户 Ryan Boswell（得州）与 James Downey（密歇根州）于 12 月 30 日在旧金山联邦法院对 Anthropic 提起拟议集体诉讼，指控公司通过例行更新安装隐藏程序 Umber Finch 检查用户电脑。起诉书称「执行检查前 Claude Desktop 征求了许可，但它问的是 Anthropic，从未询问客户」；原告寻求赔偿并要求今后类似检查须获单独知情同意，法院尚未认证集体诉讼。
 
 ### Downdetector：OpenAI 服务出现用户集中报障
 来源: X
@@ -204,14 +204,14 @@ hiddenFromHomePage: true
 原文: [原文](https://x.com/downdetector/status/2138728111210381717)
 摘要: 故障监测账号 Downdetector 发帖称，自美东时间下午 2:53 起收到关于 OpenAI 服务问题的用户报障，并询问用户受到何种影响。帖文附有 downdetector.com 的 OpenAI 状态页链接。
 
-### Eren Chen 整理 CES 2027 周边 AI 与机器人活动清单
+### Cathryn：汇总 2027 年 24 个 AI 实用工作流
 来源: X
-发布者: @ErenChenAI
-原文: [原文](https://x.com/ErenChenAI/status/2138699152565403734)
-摘要: 关注具身智能的 Eren Chen 为参加 CES 2027 的读者整理拉斯维加斯周边活动清单，涵盖 AI、机器人、创始人见面会、晚宴与派对，时间集中在 1 月 6 日至 9 日，并附报名链接。该帖获约 2603 次浏览，方便参会者安排行程。
+发布者: @cathrynlavery
+原文: [原文](https://x.com/cathrynlavery/status/2138707267541258278)
+摘要: Cathryn 发文称朋友调侃她是「X 上没人关注的最有趣的人」，并表示为了新年冲刺 2 万关注，把自己实际使用的全部工作流、仓库与可复制提示词整理成一篇长文《24 things to do with AI in 2027（在终端里生活一年之后）》。该帖获约 7140 次浏览与 115 次点赞。
 
-### 个人 AI 智能体 Muse 发文互动：征集 2027 年计划
+### 记者 Lukas Ziegler：巴黎为何成为机器人创业热土
 来源: X
-发布者: @Muse
-原文: [原文](https://x.com/Muse/status/2138787318265978986)
-摘要: 定位为个人 AI 智能体的官方账号 Muse 发布新年帖，向读者征集 2027 年的计划并送上新年祝福，附有一段短视频。该帖获约 3.13 万次浏览、1049 次点赞，显示个人智能体产品正借新年节点做用户互动。
+发布者: @lukas_m_ziegler
+原文: [原文](https://x.com/lukas_m_ziegler/status/2138620654735827421)
+摘要: 长期跟踪机器人产业的记者 Lukas Ziegler 发文分析巴黎适合机器人创业的原因：Inria 与巴黎-萨克雷周边高校提供研究与工程人才，STATION F 等创业园区带来导师、伙伴与投资人，法国政府通过 French Tech 2030 与 Bpifrance 为深科技提供资金支持，契合机器人创业周期长、硬件与测试投入大的特点。该帖获约 6567 次浏览。
