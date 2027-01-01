@@ -252,7 +252,7 @@ class TestXPartValidation(unittest.TestCase):
                 handle, tid = f"user{i}", self._tid(60 + i)
                 title, summary = f"AI 热帖条目 {i} 内容与数据", "摘要说明该帖的具体内容与关键数据"
                 published = x_snowflake_cn(tid).strftime("%Y-%m-%d %H:%M")
-                views = views_by_handle.get(handle, 900_000 - i * 10_000)
+                views = views_by_handle.get(handle, 1_500_000 - i * 10_000)
             url = f"https://x.com/{handle}/status/{tid}"
             items.append({"index": i + 1, "title": title, "author": "@" + handle, "url": url, "summary": summary})
             lookup[url] = {"ok": True, "published_at": published, "x_views": views}
@@ -272,6 +272,12 @@ class TestXPartValidation(unittest.TestCase):
         fatal, warn, rows = validate_x_part(items, evidence_lookup=lookup.get)
         self.assertEqual(fatal, [], fatal)
         self.assertEqual(len(rows), 20)
+
+    def test_short_x_part_allowed_with_pinnei_shuoming(self):
+        items, lookup = self._make(n=11)
+        fatal, warn, rows = validate_x_part(items, evidence_lookup=lookup.get)
+        self.assertEqual([f for f in fatal if "低于" in f or "浏览（" in f], [], fatal)
+        self.assertEqual(len(rows), 11)
 
     def test_order_violation_caught(self):
         items, lookup = self._make()
@@ -326,10 +332,10 @@ class TestXPartValidation(unittest.TestCase):
         fatal, _, _ = validate_x_part(items, evidence_lookup=lookup.get)
         self.assertTrue(any("5 个不同 X 账号" in f for f in fatal), fatal)
         # 低浏览量 FATAL（30 万硬下限）
-        normal, look = self._make(views_by_handle={"user19": 299_999})
+        normal, look = self._make(views_by_handle={"user19": 999_999})
         fatal2, warn2, _ = validate_x_part(normal, evidence_lookup=look.get)
-        self.assertTrue(any("30 万硬下限" in f or "低于 300000" in f for f in fatal2), fatal2)
-        ok_items, ok_look = self._make(views_by_handle={"user19": 300_000})
+        self.assertTrue(any("1000000 硬下限" in f for f in fatal2), fatal2)
+        ok_items, ok_look = self._make(views_by_handle={"user19": 1_000_000})
         fatal3, _, _ = validate_x_part(ok_items, evidence_lookup=ok_look.get)
         self.assertEqual(fatal3, [], fatal3)
 

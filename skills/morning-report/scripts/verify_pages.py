@@ -226,7 +226,8 @@ X_STATUS_RE = re.compile(
 X_ALLOWED_PINNED = {"thsottiaux", "codexresets_"}
 X_RESET_KEYWORDS = ("reset", "quota", "limit", "额度", "重置", "配额", "恢复")
 X_TWITTER_EPOCH_MS = 1288834974657
-X_MIN_VIEWS = 300_000  # 第三部分（X 平台 AI 热帖）每条浏览量硬下限
+X_MIN_VIEWS = 1_000_000  # 第三部分（X 平台 AI 热帖）每条浏览量硬下限
+X_MIN_ITEMS_FALLBACK = 8  # 当日 ≥X_MIN_VIEWS 帖不足 20 条时，允许的最少条数（须加精简说明）
 
 
 def extract_x_status(url: str) -> tuple[str | None, str | None]:
@@ -899,7 +900,17 @@ def verify_markdown_file(path: Path, target_date: str | None = None, check_diver
         is_x_part = (kind == "ai" and pidx == 2)
         if is_x_part:
             if len(items) < 20:
-                fatal.append(f"{label}（X 平台 AI 热帖）至少需要 20 条，当前仅 {len(items)} 条")
+                head_zone = body[:800]
+                if len(items) < X_MIN_ITEMS_FALLBACK:
+                    fatal.append(
+                        f"{label}（X 平台 AI 热帖）≥{X_MIN_VIEWS} 浏览的核验达标帖仅 {len(items)} 条（低于兜底下限 {X_MIN_ITEMS_FALLBACK} 条），本期应暂缓或降级处理"
+                    )
+                elif not re.search(r"(精简说明|百万浏览|高质量候选)", head_zone):
+                    fatal.append(
+                        f"{label} 仅 {len(items)} 条（不足 20 条硬性结构），须在文首加一行「> 精简说明：本期仅收录过去 24 小时内浏览量达 100 万的热帖，共 N 条。」向读者说明"
+                    )
+                else:
+                    warn.append(f"{label} 本期 {len(items)} 条（不足常规 20 条），已在文首加精简说明")
         elif len(items) < 3:
             fatal.append(f"{label} 仅 {len(items)} 条新闻，低于最低 3 条底线（禁止硬凑，但源枯竭到 <3 条时应暂缓该期并说明）")
         elif len(items) < 5:
